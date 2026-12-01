@@ -1,7 +1,7 @@
 {
   "name": "izralane-propiedades",
   "version": "1.0.0",
-  "description": "Listing de propiedades Izra Lane (propiedades.izralane.com)",
+  "description": "Listing de propiedades Izra Lane (listings.izralane.com)",
   "scripts": {
     "dev": "node scripts/copiar-fotos.mjs && astro dev",
     "build": "node scripts/copiar-fotos.mjs && astro build",

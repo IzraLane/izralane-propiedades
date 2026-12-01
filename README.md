@@ -1,6 +1,6 @@
 # Izra Lane · Listing de propiedades
 
-Sitio de propiedades de Izra Lane en **https://propiedades.izralane.com**, bilingüe (español / inglés).
+Sitio de propiedades de Izra Lane en **https://listings.izralane.com**, bilingüe (español / inglés).
 Sitio estático hecho con [Astro](https://astro.build), publicado con GitHub Pages. Cada cambio que se sube a `main` se publica solo en uno o dos minutos.
 
 ## Cómo está organizado
@@ -72,12 +72,12 @@ npm run build    # genera dist/
 
 ## Inventario para automatizaciones
 
-`https://propiedades.izralane.com/api/propiedades.json` lista las propiedades publicadas (sin ejemplos ni ocultas) con referencia, precio, URLs ES/EN y fotos. Lo pueden leer n8n, el bot de WhatsApp o la publicación en redes. El mensaje de WhatsApp de cada ficha incluye la referencia `IL-XXXX`.
+`https://listings.izralane.com/api/propiedades.json` lista las propiedades publicadas (sin ejemplos ni ocultas) con referencia, precio, URLs ES/EN y fotos. Lo pueden leer n8n, el bot de WhatsApp o la publicación en redes. El mensaje de WhatsApp de cada ficha incluye la referencia `IL-XXXX`.
 
 ## Publicación
 
 - GitHub Actions (`.github/workflows/publicar.yml`) construye y publica en GitHub Pages en cada push a `main`.
-- Dominio: `public/CNAME` → `propiedades.izralane.com`. DNS en HostGator: registro CNAME `propiedades` → `izralane.github.io`.
+- Dominio: `public/CNAME` → `listings.izralane.com`. DNS en Cloudflare (cuenta de Israel; los nameservers del dominio se cambiaron en HostGator, que es el registrador): registro CNAME `listings` → `izralane.github.io` en modo DNS only (nube gris).
 
 ## Límites conocidos
 

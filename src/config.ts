@@ -1,7 +1,7 @@
 // Ajustes generales del sitio. Cambiar aquí, no en las páginas.
 
 export const sitio = {
-  dominio: 'https://propiedades.izralane.com',
+  dominio: 'https://listings.izralane.com',
   sitioPrincipal: 'https://izralane.com',
   marca: 'Izra Lane',
   asesor: 'Israel Ramírez',

@@ -1,0 +1,35 @@
+# PROPIEDAD DE EJEMPLO: muestra el diseño. Borrar esta carpeta al publicar las reales.
+ref: IL-0004
+estado: disponible
+destacada: false
+ejemplo: true
+
+operacion: venta
+etapa: entrega-inmediata
+
+tipo: terreno
+zona: Mérida
+desarrollo: "Privada de ejemplo"
+
+precio: 1850000
+moneda: MXN
+precio_desde: false
+
+m2_terreno: 600
+
+amenidades: [casa-club, acceso-controlado, padel]
+
+fotos: ["01", "02", "03"]
+publicada: 2026-11-15
+
+es:
+  titulo: Terreno residencial de 600 m² en privada
+  resumen: Ejemplo de ficha para terrenos, sin recámaras ni metros de construcción.
+  descripcion: |
+    Texto de muestra. En terrenos conviene detallar frente y fondo, uso de suelo, servicios disponibles y reglamento de construcción.
+
+en:
+  titulo: 600 m² residential lot in a gated community
+  resumen: Sample listing for land, without bedrooms or interior size.
+  descripcion: |
+    Placeholder copy. For land, list frontage and depth, zoning, available utilities and building guidelines.

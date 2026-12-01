@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { t } from '../lib/i18n';
+---
+
+<Base
+  lang="es"
+  titulo="Página no encontrada"
+  descripcion={t.es.noEncontrada}
+  rutaOtroIdioma="/en/"
+  alternas={{ es: '/es/', en: '/en/' }}
+>
+  <section class="contenedor no-encontrada">
+    <h1>Esta página no existe.</h1>
+    <p>{t.es.noEncontrada}</p>
+    <p lang="en">{t.en.noEncontrada}</p>
+    <p class="no-encontrada__acciones">
+      <a class="boton" href="/es/">Ver propiedades</a>
+      <a class="boton boton--claro" href="/en/" lang="en">View properties</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .no-encontrada {
+    padding-block: clamp(4rem, 12vw, 9rem) 2rem;
+    max-width: 44rem;
+    margin-inline: 0;
+  }
+  .no-encontrada h1 {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+  .no-encontrada p {
+    color: var(--gris);
+    margin-top: 0.5rem;
+  }
+  .no-encontrada__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem !important;
+  }
+</style>

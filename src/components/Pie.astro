@@ -1,0 +1,80 @@
+---
+import { sitio } from '../config';
+import { t, type Idioma } from '../lib/i18n';
+import { enlaceWhatsApp } from '../lib/propiedades';
+
+interface Props {
+  lang: Idioma;
+}
+const { lang } = Astro.props;
+const tx = t[lang];
+const anio = new Date().getFullYear();
+---
+
+<footer class="pie">
+  <div class="contenedor pie__rejilla">
+    <div>
+      <p class="pie__marca">Izra Lane</p>
+      <p class="pie__lema">{tx.pie}</p>
+    </div>
+    <ul class="pie__contacto">
+      <li><a href={enlaceWhatsApp(tx.mensajeGeneral)} rel="noopener">WhatsApp {sitio.telefonoVisible}</a></li>
+      <li><a href={`mailto:${sitio.correo}`}>{sitio.correo}</a></li>
+      <li><a href={sitio.sitioPrincipal}>izralane.com</a></li>
+    </ul>
+  </div>
+  <div class="contenedor">
+    <p class="pie__legal">© {anio} {sitio.marca}. {tx.derechos}</p>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    margin-top: clamp(4rem, 10vw, 8rem);
+    background: var(--verde);
+    color: #dfe9e6;
+    padding-block: clamp(3rem, 6vw, 4.5rem) 1.5rem;
+  }
+  .pie__rejilla {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2.5rem;
+  }
+  .pie__marca {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--blanco);
+  }
+  .pie__lema {
+    margin-top: 0.75rem;
+    max-width: 30ch;
+  }
+  .pie__contacto {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .pie__contacto a {
+    color: var(--blanco);
+    text-decoration: none;
+    border-bottom: 1px solid rgb(255 255 255 / 0.3);
+  }
+  .pie__contacto a:hover {
+    border-bottom-color: var(--blanco);
+  }
+  .pie__legal {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(255 255 255 / 0.18);
+    font-size: 0.8125rem;
+    color: rgb(255 255 255 / 0.72);
+  }
+  .pie :focus-visible {
+    outline-color: var(--blanco);
+  }
+</style>

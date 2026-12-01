@@ -1,0 +1,387 @@
+---
+import Base from '../../layouts/Base.astro';
+import Tarjeta from '../../components/Tarjeta.astro';
+import { sitio } from '../../config';
+import { t, idiomas, presupuestos, otroIdioma, type Idioma } from '../../lib/i18n';
+import { propiedadesPublicas, nombreTipo, zonaSlug, enlaceWhatsApp, fotoOg } from '../../lib/propiedades';
+
+export function getStaticPaths() {
+  return idiomas.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Idioma;
+const tx = t[lang];
+const lista = await propiedadesPublicas();
+
+// Solo se ofrecen en el buscador los tipos y zonas que existen en el inventario.
+const tiposPresentes = [...new Set(lista.map((p) => p.data.tipo))];
+const zonasPresentes = [...new Map(lista.map((p) => [zonaSlug(p.data.zona), p.data.zona])).entries()].sort((a, b) =>
+  a[1].localeCompare(b[1], 'es'),
+);
+const topes = presupuestos[lang].map((b) => ({
+  texto: b.texto,
+  mxn: b.moneda === 'USD' ? Math.round(b.valor * sitio.tipoCambioFiltro) : b.valor,
+}));
+
+const conteo = { uno: tx.conteo(1), varios: tx.conteo(2).replace('2', '{n}') };
+const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
+---
+
+<Base
+  lang={lang}
+  titulo={tx.tituloListing}
+  descripcion={tx.descripcionListing}
+  rutaOtroIdioma={`/${otroIdioma(lang)}/`}
+  alternas={{ es: '/es/', en: '/en/' }}
+  imagen={portadaOg}
+>
+  <section class="buscador contenedor" aria-labelledby="titulo-listing">
+    <h1 id="titulo-listing" class="solo-lector">{tx.tituloListing}</h1>
+
+    <form class="frase" role="search" data-filtros data-conteo={JSON.stringify(conteo)} onsubmit="return false">
+      {/* Los espacios van explícitos: Astro compacta el espacio entre etiquetas */}
+      {tx.busco}{' '}
+      <span class="frase__grupo">
+        <label class="solo-lector" for="f-tipo">{tx.etiquetaTipo}</label>
+        <select id="f-tipo" name="tipo" class="frase__campo">
+          <option value="">{tx.cualquierTipo}</option>
+          {tiposPresentes.map((tipo) => <option value={tipo}>{nombreTipo(tipo, lang, 2)}</option>)}
+        </select>
+      </span>{' '}
+      {tx.en}{' '}
+      <span class="frase__grupo">
+        <label class="solo-lector" for="f-zona">{tx.etiquetaZona}</label>
+        <select id="f-zona" name="zona" class="frase__campo">
+          <option value="">{tx.cualquierZona}</option>
+          {zonasPresentes.map(([slug, nombre]) => <option value={slug}>{nombre}</option>)}
+        </select>,
+      </span>{' '}
+      <span class="frase__grupo">
+        <label class="solo-lector" for="f-max">{tx.etiquetaPresupuesto}</label>
+        <select id="f-max" name="max" class="frase__campo">
+          <option value="">{tx.cualquierPresupuesto}</option>
+          {topes.map((b) => <option value={b.mxn}>{b.texto}</option>)}
+        </select>.
+      </span>
+    </form>
+
+    <div class="afinar" data-afinar>
+      <fieldset class="segmentos">
+        <legend class="afinar__etiqueta">{tx.etapa}</legend>
+        <div class="segmentos__opciones">
+          <label><input type="radio" name="etapa" value="" checked /><span>{tx.etapaTodas}</span></label>
+          <label><input type="radio" name="etapa" value="entrega-inmediata" /><span>{tx.etapaInmediata}</span></label>
+          <label><input type="radio" name="etapa" value="preventa" /><span>{tx.etapaPreventa}</span></label>
+        </div>
+      </fieldset>
+
+      <label class="afinar__campo">
+        <span class="afinar__etiqueta">{tx.recamaras}</span>
+        <select name="rec">
+          <option value="">{tx.recamarasCualquiera}</option>
+          {[1, 2, 3, 4].map((n) => <option value={n}>{n}+</option>)}
+        </select>
+      </label>
+
+      <label class="afinar__campo">
+        <span class="afinar__etiqueta">{tx.ordenar}</span>
+        <select name="orden">
+          <option value="">{tx.ordenRecientes}</option>
+          <option value="menor">{tx.ordenMenor}</option>
+          <option value="mayor">{tx.ordenMayor}</option>
+        </select>
+      </label>
+
+      <p class="afinar__resumen">
+        <span data-conteo-texto aria-live="polite">{tx.conteo(lista.length)}</span>
+        <button type="button" class="afinar__limpiar" data-limpiar hidden>{tx.limpiar}</button>
+      </p>
+    </div>
+  </section>
+
+  <section class="contenedor" aria-label={tx.propiedades}>
+    <div class="rejilla" data-rejilla>
+      {lista.map((p, i) => <Tarjeta p={p} lang={lang} prioridad={i < 3} />)}
+    </div>
+
+    <div class="vacio" data-vacio hidden={lista.length > 0}>
+      <h2>{tx.vacioTitulo}</h2>
+      <p>{tx.vacioTexto}</p>
+      <a class="boton" href={enlaceWhatsApp(tx.mensajeGeneral)} rel="noopener">{tx.vacioBoton}</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  type Tarjeta = HTMLElement & { dataset: DOMStringMap };
+
+  const form = document.querySelector<HTMLFormElement>('[data-filtros]')!;
+  const afinar = document.querySelector<HTMLElement>('[data-afinar]')!;
+  const rejilla = document.querySelector<HTMLElement>('[data-rejilla]')!;
+  const vacio = document.querySelector<HTMLElement>('[data-vacio]')!;
+  const conteoTexto = document.querySelector<HTMLElement>('[data-conteo-texto]')!;
+  const limpiar = document.querySelector<HTMLButtonElement>('[data-limpiar]')!;
+  const conteo = JSON.parse(form.dataset.conteo!) as { uno: string; varios: string };
+
+  const tarjetas = Array.from(rejilla.querySelectorAll<Tarjeta>('.tarjeta'));
+  tarjetas.forEach((el, i) => (el.dataset.orden = String(i)));
+
+  const campos = {
+    tipo: form.elements.namedItem('tipo') as HTMLSelectElement,
+    zona: form.elements.namedItem('zona') as HTMLSelectElement,
+    max: form.elements.namedItem('max') as HTMLSelectElement,
+    rec: afinar.querySelector<HTMLSelectElement>('select[name="rec"]')!,
+    orden: afinar.querySelector<HTMLSelectElement>('select[name="orden"]')!,
+  };
+  const radiosEtapa = Array.from(afinar.querySelectorAll<HTMLInputElement>('input[name="etapa"]'));
+  const etapa = () => radiosEtapa.find((r) => r.checked)?.value ?? '';
+
+  // Los selects de la frase se ajustan al ancho del texto elegido
+  const medidor = document.createElement('span');
+  medidor.setAttribute('aria-hidden', 'true');
+  medidor.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;left:-9999px;top:0';
+  form.appendChild(medidor);
+  function ajustarAncho(sel: HTMLSelectElement) {
+    const estilo = getComputedStyle(sel);
+    medidor.style.font = estilo.font;
+    medidor.style.letterSpacing = estilo.letterSpacing;
+    medidor.textContent = sel.options[sel.selectedIndex]?.text ?? '';
+    const extra = parseFloat(estilo.paddingRight) + parseFloat(estilo.paddingLeft) + 2;
+    sel.style.width = `${Math.ceil(medidor.getBoundingClientRect().width + extra)}px`;
+  }
+  const delaFrase = [campos.tipo, campos.zona, campos.max];
+
+  function leerURL() {
+    const q = new URLSearchParams(location.search);
+    for (const [clave, sel] of Object.entries(campos)) {
+      const v = q.get(clave);
+      if (v && Array.from(sel.options).some((o) => o.value === v)) sel.value = v;
+    }
+    const e = q.get('etapa') ?? '';
+    radiosEtapa.forEach((r) => (r.checked = r.value === e));
+  }
+
+  function escribirURL() {
+    const q = new URLSearchParams();
+    for (const [clave, sel] of Object.entries(campos)) if (sel.value) q.set(clave, sel.value);
+    if (etapa()) q.set('etapa', etapa());
+    const cadena = q.toString();
+    history.replaceState(null, '', cadena ? `?${cadena}` : location.pathname);
+    limpiar.hidden = cadena === '';
+  }
+
+  function aplicar() {
+    const f = {
+      tipo: campos.tipo.value,
+      zona: campos.zona.value,
+      max: campos.max.value ? Number(campos.max.value) : null,
+      rec: campos.rec.value ? Number(campos.rec.value) : null,
+      etapa: etapa(),
+    };
+    let visibles = 0;
+    for (const el of tarjetas) {
+      const d = el.dataset;
+      const precio = d.precio ? Number(d.precio) : null;
+      const rec = d.recamaras ? Number(d.recamaras) : null;
+      const pasa =
+        (!f.tipo || d.tipo === f.tipo) &&
+        (!f.zona || d.zona === f.zona) &&
+        (!f.etapa || d.etapa === f.etapa) &&
+        (f.max == null || (precio != null && precio <= f.max)) &&
+        (f.rec == null || (rec != null && rec >= f.rec));
+      el.hidden = !pasa;
+      if (pasa) visibles++;
+    }
+
+    const orden = campos.orden.value;
+    const peso = (el: Tarjeta) => (el.dataset.estado === 'vendida' ? 1 : 0);
+    const ordenadas = [...tarjetas].sort((a, b) => {
+      if (!orden) return Number(a.dataset.orden) - Number(b.dataset.orden);
+      const pv = peso(a) - peso(b);
+      if (pv) return pv;
+      const pa = a.dataset.precio ? Number(a.dataset.precio) : Infinity;
+      const pb = b.dataset.precio ? Number(b.dataset.precio) : Infinity;
+      if (pa === pb) return 0;
+      if (orden === 'menor') return pa - pb;
+      if (pa === Infinity) return 1;
+      if (pb === Infinity) return -1;
+      return pb - pa;
+    });
+    ordenadas.forEach((el) => rejilla.appendChild(el));
+
+    conteoTexto.textContent = visibles === 1 ? conteo.uno : conteo.varios.replace('{n}', String(visibles));
+    vacio.hidden = visibles > 0;
+    delaFrase.forEach(ajustarAncho);
+    escribirURL();
+  }
+
+  leerURL();
+  [...Object.values(campos), ...radiosEtapa].forEach((c) => c.addEventListener('change', aplicar));
+  limpiar.addEventListener('click', () => {
+    Object.values(campos).forEach((s) => (s.value = ''));
+    radiosEtapa.forEach((r) => (r.checked = r.value === ''));
+    aplicar();
+  });
+  document.fonts?.ready.then(() => delaFrase.forEach(ajustarAncho));
+  window.addEventListener('resize', () => delaFrase.forEach(ajustarAncho));
+  aplicar();
+</script>
+
+<style>
+  .buscador {
+    padding-top: clamp(3rem, 9vw, 7rem);
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  /* La frase del buscador: la única nota fuerte del sitio */
+  .frase {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.75rem, 5.2vw, 4.25rem);
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+    max-width: 19em;
+    color: var(--tinta);
+    text-wrap: pretty;
+  }
+  .frase__grupo {
+    white-space: nowrap;
+  }
+  .frase__campo {
+    appearance: none;
+    -webkit-appearance: none;
+    field-sizing: content;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    border-radius: 0;
+    background: transparent
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2300463a' stroke-width='1.4'/%3E%3C/svg%3E")
+      no-repeat right 0.05em center / 0.32em auto;
+    color: var(--verde);
+    font: inherit;
+    letter-spacing: inherit;
+    padding: 0 0.5em 0 0;
+    margin: 0;
+    cursor: pointer;
+    max-width: 100%;
+  }
+  .frase__campo:hover {
+    border-bottom-width: 2px;
+  }
+  .frase__campo option {
+    font-family: var(--sans);
+    font-size: 1rem;
+    color: var(--tinta);
+  }
+
+  .afinar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1.25rem 2.5rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--linea);
+    font-size: 0.9375rem;
+  }
+  .afinar__etiqueta {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--gris);
+    font-size: 0.8125rem;
+    padding: 0;
+  }
+  .segmentos {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  .segmentos__opciones {
+    display: flex;
+    flex-wrap: wrap;
+    border: 1px solid var(--linea);
+    background: var(--blanco);
+  }
+  .segmentos label {
+    position: relative;
+  }
+  .segmentos input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .segmentos span {
+    display: block;
+    padding: 0.5rem 0.95rem;
+    cursor: pointer;
+  }
+  .segmentos input:checked + span {
+    background: var(--verde);
+    color: var(--blanco);
+  }
+  .segmentos input:focus-visible + span {
+    outline: 2px solid var(--verde);
+    outline-offset: 2px;
+  }
+  .afinar__campo select {
+    appearance: none;
+    -webkit-appearance: none;
+    min-height: 2.45rem;
+    padding: 0.45rem 2.2rem 0.45rem 0.8rem;
+    border: 1px solid var(--linea);
+    border-radius: 0;
+    background: var(--blanco)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2317211e' stroke-width='1.3'/%3E%3C/svg%3E")
+      no-repeat right 0.8rem center;
+    cursor: pointer;
+  }
+  .afinar__resumen {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    min-height: 2.45rem;
+    color: var(--gris);
+  }
+  .afinar__limpiar {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--verde);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 2.5vw, 2.25rem);
+    padding-top: 1rem;
+  }
+
+  .vacio {
+    max-width: 36rem;
+    padding-block: 3rem;
+  }
+  .vacio[hidden] {
+    display: none;
+  }
+  .vacio h2 {
+    font-size: 2rem;
+  }
+  .vacio p {
+    margin: 0.75rem 0 1.5rem;
+    color: var(--gris);
+  }
+
+  @media (max-width: 640px) {
+    .afinar__resumen {
+      margin-left: 0;
+      width: 100%;
+    }
+  }
+</style>

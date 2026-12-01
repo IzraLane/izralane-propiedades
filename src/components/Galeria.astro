@@ -1,0 +1,300 @@
+---
+import type { Idioma } from '../lib/i18n';
+import { t } from '../lib/i18n';
+import { fotoUrl, srcset } from '../lib/propiedades';
+
+interface Props {
+  id: string;
+  fotos: string[];
+  titulo: string;
+  lang: Idioma;
+}
+const { id, fotos, titulo, lang } = Astro.props;
+const tx = t[lang];
+const total = fotos.length;
+---
+
+<div class="galeria" data-galeria data-total={total} data-texto-de={tx.fotoDe(999, 888)}>
+  <ul class:list={['galeria__lista', `galeria__lista--${Math.min(total, 3)}`]}>
+    {
+      fotos.map((f, i) => (
+        <li class="galeria__item">
+          <button type="button" class="galeria__abrir" data-indice={i} aria-label={`${titulo}, ${tx.fotoDe(i + 1, total)}`}>
+            <img
+              src={fotoUrl(id, f, i === 0 ? 1600 : 960)}
+              srcset={srcset(id, f)}
+              sizes={i === 0 ? '(max-width: 900px) 100vw, 66vw' : '(max-width: 900px) 100vw, 33vw'}
+              alt=""
+              loading={i === 0 ? 'eager' : 'lazy'}
+              fetchpriority={i === 0 ? 'high' : 'auto'}
+              decoding="async"
+            />
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="galeria__contador cifras" aria-hidden="true"><span data-movil-actual>1</span> / {total}</p>
+  {
+    total > 1 && (
+      <button type="button" class="galeria__todas" data-indice="0">
+        {tx.verFotos(total)}
+      </button>
+    )
+  }
+
+  <dialog class="visor" aria-label={titulo}>
+    <div class="visor__barra">
+      <p class="visor__contador cifras" data-visor-contador></p>
+      <button type="button" class="visor__cerrar" data-cerrar>{tx.cerrar}</button>
+    </div>
+    <div class="visor__escena">
+      <button type="button" class="visor__flecha visor__flecha--ant" data-anterior aria-label={tx.anterior}>
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
+      </button>
+      <img class="visor__img" data-visor-img alt="" />
+      <button type="button" class="visor__flecha visor__flecha--sig" data-siguiente aria-label={tx.siguiente}>
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
+      </button>
+    </div>
+    <template data-fuentes>
+      {fotos.map((f) => <img src={fotoUrl(id, f, 1600)} srcset={srcset(id, f)} />)}
+    </template>
+  </dialog>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-galeria]').forEach((g) => {
+    const visor = g.querySelector('dialog')!;
+    const img = g.querySelector<HTMLImageElement>('[data-visor-img]')!;
+    const contador = g.querySelector<HTMLElement>('[data-visor-contador]')!;
+    const fuentes = Array.from(
+      (g.querySelector('template') as HTMLTemplateElement).content.querySelectorAll('img'),
+    );
+    const total = fuentes.length;
+    const plantillaDe = g.dataset.textoDe!; // "999 de 888"
+    let actual = 0;
+
+    function mostrar(i: number) {
+      actual = (i + total) % total;
+      const f = fuentes[actual];
+      img.src = f.getAttribute('src')!;
+      img.srcset = f.getAttribute('srcset')!;
+      img.sizes = '100vw';
+      contador.textContent = plantillaDe.replace('999', String(actual + 1)).replace('888', String(total));
+      // Precargar la siguiente
+      const sig = fuentes[(actual + 1) % total];
+      const pre = new Image();
+      pre.src = sig.getAttribute('src')!;
+    }
+
+    g.querySelectorAll<HTMLButtonElement>('[data-indice]').forEach((b) =>
+      b.addEventListener('click', () => {
+        mostrar(Number(b.dataset.indice));
+        visor.showModal();
+      }),
+    );
+    g.querySelector('[data-cerrar]')!.addEventListener('click', () => visor.close());
+    g.querySelector('[data-anterior]')!.addEventListener('click', () => mostrar(actual - 1));
+    g.querySelector('[data-siguiente]')!.addEventListener('click', () => mostrar(actual + 1));
+    visor.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') mostrar(actual - 1);
+      if (e.key === 'ArrowRight') mostrar(actual + 1);
+    });
+    visor.addEventListener('click', (e) => {
+      if (e.target === visor) visor.close();
+    });
+
+    // Deslizar con el dedo dentro del visor
+    let inicioX: number | null = null;
+    visor.addEventListener('touchstart', (e) => (inicioX = e.touches[0].clientX), { passive: true });
+    visor.addEventListener('touchend', (e) => {
+      if (inicioX == null) return;
+      const dx = e.changedTouches[0].clientX - inicioX;
+      if (Math.abs(dx) > 40) mostrar(actual + (dx < 0 ? 1 : -1));
+      inicioX = null;
+    });
+
+    // Contador del carrusel en móvil
+    const lista = g.querySelector<HTMLElement>('.galeria__lista')!;
+    const actualMovil = g.querySelector<HTMLElement>('[data-movil-actual]')!;
+    lista.addEventListener(
+      'scroll',
+      () => {
+        const i = Math.round(lista.scrollLeft / lista.clientWidth);
+        actualMovil.textContent = String(Math.min(i + 1, total));
+      },
+      { passive: true },
+    );
+  });
+</script>
+
+<style>
+  .galeria {
+    position: relative;
+  }
+  .galeria__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+    height: clamp(22rem, 58vh, 40rem);
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+  .galeria__lista--1 {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+  }
+  .galeria__lista--2 {
+    grid-template-rows: 1fr;
+  }
+  .galeria__item:first-child {
+    grid-row: 1 / -1;
+  }
+  .galeria__item:nth-child(n + 4) {
+    display: none;
+  }
+  .galeria__abrir {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: var(--piedra);
+    cursor: zoom-in;
+  }
+  .galeria__abrir img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .galeria__todas {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.55rem 1rem;
+    border: 0;
+    background: var(--blanco);
+    color: var(--tinta);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .galeria__todas:hover {
+    background: var(--verde-claro);
+  }
+  .galeria__contador {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .galeria {
+      margin-inline: calc(var(--margen) * -1);
+    }
+    .galeria__lista,
+    .galeria__lista--1,
+    .galeria__lista--2 {
+      display: flex;
+      height: auto;
+      gap: 0;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .galeria__lista::-webkit-scrollbar {
+      display: none;
+    }
+    .galeria__item,
+    .galeria__item:nth-child(n + 4) {
+      display: block;
+      flex: 0 0 100%;
+      aspect-ratio: 4 / 3;
+      scroll-snap-align: start;
+    }
+    .galeria__todas {
+      display: none;
+    }
+    .galeria__contador {
+      display: block;
+      position: absolute;
+      right: 0.75rem;
+      bottom: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      background: rgb(23 33 30 / 0.72);
+      color: var(--blanco);
+      font-size: 0.8125rem;
+    }
+  }
+
+  .visor {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #0e1513;
+    color: var(--blanco);
+  }
+  .visor::backdrop {
+    background: #0e1513;
+  }
+  .visor[open] {
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+  .visor__barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem var(--margen);
+    font-size: 0.9375rem;
+  }
+  .visor__cerrar {
+    background: none;
+    border: 1px solid rgb(255 255 255 / 0.35);
+    color: var(--blanco);
+    padding: 0.45rem 1rem;
+    cursor: pointer;
+  }
+  .visor__escena {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    padding: 0 clamp(0.5rem, 5vw, 5rem) 1.5rem;
+  }
+  .visor__img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .visor__flecha {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    background: rgb(255 255 255 / 0.08);
+    border: 0;
+    color: var(--blanco);
+    cursor: pointer;
+  }
+  .visor__flecha:hover {
+    background: rgb(255 255 255 / 0.18);
+  }
+  .visor__flecha--ant {
+    left: clamp(0.25rem, 1.5vw, 1.5rem);
+  }
+  .visor__flecha--sig {
+    right: clamp(0.25rem, 1.5vw, 1.5rem);
+  }
+  .visor :focus-visible {
+    outline-color: var(--blanco);
+  }
+</style>

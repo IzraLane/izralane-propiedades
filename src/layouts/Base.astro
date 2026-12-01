@@ -1,0 +1,86 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/noto-serif-display';
+import '../styles/global.css';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import { sitio } from '../config';
+import { locale, type Idioma } from '../lib/i18n';
+import { urlAbsoluta } from '../lib/propiedades';
+
+interface Props {
+  lang: Idioma;
+  titulo: string;
+  descripcion: string;
+  /** Ruta de esta misma página en el otro idioma */
+  rutaOtroIdioma: string;
+  /** Ruta de esta página en cada idioma, para hreflang */
+  alternas: Record<Idioma, string>;
+  imagen?: string;
+  tipoOg?: 'website' | 'article';
+  jsonLd?: object;
+}
+
+const { lang, titulo, descripcion, rutaOtroIdioma, alternas, imagen, tipoOg = 'website', jsonLd } = Astro.props;
+const canonica = urlAbsoluta(Astro.url.pathname);
+const imagenAbs = imagen ? urlAbsoluta(imagen) : undefined;
+const tituloCompleto = titulo.includes(sitio.marca) ? titulo : `${titulo} | ${sitio.marca}`;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    <link rel="alternate" hreflang="es" href={urlAbsoluta(alternas.es)} />
+    <link rel="alternate" hreflang="en" href={urlAbsoluta(alternas.en)} />
+    <link rel="alternate" hreflang="x-default" href={urlAbsoluta(alternas.es)} />
+    {sitio.modoPrevio && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#00463a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content={tipoOg} />
+    <meta property="og:site_name" content={sitio.marca} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:locale" content={locale[lang].replace('-', '_')} />
+    {imagenAbs && <meta property="og:image" content={imagenAbs} />}
+    {imagenAbs && <meta property="og:image:width" content="1200" />}
+    {imagenAbs && <meta property="og:image:height" content="630" />}
+    <meta name="twitter:card" content={imagenAbs ? 'summary_large_image' : 'summary'} />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+    <script is:inline>
+      // Recordar el idioma que eligió la persona
+      try { localStorage.setItem('idioma', document.documentElement.lang); } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
+    <Cabecera lang={lang} rutaOtroIdioma={rutaOtroIdioma} />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Pie lang={lang} />
+  </body>
+</html>
+
+<style>
+  .saltar {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    background: var(--verde);
+    color: var(--blanco);
+  }
+  .saltar:focus {
+    top: 1rem;
+  }
+</style>

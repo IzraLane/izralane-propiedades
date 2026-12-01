@@ -1,0 +1,38 @@
+# PROPIEDAD DE EJEMPLO: muestra el diseño. Borrar esta carpeta al publicar las reales.
+ref: IL-0003
+estado: apartada
+destacada: false
+ejemplo: true
+
+operacion: venta
+etapa: entrega-inmediata
+
+tipo: villa
+zona: Puerto Aventuras
+
+precio: 650000
+moneda: USD
+precio_desde: false
+
+recamaras: 4
+banos: 4.5
+m2_construccion: 340
+m2_terreno: 420
+estacionamientos: 2
+
+amenidades: [alberca-privada, vista-al-mar, golf, club-de-playa, seguridad, amueblado]
+
+fotos: ["01", "02", "03", "04", "05"]
+publicada: 2026-11-20
+
+es:
+  titulo: Villa de cuatro recámaras junto al campo de golf
+  resumen: Ejemplo de ficha con precio en dólares y estado apartada.
+  descripcion: |
+    Texto de muestra para una villa con precio en dólares. Así se ve una propiedad apartada: sigue publicada, con aviso, para captar a quien busca algo similar.
+
+en:
+  titulo: Four-bedroom villa by the golf course
+  resumen: Sample listing priced in US dollars, shown as under contract.
+  descripcion: |
+    Placeholder copy for a villa priced in dollars. This is how a property under contract looks: still listed, with a notice, so similar buyers can reach out.

@@ -1,0 +1,374 @@
+---
+import Base from '../../layouts/Base.astro';
+import Galeria from '../../components/Galeria.astro';
+import Tarjeta from '../../components/Tarjeta.astro';
+import { sitio } from '../../config';
+import { t, idiomas, locale, otroIdioma, type Idioma } from '../../lib/i18n';
+import {
+  propiedadesPublicas,
+  type Propiedad,
+  urlPropiedad,
+  urlAbsoluta,
+  fotoOg,
+  fotoUrl,
+  precioTexto,
+  nombreTipo,
+  nombreAmenidad,
+  lugar,
+  enlaceWhatsApp,
+  parrafos,
+} from '../../lib/propiedades';
+
+export async function getStaticPaths() {
+  const lista = await propiedadesPublicas();
+  return idiomas.flatMap((lang) =>
+    lista.map((p) => ({ params: { lang, id: p.id }, props: { p, lista } })),
+  );
+}
+
+interface Props {
+  p: Propiedad;
+  lista: Propiedad[];
+}
+const { p, lista } = Astro.props;
+const lang = Astro.params.lang as Idioma;
+const tx = t[lang];
+const d = p.data;
+const textos = d[lang];
+const precio = precioTexto(p, lang);
+const precioCifra = d.precio_desde && d.precio != null ? precio.replace(`${tx.desde} `, '') : precio;
+const urlEsta = urlAbsoluta(urlPropiedad(lang, p.id));
+const whatsapp = enlaceWhatsApp(tx.mensajeWhatsApp(d.ref, textos.titulo, urlEsta));
+const num = (n: number) => n.toLocaleString(locale[lang]);
+
+const detalles: [string, string][] = [
+  [tx.dTipo, nombreTipo(d.tipo, lang)],
+  [tx.dEtapa, d.etapa === 'preventa' ? `${tx.dPreventa}${d.entrega ? `, ${d.entrega}` : ''}` : tx.dInmediata],
+  ...(d.desarrollo ? [[tx.dDesarrollo, d.desarrollo] as [string, string]] : []),
+  ...(d.recamaras != null && d.tipo !== 'terreno' ? [[tx.dRecamaras, String(d.recamaras)] as [string, string]] : []),
+  ...(d.banos != null ? [[tx.dBanos, String(d.banos)] as [string, string]] : []),
+  ...(d.m2_construccion ? [[tx.dConstruccion, tx.m2(d.m2_construccion)] as [string, string]] : []),
+  ...(d.m2_terreno ? [[tx.dTerreno, `${num(d.m2_terreno)} m²`] as [string, string]] : []),
+  ...(d.estacionamientos != null ? [[tx.dEstacionamientos, String(d.estacionamientos)] as [string, string]] : []),
+  [tx.dReferencia, d.ref],
+];
+
+// Relacionadas: misma zona primero, luego el resto; nunca la misma ni vendidas.
+const otras = lista.filter((o) => o.id !== p.id && o.data.estado !== 'vendida');
+const mismaZona = otras.filter((o) => o.data.zona === d.zona);
+const relacionadas = [...mismaZona, ...otras.filter((o) => o.data.zona !== d.zona)].slice(0, 3);
+const tituloRelacionadas = mismaZona.length ? tx.masEn(d.zona) : tx.otrasPropiedades;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateListing',
+  name: textos.titulo,
+  description: textos.resumen,
+  url: urlEsta,
+  datePosted: d.publicada.toISOString().slice(0, 10),
+  image: d.fotos.slice(0, 6).map((f) => urlAbsoluta(fotoUrl(p.id, f, 1600))),
+  ...(d.precio != null && d.estado === 'disponible'
+    ? { offers: { '@type': 'Offer', price: d.precio, priceCurrency: d.moneda, availability: 'https://schema.org/InStock' } }
+    : {}),
+  address: { '@type': 'PostalAddress', addressLocality: d.zona, addressCountry: 'MX' },
+};
+
+const avisoEstado = d.estado === 'apartada' ? tx.estadoApartada : d.estado === 'vendida' ? tx.estadoVendida : null;
+---
+
+<Base
+  lang={lang}
+  titulo={`${textos.titulo}, ${d.zona}`}
+  descripcion={textos.resumen}
+  rutaOtroIdioma={urlPropiedad(otroIdioma(lang), p.id)}
+  alternas={{ es: urlPropiedad('es', p.id), en: urlPropiedad('en', p.id) }}
+  imagen={fotoOg(p.id)}
+  tipoOg="article"
+  jsonLd={jsonLd}
+>
+  <article class="ficha contenedor">
+    <nav class="migas" aria-label={lang === 'es' ? 'Ruta' : 'Breadcrumb'}>
+      <a href={`/${lang}/`}>{tx.volver}</a>
+    </nav>
+
+    <header class="ficha__cabeza">
+      <p class="ficha__lugar">{lugar(p)}</p>
+      <h1 class="ficha__titulo">{textos.titulo}</h1>
+    </header>
+
+    <Galeria id={p.id} fotos={d.fotos} titulo={textos.titulo} lang={lang} />
+
+    <div class="ficha__cuerpo">
+      <div class="ficha__texto">
+        <p class="ficha__resumen">{textos.resumen}</p>
+        <div class="ficha__descripcion">
+          {parrafos(textos.descripcion).map((par) => <p>{par}</p>)}
+        </div>
+
+        {
+          d.amenidades.length > 0 && (
+            <section class="bloque">
+              <h2>{tx.amenidades}</h2>
+              <ul class="amenidades">
+                {d.amenidades.map((a) => (
+                  <li>{nombreAmenidad(a, lang)}</li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        <section class="bloque">
+          <h2>{tx.detalles}</h2>
+          <dl class="detalles">
+            {
+              detalles.map(([k, v]) => (
+                <div>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </section>
+      </div>
+
+      <aside class="ficha__lateral">
+        <div class="precio-caja">
+          {d.precio_desde && d.precio != null && <p class="precio-caja__desde">{tx.desde}</p>}
+          <p class="precio-caja__cifra cifras">{precioCifra}</p>
+          {avisoEstado && <p class="precio-caja__aviso">{avisoEstado}</p>}
+          <a class="boton boton--ancho" href={whatsapp} rel="noopener" data-whatsapp>{tx.preguntar}</a>
+          <button type="button" class="boton boton--claro boton--ancho" data-compartir data-copiado={tx.copiado}>
+            {tx.compartir}
+          </button>
+          <p class="precio-caja__nota">{tx.notaReferencia(d.ref)}</p>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  {
+    relacionadas.length > 0 && (
+      <section class="contenedor">
+        <div class="relacionadas">
+          <h2>{tituloRelacionadas}</h2>
+          <div class="relacionadas__rejilla">
+            {relacionadas.map((o) => (
+              <Tarjeta p={o} lang={lang} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <div class="barra-movil">
+    <p class="barra-movil__precio cifras">{precio}</p>
+    <a class="boton" href={whatsapp} rel="noopener">{tx.whatsapp}</a>
+  </div>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-compartir]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      const datos = { title: document.title, url: location.href };
+      if (navigator.share) {
+        try {
+          await navigator.share(datos);
+        } catch (e) {}
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(location.href);
+        const original = b.textContent;
+        b.textContent = b.dataset.copiado!;
+        setTimeout(() => (b.textContent = original), 2200);
+      } catch (e) {}
+    });
+  });
+</script>
+
+<style>
+  .ficha {
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .migas {
+    font-size: 0.875rem;
+  }
+  .migas a {
+    color: var(--gris);
+    text-decoration: none;
+    border-bottom: 1px solid var(--linea);
+  }
+  .migas a:hover {
+    color: var(--tinta);
+    border-bottom-color: currentColor;
+  }
+  .ficha__cabeza {
+    margin: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(1.5rem, 3vw, 2rem);
+  }
+  .ficha__lugar {
+    color: var(--gris);
+  }
+  .ficha__titulo {
+    margin-top: 0.4rem;
+    font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+    font-weight: 300;
+    max-width: 20ch;
+    text-wrap: balance;
+  }
+
+  .ficha__cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+  .ficha__texto {
+    max-width: 40rem;
+  }
+  .ficha__resumen {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+    line-height: 1.4;
+  }
+  .ficha__descripcion {
+    margin-top: 1.75rem;
+    display: grid;
+    gap: 1.1rem;
+    color: #2c3633;
+  }
+  .bloque {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--linea);
+  }
+  .bloque h2 {
+    font-size: 1.6rem;
+    margin-bottom: 1.25rem;
+  }
+  .amenidades {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 2 14rem;
+    column-gap: 2rem;
+  }
+  .amenidades li {
+    break-inside: avoid;
+    padding: 0.4rem 0;
+  }
+  .detalles {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: 1.25rem 2rem;
+  }
+  .detalles dt {
+    font-size: 0.8125rem;
+    color: var(--gris);
+  }
+  .detalles dd {
+    margin: 0.15rem 0 0;
+  }
+
+  .ficha__lateral {
+    position: relative;
+  }
+  .precio-caja {
+    position: sticky;
+    top: calc(var(--cabecera) + 1.5rem);
+    display: grid;
+    gap: 0.75rem;
+    padding: clamp(1.5rem, 2.5vw, 2rem);
+    background: var(--blanco);
+    border: 1px solid var(--linea);
+  }
+  .precio-caja__desde {
+    font-size: 0.875rem;
+    color: var(--gris);
+    margin-bottom: -0.6rem;
+  }
+  .precio-caja__cifra {
+    font-family: var(--serif);
+    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+    line-height: 1.15;
+    color: var(--verde);
+    margin-bottom: 0.75rem;
+  }
+  .precio-caja__aviso {
+    font-size: 0.9375rem;
+    padding: 0.75rem 0.9rem;
+    background: var(--piedra);
+  }
+  .precio-caja__nota {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--gris);
+    line-height: 1.5;
+  }
+
+  .relacionadas {
+    margin-top: clamp(4rem, 8vw, 6rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--linea);
+  }
+  .relacionadas h2 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    margin-bottom: 2rem;
+  }
+  .relacionadas__rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 2.5rem 2rem;
+  }
+
+  .barra-movil {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .ficha__cuerpo {
+      grid-template-columns: 1fr;
+    }
+    .ficha__lateral {
+      order: -1;
+    }
+    .precio-caja {
+      position: static;
+    }
+    .barra-movil {
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem var(--margen) calc(0.75rem + env(safe-area-inset-bottom));
+      background: var(--blanco);
+      border-top: 1px solid var(--linea);
+    }
+    .barra-movil__precio {
+      font-weight: 500;
+      color: var(--verde);
+      font-size: 0.975rem;
+      line-height: 1.3;
+    }
+    .barra-movil .boton {
+      flex: none;
+      min-height: 2.75rem;
+      padding-inline: 1.25rem;
+    }
+  }
+</style>
+
+<style is:global>
+  @media (max-width: 900px) {
+    .pie {
+      padding-bottom: 6.5rem;
+    }
+  }
+</style>

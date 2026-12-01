@@ -1,0 +1,54 @@
+---
+// Entrada: manda a /es/ o /en/ según el idioma guardado o el del navegador.
+import '@fontsource-variable/noto-serif-display';
+import '../styles/global.css';
+import { sitio } from '../config';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Izra Lane · Propiedades / Properties</title>
+    <meta name="description" content="Propiedades en la Riviera Maya y Yucatán. Homes and land in the Riviera Maya and Yucatán." />
+    <link rel="canonical" href={`${sitio.dominio}/es/`} />
+    <link rel="alternate" hreflang="es" href={`${sitio.dominio}/es/`} />
+    <link rel="alternate" hreflang="en" href={`${sitio.dominio}/en/`} />
+    <link rel="alternate" hreflang="x-default" href={`${sitio.dominio}/es/`} />
+    {sitio.modoPrevio && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      (function () {
+        var guardado = null;
+        try { guardado = localStorage.getItem('idioma'); } catch (e) {}
+        var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'es';
+        var idioma = guardado === 'es' || guardado === 'en' ? guardado : /^es/i.test(nav) ? 'es' : 'en';
+        location.replace('/' + idioma + '/' + location.search);
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="entrada">
+      <p class="entrada__marca">Izra Lane</p>
+      <p><a href="/es/">Ver propiedades</a></p>
+      <p><a href="/en/" lang="en">View properties</a></p>
+    </main>
+    <style>
+      .entrada {
+        min-height: 100vh;
+        display: grid;
+        place-content: center;
+        gap: 1rem;
+        text-align: center;
+      }
+      .entrada__marca {
+        font-family: var(--serif);
+        font-size: 1.6rem;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--verde);
+      }
+    </style>
+  </body>
+</html>

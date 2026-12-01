@@ -1,0 +1,96 @@
+---
+import { sitio } from '../config';
+import { t, otroIdioma, type Idioma } from '../lib/i18n';
+import { enlaceWhatsApp } from '../lib/propiedades';
+
+interface Props {
+  lang: Idioma;
+  rutaOtroIdioma: string;
+}
+const { lang, rutaOtroIdioma } = Astro.props;
+const tx = t[lang];
+---
+
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a class="marca" href={`/${lang}/`} aria-label={`${sitio.marca}, ${tx.propiedades}`}>
+      <span class="marca__nombre">Izra Lane</span>
+    </a>
+    <nav class="cabecera__nav" aria-label={lang === 'es' ? 'Principal' : 'Main'}>
+      <a class="cabecera__enlace cabecera__enlace--ocultable" href={sitio.sitioPrincipal}>{tx.sobre}</a>
+      <a class="cabecera__enlace" href={enlaceWhatsApp(tx.mensajeGeneral)} rel="noopener">{tx.whatsapp}</a>
+      <a
+        class="cabecera__enlace cabecera__idioma"
+        href={rutaOtroIdioma}
+        hreflang={otroIdioma(lang)}
+        lang={otroIdioma(lang)}
+        data-idioma={otroIdioma(lang)}>{tx.cambiarIdioma}</a
+      >
+    </nav>
+  </div>
+</header>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-idioma]').forEach((a) => {
+    a.addEventListener('click', () => {
+      try {
+        localStorage.setItem('idioma', a.dataset.idioma!);
+      } catch (e) {}
+    });
+  });
+</script>
+
+<style>
+  .cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--papel) 92%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--linea);
+  }
+  .cabecera__fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--cabecera);
+  }
+  .marca {
+    text-decoration: none;
+    color: var(--verde);
+  }
+  .marca__nombre {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .cabecera__nav {
+    display: flex;
+    gap: clamp(1rem, 3vw, 2.25rem);
+    font-size: 0.9375rem;
+  }
+  .cabecera__enlace {
+    text-decoration: none;
+    color: var(--tinta);
+    padding-block: 0.5rem;
+    border-bottom: 1px solid transparent;
+  }
+  .cabecera__enlace:hover {
+    border-bottom-color: currentColor;
+  }
+  .cabecera__idioma {
+    color: var(--verde);
+  }
+  @media (max-width: 640px) {
+    .cabecera__enlace--ocultable {
+      display: none;
+    }
+    .marca__nombre {
+      font-size: 1.1rem;
+      letter-spacing: 0.2em;
+    }
+  }
+</style>

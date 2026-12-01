@@ -1,0 +1,84 @@
+# Izra Lane · Listing de propiedades
+
+Sitio de propiedades de Izra Lane en **https://propiedades.izralane.com**, bilingüe (español / inglés).
+Sitio estático hecho con [Astro](https://astro.build), publicado con GitHub Pages. Cada cambio que se sube a `main` se publica solo en uno o dos minutos.
+
+## Cómo está organizado
+
+```
+contenido/propiedades/<id>/      ← UNA carpeta por propiedad (los datos)
+    propiedad.yaml               ← ficha: precio, zona, textos ES/EN, estado...
+    fotos/                       ← fotos ya optimizadas (las genera el script)
+src/                             ← diseño y código del sitio (no contiene propiedades)
+    config.ts                    ← teléfono, correo, dominio, modo previo, tipo de cambio
+    lib/i18n.ts                  ← todos los textos de la interfaz y amenidades ES/EN
+    pages/[lang]/index.astro     ← listing con buscador
+    pages/[lang]/[id].astro      ← ficha de propiedad
+    pages/api/propiedades.json.ts← inventario en JSON para n8n / WhatsApp / redes
+scripts/
+    nueva-propiedad.mjs          ← alta de propiedad: procesa fotos y crea la ficha
+    copiar-fotos.mjs             ← prepara las fotos antes de construir
+```
+
+Los datos y el diseño están separados: se puede rehacer todo `src/` sin tocar ninguna propiedad.
+
+## Subir una propiedad
+
+1. Poner las fotos en una carpeta, nombradas en el orden deseado (la primera es la portada). Acepta JPG, PNG, WebP y HEIC de iPhone.
+2. Correr:
+   ```bash
+   npm run nueva -- --nombre "tulum departamento aldea zama" --fotos /ruta/a/las/fotos
+   ```
+   Asigna la siguiente referencia (`IL-0005`…), crea `contenido/propiedades/il-0005-tulum-departamento-aldea-zama/`, optimiza las fotos (480/960/1600 px WebP + `og.jpg` para vista previa en WhatsApp) y les quita la ubicación GPS.
+3. Completar `propiedad.yaml` y cambiar `estado: oculta` a `estado: disponible`.
+4. `git add . && git commit -m "Alta IL-0005" && git push`
+
+## Cambiar o dar de baja
+
+- **Apartada / vendida:** cambiar `estado:` en su `propiedad.yaml`. Las vendidas siguen visibles con sello (sirven de prueba social); para retirarla, `estado: oculta`.
+- **Cambiar fotos:** `npm run nueva -- --propiedad <id> --fotos /ruta`
+- **Borrar del todo:** eliminar su carpeta.
+
+## Campos de `propiedad.yaml`
+
+| Campo | Valores |
+|---|---|
+| `estado` | `disponible`, `apartada`, `vendida`, `oculta` |
+| `operacion` | `venta`, `renta` |
+| `etapa` | `entrega-inmediata`, `preventa` (+ `entrega: "Diciembre 2027"`) |
+| `tipo` | `departamento`, `casa`, `villa`, `penthouse`, `townhouse`, `estudio`, `terreno`, `local` |
+| `precio` | número sin comas, o `null` para "Precio a consultar" |
+| `moneda` | `MXN`, `USD` |
+| `precio_desde` | `true` en preventas ("Desde $…") |
+| `amenidades` | claves de `src/lib/i18n.ts` (alberca, rooftop, golf…). Una clave nueva se muestra tal cual; agregarla ahí para traducirla. |
+| `destacada` | `true` la pone primero |
+| `ejemplo` | solo para las fichas de muestra |
+
+El sitio no construye si falta un campo obligatorio o una foto: es intencional, así nada sale incompleto.
+
+## Reglas
+
+- **El repositorio es público.** No poner en las fichas comisiones, datos del propietario, notas internas ni nada que no deba ver un cliente.
+- No publicar rendimientos o plusvalías sin sustento.
+- `modoPrevio: true` en `src/config.ts` mantiene el sitio fuera de Google. Pasar a `false` cuando estén las propiedades reales.
+
+## Trabajar en local
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # genera dist/
+```
+
+## Inventario para automatizaciones
+
+`https://propiedades.izralane.com/api/propiedades.json` lista las propiedades publicadas (sin ejemplos ni ocultas) con referencia, precio, URLs ES/EN y fotos. Lo pueden leer n8n, el bot de WhatsApp o la publicación en redes. El mensaje de WhatsApp de cada ficha incluye la referencia `IL-XXXX`.
+
+## Publicación
+
+- GitHub Actions (`.github/workflows/publicar.yml`) construye y publica en GitHub Pages en cada push a `main`.
+- Dominio: `public/CNAME` → `propiedades.izralane.com`. DNS en HostGator: registro CNAME `propiedades` → `izralane.github.io`.
+
+## Límites conocidos
+
+GitHub Pages admite hasta 1 GB por sitio. Con ~15 fotos por propiedad caben alrededor de 150–200 propiedades. Antes de llegar ahí, mover las fotos a un almacenamiento externo (por ejemplo Cloudflare R2) cambiando solo `fotoUrl` en `src/lib/propiedades.ts`.

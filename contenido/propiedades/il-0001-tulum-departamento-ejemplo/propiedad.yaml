@@ -1,0 +1,47 @@
+# PROPIEDAD DE EJEMPLO: muestra el diseño. Borrar esta carpeta al publicar las reales.
+ref: IL-0001
+estado: disponible
+destacada: true
+ejemplo: true
+
+operacion: venta
+etapa: preventa
+entrega: "Diciembre 2027"
+
+tipo: departamento
+zona: Tulum
+desarrollo: "Desarrollo de ejemplo"
+
+precio: 4200000
+moneda: MXN
+precio_desde: true
+
+recamaras: 2
+banos: 2
+m2_construccion: 105
+estacionamientos: 1
+
+amenidades: [alberca, rooftop, gimnasio, cowork, seguridad, renta-vacacional]
+
+fotos: ["01", "02", "03", "04", "05"]
+publicada: 2026-12-01
+
+es:
+  titulo: Departamento de dos recámaras entre la selva y el pueblo
+  resumen: Ejemplo de ficha. Un departamento en preventa pensado para vivir o rentar, a pocos minutos del centro de Tulum.
+  descripcion: |
+    Este texto es de muestra y sirve para ver cómo se lee una descripción completa. Aquí va lo que hace distinta a la propiedad: la orientación, la luz, la distribución y los materiales.
+
+    En un segundo párrafo conviene explicar el entorno: qué hay a cinco y a quince minutos, cómo es el acceso y qué tipo de vecinos tiene el desarrollo.
+
+    Un tercer párrafo puede cubrir esquema de pagos, fecha de entrega y lo que incluye el precio, sin prometer rendimientos.
+
+en:
+  titulo: Two-bedroom condo between the jungle and town
+  resumen: Sample listing. A pre-construction condo designed to live in or rent out, a few minutes from downtown Tulum.
+  descripcion: |
+    This is placeholder copy to show how a full description reads. This is where the property's character goes: orientation, light, layout and materials.
+
+    A second paragraph should describe the setting: what is five and fifteen minutes away, how you get there, and who the neighbors are.
+
+    A third paragraph can cover the payment plan, delivery date and what the price includes, without promising returns.

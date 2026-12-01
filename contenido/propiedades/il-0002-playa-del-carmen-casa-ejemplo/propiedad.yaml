@@ -1,0 +1,43 @@
+# PROPIEDAD DE EJEMPLO: muestra el diseño. Borrar esta carpeta al publicar las reales.
+ref: IL-0002
+estado: disponible
+destacada: false
+ejemplo: true
+
+operacion: venta
+etapa: entrega-inmediata
+
+tipo: casa
+zona: Playa del Carmen
+desarrollo: "Residencial de ejemplo"
+
+precio: 7900000
+moneda: MXN
+precio_desde: false
+
+recamaras: 3
+banos: 3.5
+m2_construccion: 210
+m2_terreno: 180
+estacionamientos: 2
+
+amenidades: [alberca-privada, jardin, terraza, acceso-controlado, casa-club]
+
+fotos: ["01", "02", "03", "04", "05", "06"]
+publicada: 2026-11-28
+
+es:
+  titulo: Casa de tres recámaras con alberca propia
+  resumen: Ejemplo de ficha. Casa terminada, lista para escriturar, en un residencial con acceso controlado.
+  descripcion: |
+    Texto de muestra. Planta baja abierta hacia el jardín y la alberca; recámaras en planta alta con baño propio.
+
+    Aquí se describe el residencial, la cercanía a escuelas y servicios, y el estado de la casa.
+
+en:
+  titulo: Three-bedroom house with a private pool
+  resumen: Sample listing. A finished, move-in ready house in a gated community.
+  descripcion: |
+    Placeholder copy. Open ground floor facing the garden and pool; bedrooms upstairs, each with its own bathroom.
+
+    This is where the community, nearby schools and services, and the condition of the house are described.

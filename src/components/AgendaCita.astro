@@ -30,13 +30,22 @@ const datos = {
   textoFranjas: tx.franjas,
   tipos: tx.citaTipoMensaje,
 };
-const plantilla = tx.mensajeCita({ tipo: '{tipo}', ref: '{ref}', titulo: '{titulo}', dia: '{dia}', franja: '', horas: '{horas}', url: '{url}' });
+const plantilla = tx.mensajeCita({ tipo: '{tipo}', ref: '{ref}', titulo: '{titulo}', dia: '{dia}', horas: '{horas}', local: '{local}', url: '{url}' });
 const visita = enlaceWhatsApp(tx.mensajeVisita(codigo, titulo, url));
-const difs = { mas: tx.citaDif(1).replace('1', '{h}'), menos: tx.citaDif(-1).replace('1', '{h}'), tuZona: tx.citaTuZona('{d}') };
+const difs = {
+  mas: tx.citaDif(1).replace('1', '{h}'),
+  menos: tx.citaDif(-1).replace('1', '{h}'),
+  tuZona: tx.citaTuZona('{l}', '{d}'),
+  local: tx.mensajeLocal('{z}', '{h}'),
+  siguiente: tx.diaSiguiente,
+  anterior: tx.diaAnterior,
+  sinDia: tx.resumenSinDia,
+  contador: tx.citaContador(99),
+};
 const respaldo = enlaceWhatsApp(tx.mensajeWhatsApp(codigo, titulo, url));
 ---
 
-<form class="cita" data-cita={JSON.stringify(datos)} data-plantilla={plantilla} data-difs={JSON.stringify(difs)} data-contador={tx.citaContador(99)} onsubmit="return false">
+<form class="cita" data-cita={JSON.stringify(datos)} data-plantilla={plantilla} data-difs={JSON.stringify(difs)} onsubmit="return false">
   <fieldset class="cita__grupo">
     <legend>{tx.citaTipo}</legend>
     <div class="cita__segmentos">
@@ -71,6 +80,23 @@ const respaldo = enlaceWhatsApp(tx.mensajeWhatsApp(codigo, titulo, url));
       <p class="cita__zona">{tx.citaZona} <span data-tu-zona></span></p>
     </fieldset>
 
+    <div class="cita__resumen" aria-live="polite">
+      <p class="cita__resumen-titulo">
+        {tx.resumenTitulo} <span data-resumen-cuenta>{tx.citaContador(0)}</span>
+      </p>
+      <p class="cita__resumen-dia" data-resumen-dia>{tx.resumenSinDia}</p>
+      <table class="cita__resumen-tabla" data-resumen-tabla hidden>
+        <thead>
+          <tr>
+            <th scope="col">{tx.resumenCancun}</th>
+            <th scope="col" data-col-local>{tx.resumenTuHora}</th>
+          </tr>
+        </thead>
+        <tbody data-resumen-filas></tbody>
+      </table>
+      <p class="cita__resumen-nota">{tx.resumenNota}</p>
+    </div>
+
     <a class="boton boton--ancho cita__enviar" href={respaldo} rel="noopener" data-enviar aria-disabled="true">
       {tx.citaEnviar}
     </a>
@@ -101,7 +127,7 @@ const respaldo = enlaceWhatsApp(tx.mensajeWhatsApp(codigo, titulo, url));
 
   document.querySelectorAll<HTMLFormElement>('[data-cita]').forEach((form) => {
     const d = JSON.parse(form.dataset.cita!) as Datos;
-    const difs = JSON.parse(form.dataset.difs!) as { mas: string; menos: string; tuZona: string };
+    const difs = JSON.parse(form.dataset.difs!) as Record<'mas' | 'menos' | 'tuZona' | 'local' | 'siguiente' | 'anterior' | 'sinDia' | 'contador', string>;
     const cajaDias = form.querySelector<HTMLElement>('[data-dias]')!;
     const enviar = form.querySelector<HTMLAnchorElement>('[data-enviar]')!;
     const falta = form.querySelector<HTMLElement>('[data-falta]')!;
@@ -125,26 +151,63 @@ const respaldo = enlaceWhatsApp(tx.mensajeWhatsApp(codigo, titulo, url));
       cajaDias.appendChild(l);
     });
 
-    // Diferencia con la zona del cliente (quien compra desde EE. UU. ve cuántas horas más o menos).
-    const desfase = (zona: string) => {
-      const p = new Intl.DateTimeFormat('en-US', { timeZone: zona, hour: 'numeric', hour12: false }).formatToParts(new Date());
-      return Number(p.find((x) => x.type === 'hour')!.value);
-    };
-    const zonaCliente = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    let dif = 0;
-    try {
-      dif = (desfase(zonaCliente) - desfase(d.zona) + 24) % 24;
-      if (dif > 12) dif -= 24;
-    } catch (e) {}
-    if (dif !== 0) {
-      form.querySelector<HTMLElement>('[data-tu-zona]')!.textContent = difs.tuZona.replace(
-        '{d}',
-        (dif > 0 ? difs.mas : difs.menos).replace('{h}', String(Math.abs(dif))),
+    // Zona del cliente: cuánto difiere de Cancún (en minutos, para zonas con media hora).
+    const zonaCliente = (() => {
+      try {
+        return Intl.DateTimeFormat().resolvedOptions().timeZone || d.zona;
+      } catch (e) {
+        return d.zona;
+      }
+    })();
+    const offset = (zona: string, fecha: Date) => {
+      const p = Object.fromEntries(
+        new Intl.DateTimeFormat('en-US', { timeZone: zona, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' })
+          .formatToParts(fecha)
+          .map((x) => [x.type, x.value]),
       );
-    }
+      return (Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute) - fecha.getTime()) / 60000;
+    };
+    const ciudad = zonaCliente.split('/').pop()!.replace(/_/g, ' ');
+    const difMin = (fecha: Date) => {
+      try {
+        return Math.round(offset(zonaCliente, fecha) - offset(d.zona, fecha));
+      } catch (e) {
+        return 0;
+      }
+    };
+    const fmtDif = (m: number) => {
+      const h = Math.abs(m) / 60;
+      const texto = Number.isInteger(h) ? String(h) : h.toFixed(1);
+      return (m > 0 ? difs.mas : difs.menos).replace('{h}', texto);
+    };
+    const tuZona = form.querySelector<HTMLElement>('[data-tu-zona]')!;
+    const difHoy = difMin(new Date());
+    if (difHoy !== 0) tuZona.textContent = difs.tuZona.replace('{l}', ciudad).replace('{d}', fmtDif(difHoy));
+
+    // "10:00" en Cancún → "9:00" en la hora del cliente, con aviso si cambia de día.
+    const enLocal = (hora: string, dia: string, dif: number) => {
+      const [h, m] = hora.split(':').map(Number);
+      let total = h * 60 + m + dif;
+      let marca = '';
+      if (total >= 1440) {
+        total -= 1440;
+        marca = ` ${difs.siguiente}`;
+      } else if (total < 0) {
+        total += 1440;
+        marca = ` ${difs.anterior}`;
+      }
+      return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}${marca}`;
+    };
 
     const valor = (n: string) => form.querySelector<HTMLInputElement>(`input[name="${n}"]:checked`)?.value ?? '';
     const contador = form.querySelector<HTMLElement>('[data-contador-texto]')!;
+    const cuenta = form.querySelector<HTMLElement>('[data-resumen-cuenta]')!;
+    const resumenDia = form.querySelector<HTMLElement>('[data-resumen-dia]')!;
+    const tabla = form.querySelector<HTMLElement>('[data-resumen-tabla]')!;
+    const filas = form.querySelector<HTMLElement>('[data-resumen-filas]')!;
+    const colLocal = form.querySelector<HTMLElement>('[data-col-local]')!;
+    if (difHoy !== 0) colLocal.textContent = `${colLocal.textContent} (${ciudad})`;
+
     function actualizar() {
       // Videollamada o visita: cada una muestra su propio bloque.
       const tipo = valor('tipo');
@@ -153,23 +216,45 @@ const respaldo = enlaceWhatsApp(tx.mensajeWhatsApp(codigo, titulo, url));
       const marcadas = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="hora"]:checked'));
       // Exactamente 3: al llegar a 3 se bloquean las demás.
       form.querySelectorAll<HTMLInputElement>('input[name="hora"]').forEach((i) => (i.disabled = !i.checked && marcadas.length >= 3));
-      contador.textContent = form.dataset.contador!.replace('99', String(marcadas.length));
+      const textoCuenta = difs.contador.replace('99', String(marcadas.length));
+      contador.textContent = textoCuenta;
+      cuenta.textContent = textoCuenta;
       contador.classList.toggle('cita__contador--listo', marcadas.length === 3);
+      cuenta.classList.toggle('cita__contador--listo', marcadas.length === 3);
+
       const dia = form.querySelector<HTMLInputElement>('input[name="dia"]:checked');
+      const fechaDia = dia ? new Date(`${dia.value}T17:00:00Z`) : new Date();
+      const dif = difMin(fechaDia);
+      resumenDia.textContent = dia ? (dia.parentElement as HTMLElement).dataset.largo! : difs.sinDia;
+
+      // Resumen en vivo: cada horario en Cancún y, si aplica, en la hora del cliente.
+      const horas = marcadas.map((i) => i.value).sort((a, b) => parseInt(a) - parseInt(b));
+      tabla.hidden = horas.length === 0;
+      tabla.classList.toggle('cita__resumen-tabla--una', dif === 0);
+      filas.replaceChildren(
+        ...horas.map((h) => {
+          const tr = document.createElement('tr');
+          const a = document.createElement('td');
+          a.textContent = h;
+          const b = document.createElement('td');
+          b.textContent = enLocal(h, dia?.value ?? '', dif);
+          tr.append(a, b);
+          return tr;
+        }),
+      );
+
       const listo = !!dia && marcadas.length === 3;
       enviar.setAttribute('aria-disabled', String(!listo));
       falta.hidden = listo;
       if (!listo) return;
-      const horas = marcadas
-        .map((i) => i.value)
-        .sort((a, b) => parseInt(a) - parseInt(b))
-        .join(', ');
+      const local = dif !== 0 ? difs.local.replace('{z}', zonaCliente).replace('{h}', horas.map((h) => enLocal(h, dia.value, dif)).join(', ')) : '';
       const mensaje = form.dataset
         .plantilla!.replace('{tipo}', d.tipos.video)
         .replace('{ref}', d.ref)
         .replace('{titulo}', d.titulo)
         .replace('{dia}', `${(dia.parentElement as HTMLElement).dataset.largo} (${dia.value})`)
-        .replace('{horas}', horas)
+        .replace('{horas}', horas.join(', '))
+        .replace('{local}', local)
         .replace('{url}', d.url);
       enviar.href = `https://wa.me/${d.numero}?text=${encodeURIComponent(mensaje)}`;
     }
@@ -286,6 +371,67 @@ const respaldo = enlaceWhatsApp(tx.mensajeWhatsApp(codigo, titulo, url));
   .cita__visita {
     display: grid;
     gap: 1rem;
+  }
+  .cita__resumen {
+    padding: 0.9rem 1rem;
+    background: var(--papel);
+    border: 1px solid var(--linea);
+    font-size: 0.875rem;
+  }
+  .cita__resumen-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+  .cita__resumen-titulo span {
+    padding: 0.05rem 0.45rem;
+    border: 1px solid var(--linea);
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+  .cita__resumen-dia {
+    margin-top: 0.4rem;
+    font-weight: 500;
+  }
+  .cita__resumen-dia::first-letter {
+    text-transform: uppercase;
+  }
+  .cita__resumen-tabla {
+    width: 100%;
+    margin-top: 0.5rem;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  .cita__resumen-tabla th {
+    padding: 0.2rem 0;
+    text-align: left;
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: var(--gris);
+  }
+  .cita__resumen-tabla td {
+    padding: 0.3rem 0;
+    border-top: 1px solid var(--linea);
+  }
+  .cita__resumen-tabla td:last-child {
+    color: var(--verde);
+    font-weight: 500;
+  }
+  .cita__resumen-tabla--una th:last-child,
+  .cita__resumen-tabla--una td:last-child {
+    display: none;
+  }
+  .cita__resumen-nota {
+    margin-top: 0.6rem;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--gris);
   }
   .cita__visita-texto {
     font-size: 0.875rem;

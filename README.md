@@ -85,7 +85,7 @@ Lo esencial (cifras, precio por m² calculado) · Ubicación · La propiedad · 
 
 En el lateral: agenda de cita, tarjeta Izra Lane y, al final en letra pequeña, **Términos y condiciones** (campo `letra_chica`). La marca que da la cara siempre es Izra Lane; los mensajes de WhatsApp dicen "Hola Izra Lane".
 
-**Citas:** videollamada = el cliente elige un día y exactamente 3 horarios (mañana, tarde o noche, mezclados); le mostramos la diferencia con su zona horaria y sale un WhatsApp con formato fijo (`Día`, `Opciones (hora de Cancún)`) que n8n puede leer. Visita en persona = solicitud por mensaje, sin calendario. Días y horarios en `citas` de `src/config.ts`.
+**Citas:** videollamada = el cliente elige un día y exactamente 3 horarios (mañana, tarde o noche, mezclados); se detecta su zona horaria, se le muestra cada horario también en su hora, un resumen en vivo de día y horarios, y que el definitivo se confirma por WhatsApp. El mensaje sale con formato fijo (`Día`, `Mis 3 horarios ideales (hora de Cancún)`, `En mi hora (zona)`) que n8n puede leer. Visita en persona = solicitud por mensaje, sin calendario. Días y horarios en `citas` de `src/config.ts`.
 
 | Estilo | Cómo se ve | Se elige solo cuando |
 |---|---|---|

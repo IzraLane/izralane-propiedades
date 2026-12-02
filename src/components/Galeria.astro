@@ -8,13 +8,15 @@ interface Props {
   fotos: string[];
   titulo: string;
   lang: Idioma;
+  /** mosaico: foto grande + dos chicas y "ver todas". editorial: todas las fotos a sangre, alternando una ancha y dos verticales. */
+  modo?: 'mosaico' | 'editorial';
 }
-const { id, fotos, titulo, lang } = Astro.props;
+const { id, fotos, titulo, lang, modo = 'mosaico' } = Astro.props;
 const tx = t[lang];
 const total = fotos.length;
 ---
 
-<div class="galeria" data-galeria data-total={total} data-texto-de={tx.fotoDe(999, 888)}>
+<div class:list={['galeria', `galeria--${modo}`]} data-galeria data-total={total} data-texto-de={tx.fotoDe(999, 888)}>
   <ul class:list={['galeria__lista', `galeria__lista--${Math.min(total, 3)}`]}>
     {
       fotos.map((f, i) => (
@@ -23,10 +25,10 @@ const total = fotos.length;
             <img
               src={fotoUrl(id, f, i === 0 ? 1600 : 960)}
               srcset={srcset(id, f)}
-              sizes={i === 0 ? '(max-width: 900px) 100vw, 66vw' : '(max-width: 900px) 100vw, 33vw'}
+              sizes={i === 0 || modo === 'editorial' ? '(max-width: 900px) 100vw, 66vw' : '(max-width: 900px) 100vw, 33vw'}
               alt=""
-              loading={i === 0 ? 'eager' : 'lazy'}
-              fetchpriority={i === 0 ? 'high' : 'auto'}
+              loading={i === 0 && modo === 'mosaico' ? 'eager' : 'lazy'}
+              fetchpriority={i === 0 && modo === 'mosaico' ? 'high' : 'auto'}
               decoding="async"
             />
           </button>
@@ -36,7 +38,7 @@ const total = fotos.length;
   </ul>
   <p class="galeria__contador cifras" aria-hidden="true"><span data-movil-actual>1</span> / {total}</p>
   {
-    total > 1 && (
+    total > 1 && modo === 'mosaico' && (
       <button type="button" class="galeria__todas" data-indice="0">
         {tx.verFotos(total)}
       </button>
@@ -225,6 +227,43 @@ const total = fotos.length;
       background: rgb(23 33 30 / 0.72);
       color: var(--blanco);
       font-size: 0.8125rem;
+    }
+  }
+
+  /* Editorial: todas las fotos, una ancha y dos verticales; la composición se ajusta al número de fotos */
+  .galeria--editorial .galeria__lista {
+    display: grid;
+    height: auto;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: none;
+    gap: 0.5rem;
+  }
+  .galeria--editorial .galeria__item,
+  .galeria--editorial .galeria__item:first-child,
+  .galeria--editorial .galeria__item:nth-child(n + 4) {
+    display: block;
+    grid-row: auto;
+    aspect-ratio: 4 / 5;
+  }
+  .galeria--editorial .galeria__item:nth-child(3n + 1),
+  .galeria--editorial .galeria__item:nth-child(3n + 2):last-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 3 / 2;
+  }
+  .galeria--editorial .galeria__contador {
+    display: none;
+  }
+  @media (max-width: 900px) {
+    .galeria--editorial .galeria__lista {
+      display: grid;
+      overflow: visible;
+      gap: 0.35rem;
+    }
+    .galeria--editorial .galeria__item:nth-child(n) {
+      flex: none;
+    }
+    .galeria--editorial .galeria__contador {
+      display: none;
     }
   }
 

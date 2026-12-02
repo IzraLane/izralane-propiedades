@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { sitio, anchosFoto } from '../config';
-import { locale, t, tipos, amenidades, type Idioma } from './i18n';
+import { locale, t, tipos, amenidades, vistas, type Idioma } from './i18n';
 
 export type Propiedad = CollectionEntry<'propiedades'>;
 
@@ -103,3 +103,88 @@ export const parrafos = (texto: string) =>
     .split(/\n\s*\n/)
     .map((s) => s.replace(/\s*\n\s*/g, ' ').trim())
     .filter(Boolean);
+
+// ---------- Ayudantes de la ficha ----------
+
+type Local = string | { es: string; en: string };
+/** Texto que puede venir igual para ambos idiomas o uno por idioma. */
+export const textoLocal = (v: Local | undefined, lang: Idioma) => (v == null ? '' : typeof v === 'string' ? v : v[lang]);
+
+/** Cantidad con símbolo y moneda: "$6,940,000 MXN". */
+export function dinero(cifra: number, moneda: 'MXN' | 'USD', lang: Idioma, decimales = 0): string {
+  const f = new Intl.NumberFormat(locale[lang], {
+    style: 'currency',
+    currency: moneda,
+    currencyDisplay: 'narrowSymbol',
+    maximumFractionDigits: decimales,
+    minimumFractionDigits: decimales,
+  }).format(cifra);
+  return `${f} ${moneda}`;
+}
+
+/** Equivalencia aproximada en la otra moneda, solo si hay tipo de cambio de referencia en config. */
+export function equivalencia(p: Propiedad, lang: Idioma): string | null {
+  const ref = sitio.tipoCambioReferencia;
+  const { precio, moneda } = p.data;
+  if (!ref || precio == null) return null;
+  const otra = moneda === 'MXN' ? 'USD' : 'MXN';
+  const cifra = moneda === 'MXN' ? precio / ref.valor : precio * ref.valor;
+  const redondeo = otra === 'USD' ? 1000 : 10000;
+  return t[lang].equivalencia(dinero(Math.round(cifra / redondeo) * redondeo, otra, lang), ref.fecha);
+}
+
+export const nombreVista = (clave: string, lang: Idioma) => vistas[clave]?.[lang] ?? clave;
+
+export const fechaLarga = (fecha: Date, lang: Idioma) =>
+  new Intl.DateTimeFormat(locale[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(fecha);
+
+/** ID de YouTube a partir de un enlace (watch, youtu.be, shorts, embed) o del ID suelto. */
+export function youtubeId(v: string | undefined): string | null {
+  if (!v) return null;
+  if (/^[\w-]{11}$/.test(v)) return v;
+  const m = v.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/);
+  return m ? m[1] : null;
+}
+
+/** Unidades que siguen a la venta. */
+export const unidadesDisponibles = (p: Propiedad) => p.data.unidades.filter((u) => u.estado !== 'vendida');
+
+/**
+ * Precio por m² calculado con los datos de la ficha.
+ * Con lista de unidades: el menor precio por m² construido (interior + terraza) entre las disponibles ("desde").
+ * Sin lista: precio entre m² de construcción (o de terreno si es terreno).
+ */
+export function precioPorM2(p: Propiedad): { cifra: number; desde: boolean } | null {
+  const d = p.data;
+  if (d.operacion === 'renta') return null;
+  // m² construidos de la unidad: interior + terraza; el jardín no cuenta como construcción.
+  const construidos = (u: (typeof d.unidades)[number]) =>
+    u.m2_interior ? u.m2_interior + (u.m2_exterior ?? 0) : (u.m2_total ?? 0);
+  const unidades = unidadesDisponibles(p).filter((u) => u.precio && construidos(u) > 0);
+  if (unidades.length) {
+    const cifras = unidades.map((u) => u.precio! / construidos(u));
+    return { cifra: Math.round(Math.min(...cifras)), desde: unidades.length > 1 };
+  }
+  if (d.precio == null) return null;
+  const m2 = d.tipo === 'terreno' ? d.m2_terreno : (d.m2_construccion ?? d.m2_terreno);
+  if (!m2) return null;
+  return { cifra: Math.round(d.precio / m2), desde: d.precio_desde };
+}
+
+/** "2 a 3" o "2" según haya rango. */
+export function rangoTexto(a: number | undefined, b: number | undefined, lang: Idioma, fmt: (n: number) => string = String) {
+  if (a == null) return null;
+  if (b == null || b === a) return fmt(a);
+  return t[lang].rango(fmt(a), fmt(b));
+}
+
+export type Estilo = 'firma' | 'completa' | 'esencial';
+/** Estilo de ficha: el que trae la ficha o el que le toca por su material. */
+export function estiloDe(p: Propiedad): Estilo {
+  const d = p.data;
+  if (d.estilo) return d.estilo;
+  const precio = precioMXN(p);
+  if (sitio.umbralFirmaMXN != null && precio != null && precio >= sitio.umbralFirmaMXN && d.fotos.length >= 12) return 'firma';
+  if (d.recorrido_3d || d.unidades.length || d.pagos) return 'completa';
+  return 'esencial';
+}

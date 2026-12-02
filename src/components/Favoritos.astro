@@ -1,0 +1,74 @@
+---
+// Favoritos sin registro: se guardan en este navegador (localStorage) por referencia IL-XXXX.
+// Cualquier botón con data-favorito="IL-0005" se vuelve interruptor. Se incluye una vez por página.
+---
+
+<script>
+  const CLAVE = 'il-favoritos';
+  const leer = (): string[] => {
+    try {
+      return JSON.parse(localStorage.getItem(CLAVE) ?? '[]');
+    } catch (e) {
+      return [];
+    }
+  };
+  const guardar = (lista: string[]) => {
+    try {
+      localStorage.setItem(CLAVE, JSON.stringify(lista));
+    } catch (e) {}
+    document.dispatchEvent(new CustomEvent('favoritos', { detail: lista }));
+  };
+  function pintar(lista = leer()) {
+    document.querySelectorAll<HTMLButtonElement>('[data-favorito]').forEach((b) => {
+      const activo = lista.includes(b.dataset.favorito!);
+      b.setAttribute('aria-pressed', String(activo));
+      const etiqueta = b.querySelector<HTMLElement>('[data-favorito-texto]');
+      if (etiqueta) etiqueta.textContent = activo ? b.dataset.textoActivo! : b.dataset.texto!;
+    });
+  }
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-favorito]');
+    if (!b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const ref = b.dataset.favorito!;
+    const lista = leer();
+    guardar(lista.includes(ref) ? lista.filter((r) => r !== ref) : [...lista, ref]);
+  });
+  document.addEventListener('favoritos', (e) => pintar((e as CustomEvent<string[]>).detail));
+  pintar();
+</script>
+
+<style is:global>
+  .favorito {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--linea);
+    border-radius: 2px;
+    background: var(--blanco);
+    color: var(--tinta);
+    font-size: 0.9375rem;
+    cursor: pointer;
+  }
+  .favorito:hover {
+    border-color: var(--verde);
+  }
+  .favorito svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+  .favorito[aria-pressed='true'] {
+    color: var(--verde);
+    border-color: var(--verde);
+  }
+  .favorito[aria-pressed='true'] svg {
+    fill: currentColor;
+  }
+</style>

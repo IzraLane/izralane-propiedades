@@ -1,5 +1,6 @@
 ---
-import type { Idioma } from '../lib/i18n';
+import BotonFavorito from './BotonFavorito.astro';
+import { t, type Idioma } from '../lib/i18n';
 import {
   type Propiedad,
   urlPropiedad,
@@ -32,6 +33,9 @@ const portada = d.fotos[0];
   data-zona={zonaSlug(d.zona)}
   data-precio={precioMXN(p) ?? ''}
   data-etapa={d.etapa}
+  data-operacion={d.operacion}
+  data-infonavit={d.infonavit ? '1' : ''}
+  data-ref={d.ref}
   data-recamaras={d.recamaras ?? ''}
   data-fecha={d.publicada.getTime()}
   data-estado={d.estado}
@@ -48,6 +52,7 @@ const portada = d.fotos[0];
         decoding="async"
       />
       {marca && <span class:list={['sello', `sello--${d.estado}`]}>{marca}</span>}
+      {d.infonavit && <span class="sello sello--infonavit">{t[lang].infonavit}</span>}
     </div>
     <div class="tarjeta__texto">
       <p class="tarjeta__lugar">{lugar(p)}</p>
@@ -58,11 +63,23 @@ const portada = d.fotos[0];
       <p class="tarjeta__precio cifras">{precioTexto(p, lang)}</p>
     </div>
   </a>
+  <BotonFavorito codigo={d.ref} lang={lang} compacto clase="tarjeta__favorito" />
 </article>
 
 <style>
-  .tarjeta[hidden] {
-    display: none;
+  .tarjeta {
+    position: relative;
+  }
+  .tarjeta :global(.tarjeta__favorito) {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    min-height: 2.5rem;
+    width: 2.5rem;
+    padding: 0;
+    border-color: transparent;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.92);
   }
   .tarjeta__enlace {
     display: block;
@@ -94,6 +111,12 @@ const portada = d.fotos[0];
     font-size: 0.8125rem;
     font-weight: 500;
     line-height: 1.3;
+  }
+  .sello--infonavit {
+    top: auto;
+    bottom: 0.875rem;
+    background: var(--verde);
+    color: var(--blanco);
   }
   .sello--vendida,
   .sello--apartada {

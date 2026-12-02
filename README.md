@@ -43,7 +43,7 @@ Para carpetas de desarrolladores compartidas "cualquiera con el enlace":
 
 **Borrador:** `estado: borrador` genera la ficha en su URL con un aviso arriba, sin índice de Google y fuera del listado, el sitemap y el JSON. Para publicarla, cambiar a `disponible`.
 
-`estilo:` (`firma`, `completa`, `esencial`) registra el estilo de ficha propuesto.
+`estilo:` (`firma`, `completa`, `esencial`) fija el estilo de la ficha. Si no viene, se elige solo (ver abajo).
 
 ## Cambiar o dar de baja
 
@@ -63,10 +63,35 @@ Para carpetas de desarrolladores compartidas "cualquiera con el enlace":
 | `moneda` | `MXN`, `USD` |
 | `precio_desde` | `true` en preventas ("Desde $…") |
 | `amenidades` | claves de `src/lib/i18n.ts` (alberca, rooftop, golf…). Una clave nueva se muestra tal cual; agregarla ahí para traducirla. |
+| `recamaras_hasta`, `m2_construccion_hasta` | fin del rango en desarrollos ("2 a 3 recámaras") |
+| `infonavit` | `true` = distintivo "Acepta Infonavit" y entra en ese filtro. No se listan viviendas de interés social. |
+| `video` | enlace o ID de YouTube; sale en la portada |
+| `recorrido_3d` | enlace de Matterport, Kuula, etc. |
+| `mapa` | enlace de Google Maps |
+| `distancias` | `[{ lugar: { es, en }, tiempo: "10 min" }]` |
+| `pagos` | `apartado`, `mantenimiento_m2` y `esquemas: [{ aplica, entrega, plan }]` |
+| `unidades` + `unidades_al` | lista de precios: `unidad`, `torre`, `recamaras`, `m2_interior`, `m2_exterior`, `m2_jardin`, `m2_total`, `precio`, `vista` (`golf`, `posterior`, `mar`…), `estado` |
+| `es` / `en` | `titulo`, `resumen`, `descripcion` (párrafos cortos), `destacados` (frases cortas), `ubicacion`, `letra_chica` |
 | `destacada` | `true` la pone primero |
 | `ejemplo` | solo para las fichas de muestra |
 
 El sitio no construye si falta un campo obligatorio o una foto: es intencional, así nada sale incompleto.
+
+## La ficha
+
+Base visual Aaron Kirman: portada grande, barra fija con estado, precio, recámaras y m², galería a un toque, agenda de recorrido (en persona o por videollamada, por WhatsApp) y tarjeta del asesor. Sin bloques de texto: la información va en módulos cortos con título, y **cada módulo aparece solo si la ficha trae datos para él**:
+
+Lo esencial (cifras, precio por m² calculado) · La propiedad · Fotos · Recorrido 3D · Unidades disponibles (tabla filtrable por torre, recámaras y vista) · Amenidades · Ubicación · Entrega y pagos · Entrégala amueblada · Letra chica.
+
+| Estilo | Cómo se ve | Se elige solo cuando |
+|---|---|---|
+| `firma` | Portada a pantalla completa; el video de YouTube arranca solo y en silencio cuando la página ya cargó; galería editorial con todas las fotos | el precio llega a `umbralFirmaMXN` (en `src/config.ts`) y hay 12 fotos o más |
+| `completa` | Portada compacta, índice fijo con los módulos presentes, botón "Ver video" | hay recorrido 3D, lista de unidades o esquema de pagos |
+| `esencial` | Fotos arriba, precio junto al título, la carga más ligera | cualquier otro caso |
+
+Favoritos: el corazón guarda la referencia en el navegador, sin registro. En el listado, "Mis favoritos" filtra y ofrece mandarlos por WhatsApp.
+
+Equivalencia en dólares: se muestra solo si `tipoCambioReferencia` en `src/config.ts` tiene valor y fecha.
 
 ## Reglas
 

@@ -1,7 +1,8 @@
-# IL-0005 · Corasol, Punta Laguna (Origina). Fuente: ficha técnica y lista de precios del desarrollador al 24 nov 2026.
+# IL-0005 · Corasol, Punta Laguna (Origina).
+# Fuente: ficha técnica y lista de precios y disponibilidad del desarrollador al 24 nov 2026 (Drive de Corasol).
 ref: IL-0005
 estado: borrador
-estilo: completa          # recorrido de amenidades, plantas, avance de obra y lista de unidades
+estilo: completa          # lista de unidades, esquemas de pago por torre; hay plantas y avance de obra en Drive
 destacada: false
 
 operacion: venta
@@ -18,38 +19,108 @@ precio: 6940000
 moneda: MXN
 precio_desde: true
 
-recamaras: 2              # desde; hay unidades de 2 y 3 recámaras
-m2_construccion: 84.46    # desde; hasta 126.23 m²
+recamaras: 2
+recamaras_hasta: 3
+m2_construccion: 84.46
+m2_construccion_hasta: 126.23
 
 amenidades: [alberca, gimnasio, cowork, yoga, padel, asadores, juegos-infantiles, golf, acceso-a-playa, seguridad, acceso-controlado, elevador, cocina-equipada, renta-vacacional]
 
 fotos: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"]
 publicada: 2026-12-02
 
+pagos:
+  apartado: 50000
+  mantenimiento_m2: 60
+  esquemas:
+    - aplica: { es: "Torres 1, 2 y 4", en: "Towers 1, 2 and 4" }
+      entrega: { es: "Diciembre 2026", en: "December 2026" }
+      plan: "30% · 70%"
+    - aplica: { es: "Torre 3", en: "Tower 3" }
+      entrega: { es: "1er trimestre 2027", en: "Q1 2027" }
+      plan: "30% · 20% · 50%"
+
+# Lista de precios del desarrollador. m2_total incluye terraza y, si hay, jardín.
+unidades_al: 2026-11-24
+unidades:
+  - { unidad: "1-106", torre: "1", recamaras: 3, m2_interior: 88.15, m2_exterior: 14.95, m2_total: 103.1, precio: 8267000, vista: golf }
+  - { unidad: "1-206", torre: "1", recamaras: 3, m2_interior: 88.15, m2_exterior: 14.95, m2_total: 103.1, precio: 8367000, vista: golf }
+  - { unidad: "2-308", torre: "2", recamaras: 2, m2_interior: 71.37, m2_exterior: 13.09, m2_total: 84.46, precio: 6940000, vista: posterior }
+  - { unidad: "2-311", torre: "2", recamaras: 2, m2_interior: 71.37, m2_exterior: 13.09, m2_total: 84.46, precio: 6940000, vista: posterior }
+  - { unidad: "3-001", torre: "3", recamaras: 3, m2_interior: 116.60, m2_exterior: 13.18, m2_jardin: 15.37, m2_total: 145.15, precio: 10099000, vista: golf }
+  - { unidad: "3-002", torre: "3", recamaras: 3, m2_interior: 88.89, m2_exterior: 18.08, m2_jardin: 34.96, m2_total: 141.93, precio: 8603000, vista: golf }
+  - { unidad: "3-003", torre: "3", recamaras: 3, m2_interior: 88.89, m2_exterior: 18.08, m2_jardin: 34.96, m2_total: 141.93, precio: 8603000, vista: golf }
+  - { unidad: "3-101", torre: "3", recamaras: 3, m2_interior: 111.95, m2_exterior: 14.28, m2_total: 126.23, precio: 9349000, vista: golf }
+  - { unidad: "3-102", torre: "3", recamaras: 3, m2_interior: 88.89, m2_exterior: 17.94, m2_total: 106.83, precio: 8102000, vista: golf }
+  - { unidad: "3-103", torre: "3", recamaras: 3, m2_interior: 88.89, m2_exterior: 17.64, m2_total: 106.83, precio: 8102000, vista: golf }
+  - { unidad: "3-104", torre: "3", recamaras: 3, m2_interior: 111.95, m2_exterior: 14.28, m2_total: 126.23, precio: 9349000, vista: golf }
+  - { unidad: "3-201", torre: "3", recamaras: 3, m2_interior: 111.95, m2_exterior: 14.28, m2_total: 126.23, precio: 9489000, vista: golf }
+  - { unidad: "3-202", torre: "3", recamaras: 3, m2_interior: 88.89, m2_exterior: 17.94, m2_total: 106.83, precio: 8152000, vista: golf }
+  - { unidad: "3-203", torre: "3", recamaras: 3, m2_interior: 88.89, m2_exterior: 17.94, m2_total: 106.83, precio: 8152000, vista: golf }
+  - { unidad: "3-204", torre: "3", recamaras: 3, m2_interior: 111.95, m2_exterior: 14.28, m2_total: 126.23, precio: 9489000, vista: golf }
+  - { unidad: "3-301", torre: "3", recamaras: 3, m2_interior: 111.95, m2_exterior: 14.28, m2_total: 126.23, precio: 9449000, vista: golf }
+  - { unidad: "3-302", torre: "3", recamaras: 3, m2_interior: 88.89, m2_exterior: 17.94, m2_total: 106.83, precio: 8202000, vista: golf }
+  - { unidad: "3-303", torre: "3", recamaras: 3, m2_interior: 88.89, m2_exterior: 17.94, m2_total: 106.83, precio: 8202000, vista: golf }
+  - { unidad: "3-304", torre: "3", recamaras: 3, m2_interior: 111.95, m2_exterior: 14.28, m2_total: 126.23, precio: 9449000, vista: golf }
+  - { unidad: "3-401", torre: "3", recamaras: 3, m2_interior: 111.95, m2_exterior: 14.28, m2_total: 126.23, precio: 9539000, vista: golf }
+  - { unidad: "3-403", torre: "3", recamaras: 3, m2_interior: 88.89, m2_exterior: 17.94, m2_total: 106.83, precio: 8202000, vista: golf }
+  - { unidad: "3-404", torre: "3", recamaras: 3, m2_interior: 111.95, m2_exterior: 14.28, m2_total: 126.23, precio: 9539000, vista: golf }
+  - { unidad: "3-501", torre: "3", recamaras: 3, m2_interior: 111.95, m2_exterior: 14.28, m2_total: 126.23, precio: 9499000, vista: golf }
+  - { unidad: "3-503", torre: "3", recamaras: 3, m2_interior: 88.89, m2_exterior: 17.94, m2_total: 106.83, precio: 8252000, vista: golf }
+  - { unidad: "3-504", torre: "3", recamaras: 3, m2_interior: 111.95, m2_exterior: 14.28, m2_total: 126.23, precio: 9499000, vista: golf }
+  - { unidad: "3-601", torre: "3", recamaras: 3, m2_interior: 111.95, m2_exterior: 14.28, m2_total: 126.23, precio: 9844000, vista: golf }
+  - { unidad: "3-603", torre: "3", recamaras: 3, m2_interior: 88.89, m2_exterior: 17.94, m2_total: 106.83, precio: 8368000, vista: golf }
+  - { unidad: "3-604", torre: "3", recamaras: 3, m2_interior: 111.95, m2_exterior: 14.28, m2_total: 126.23, precio: 9844000, vista: golf }
+  - { unidad: "3-701", torre: "3", recamaras: 3, m2_interior: 111.95, m2_exterior: 14.28, m2_total: 126.23, precio: 9868000, vista: golf }
+  - { unidad: "3-703", torre: "3", recamaras: 3, m2_interior: 88.89, m2_exterior: 17.94, m2_total: 106.83, precio: 8486000, vista: golf }
+  - { unidad: "3-704", torre: "3", recamaras: 3, m2_interior: 111.95, m2_exterior: 14.28, m2_total: 126.23, precio: 9868000, vista: golf }
+  - { unidad: "3-801", torre: "3", recamaras: 3, m2_interior: 111.95, m2_exterior: 14.28, m2_total: 126.23, precio: 10015000, vista: golf }
+  - { unidad: "3-803", torre: "3", recamaras: 3, m2_interior: 88.89, m2_exterior: 17.94, m2_total: 106.83, precio: 8545000, vista: golf }
+  - { unidad: "4-103", torre: "4", recamaras: 3, m2_interior: 88.89, m2_exterior: 17.94, m2_total: 106.83, precio: 8102000, vista: golf }
+  - { unidad: "4-201", torre: "4", recamaras: 3, m2_interior: 111.95, m2_exterior: 14.28, m2_total: 126.23, precio: 9489000, vista: golf }
+  - { unidad: "4-204", torre: "4", recamaras: 3, m2_interior: 111.95, m2_exterior: 14.28, m2_total: 126.23, precio: 9489000, vista: golf }
+  - { unidad: "4-302", torre: "4", recamaras: 3, m2_interior: 88.89, m2_exterior: 17.94, m2_total: 106.83, precio: 8202000, vista: golf }
+
 es:
   titulo: Departamentos de 2 y 3 recámaras frente al hoyo 1 del Gran Coyote
   resumen: Preventa dentro de Corasol, en Playa del Carmen. Cuatro torres de Artigas Arquitectos con vista al campo de golf, más de 20 amenidades y acceso a la playa de la comunidad.
   descripcion: |
-    Punta Laguna está dentro de Corasol, la comunidad residencial privada de Playa del Carmen con campo de golf y acceso privado a la playa. El proyecto es de Artigas Arquitectos: cuatro torres, cada una con su propio elevador, frente al hoyo 1 del campo de golf Gran Coyote.
+    Punta Laguna es el proyecto de Artigas Arquitectos dentro de Corasol: cuatro torres, cada una con su propio elevador, frente al hoyo 1 del campo de golf Gran Coyote.
 
-    Hay departamentos de 2 y 3 recámaras, de 84.46 a 126.23 m² de construcción; algunas unidades de planta baja suman jardín. Se entregan equipados con carpintería, cancelería, horno, tarja, campana y parrilla eléctrica.
-
-    Más de 20 amenidades: varias albercas, zona de hamacas y fogateros, asadores, gimnasio, coworking, área de yoga, canchas de pádel y pickleball, kids club y teens club. Concierge 24/7, doble acceso de seguridad, transporte y acceso condominal a la playa, programa de renta vacacional y opción de adquirir la membresía Corasol.
-
-    Disponibles al 24 de noviembre de 2026: 37 departamentos, de $6,940,000 a $10,099,000 MXN. Los de 2 recámaras están en la torre 2, con vista posterior; la torre 3 reúne la mayoría de los de 3 recámaras con vista frontal al campo de golf.
-
-    Entrega de las torres 1, 2 y 4 en diciembre de 2026 y de la torre 3 en el primer trimestre de 2027. Esquema de pago 30% / 70% en las torres 1, 2 y 4, y 30% / 20% / 50% en la torre 3. Se aparta con $50,000 MXN, reembolsables íntegros durante los primeros 15 días. Mantenimiento de $60 MXN por m². Precios en pesos al tipo de cambio del día; precios y disponibilidad sujetos a cambio sin previo aviso.
+    Hay departamentos de 2 y 3 recámaras, de 84.46 a 126.23 m² de construcción. Algunas unidades de planta baja suman jardín propio.
+  destacados:
+    - Vista al hoyo 1 del campo de golf Gran Coyote
+    - Se entregan equipados con carpintería, cancelería, horno, tarja, campana y parrilla eléctrica
+    - Concierge 24/7 y doble acceso de seguridad
+    - Programa de renta vacacional
+    - Opción de adquirir la membresía Corasol
+    - Más de 20 amenidades, entre ellas varias albercas, fogateros, zona de hamacas, pickleball, kids club y teens club
+  ubicacion: |
+    Dentro de Corasol, la comunidad residencial privada de Playa del Carmen con campo de golf y acceso privado a la playa. Punta Laguna incluye transporte y acceso condominal a la playa.
+  letra_chica:
+    - Precios y disponibilidad del desarrollador al 24 de noviembre de 2026, sujetos a cambio sin previo aviso.
+    - Se considera el tipo de cambio del día.
+    - Si decides no continuar con la compra y pides el reembolso del apartado dentro de los primeros 15 días posteriores a la fecha del apartado, se devuelve íntegro.
+    - La superficie total de cada unidad incluye terraza y, cuando lo tiene, jardín.
 
 en:
   titulo: Two- and three-bedroom condos facing hole 1 at Gran Coyote
   resumen: Pre-construction homes inside Corasol, Playa del Carmen. Four towers by Artigas Arquitectos overlooking the golf course, more than 20 amenities and access to the community's beach.
   descripcion: |
-    Punta Laguna sits inside Corasol, the private residential community in Playa del Carmen with its own golf course and private beach access. The architect is Artigas Arquitectos: four towers, each with its own elevator, facing hole 1 of the Gran Coyote golf course.
+    Punta Laguna is Artigas Arquitectos' project inside Corasol: four towers, each with its own elevator, facing hole 1 of the Gran Coyote golf course.
 
-    Units have two or three bedrooms and range from 84.46 to 126.23 m² (909 to 1,359 sq ft) of interior space; some ground-floor homes add a private garden. Every unit is delivered with built-in carpentry, window systems, oven, sink, hood and electric cooktop.
-
-    More than 20 amenities: several pools, hammock garden and fire pits, barbecue area, gym, coworking, yoga deck, paddle and pickleball courts, kids club and teens club. 24/7 concierge, double security gate, beach shuttle and condominium beach access, a vacation rental program and the option to join the Corasol membership.
-
-    Available as of November 24, 2026: 37 condos, from MXN 6,940,000 to MXN 10,099,000. Two-bedroom units are in tower 2 with rear views; tower 3 holds most of the three-bedroom homes with front views over the golf course.
-
-    Towers 1, 2 and 4 deliver in December 2026; tower 3 in the first quarter of 2027. Payment plan 30% / 70% in towers 1, 2 and 4, and 30% / 20% / 50% in tower 3. A MXN 50,000 deposit holds a unit and is fully refundable within the first 15 days. HOA fee of MXN 60 per m². Prices in Mexican pesos at the day's exchange rate; prices and availability subject to change without notice.
+    Units have two or three bedrooms and range from 84.46 to 126.23 m² (909 to 1,359 sq ft) of interior space. Some ground-floor homes add a private garden.
+  destacados:
+    - Views over hole 1 of the Gran Coyote golf course
+    - Delivered with built-in carpentry, window systems, oven, sink, hood and electric cooktop
+    - 24/7 concierge and double security gate
+    - Vacation rental program
+    - Option to join the Corasol membership
+    - More than 20 amenities, including several pools, fire pits, hammock garden, pickleball, kids club and teens club
+  ubicacion: |
+    Inside Corasol, the private residential community in Playa del Carmen with its own golf course and private beach access. Punta Laguna includes a beach shuttle and condominium beach access.
+  letra_chica:
+    - Developer prices and availability as of November 24, 2026, subject to change without notice.
+    - The exchange rate of the day applies.
+    - If you decide not to go ahead and request a refund of the holding deposit within 15 days of placing it, it is refunded in full.
+    - Each unit's total area includes the terrace and, where there is one, the garden.

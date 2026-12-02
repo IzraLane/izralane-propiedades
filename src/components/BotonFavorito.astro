@@ -1,0 +1,27 @@
+---
+import { t, type Idioma } from '../lib/i18n';
+interface Props {
+  codigo: string;
+  lang: Idioma;
+  /** Solo el corazón, sin texto (tarjetas y barra móvil) */
+  compacto?: boolean;
+  clase?: string;
+}
+const { codigo, lang, compacto = false, clase } = Astro.props;
+const tx = t[lang];
+---
+
+<button
+  type="button"
+  class:list={['favorito', clase]}
+  data-favorito={codigo}
+  data-texto={tx.guardar}
+  data-texto-activo={tx.guardada}
+  aria-pressed="false"
+  aria-label={compacto ? `${tx.guardarAria} (${codigo})` : undefined}
+>
+  <svg viewBox="0 0 24 24" aria-hidden="true"
+    ><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"></path></svg
+  >
+  {!compacto && <span data-favorito-texto>{tx.guardar}</span>}
+</button>

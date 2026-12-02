@@ -1,7 +1,15 @@
 ---
+// Ficha de propiedad. Base visual Aaron Kirman: portada grande, barra con estado y cifras,
+// galería a un toque, agenda de recorrido y tarjeta del asesor. La información va en bloques
+// cortos con título; cada módulo aparece solo si la ficha trae datos para él.
+// Estilos: firma (portada a pantalla completa, video solo y en silencio, galería editorial),
+// completa (portada compacta e índice fijo), esencial (fotos arriba, datos y precio primero).
 import Base from '../../layouts/Base.astro';
 import Galeria from '../../components/Galeria.astro';
 import Tarjeta from '../../components/Tarjeta.astro';
+import Unidades from '../../components/Unidades.astro';
+import Favoritos from '../../components/Favoritos.astro';
+import BotonFavorito from '../../components/BotonFavorito.astro';
 import { sitio } from '../../config';
 import { t, idiomas, locale, otroIdioma, type Idioma } from '../../lib/i18n';
 import {
@@ -12,20 +20,27 @@ import {
   urlAbsoluta,
   fotoOg,
   fotoUrl,
+  srcset,
   precioTexto,
   nombreTipo,
   nombreAmenidad,
   lugar,
   enlaceWhatsApp,
   parrafos,
+  textoLocal,
+  dinero,
+  equivalencia,
+  youtubeId,
+  unidadesDisponibles,
+  precioPorM2,
+  rangoTexto,
+  estiloDe,
 } from '../../lib/propiedades';
 
 export async function getStaticPaths() {
   const lista = await propiedadesPublicas();
   const paginas = [...lista, ...(await propiedadesBorrador())];
-  return idiomas.flatMap((lang) =>
-    paginas.map((p) => ({ params: { lang, id: p.id }, props: { p, lista } })),
-  );
+  return idiomas.flatMap((lang) => paginas.map((p) => ({ params: { lang, id: p.id }, props: { p, lista } })));
 }
 
 interface Props {
@@ -37,32 +52,77 @@ const lang = Astro.params.lang as Idioma;
 const tx = t[lang];
 const d = p.data;
 const textos = d[lang];
-const precio = precioTexto(p, lang);
-const precioCifra = d.precio_desde && d.precio != null ? precio.replace(`${tx.desde} `, '') : precio;
+const estilo = estiloDe(p);
 const urlEsta = urlAbsoluta(urlPropiedad(lang, p.id));
 const whatsapp = enlaceWhatsApp(tx.mensajeWhatsApp(d.ref, textos.titulo, urlEsta));
-const num = (n: number) => n.toLocaleString(locale[lang]);
+const num = (n: number) => n.toLocaleString(locale[lang], { maximumFractionDigits: 2 });
+const esTerreno = d.tipo === 'terreno';
+const esVivienda = !['terreno', 'local'].includes(d.tipo);
 
-const entrega = typeof d.entrega === 'string' ? d.entrega : d.entrega?.[lang];
+// ---------- Cifras ----------
+const precio = precioTexto(p, lang);
+const precioCifra = d.precio != null ? dinero(d.precio, d.moneda, lang) + (d.operacion === 'renta' ? ` ${tx.alMes}` : '') : precio;
+const otraMoneda = equivalencia(p, lang);
+const entrega = textoLocal(d.entrega, lang);
+const disponibles = unidadesDisponibles(p);
+const pm2 = precioPorM2(p);
+const recamaras = esTerreno ? null : rangoTexto(d.recamaras, d.recamaras_hasta, lang, (n) => (n === 0 ? (lang === 'es' ? 'Estudio' : 'Studio') : String(n)));
+const superficie = rangoTexto(d.m2_construccion, d.m2_construccion_hasta, lang, num);
 
-const detalles: [string, string][] = [
-  [tx.dTipo, nombreTipo(d.tipo, lang)],
-  [tx.dEtapa, d.etapa === 'preventa' ? `${tx.dPreventa}${entrega ? `, ${entrega}` : ''}` : tx.dInmediata],
-  ...(d.desarrollo ? [[tx.dDesarrollo, d.desarrollo] as [string, string]] : []),
-  ...(d.recamaras != null && d.tipo !== 'terreno' ? [[tx.dRecamaras, String(d.recamaras)] as [string, string]] : []),
-  ...(d.banos != null ? [[tx.dBanos, String(d.banos)] as [string, string]] : []),
-  ...(d.m2_construccion ? [[tx.dConstruccion, tx.m2(d.m2_construccion)] as [string, string]] : []),
-  ...(d.m2_terreno ? [[tx.dTerreno, `${num(d.m2_terreno)} m²`] as [string, string]] : []),
-  ...(d.estacionamientos != null ? [[tx.dEstacionamientos, String(d.estacionamientos)] as [string, string]] : []),
-  [tx.dReferencia, d.ref],
+const cifras: { etiqueta: string; valor: string; nota?: string }[] = [
+  { etiqueta: d.precio_desde && d.precio != null ? tx.cPrecioDesde : tx.cPrecio, valor: precioCifra, nota: otraMoneda ?? undefined },
+  ...(recamaras ? [{ etiqueta: tx.cRecamaras, valor: recamaras }] : []),
+  ...(d.banos != null ? [{ etiqueta: tx.cBanos, valor: num(d.banos) }] : []),
+  ...(superficie
+    ? [
+        {
+          etiqueta: tx.cSuperficie,
+          valor: `${superficie} m²`,
+          nota: lang === 'en' && d.m2_construccion ? rangoTexto(Math.round(d.m2_construccion * 10.7639), d.m2_construccion_hasta ? Math.round(d.m2_construccion_hasta * 10.7639) : undefined, lang, (n) => n.toLocaleString('en-US'))! + ' sq ft' : undefined,
+        },
+      ]
+    : []),
+  ...(d.m2_terreno ? [{ etiqueta: tx.cTerreno, valor: `${num(d.m2_terreno)} m²` }] : []),
+  ...(pm2 ? [{ etiqueta: tx.cPrecioM2, valor: `${pm2.desde ? `${tx.desde} ` : ''}${dinero(pm2.cifra, d.moneda, lang)}` }] : []),
+  { etiqueta: tx.cEntrega, valor: d.etapa === 'preventa' ? (entrega || tx.dPreventa) : tx.dInmediata },
+  ...(disponibles.length ? [{ etiqueta: tx.cUnidades, valor: String(disponibles.length) }] : []),
+  ...(d.estacionamientos != null ? [{ etiqueta: tx.cEstacionamientos, valor: String(d.estacionamientos) }] : []),
 ];
 
-// Relacionadas: misma zona primero, luego el resto; nunca la misma ni vendidas.
+// Datos cortos de la barra (estilo Kirman): recámaras · baños · m²
+const barraDatos = [
+  recamaras && `${recamaras} ${lang === 'es' ? 'rec.' : 'bd'}`,
+  d.banos != null && `${num(d.banos)} ${lang === 'es' ? 'baños' : 'ba'}`,
+  superficie ? `${superficie} m²` : d.m2_terreno ? `${num(d.m2_terreno)} m²` : null,
+].filter(Boolean) as string[];
+
+// ---------- Módulos presentes ----------
+const video = youtubeId(d.video);
+const ubicacionTexto = textos.ubicacion;
+const hayUbicacion = !!(ubicacionTexto || d.distancias.length || d.mapa);
+const pagos = d.pagos;
+const hayPagos = !!(pagos && (pagos.esquemas.length || pagos.apartado || pagos.mantenimiento_m2));
+
+const modulos = [
+  { id: 'esencial', titulo: tx.mEsencial, hay: true },
+  { id: 'propiedad', titulo: tx.mPropiedad, hay: true },
+  { id: 'fotos', titulo: tx.mFotos, hay: estilo !== 'esencial' },
+  { id: 'recorrido', titulo: tx.mRecorrido, hay: !!d.recorrido_3d },
+  { id: 'unidades', titulo: tx.mUnidades, hay: disponibles.length > 0 },
+  { id: 'amenidades', titulo: tx.mAmenidades, hay: d.amenidades.length > 0 },
+  { id: 'ubicacion', titulo: tx.mUbicacion, hay: hayUbicacion },
+  { id: 'pagos', titulo: tx.mPagos, hay: hayPagos },
+  { id: 'letra-chica', titulo: tx.mLetraChica, hay: textos.letra_chica.length > 0 },
+].filter((m) => m.hay);
+
+// ---------- Relacionadas ----------
 const otras = lista.filter((o) => o.id !== p.id && o.data.estado !== 'vendida');
 const mismaZona = otras.filter((o) => o.data.zona === d.zona);
 const relacionadas = [...mismaZona, ...otras.filter((o) => o.data.zona !== d.zona)].slice(0, 3);
-const tituloRelacionadas = mismaZona.length ? tx.masEn(d.zona) : tx.otrasPropiedades;
+const tituloRelacionadas = relacionadas.length && relacionadas.every((o) => o.data.zona === d.zona) ? tx.masEn(d.zona) : tx.otrasPropiedades;
 
+// ---------- Datos estructurados (Google) ----------
+const preciosUnidades = disponibles.map((u) => u.precio).filter((x): x is number => x != null);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'RealEstateListing',
@@ -71,14 +131,34 @@ const jsonLd = {
   url: urlEsta,
   datePosted: d.publicada.toISOString().slice(0, 10),
   image: d.fotos.slice(0, 6).map((f) => urlAbsoluta(fotoUrl(p.id, f, 1600))),
-  ...(d.precio != null && d.estado === 'disponible'
-    ? { offers: { '@type': 'Offer', price: d.precio, priceCurrency: d.moneda, availability: 'https://schema.org/InStock' } }
-    : {}),
-  address: { '@type': 'PostalAddress', addressLocality: d.zona, addressCountry: 'MX' },
+  ...(d.estado === 'disponible' && preciosUnidades.length > 1
+    ? {
+        offers: {
+          '@type': 'AggregateOffer',
+          lowPrice: Math.min(...preciosUnidades),
+          highPrice: Math.max(...preciosUnidades),
+          offerCount: preciosUnidades.length,
+          priceCurrency: d.moneda,
+        },
+      }
+    : d.precio != null && d.estado === 'disponible'
+      ? { offers: { '@type': 'Offer', price: d.precio, priceCurrency: d.moneda, availability: 'https://schema.org/InStock' } }
+      : {}),
+  about: {
+    '@type': esTerreno ? 'Landform' : d.tipo === 'casa' || d.tipo === 'villa' ? 'SingleFamilyResidence' : 'Apartment',
+    ...(d.recamaras != null && !esTerreno ? { numberOfBedrooms: d.recamaras } : {}),
+    ...(d.m2_construccion ? { floorSize: { '@type': 'QuantitativeValue', value: d.m2_construccion, unitCode: 'MTK' } } : {}),
+    ...(d.amenidades.length ? { amenityFeature: d.amenidades.map((a) => ({ '@type': 'LocationFeatureSpecification', name: nombreAmenidad(a, lang), value: true })) } : {}),
+  },
+  address: { '@type': 'PostalAddress', addressLocality: d.zona, addressRegion: 'Quintana Roo', addressCountry: 'MX' },
 };
+if (d.zona === 'Mérida') jsonLd.address.addressRegion = 'Yucatán';
 
 const esBorrador = d.estado === 'borrador';
 const avisoEstado = d.estado === 'apartada' ? tx.estadoApartada : d.estado === 'vendida' ? tx.estadoVendida : null;
+const portada = d.fotos[0];
+const msgPresencial = enlaceWhatsApp(tx.mensajePresencial(d.ref, urlEsta));
+const msgVideo = enlaceWhatsApp(tx.mensajeVideollamada(d.ref, urlEsta));
 ---
 
 <Base
@@ -92,37 +172,203 @@ const avisoEstado = d.estado === 'apartada' ? tx.estadoApartada : d.estado === '
   jsonLd={jsonLd}
   sinIndice={esBorrador}
 >
-  {esBorrador && (
-    <p class="aviso-borrador" role="status">
-      {lang === 'es'
-        ? `Borrador para revisión · no aparece en el listado ni en Google${d.estilo ? ` · estilo propuesto: ${d.estilo}` : ''}`
-        : `Draft for review · not listed or indexed${d.estilo ? ` · proposed style: ${d.estilo}` : ''}`}
-    </p>
-  )}
-  <article class="ficha contenedor">
-    <nav class="migas" aria-label={lang === 'es' ? 'Ruta' : 'Breadcrumb'}>
-      <a href={`/${lang}/`}>{tx.volver}</a>
-    </nav>
+  {
+    esBorrador && (
+      <p class="aviso-borrador" role="status">
+        {lang === 'es'
+          ? `Borrador para revisión · no aparece en el listado ni en Google · estilo: ${estilo}${d.estilo ? '' : ' (automático)'}`
+          : `Draft for review · not listed or indexed · style: ${estilo}${d.estilo ? '' : ' (automatic)'}`}
+      </p>
+    )
+  }
 
-    <header class="ficha__cabeza">
-      <p class="ficha__lugar">{lugar(p)}</p>
-      <h1 class="ficha__titulo">{textos.titulo}</h1>
-    </header>
+  <article class:list={['ficha', `ficha--${estilo}`]} data-estilo={estilo}>
+    {/* ---------- Portada ---------- */}
+    {
+      estilo === 'esencial' ? (
+        <header class="contenedor cabeza-esencial">
+          <nav class="migas" aria-label={lang === 'es' ? 'Ruta' : 'Breadcrumb'}>
+            <a href={`/${lang}/`}>{tx.volver}</a>
+          </nav>
+          <div class="cabeza-esencial__fila">
+            <div>
+              <p class="sobretitulo">{lugar(p)}</p>
+              <h1 class="titulo-esencial">{textos.titulo}</h1>
+            </div>
+            <div class="cabeza-esencial__precio">
+              <p class="cifras">{precio}</p>
+              {barraDatos.length > 0 && <p class="cabeza-esencial__datos cifras">{barraDatos.join(' · ')}</p>}
+            </div>
+          </div>
+          <div class="cabeza-esencial__galeria">
+            <Galeria id={p.id} fotos={d.fotos} titulo={textos.titulo} lang={lang} />
+          </div>
+          {video && (
+            <div class="cabeza-esencial__acciones">
+              <button type="button" class="boton-portada boton-portada--oscuro" data-abrir-video>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+                {tx.verVideo}
+              </button>
+            </div>
+          )}
+        </header>
+      ) : (
+        <header class="portada" data-portada>
+          <img
+            class="portada__img"
+            src={fotoUrl(p.id, portada, 1600)}
+            srcset={srcset(p.id, portada)}
+            sizes="100vw"
+            alt=""
+            fetchpriority="high"
+            decoding="async"
+          />
+          {video && estilo === 'firma' && <div class="portada__video" data-video-fondo={video} aria-hidden="true" />}
+          <div class="portada__velo" />
+          <div class="portada__contenido contenedor">
+            <nav class="migas migas--claro" aria-label={lang === 'es' ? 'Ruta' : 'Breadcrumb'}>
+              <a href={`/${lang}/`}>{tx.volver}</a>
+            </nav>
+            <div class="portada__texto">
+              <p class="sobretitulo">{lugar(p)}</p>
+              <h1 class="portada__titulo">{textos.titulo}</h1>
+              <div class="portada__acciones">
+                {video && (
+                  <button type="button" class="boton-portada" data-abrir-video>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+                    {tx.verVideo}
+                  </button>
+                )}
+                <a class="boton-portada" href="#fotos" data-abrir-galeria>
+                  {tx.verFotos(d.fotos.length)}
+                </a>
+                {d.recorrido_3d && (
+                  <a class="boton-portada" href="#recorrido">
+                    {tx.verRecorrido}
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </header>
+      )
+    }
 
-    <Galeria id={p.id} fotos={d.fotos} titulo={textos.titulo} lang={lang} />
-
-    <div class="ficha__cuerpo">
-      <div class="ficha__texto">
-        <p class="ficha__resumen">{textos.resumen}</p>
-        <div class="ficha__descripcion">
-          {parrafos(textos.descripcion).map((par) => <p>{par}</p>)}
+    {/* ---------- Barra: estado, precio y cifras; índice en estilo completa ---------- */}
+    <div class="barra" data-barra>
+      <div class="contenedor barra__fila">
+        <div class="barra__datos">
+          <span class:list={['estado', `estado--${d.estado}`]}>{tx.estado[d.estado]}</span>
+          {d.etapa === 'preventa' && d.estado !== 'vendida' && <span class="estado estado--suave">{tx.dPreventa}</span>}
+          {d.infonavit && <span class="estado estado--suave">{tx.infonavit}</span>}
+          <p class="barra__precio cifras">{precio}</p>
+          {barraDatos.length > 0 && (
+            <p class="barra__cifras cifras">
+              {barraDatos.map((x) => (
+                <span>{x}</span>
+              ))}
+            </p>
+          )}
+          <p class="barra__ref">{d.ref}</p>
         </div>
+        <div class="barra__acciones">
+          <BotonFavorito codigo={d.ref} lang={lang} />
+          <a class="boton" href={whatsapp} rel="noopener" data-whatsapp>{tx.preguntar}</a>
+        </div>
+      </div>
+      {
+        estilo === 'completa' && (
+          <nav class="indice" aria-label={tx.indice}>
+            <ul class="contenedor indice__lista">
+              {modulos.map((m) => (
+                <li>
+                  <a href={`#${m.id}`}>{m.titulo}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+    </div>
+
+    <div class="contenedor cuerpo">
+      <div class="cuerpo__modulos">
+        {avisoEstado && <p class="aviso-estado">{avisoEstado}</p>}
+
+        <section class="modulo" id="esencial" aria-labelledby="t-esencial">
+          <h2 id="t-esencial" class="modulo__titulo">{tx.mEsencial}</h2>
+          <dl class="cifras-lista cifras">
+            {
+              cifras.map((c) => (
+                <div class:list={{ 'cifras-lista__ancha': c.valor.length > 28 }}>
+                  <dt>{c.etiqueta}</dt>
+                  <dd>
+                    {c.valor}
+                    {c.nota && <span class="cifras-lista__nota">{c.nota}</span>}
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+          {d.infonavit && <p class="sello-infonavit">{tx.infonavit}</p>}
+        </section>
+
+        <section class="modulo" id="propiedad" aria-labelledby="t-propiedad">
+          <h2 id="t-propiedad" class="modulo__titulo">{tx.mPropiedad}</h2>
+          <p class="entrada">{textos.resumen}</p>
+          <div class="texto">
+            {parrafos(textos.descripcion).map((par) => <p>{par}</p>)}
+          </div>
+          {
+            textos.destacados.length > 0 && (
+              <ul class="destacados">
+                {textos.destacados.map((x) => (
+                  <li>{x}</li>
+                ))}
+              </ul>
+            )
+          }
+        </section>
+
+        {
+          estilo !== 'esencial' && (
+            <section class="modulo" id="fotos" aria-labelledby="t-fotos">
+              <h2 id="t-fotos" class="modulo__titulo">
+                {tx.mFotos} <span class="modulo__cuenta cifras">{d.fotos.length}</span>
+              </h2>
+              <Galeria id={p.id} fotos={d.fotos} titulo={textos.titulo} lang={lang} modo={estilo === 'firma' ? 'editorial' : 'mosaico'} />
+            </section>
+          )
+        }
+
+        {
+          d.recorrido_3d && (
+            <section class="modulo" id="recorrido" aria-labelledby="t-recorrido">
+              <h2 id="t-recorrido" class="modulo__titulo">{tx.mRecorrido}</h2>
+              <div class="recorrido" data-recorrido={d.recorrido_3d}>
+                <img src={fotoUrl(p.id, d.fotos[Math.min(1, d.fotos.length - 1)], 960)} alt="" loading="lazy" />
+                <button type="button" class="boton-portada" data-cargar-recorrido>
+                  {tx.cargarRecorrido}
+                </button>
+              </div>
+            </section>
+          )
+        }
+
+        {
+          disponibles.length > 0 && (
+            <section class="modulo" id="unidades" aria-labelledby="t-unidades">
+              <h2 id="t-unidades" class="modulo__titulo">{tx.mUnidades}</h2>
+              <Unidades p={p} lang={lang} url={urlEsta} />
+            </section>
+          )
+        }
 
         {
           d.amenidades.length > 0 && (
-            <section class="bloque">
-              <h2>{tx.amenidades}</h2>
-              <ul class="amenidades">
+            <section class="modulo" id="amenidades" aria-labelledby="t-amenidades">
+              <h2 id="t-amenidades" class="modulo__titulo">{tx.mAmenidades}</h2>
+              <ul class="etiquetas">
                 {d.amenidades.map((a) => (
                   <li>{nombreAmenidad(a, lang)}</li>
                 ))}
@@ -131,31 +377,137 @@ const avisoEstado = d.estado === 'apartada' ? tx.estadoApartada : d.estado === '
           )
         }
 
-        <section class="bloque">
-          <h2>{tx.detalles}</h2>
-          <dl class="detalles">
-            {
-              detalles.map(([k, v]) => (
-                <div>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
+        {
+          hayUbicacion && (
+            <section class="modulo" id="ubicacion" aria-labelledby="t-ubicacion">
+              <h2 id="t-ubicacion" class="modulo__titulo">{tx.mUbicacion}</h2>
+              <p class="sobretitulo sobretitulo--oscuro">{lugar(p)}</p>
+              {ubicacionTexto && (
+                <div class="texto">
+                  {parrafos(ubicacionTexto).map((par) => (
+                    <p>{par}</p>
+                  ))}
                 </div>
-              ))
-            }
-          </dl>
-        </section>
+              )}
+              {d.distancias.length > 0 && (
+                <dl class="distancias">
+                  {d.distancias.map((x) => (
+                    <div>
+                      <dt>{textoLocal(x.lugar, lang)}</dt>
+                      <dd class="cifras">{textoLocal(x.tiempo, lang)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {d.mapa && (
+                <a class="enlace-flecha" href={d.mapa} rel="noopener" target="_blank">
+                  {tx.verMapa}
+                </a>
+              )}
+            </section>
+          )
+        }
+
+        {
+          hayPagos && pagos && (
+            <section class="modulo" id="pagos" aria-labelledby="t-pagos">
+              <h2 id="t-pagos" class="modulo__titulo">{tx.mPagos}</h2>
+              {pagos.esquemas.length > 0 && (
+                <table class="tabla-pagos">
+                  <thead>
+                    <tr>
+                      <th scope="col">{tx.pAplica}</th>
+                      {pagos.esquemas.some((e) => e.entrega) && <th scope="col">{tx.pEntrega}</th>}
+                      <th scope="col">{tx.pEsquema}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {pagos.esquemas.map((e) => (
+                      <tr>
+                        <th scope="row">{textoLocal(e.aplica, lang)}</th>
+                        {pagos.esquemas.some((x) => x.entrega) && <td>{textoLocal(e.entrega, lang) || '—'}</td>}
+                        <td class="cifras">{textoLocal(e.plan, lang)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+              {(pagos.apartado || pagos.mantenimiento_m2) && (
+                <dl class="pagos-extra cifras">
+                  {pagos.apartado && (
+                    <div>
+                      <dt>{tx.pApartado}</dt>
+                      <dd>{dinero(pagos.apartado, d.moneda, lang)}</dd>
+                    </div>
+                  )}
+                  {pagos.mantenimiento_m2 && (
+                    <div>
+                      <dt>{tx.pMantenimiento}</dt>
+                      <dd>{tx.pMantenimientoM2(dinero(pagos.mantenimiento_m2, d.moneda, lang))}</dd>
+                    </div>
+                  )}
+                </dl>
+              )}
+            </section>
+          )
+        }
+
+        {
+          esVivienda && (
+            <aside class="amueblada" aria-labelledby="t-amueblada">
+              <div>
+                <h2 id="t-amueblada">{tx.amuebladaTitulo}</h2>
+                <p>{tx.amuebladaTexto}</p>
+              </div>
+              <a class="boton boton--claro-inverso" href={enlaceWhatsApp(tx.mensajeAmueblada(d.ref))} rel="noopener">
+                {tx.amuebladaBoton}
+              </a>
+            </aside>
+          )
+        }
+
+        {
+          textos.letra_chica.length > 0 && (
+            <section class="modulo modulo--chica" id="letra-chica" aria-labelledby="t-chica">
+              <h2 id="t-chica" class="modulo__titulo">{tx.mLetraChica}</h2>
+              <ul>
+                {textos.letra_chica.map((x) => (
+                  <li>{x}</li>
+                ))}
+                <li>
+                  {tx.referencia}: {d.ref} · {nombreTipo(d.tipo, lang)}
+                  {d.desarrollo ? ` · ${d.desarrollo}` : ''}
+                </li>
+              </ul>
+            </section>
+          )
+        }
       </div>
 
-      <aside class="ficha__lateral">
-        <div class="precio-caja">
-          {d.precio_desde && d.precio != null && <p class="precio-caja__desde">{tx.desde}</p>}
-          <p class="precio-caja__cifra cifras">{precioCifra}</p>
-          {avisoEstado && <p class="precio-caja__aviso">{avisoEstado}</p>}
-          <a class="boton boton--ancho" href={whatsapp} rel="noopener" data-whatsapp>{tx.preguntar}</a>
-          <button type="button" class="boton boton--claro boton--ancho" data-compartir data-copiado={tx.copiado}>
-            {tx.compartir}
-          </button>
-          <p class="precio-caja__nota">{tx.notaReferencia(d.ref)}</p>
+      {/* ---------- Lateral: agenda de recorrido y asesor ---------- */}
+      <aside class="cuerpo__lateral">
+        <div class="lateral">
+          <div class="agenda">
+            <p class="agenda__precio cifras">{precio}</p>
+            {otraMoneda && <p class="agenda__nota">{otraMoneda}</p>}
+            <h2 class="agenda__titulo">{tx.agendaTitulo}</h2>
+            <p class="agenda__texto">{tx.agendaTexto}</p>
+            <a class="boton boton--ancho" href={msgPresencial} rel="noopener">{tx.agendaPresencial}</a>
+            <a class="boton boton--claro boton--ancho" href={msgVideo} rel="noopener">{tx.agendaVideo}</a>
+            <p class="agenda__ref">{tx.notaReferencia(d.ref)}</p>
+          </div>
+          <div class="asesor">
+            <span class="asesor__monograma" aria-hidden="true">IR</span>
+            <div>
+              <p class="asesor__nombre">{sitio.asesor}</p>
+              <p class="asesor__rol">{tx.asesorRol} · {sitio.marca}</p>
+            </div>
+            <p class="asesor__texto">{tx.asesorTexto}</p>
+            <p class="asesor__contacto">
+              <a href={whatsapp} rel="noopener">WhatsApp {sitio.telefonoVisible}</a>
+              <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>
+            </p>
+          </div>
         </div>
       </aside>
     </div>
@@ -176,36 +528,234 @@ const avisoEstado = d.estado === 'apartada' ? tx.estadoApartada : d.estado === '
     )
   }
 
+  {
+    video && (
+      <dialog class="video-dialogo" data-video-dialogo={video} aria-label={tx.verVideo}>
+        <button type="button" class="video-dialogo__cerrar" data-cerrar-video>
+          {tx.cerrar}
+        </button>
+        <div class="video-dialogo__marco" data-video-marco />
+      </dialog>
+    )
+  }
+
   <div class="barra-movil">
     <p class="barra-movil__precio cifras">{precio}</p>
+    <BotonFavorito codigo={d.ref} lang={lang} compacto />
     <a class="boton" href={whatsapp} rel="noopener">{tx.whatsapp}</a>
   </div>
+
+  <Favoritos />
 </Base>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('[data-compartir]').forEach((b) => {
-    b.addEventListener('click', async () => {
-      const datos = { title: document.title, url: location.href };
-      if (navigator.share) {
-        try {
-          await navigator.share(datos);
-        } catch (e) {}
-        return;
-      }
-      try {
-        await navigator.clipboard.writeText(location.href);
-        const original = b.textContent;
-        b.textContent = b.dataset.copiado!;
-        setTimeout(() => (b.textContent = original), 2200);
-      } catch (e) {}
+  const yt = (id: string, extra: string) =>
+    `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&modestbranding=1&${extra}`;
+
+  // Video de fondo (estilo firma): arranca solo y en silencio cuando la página ya cargó.
+  const fondo = document.querySelector<HTMLElement>('[data-video-fondo]');
+  const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ahorroDatos = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  if (fondo && !sinMovimiento && !ahorroDatos) {
+    const iniciar = () => {
+      const id = fondo.dataset.videoFondo!;
+      const f = document.createElement('iframe');
+      f.src = yt(id, `autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&disablekb=1`);
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      f.tabIndex = -1;
+      f.title = '';
+      f.addEventListener('load', () => setTimeout(() => fondo.classList.add('portada__video--listo'), 900));
+      fondo.appendChild(f);
+    };
+    if (document.readyState === 'complete') setTimeout(iniciar, 400);
+    else addEventListener('load', () => setTimeout(iniciar, 400), { once: true });
+  }
+
+  // Video con sonido en ventana.
+  const dialogo = document.querySelector<HTMLDialogElement>('[data-video-dialogo]');
+  if (dialogo) {
+    const marco = dialogo.querySelector<HTMLElement>('[data-video-marco]')!;
+    const cerrar = () => {
+      marco.innerHTML = '';
+      if (dialogo.open) dialogo.close();
+    };
+    document.querySelectorAll('[data-abrir-video]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.src = yt(dialogo.dataset.videoDialogo!, 'autoplay=1');
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        f.title = document.title;
+        marco.replaceChildren(f);
+        dialogo.showModal();
+      }),
+    );
+    dialogo.querySelector('[data-cerrar-video]')!.addEventListener('click', cerrar);
+    dialogo.addEventListener('close', () => (marco.innerHTML = ''));
+    dialogo.addEventListener('click', (e) => e.target === dialogo && cerrar());
+  }
+
+  // "Ver las N fotos" en la portada abre el visor de la galería.
+  document.querySelectorAll<HTMLAnchorElement>('[data-abrir-galeria]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      const primera = document.querySelector<HTMLButtonElement>('#fotos .galeria__abrir');
+      if (!primera) return;
+      e.preventDefault();
+      primera.click();
+    }),
+  );
+
+  // Recorrido 3D: el visor pesado se carga solo al pedirlo.
+  document.querySelectorAll<HTMLElement>('[data-recorrido]').forEach((caja) =>
+    caja.querySelector('[data-cargar-recorrido]')!.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = caja.dataset.recorrido!;
+      f.allow = 'fullscreen; xr-spatial-tracking; gyroscope; accelerometer';
+      f.allowFullscreen = true;
+      f.title = document.title;
+      caja.replaceChildren(f);
+    }),
+  );
+
+  // Índice: marca la sección que se está leyendo.
+  const enlaces = Array.from(document.querySelectorAll<HTMLAnchorElement>('.indice a'));
+  if (enlaces.length && 'IntersectionObserver' in window) {
+    const porId = new Map(enlaces.map((a) => [a.hash.slice(1), a]));
+    const obs = new IntersectionObserver(
+      (entradas) => {
+        for (const en of entradas) {
+          if (!en.isIntersecting) continue;
+          enlaces.forEach((a) => a.removeAttribute('aria-current'));
+          const a = porId.get(en.target.id);
+          if (a) {
+            a.setAttribute('aria-current', 'true');
+            a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          }
+        }
+      },
+      { rootMargin: '-30% 0px -60% 0px' },
+    );
+    porId.forEach((_, id) => {
+      const s = document.getElementById(id);
+      if (s) obs.observe(s);
     });
-  });
+  }
 </script>
 
 <style>
-  .ficha {
-    padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  /* ---------- Portada ---------- */
+  .portada {
+    position: relative;
+    display: grid;
+    min-height: min(74svh, 48rem);
+    color: var(--blanco);
+    background: var(--tinta);
+    overflow: hidden;
   }
+  .ficha--firma .portada {
+    min-height: calc(100svh - var(--cabecera));
+  }
+  .portada__img,
+  .portada__video,
+  .portada__velo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .portada__img {
+    object-fit: cover;
+  }
+  .portada__video {
+    opacity: 0;
+    transition: opacity 1.2s ease;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .portada__video--listo {
+    opacity: 1;
+  }
+  .portada__video :global(iframe) {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 177.78svh);
+    height: max(100%, 56.25vw);
+    translate: -50% -50%;
+    border: 0;
+  }
+  .portada__velo {
+    background:
+      linear-gradient(to top, rgb(10 18 16 / 0.78) 0%, rgb(10 18 16 / 0.25) 45%, rgb(10 18 16 / 0) 70%),
+      linear-gradient(to bottom, rgb(10 18 16 / 0.35), rgb(10 18 16 / 0) 22%);
+  }
+  .portada__contenido {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-block: 1.25rem clamp(2rem, 5vw, 3.5rem);
+  }
+  .portada__texto {
+    max-width: 52rem;
+  }
+  .sobretitulo {
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .sobretitulo--oscuro {
+    color: var(--gris);
+    margin-bottom: 1rem;
+  }
+  .portada__titulo {
+    margin-top: 0.75rem;
+    font-size: clamp(2.25rem, 5.2vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  .portada__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: clamp(1.25rem, 3vw, 2rem);
+  }
+  .boton-portada {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid rgb(255 255 255 / 0.6);
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.08);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: var(--blanco);
+    font-size: 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .boton-portada:hover {
+    background: var(--blanco);
+    color: var(--tinta);
+  }
+  .boton-portada svg {
+    width: 1rem;
+    height: 1rem;
+    fill: currentColor;
+  }
+  .boton-portada--oscuro {
+    border-color: var(--tinta);
+    background: transparent;
+    color: var(--tinta);
+  }
+  .boton-portada--oscuro:hover {
+    background: var(--tinta);
+    color: var(--blanco);
+  }
+
   .migas {
     font-size: 0.875rem;
   }
@@ -214,115 +764,530 @@ const avisoEstado = d.estado === 'apartada' ? tx.estadoApartada : d.estado === '
     text-decoration: none;
     border-bottom: 1px solid var(--linea);
   }
+  .migas a::before {
+    content: '← ';
+  }
+  .migas--claro a {
+    color: rgb(255 255 255 / 0.88);
+    border-bottom-color: rgb(255 255 255 / 0.35);
+  }
   .migas a:hover {
-    color: var(--tinta);
     border-bottom-color: currentColor;
   }
-  .ficha__cabeza {
-    margin: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(1.5rem, 3vw, 2rem);
+
+  /* Esencial: fotos arriba */
+  .cabeza-esencial {
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
   }
-  .ficha__lugar {
+  .cabeza-esencial .sobretitulo {
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
     color: var(--gris);
   }
-  .ficha__titulo {
-    margin-top: 0.4rem;
-    font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  .titulo-esencial {
+    margin: 0.6rem 0 clamp(1.5rem, 3vw, 2rem);
+    font-size: clamp(2rem, 4vw, 3.25rem);
     font-weight: 300;
-    max-width: 20ch;
+    max-width: 22ch;
     text-wrap: balance;
   }
-
-  .ficha__cuerpo {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-    gap: clamp(2.5rem, 6vw, 6rem);
-    margin-top: clamp(2.5rem, 5vw, 4rem);
+  .cabeza-esencial__fila {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 3rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2rem);
   }
-  .ficha__texto {
-    max-width: 40rem;
+  .cabeza-esencial__fila .titulo-esencial {
+    margin-bottom: 0;
   }
-  .ficha__resumen {
+  .cabeza-esencial__precio {
+    flex: none;
+    text-align: right;
+  }
+  .cabeza-esencial__precio p:first-child {
     font-family: var(--serif);
-    font-weight: 300;
-    font-size: clamp(1.4rem, 2.2vw, 1.75rem);
-    line-height: 1.4;
+    font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+    color: var(--verde);
+    line-height: 1.15;
   }
-  .ficha__descripcion {
-    margin-top: 1.75rem;
-    display: grid;
-    gap: 1.1rem;
-    color: #2c3633;
+  .cabeza-esencial__datos {
+    margin-top: 0.35rem;
+    color: var(--gris);
+    font-size: 0.95rem;
   }
-  .bloque {
-    margin-top: clamp(2.5rem, 5vw, 3.5rem);
-    padding-top: 1.5rem;
+  .cabeza-esencial__acciones {
+    margin-top: 1rem;
+  }
+
+  /* ---------- Barra ---------- */
+  .barra {
+    position: sticky;
+    top: var(--cabecera);
+    z-index: 15;
+    background: var(--blanco);
+    border-bottom: 1px solid var(--linea);
+  }
+  .ficha--esencial .barra {
+    margin-top: clamp(1.5rem, 3vw, 2rem);
     border-top: 1px solid var(--linea);
   }
-  .bloque h2 {
-    font-size: 1.6rem;
-    margin-bottom: 1.25rem;
+  .barra__fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    min-height: 4.5rem;
+    padding-block: 0.75rem;
   }
-  .amenidades {
+  .barra__datos {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    min-width: 0;
+  }
+  .estado {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--verde);
+    color: var(--verde);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .estado--apartada,
+  .estado--vendida {
+    background: var(--tinta);
+    border-color: var(--tinta);
+    color: var(--blanco);
+  }
+  .estado--suave {
+    border-color: var(--linea);
+    color: var(--tinta);
+  }
+  .barra__precio {
+    font-family: var(--serif);
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
+    color: var(--verde);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .barra__cifras {
+    display: flex;
+    gap: 0 1.25rem;
+    color: var(--tinta);
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+  .barra__cifras span + span {
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--linea);
+  }
+  .barra__ref {
+    font-size: 0.8125rem;
+    color: var(--gris);
+    letter-spacing: 0.04em;
+  }
+  .barra__acciones {
+    display: flex;
+    gap: 0.5rem;
+    flex: none;
+  }
+  .barra__acciones .boton {
+    min-height: 2.75rem;
+  }
+
+  .indice {
+    border-top: 1px solid var(--linea);
+  }
+  .indice__lista {
+    display: flex;
+    gap: 0 1.75rem;
     list-style: none;
-    margin: 0;
-    padding: 0;
-    columns: 2 14rem;
-    column-gap: 2rem;
+    margin: 0 auto;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
-  .amenidades li {
-    break-inside: avoid;
-    padding: 0.4rem 0;
+  .indice__lista::-webkit-scrollbar {
+    display: none;
   }
-  .detalles {
-    margin: 0;
+  .indice a {
+    display: block;
+    padding: 0.7rem 0 0.6rem;
+    border-bottom: 2px solid transparent;
+    color: var(--gris);
+    font-size: 0.875rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .indice a:hover,
+  .indice a[aria-current] {
+    color: var(--tinta);
+    border-bottom-color: var(--verde);
+  }
+
+  /* ---------- Cuerpo ---------- */
+  .cuerpo {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-    gap: 1.25rem 2rem;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    padding-top: clamp(2.5rem, 5vw, 4rem);
   }
-  .detalles dt {
+  .modulo {
+    scroll-margin-top: calc(var(--cabecera) + 8.5rem);
+  }
+  .modulo + .modulo,
+  .amueblada + .modulo,
+  .modulo + .amueblada {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+  }
+  .modulo__titulo {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--tinta);
+  }
+  .modulo__cuenta {
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    color: var(--gris);
+  }
+  .aviso-estado {
+    margin-bottom: 2rem;
+    padding: 1rem 1.25rem;
+    background: var(--piedra);
+  }
+
+  .cifras-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+    gap: 1.75rem 2rem;
+    margin: 0;
+  }
+  .cifras-lista dt {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+  .cifras-lista dd {
+    margin: 0.35rem 0 0;
+    font-family: var(--serif);
+    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+    line-height: 1.25;
+  }
+  .cifras-lista__ancha dd {
+    font-size: 1.05rem;
+    line-height: 1.4;
+  }
+  .cifras-lista__nota {
+    display: block;
+    margin-top: 0.25rem;
+    font-family: var(--sans);
     font-size: 0.8125rem;
     color: var(--gris);
   }
-  .detalles dd {
-    margin: 0.15rem 0 0;
+  .sello-infonavit {
+    display: inline-block;
+    margin-top: 1.75rem;
+    padding: 0.4rem 0.8rem;
+    background: var(--verde-claro);
+    color: var(--verde);
+    font-size: 0.875rem;
+    font-weight: 500;
   }
 
-  .ficha__lateral {
+  .entrada {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
+    line-height: 1.4;
+    max-width: 38em;
+  }
+  .texto {
+    display: grid;
+    gap: 1rem;
+    max-width: 40rem;
+    margin-top: 1.25rem;
+    color: #2c3633;
+  }
+  .destacados {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 0 2rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .destacados li {
+    padding: 0.85rem 0 0.85rem 1.5rem;
+    border-top: 1px solid var(--linea);
+    position: relative;
+    font-size: 0.975rem;
+    line-height: 1.5;
+  }
+  .destacados li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.45rem;
+    width: 0.6rem;
+    height: 1px;
+    background: var(--verde);
+  }
+
+  .etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .etiquetas li {
+    padding: 0.45rem 0.95rem;
+    border: 1px solid var(--linea);
+    border-radius: 999px;
+    background: var(--blanco);
+    font-size: 0.9375rem;
+  }
+
+  .recorrido {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--tinta);
+    display: grid;
+    place-items: center;
+  }
+  .recorrido img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.7;
+  }
+  .recorrido :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .distancias {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 0 2rem;
+    margin: 1.5rem 0 0;
+  }
+  .distancias div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--linea);
+  }
+  .distancias dd {
+    margin: 0;
+    color: var(--verde);
+  }
+  .enlace-flecha {
+    display: inline-block;
+    margin-top: 1.25rem;
+    color: var(--verde);
+    text-underline-offset: 0.2em;
+  }
+  .enlace-flecha::after {
+    content: ' ↗';
+  }
+
+  .tabla-pagos {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .tabla-pagos th,
+  .tabla-pagos td {
+    padding: 0.85rem 0.75rem 0.85rem 0;
+    text-align: left;
+    border-bottom: 1px solid var(--linea);
+    vertical-align: top;
+  }
+  .tabla-pagos thead th {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+  .tabla-pagos tbody th {
+    font-weight: 500;
+  }
+  .tabla-pagos td:last-child {
+    color: var(--verde);
+    font-weight: 500;
+  }
+  .pagos-extra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 3rem;
+    margin: 1.5rem 0 0;
+  }
+  .pagos-extra dt {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+  .pagos-extra dd {
+    margin: 0.25rem 0 0;
+    font-family: var(--serif);
+    font-size: 1.25rem;
+  }
+
+  .amueblada {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--verde);
+    color: var(--blanco);
+  }
+  .amueblada h2 {
+    font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+    font-weight: 300;
+  }
+  .amueblada p {
+    margin-top: 0.4rem;
+    max-width: 30rem;
+    color: rgb(255 255 255 / 0.82);
+    font-size: 0.975rem;
+  }
+  .boton--claro-inverso {
+    background: var(--blanco);
+    border-color: var(--blanco);
+    color: var(--verde);
+  }
+  .boton--claro-inverso:hover {
+    background: var(--verde-claro);
+  }
+
+  .modulo--chica .modulo__titulo {
+    font-size: 1.1rem;
+    font-family: var(--sans);
+    font-weight: 500;
+    border-top-color: var(--linea);
+  }
+  .modulo--chica ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--gris);
+  }
+
+  /* ---------- Lateral ---------- */
+  .cuerpo__lateral {
     position: relative;
   }
-  .precio-caja {
+  .lateral {
     position: sticky;
-    top: calc(var(--cabecera) + 1.5rem);
+    top: calc(var(--cabecera) + 6.5rem);
     display: grid;
-    gap: 0.75rem;
+    gap: 1rem;
+  }
+  .ficha--completa .lateral {
+    top: calc(var(--cabecera) + 9.5rem);
+  }
+  .agenda {
+    display: grid;
+    gap: 0.7rem;
     padding: clamp(1.5rem, 2.5vw, 2rem);
     background: var(--blanco);
     border: 1px solid var(--linea);
   }
-  .precio-caja__desde {
-    font-size: 0.875rem;
-    color: var(--gris);
-    margin-bottom: -0.6rem;
-  }
-  .precio-caja__cifra {
+  .agenda__precio {
     font-family: var(--serif);
-    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
-    line-height: 1.15;
+    font-size: clamp(1.5rem, 2.2vw, 1.9rem);
     color: var(--verde);
-    margin-bottom: 0.75rem;
+    line-height: 1.15;
   }
-  .precio-caja__aviso {
+  .agenda__nota {
+    margin-top: -0.4rem;
+    font-size: 0.8125rem;
+    color: var(--gris);
+  }
+  .agenda__titulo {
+    margin-top: 0.9rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--linea);
+    font-size: 1.35rem;
+  }
+  .agenda__texto {
     font-size: 0.9375rem;
-    padding: 0.75rem 0.9rem;
-    background: var(--piedra);
+    color: var(--gris);
+    margin-bottom: 0.3rem;
   }
-  .precio-caja__nota {
-    margin-top: 0.5rem;
+  .agenda__ref {
+    margin-top: 0.3rem;
     font-size: 0.8125rem;
     color: var(--gris);
     line-height: 1.5;
   }
+  .asesor {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.9rem 1rem;
+    padding: 1.5rem;
+    background: var(--piedra);
+  }
+  .asesor__monograma {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background: var(--verde);
+    color: var(--blanco);
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    letter-spacing: 0.04em;
+  }
+  .asesor__nombre {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    line-height: 1.2;
+  }
+  .asesor__rol {
+    font-size: 0.8125rem;
+    color: var(--gris);
+  }
+  .asesor__texto,
+  .asesor__contacto {
+    grid-column: 1 / -1;
+    font-size: 0.9rem;
+  }
+  .asesor__contacto {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .asesor__contacto a {
+    color: var(--verde);
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
 
+  /* ---------- Relacionadas y video ---------- */
   .relacionadas {
     margin-top: clamp(4rem, 8vw, 6rem);
     padding-top: 2rem;
@@ -338,19 +1303,99 @@ const avisoEstado = d.estado === 'apartada' ? tx.estadoApartada : d.estado === '
     gap: 2.5rem 2rem;
   }
 
+  .video-dialogo {
+    width: min(92vw, 1200px);
+    max-width: none;
+    padding: 0;
+    border: 0;
+    background: #000;
+  }
+  .video-dialogo::backdrop {
+    background: rgb(10 18 16 / 0.88);
+  }
+  .video-dialogo__cerrar {
+    position: absolute;
+    top: -2.75rem;
+    right: 0;
+    background: none;
+    border: 1px solid rgb(255 255 255 / 0.4);
+    color: var(--blanco);
+    padding: 0.4rem 0.9rem;
+    cursor: pointer;
+  }
+  .video-dialogo[open] {
+    overflow: visible;
+  }
+  .video-dialogo__marco {
+    aspect-ratio: 16 / 9;
+  }
+  .video-dialogo__marco :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
   .barra-movil {
     display: none;
   }
 
+  @media (max-width: 1000px) {
+    .barra__ref {
+      display: none;
+    }
+  }
+
   @media (max-width: 900px) {
-    .ficha__cuerpo {
+    .portada {
+      min-height: min(68svh, 34rem);
+    }
+    .ficha--firma .portada {
+      min-height: calc(92svh - var(--cabecera));
+    }
+    /* En móvil la barra se deshace: los datos quedan en su lugar y solo el índice se queda fijo */
+    .barra {
+      display: contents;
+    }
+    .barra__acciones {
+      display: none;
+    }
+    .barra__fila {
+      min-height: 0;
+      padding-block: 1rem;
+      background: var(--blanco);
+      border-bottom: 1px solid var(--linea);
+    }
+    .ficha--esencial .barra__fila {
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--linea);
+    }
+    .indice {
+      position: sticky;
+      top: var(--cabecera);
+      z-index: 15;
+      background: var(--blanco);
+      border-top: 0;
+      border-bottom: 1px solid var(--linea);
+    }
+    .cuerpo {
       grid-template-columns: 1fr;
     }
-    .ficha__lateral {
-      order: -1;
+    .cifras-lista {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem 1.25rem;
     }
-    .precio-caja {
+    .cifras-lista__ancha {
+      grid-column: 1 / -1;
+    }
+    .cabeza-esencial__precio {
+      display: none;
+    }
+    .lateral {
       position: static;
+    }
+    .modulo {
+      scroll-margin-top: calc(var(--cabecera) + 3.5rem);
     }
     .barra-movil {
       position: fixed;
@@ -358,16 +1403,17 @@ const avisoEstado = d.estado === 'apartada' ? tx.estadoApartada : d.estado === '
       z-index: 30;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.75rem var(--margen) calc(0.75rem + env(safe-area-inset-bottom));
+      gap: 0.6rem;
+      padding: 0.65rem var(--margen) calc(0.65rem + env(safe-area-inset-bottom));
       background: var(--blanco);
       border-top: 1px solid var(--linea);
     }
     .barra-movil__precio {
+      flex: 1;
+      min-width: 0;
       font-weight: 500;
       color: var(--verde);
-      font-size: 0.975rem;
+      font-size: 0.95rem;
       line-height: 1.3;
     }
     .barra-movil .boton {

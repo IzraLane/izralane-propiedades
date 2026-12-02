@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Tarjeta from '../../components/Tarjeta.astro';
+import Favoritos from '../../components/Favoritos.astro';
 import { sitio } from '../../config';
 import { t, idiomas, presupuestos, otroIdioma, type Idioma } from '../../lib/i18n';
 import { propiedadesPublicas, nombreTipo, zonaSlug, enlaceWhatsApp, fotoOg } from '../../lib/propiedades';
@@ -75,6 +76,15 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
         </div>
       </fieldset>
 
+      <fieldset class="segmentos">
+        <legend class="afinar__etiqueta">{tx.operacion}</legend>
+        <div class="segmentos__opciones">
+          <label><input type="radio" name="operacion" value="" checked /><span>{tx.operacionTodas}</span></label>
+          <label><input type="radio" name="operacion" value="venta" /><span>{tx.operacionVenta}</span></label>
+          <label><input type="radio" name="operacion" value="renta" /><span>{tx.operacionRenta}</span></label>
+        </div>
+      </fieldset>
+
       <label class="afinar__campo">
         <span class="afinar__etiqueta">{tx.recamaras}</span>
         <select name="rec">
@@ -92,6 +102,11 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
         </select>
       </label>
 
+      <div class="afinar__casillas">
+        <label class="casilla"><input type="checkbox" name="infonavit" value="1" /><span>{tx.soloInfonavit}</span></label>
+        <label class="casilla"><input type="checkbox" name="favoritos" value="1" /><span>{tx.soloFavoritos}</span></label>
+      </div>
+
       <p class="afinar__resumen">
         <span data-conteo-texto aria-live="polite">{tx.conteo(lista.length)}</span>
         <button type="button" class="afinar__limpiar" data-limpiar hidden>{tx.limpiar}</button>
@@ -104,12 +119,19 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
       {lista.map((p, i) => <Tarjeta p={p} lang={lang} prioridad={i < 3} />)}
     </div>
 
+    <p class="enviar-favoritos" data-enviar-favoritos hidden>
+      <a class="boton" href="#" rel="noopener" data-plantilla={tx.mensajeFavoritos(['{refs}'])} data-numero={sitio.whatsapp}>
+        {tx.enviarFavoritos}
+      </a>
+    </p>
+
     <div class="vacio" data-vacio hidden={lista.length > 0}>
       <h2>{tx.vacioTitulo}</h2>
       <p>{tx.vacioTexto}</p>
       <a class="boton" href={enlaceWhatsApp(tx.mensajeGeneral)} rel="noopener">{tx.vacioBoton}</a>
     </div>
   </section>
+  <Favoritos />
 </Base>
 
 <script>
@@ -135,6 +157,19 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
   };
   const radiosEtapa = Array.from(afinar.querySelectorAll<HTMLInputElement>('input[name="etapa"]'));
   const etapa = () => radiosEtapa.find((r) => r.checked)?.value ?? '';
+  const radiosOperacion = Array.from(afinar.querySelectorAll<HTMLInputElement>('input[name="operacion"]'));
+  const operacion = () => radiosOperacion.find((r) => r.checked)?.value ?? '';
+  const casillaInfonavit = afinar.querySelector<HTMLInputElement>('input[name="infonavit"]')!;
+  const casillaFavoritos = afinar.querySelector<HTMLInputElement>('input[name="favoritos"]')!;
+  const enviar = document.querySelector<HTMLElement>('[data-enviar-favoritos]')!;
+  const enlaceEnviar = enviar.querySelector<HTMLAnchorElement>('a')!;
+  const favoritos = (): string[] => {
+    try {
+      return JSON.parse(localStorage.getItem('il-favoritos') ?? '[]');
+    } catch (e) {
+      return [];
+    }
+  };
 
   // Los selects de la frase se ajustan al ancho del texto elegido
   const medidor = document.createElement('span');
@@ -159,12 +194,19 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
     }
     const e = q.get('etapa') ?? '';
     radiosEtapa.forEach((r) => (r.checked = r.value === e));
+    const o = q.get('operacion') ?? '';
+    radiosOperacion.forEach((r) => (r.checked = r.value === o));
+    casillaInfonavit.checked = q.get('infonavit') === '1';
+    casillaFavoritos.checked = q.get('favoritos') === '1';
   }
 
   function escribirURL() {
     const q = new URLSearchParams();
     for (const [clave, sel] of Object.entries(campos)) if (sel.value) q.set(clave, sel.value);
     if (etapa()) q.set('etapa', etapa());
+    if (operacion()) q.set('operacion', operacion());
+    if (casillaInfonavit.checked) q.set('infonavit', '1');
+    if (casillaFavoritos.checked) q.set('favoritos', '1');
     const cadena = q.toString();
     history.replaceState(null, '', cadena ? `?${cadena}` : location.pathname);
     limpiar.hidden = cadena === '';
@@ -177,6 +219,9 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
       max: campos.max.value ? Number(campos.max.value) : null,
       rec: campos.rec.value ? Number(campos.rec.value) : null,
       etapa: etapa(),
+      operacion: operacion(),
+      infonavit: casillaInfonavit.checked,
+      favoritos: casillaFavoritos.checked ? favoritos() : null,
     };
     let visibles = 0;
     for (const el of tarjetas) {
@@ -187,6 +232,9 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
         (!f.tipo || d.tipo === f.tipo) &&
         (!f.zona || d.zona === f.zona) &&
         (!f.etapa || d.etapa === f.etapa) &&
+        (!f.operacion || d.operacion === f.operacion) &&
+        (!f.infonavit || d.infonavit === '1') &&
+        (!f.favoritos || f.favoritos.includes(d.ref!)) &&
         (f.max == null || (precio != null && precio <= f.max)) &&
         (f.rec == null || (rec != null && rec >= f.rec));
       el.hidden = !pasa;
@@ -211,15 +259,27 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
 
     conteoTexto.textContent = visibles === 1 ? conteo.uno : conteo.varios.replace('{n}', String(visibles));
     vacio.hidden = visibles > 0;
+    // Con "Mis favoritos": botón para mandarlos por WhatsApp (el cliente nos deja su número).
+    const guardadas = favoritos();
+    enviar.hidden = !(f.favoritos && guardadas.length);
+    enlaceEnviar.href = `https://wa.me/${enlaceEnviar.dataset.numero}?text=${encodeURIComponent(
+      enlaceEnviar.dataset.plantilla!.replace('{refs}', guardadas.join(', ')),
+    )}`;
     delaFrase.forEach(ajustarAncho);
     escribirURL();
   }
 
   leerURL();
-  [...Object.values(campos), ...radiosEtapa].forEach((c) => c.addEventListener('change', aplicar));
+  [...Object.values(campos), ...radiosEtapa, ...radiosOperacion, casillaInfonavit, casillaFavoritos].forEach((c) =>
+    c.addEventListener('change', aplicar),
+  );
+  document.addEventListener('favoritos', () => casillaFavoritos.checked && aplicar());
   limpiar.addEventListener('click', () => {
     Object.values(campos).forEach((s) => (s.value = ''));
     radiosEtapa.forEach((r) => (r.checked = r.value === ''));
+    radiosOperacion.forEach((r) => (r.checked = r.value === ''));
+    casillaInfonavit.checked = false;
+    casillaFavoritos.checked = false;
     aplicar();
   });
   document.fonts?.ready.then(() => delaFrase.forEach(ajustarAncho));
@@ -354,6 +414,44 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
     text-decoration: underline;
     text-underline-offset: 0.2em;
     cursor: pointer;
+  }
+
+  .afinar__casillas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .casilla {
+    position: relative;
+  }
+  .casilla input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .casilla span {
+    display: block;
+    padding: 0.5rem 0.95rem;
+    border: 1px solid var(--linea);
+    background: var(--blanco);
+    cursor: pointer;
+  }
+  .casilla input:checked + span {
+    border-color: var(--verde);
+    background: var(--verde-claro);
+    color: var(--verde);
+  }
+  .casilla input:checked + span::before {
+    content: '✓ ';
+  }
+  .casilla input:focus-visible + span {
+    outline: 2px solid var(--verde);
+    outline-offset: 2px;
+  }
+  .enviar-favoritos {
+    margin-top: 2.5rem;
   }
 
   .rejilla {

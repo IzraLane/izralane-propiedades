@@ -1,5 +1,5 @@
 ---
-// Videollamada: el cliente elige un día y exactamente 3 horarios (mañana, tarde o noche, mezclados).
+// Videollamada: el cliente arma exactamente 3 opciones de día + hora; pueden ser días distintos.
 // Sale como mensaje de WhatsApp con formato fijo que n8n puede leer; Izra Lane confirma uno.
 // Visita en persona: se coordina por mensaje (sin calendario).
 // Días y horarios en src/config.ts (citas). Los días se calculan en el navegador, en hora de Cancún.
@@ -30,13 +30,15 @@ const datos = {
   textoFranjas: tx.franjas,
   tipos: tx.citaTipoMensaje,
 };
-const plantilla = tx.mensajeCita({ tipo: '{tipo}', ref: '{ref}', titulo: '{titulo}', dia: '{dia}', horas: '{horas}', local: '{local}', url: '{url}' });
+const plantilla = tx.mensajeCita({ tipo: '{tipo}', ref: '{ref}', titulo: '{titulo}', opciones: '{opciones}', url: '{url}' });
 const visita = enlaceWhatsApp(tx.mensajeVisita(codigo, titulo, url));
 const difs = {
   mas: tx.citaDif(1).replace('1', '{h}'),
   menos: tx.citaDif(-1).replace('1', '{h}'),
   tuZona: tx.citaTuZona('{l}', '{d}'),
   local: tx.mensajeLocal('{z}', '{h}'),
+  opcion: tx.mensajeOpcion('{n}', '{d}', '{h}'),
+  primeroDia: tx.primeroDia,
   siguiente: tx.diaSiguiente,
   anterior: tx.diaAnterior,
   sinDia: tx.resumenSinDia,
@@ -61,7 +63,8 @@ const respaldo = enlaceWhatsApp(tx.mensajeWhatsApp(codigo, titulo, url));
     </fieldset>
 
     <fieldset class="cita__grupo">
-      <legend>{tx.citaHoras} <span class="cita__contador" data-contador-texto>{tx.citaContador(0)}</span></legend>
+      <legend>{tx.citaHoras}</legend>
+      <p class="cita__pista">{tx.citaPista}</p>
       {
         Object.entries(c.franjas).map(([k, horas]) => (
           <div class="cita__franja">
@@ -84,10 +87,11 @@ const respaldo = enlaceWhatsApp(tx.mensajeWhatsApp(codigo, titulo, url));
       <p class="cita__resumen-titulo">
         {tx.resumenTitulo} <span data-resumen-cuenta>{tx.citaContador(0)}</span>
       </p>
-      <p class="cita__resumen-dia" data-resumen-dia>{tx.resumenSinDia}</p>
+      <p class="cita__resumen-vacio" data-resumen-vacio>{tx.resumenSinDia}</p>
       <table class="cita__resumen-tabla" data-resumen-tabla hidden>
         <thead>
           <tr>
+            <th scope="col">{tx.resumenDia}</th>
             <th scope="col">{tx.resumenCancun}</th>
             <th scope="col" data-col-local>{tx.resumenTuHora}</th>
           </tr>
@@ -127,10 +131,11 @@ const respaldo = enlaceWhatsApp(tx.mensajeWhatsApp(codigo, titulo, url));
 
   document.querySelectorAll<HTMLFormElement>('[data-cita]').forEach((form) => {
     const d = JSON.parse(form.dataset.cita!) as Datos;
-    const difs = JSON.parse(form.dataset.difs!) as Record<'mas' | 'menos' | 'tuZona' | 'local' | 'siguiente' | 'anterior' | 'sinDia' | 'contador', string>;
+    const difs = JSON.parse(form.dataset.difs!) as Record<'mas' | 'menos' | 'tuZona' | 'local' | 'opcion' | 'primeroDia' | 'siguiente' | 'anterior' | 'sinDia' | 'contador', string>;
     const cajaDias = form.querySelector<HTMLElement>('[data-dias]')!;
     const enviar = form.querySelector<HTMLAnchorElement>('[data-enviar]')!;
     const falta = form.querySelector<HTMLElement>('[data-falta]')!;
+    const faltaTexto = falta.textContent;
 
     // Fecha de hoy en Cancún, y los próximos días hábiles según config.
     const partes = new Intl.DateTimeFormat('en-CA', { timeZone: d.zona, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -200,65 +205,111 @@ const respaldo = enlaceWhatsApp(tx.mensajeWhatsApp(codigo, titulo, url));
     };
 
     const valor = (n: string) => form.querySelector<HTMLInputElement>(`input[name="${n}"]:checked`)?.value ?? '';
-    const contador = form.querySelector<HTMLElement>('[data-contador-texto]')!;
     const cuenta = form.querySelector<HTMLElement>('[data-resumen-cuenta]')!;
-    const resumenDia = form.querySelector<HTMLElement>('[data-resumen-dia]')!;
+    const vacio = form.querySelector<HTMLElement>('[data-resumen-vacio]')!;
     const tabla = form.querySelector<HTMLElement>('[data-resumen-tabla]')!;
     const filas = form.querySelector<HTMLElement>('[data-resumen-filas]')!;
     const colLocal = form.querySelector<HTMLElement>('[data-col-local]')!;
+    const inputsHora = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="hora"]'));
     if (difHoy !== 0) colLocal.textContent = `${colLocal.textContent} (${ciudad})`;
 
-    function actualizar() {
-      // Videollamada o visita: cada una muestra su propio bloque.
+    // Las 3 opciones: cada una es un día + una hora (pueden ser días distintos).
+    let elegidos: { dia: string; hora: string }[] = [];
+    const minutos = (h: string) => parseInt(h) * 60 + Number(h.split(':')[1]);
+    const ordenar = () => elegidos.sort((a, b) => a.dia.localeCompare(b.dia) || minutos(a.hora) - minutos(b.hora));
+    const etiquetaDia = (iso: string) => form.querySelector<HTMLElement>(`input[name="dia"][value="${iso}"]`)?.parentElement;
+    const diaLargo = (iso: string) => etiquetaDia(iso)?.dataset.largo ?? iso;
+    const diaCorto = (iso: string) => etiquetaDia(iso)?.querySelector('span')?.textContent ?? iso;
+
+    function pintar() {
       const tipo = valor('tipo');
       form.querySelectorAll<HTMLElement>('[data-solo]').forEach((b) => (b.hidden = b.dataset.solo !== tipo));
 
-      const marcadas = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="hora"]:checked'));
-      // Exactamente 3: al llegar a 3 se bloquean las demás.
-      form.querySelectorAll<HTMLInputElement>('input[name="hora"]').forEach((i) => (i.disabled = !i.checked && marcadas.length >= 3));
-      const textoCuenta = difs.contador.replace('99', String(marcadas.length));
-      contador.textContent = textoCuenta;
+      // Las horas reflejan lo elegido para el día que está activo.
+      const dia = valor('dia');
+      inputsHora.forEach((i) => {
+        i.checked = elegidos.some((e) => e.dia === dia && e.hora === i.value);
+        i.disabled = !i.checked && elegidos.length >= 3;
+      });
+      // Cada día muestra cuántas opciones lleva.
+      form.querySelectorAll<HTMLElement>('[data-dias] label').forEach((l) => {
+        const n = elegidos.filter((e) => e.dia === l.querySelector('input')!.value).length;
+        l.dataset.n = n ? String(n) : '';
+      });
+
+      const textoCuenta = difs.contador.replace('99', String(elegidos.length));
       cuenta.textContent = textoCuenta;
-      contador.classList.toggle('cita__contador--listo', marcadas.length === 3);
-      cuenta.classList.toggle('cita__contador--listo', marcadas.length === 3);
+      cuenta.classList.toggle('cita__contador--listo', elegidos.length === 3);
 
-      const dia = form.querySelector<HTMLInputElement>('input[name="dia"]:checked');
-      const fechaDia = dia ? new Date(`${dia.value}T17:00:00Z`) : new Date();
-      const dif = difMin(fechaDia);
-      resumenDia.textContent = dia ? (dia.parentElement as HTMLElement).dataset.largo! : difs.sinDia;
-
-      // Resumen en vivo: cada horario en Cancún y, si aplica, en la hora del cliente.
-      const horas = marcadas.map((i) => i.value).sort((a, b) => parseInt(a) - parseInt(b));
-      tabla.hidden = horas.length === 0;
-      tabla.classList.toggle('cita__resumen-tabla--una', dif === 0);
+      // Resumen en vivo: día, hora de Cancún y hora del cliente.
+      vacio.hidden = elegidos.length > 0;
+      tabla.hidden = elegidos.length === 0;
+      tabla.classList.toggle('cita__resumen-tabla--una', difHoy === 0);
       filas.replaceChildren(
-        ...horas.map((h) => {
+        ...elegidos.map((e) => {
           const tr = document.createElement('tr');
-          const a = document.createElement('td');
-          a.textContent = h;
-          const b = document.createElement('td');
-          b.textContent = enLocal(h, dia?.value ?? '', dif);
-          tr.append(a, b);
+          const dif = difMin(new Date(`${e.dia}T17:00:00Z`));
+          for (const texto of [diaCorto(e.dia), e.hora, enLocal(e.hora, e.dia, dif)]) {
+            const td = document.createElement('td');
+            td.textContent = texto;
+            tr.appendChild(td);
+          }
+          const quitar = document.createElement('td');
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'cita__quitar';
+          b.textContent = '×';
+          b.setAttribute('aria-label', `${diaCorto(e.dia)} ${e.hora}`);
+          b.addEventListener('click', () => {
+            elegidos = elegidos.filter((x) => x !== e);
+            pintar();
+          });
+          quitar.appendChild(b);
+          tr.appendChild(quitar);
           return tr;
         }),
       );
 
-      const listo = !!dia && marcadas.length === 3;
+      const listo = elegidos.length === 3;
       enviar.setAttribute('aria-disabled', String(!listo));
       falta.hidden = listo;
       if (!listo) return;
-      const local = dif !== 0 ? difs.local.replace('{z}', zonaCliente).replace('{h}', horas.map((h) => enLocal(h, dia.value, dif)).join(', ')) : '';
+      const opciones = elegidos
+        .map((e, n) => {
+          const dif = difMin(new Date(`${e.dia}T17:00:00Z`));
+          const local = dif !== 0 ? difs.local.replace('{z}', zonaCliente).replace('{h}', enLocal(e.hora, e.dia, dif)) : '';
+          return difs.opcion.replace('{n}', String(n + 1)).replace('{d}', `${diaLargo(e.dia)} (${e.dia})`).replace('{h}', e.hora) + local;
+        })
+        .join('\n');
       const mensaje = form.dataset
         .plantilla!.replace('{tipo}', d.tipos.video)
         .replace('{ref}', d.ref)
         .replace('{titulo}', d.titulo)
-        .replace('{dia}', `${(dia.parentElement as HTMLElement).dataset.largo} (${dia.value})`)
-        .replace('{horas}', horas.join(', '))
-        .replace('{local}', local)
+        .replace('{opciones}', opciones)
         .replace('{url}', d.url);
       enviar.href = `https://wa.me/${d.numero}?text=${encodeURIComponent(mensaje)}`;
     }
-    form.addEventListener('change', actualizar);
+
+    form.addEventListener('change', (e) => {
+      const input = e.target as HTMLInputElement;
+      if (input.name === 'hora') {
+        const dia = valor('dia');
+        if (!dia) {
+          input.checked = false;
+          falta.textContent = difs.primeroDia;
+          falta.classList.add('cita__falta--aviso');
+          setTimeout(() => {
+            falta.classList.remove('cita__falta--aviso');
+            falta.textContent = faltaTexto;
+          }, 1600);
+          return;
+        }
+        if (input.checked && elegidos.length < 3) elegidos.push({ dia, hora: input.value });
+        else elegidos = elegidos.filter((x) => !(x.dia === dia && x.hora === input.value));
+        ordenar();
+      }
+      pintar();
+    });
     enviar.addEventListener('click', (e) => {
       if (enviar.getAttribute('aria-disabled') === 'true') {
         e.preventDefault();
@@ -266,7 +317,7 @@ const respaldo = enlaceWhatsApp(tx.mensajeWhatsApp(codigo, titulo, url));
         setTimeout(() => falta.classList.remove('cita__falta--aviso'), 1200);
       }
     });
-    actualizar();
+    pintar();
   });
 </script>
 
@@ -395,12 +446,51 @@ const respaldo = enlaceWhatsApp(tx.mensajeWhatsApp(codigo, titulo, url));
     letter-spacing: 0.02em;
     text-transform: none;
   }
-  .cita__resumen-dia {
+  .cita__resumen-vacio {
     margin-top: 0.4rem;
-    font-weight: 500;
+    color: var(--gris);
   }
-  .cita__resumen-dia::first-letter {
-    text-transform: uppercase;
+  .cita__pista {
+    margin: -0.2rem 0 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--gris);
+  }
+  /* Punto en los días que ya tienen alguna opción */
+  .cita__dias :global(label[data-n]:not([data-n=''])) span {
+    position: relative;
+  }
+  .cita__dias :global(label[data-n]:not([data-n='']))::after {
+    content: attr(data-n);
+    position: absolute;
+    top: -0.45rem;
+    right: -0.35rem;
+    display: grid;
+    place-items: center;
+    width: 1.05rem;
+    height: 1.05rem;
+    border-radius: 50%;
+    background: var(--verde);
+    color: var(--blanco);
+    font-size: 0.65rem;
+    font-weight: 600;
+    pointer-events: none;
+  }
+  .cita__resumen-tabla :global(td:first-child) {
+    text-transform: capitalize;
+  }
+  .cita__resumen-tabla :global(.cita__quitar) {
+    border: 0;
+    background: none;
+    color: var(--gris);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 0.2rem;
+  }
+  .cita__resumen-tabla :global(td:last-child) {
+    width: 1.5rem;
+    text-align: right;
   }
   .cita__resumen-tabla {
     width: 100%;
@@ -415,16 +505,16 @@ const respaldo = enlaceWhatsApp(tx.mensajeWhatsApp(codigo, titulo, url));
     font-weight: 400;
     color: var(--gris);
   }
-  .cita__resumen-tabla td {
+  .cita__resumen-tabla :global(td) {
     padding: 0.3rem 0;
     border-top: 1px solid var(--linea);
   }
-  .cita__resumen-tabla td:last-child {
+  .cita__resumen-tabla :global(td:nth-child(3)) {
     color: var(--verde);
     font-weight: 500;
   }
-  .cita__resumen-tabla--una th:last-child,
-  .cita__resumen-tabla--una td:last-child {
+  .cita__resumen-tabla--una th:nth-child(3),
+  .cita__resumen-tabla--una :global(td:nth-child(3)) {
     display: none;
   }
   .cita__resumen-nota {

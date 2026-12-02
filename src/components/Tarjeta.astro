@@ -8,6 +8,8 @@ import {
   srcset,
   precioTexto,
   precioMXN,
+  opcionesBusqueda,
+  unidadesDisponibles,
   datosCortos,
   lugar,
   sello,
@@ -25,6 +27,7 @@ const d = p.data;
 const titulo = d[lang].titulo;
 const marca = sello(p, lang);
 const portada = d.fotos[0];
+const conUnidades = unidadesDisponibles(p).length > 0;
 ---
 
 <article
@@ -37,6 +40,8 @@ const portada = d.fotos[0];
   data-infonavit={d.infonavit ? '1' : ''}
   data-ref={d.ref}
   data-recamaras={d.recamaras ?? ''}
+  data-opciones={JSON.stringify(opcionesBusqueda(p))}
+  data-con-unidades={conUnidades ? '1' : ''}
   data-fecha={d.publicada.getTime()}
   data-estado={d.estado}
 >
@@ -60,11 +65,29 @@ const portada = d.fotos[0];
       <p class="tarjeta__datos">
         {datosCortos(p, lang).map((dato) => <span>{dato}</span>)}
       </p>
-      <p class="tarjeta__precio cifras">{precioTexto(p, lang)}</p>
+      <p class="tarjeta__precio cifras" data-precio-texto>{precioTexto(p, lang)}</p>
+      <p class="tarjeta__encajan" data-encajan hidden></p>
     </div>
   </a>
   <BotonFavorito codigo={d.ref} lang={lang} compacto clase="tarjeta__favorito" />
 </article>
+
+<script>
+  // Acercamiento lento de la portada cuando la tarjeta entra en pantalla (una sola vez).
+  const tarjetasFoto = document.querySelectorAll<HTMLElement>('.tarjeta__foto');
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(
+      (entradas) =>
+        entradas.forEach((en) => {
+          if (!en.isIntersecting) return;
+          en.target.classList.add('tarjeta__foto--viva');
+          obs.unobserve(en.target);
+        }),
+      { threshold: 0.35 },
+    );
+    tarjetasFoto.forEach((f) => obs.observe(f));
+  }
+</script>
 
 <style>
   .tarjeta {
@@ -96,6 +119,18 @@ const portada = d.fotos[0];
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transform-origin: 60% 45%;
+  }
+  .tarjeta__foto--viva img {
+    animation: acercamiento-tarjeta 18s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+  }
+  @keyframes acercamiento-tarjeta {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.06);
+    }
   }
   .tarjeta[data-estado='vendida'] img {
     filter: grayscale(0.55);
@@ -148,6 +183,21 @@ const portada = d.fotos[0];
     margin-top: 0.6rem;
     font-size: 0.9375rem;
     color: var(--gris);
+  }
+  .tarjeta__encajan {
+    margin-top: 0.35rem;
+    font-size: 0.875rem;
+    color: var(--tinta);
+  }
+  .tarjeta__encajan::before {
+    content: '';
+    display: inline-block;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-right: 0.45rem;
+    border-radius: 50%;
+    background: var(--verde);
+    vertical-align: 0.1em;
   }
   .tarjeta__precio {
     margin-top: 0.6rem;

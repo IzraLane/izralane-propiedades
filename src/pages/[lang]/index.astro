@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Tarjeta from '../../components/Tarjeta.astro';
 import Favoritos from '../../components/Favoritos.astro';
 import { sitio } from '../../config';
-import { t, idiomas, presupuestos, otroIdioma, type Idioma } from '../../lib/i18n';
+import { t, idiomas, presupuestos, otroIdioma, locale, type Idioma } from '../../lib/i18n';
 import { propiedadesPublicas, nombreTipo, zonaSlug, enlaceWhatsApp, fotoOg } from '../../lib/propiedades';
 
 export function getStaticPaths() {
@@ -25,6 +25,7 @@ const topes = presupuestos[lang].map((b) => ({
 }));
 
 const conteo = { uno: tx.conteo(1), varios: tx.conteo(2).replace('2', '{n}') };
+const textosEncajan = { ...tx.encajan, desdeMayus: tx.desde, locale: locale[lang] };
 const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
 ---
 
@@ -115,7 +116,7 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
   </section>
 
   <section class="contenedor" aria-label={tx.propiedades}>
-    <div class="rejilla" data-rejilla>
+    <div class="rejilla" data-rejilla data-encajan={JSON.stringify(textosEncajan)}>
       {lista.map((p, i) => <Tarjeta p={p} lang={lang} prioridad={i < 3} />)}
     </div>
 
@@ -144,6 +145,9 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
   const conteoTexto = document.querySelector<HTMLElement>('[data-conteo-texto]')!;
   const limpiar = document.querySelector<HTMLButtonElement>('[data-limpiar]')!;
   const conteo = JSON.parse(form.dataset.conteo!) as { uno: string; varios: string };
+  const textosEncajan = JSON.parse(rejilla.dataset.encajan!) as { uno: string; varios: string; desdeMayus: string; locale: string };
+  const dinero = (v: number) =>
+    new Intl.NumberFormat(textosEncajan.locale, { style: 'currency', currency: 'MXN', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }).format(v) + ' MXN';
 
   const tarjetas = Array.from(rejilla.querySelectorAll<Tarjeta>('.tarjeta'));
   tarjetas.forEach((el, i) => (el.dataset.orden = String(i)));
@@ -224,10 +228,19 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
       favoritos: casillaFavoritos.checked ? favoritos() : null,
     };
     let visibles = 0;
+    const porUnidad = f.max != null || f.rec != null;
+    // Parámetros que viajan a la ficha para que la tabla llegue ya filtrada.
+    const extra = new URLSearchParams();
+    if (f.rec != null) extra.set('rec', String(f.rec));
+    if (f.max != null) extra.set('max', String(f.max));
     for (const el of tarjetas) {
       const d = el.dataset;
-      const precio = d.precio ? Number(d.precio) : null;
-      const rec = d.recamaras ? Number(d.recamaras) : null;
+      // Opciones = unidades disponibles [recámaras, precio]. Pasa si al menos una cumple.
+      const opciones = JSON.parse(d.opciones ?? '[]') as [number | null, number | null][];
+      const encajan = opciones.filter(
+        ([rec, precio]) =>
+          (f.max == null || (precio != null && precio <= f.max)) && (f.rec == null || (rec != null && rec >= f.rec)),
+      );
       const pasa =
         (!f.tipo || d.tipo === f.tipo) &&
         (!f.zona || d.zona === f.zona) &&
@@ -235,10 +248,29 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
         (!f.operacion || d.operacion === f.operacion) &&
         (!f.infonavit || d.infonavit === '1') &&
         (!f.favoritos || f.favoritos.includes(d.ref!)) &&
-        (f.max == null || (precio != null && precio <= f.max)) &&
-        (f.rec == null || (rec != null && rec >= f.rec));
+        encajan.length > 0;
       el.hidden = !pasa;
       if (pasa) visibles++;
+
+      // En desarrollos con unidades, la tarjeta dice cuántas encajan y desde cuánto.
+      const precios = encajan.map(([, pr]) => pr).filter((x): x is number => x != null);
+      el.dataset.precioBusqueda = porUnidad && precios.length ? String(Math.min(...precios)) : (d.precio ?? '');
+      // Desarrollos con unidades: el precio de la tarjeta pasa a ser el de la unidad más barata que encaja,
+      // y debajo se dice cuántas encajan.
+      const linea = el.querySelector<HTMLElement>('[data-encajan]')!;
+      const precioEl = el.querySelector<HTMLElement>('[data-precio-texto]')!;
+      precioEl.dataset.original ??= precioEl.textContent!;
+      linea.hidden = !(pasa && porUnidad && d.conUnidades === '1');
+      if (!linea.hidden) {
+        const n = encajan.length;
+        linea.textContent = n === 1 ? textosEncajan.uno : textosEncajan.varios.replace('{n}', String(n));
+        if (precios.length) precioEl.textContent = `${textosEncajan.desdeMayus} ${dinero(Math.min(...precios))}`;
+      } else {
+        precioEl.textContent = precioEl.dataset.original;
+      }
+      const a = el.querySelector<HTMLAnchorElement>('.tarjeta__enlace')!;
+      a.dataset.base ??= a.getAttribute('href')!;
+      a.href = d.conUnidades === '1' && porUnidad ? `${a.dataset.base}?${extra}` : a.dataset.base;
     }
 
     const orden = campos.orden.value;
@@ -247,8 +279,8 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
       if (!orden) return Number(a.dataset.orden) - Number(b.dataset.orden);
       const pv = peso(a) - peso(b);
       if (pv) return pv;
-      const pa = a.dataset.precio ? Number(a.dataset.precio) : Infinity;
-      const pb = b.dataset.precio ? Number(b.dataset.precio) : Infinity;
+      const pa = a.dataset.precioBusqueda ? Number(a.dataset.precioBusqueda) : Infinity;
+      const pb = b.dataset.precioBusqueda ? Number(b.dataset.precioBusqueda) : Infinity;
       if (pa === pb) return 0;
       if (orden === 'menor') return pa - pb;
       if (pa === Infinity) return 1;

@@ -78,9 +78,14 @@ export function datosCortos(p: Propiedad, lang: Idioma): string[] {
     if (d.m2_terreno) datos.push(tx.m2Terreno(d.m2_terreno));
     return datos;
   }
-  if (d.recamaras != null) datos.push(d.recamaras === 0 ? (lang === 'es' ? 'Estudio' : 'Studio') : tx.recamarasN(d.recamaras));
+  const n = (v: number) => v.toLocaleString(locale[lang]);
+  if (d.recamaras_hasta != null && d.recamaras != null && d.recamaras_hasta > d.recamaras)
+    datos.push(`${tx.rango(String(d.recamaras), String(d.recamaras_hasta))} ${lang === 'es' ? 'recámaras' : 'bedrooms'}`);
+  else if (d.recamaras != null) datos.push(d.recamaras === 0 ? (lang === 'es' ? 'Estudio' : 'Studio') : tx.recamarasN(d.recamaras));
   if (d.banos != null) datos.push(tx.banosN(d.banos));
-  if (d.m2_construccion) datos.push(`${d.m2_construccion.toLocaleString(locale[lang])} m²`);
+  if (d.m2_construccion && d.m2_construccion_hasta && d.m2_construccion_hasta > d.m2_construccion)
+    datos.push(`${tx.rango(n(d.m2_construccion), n(d.m2_construccion_hasta))} m²`);
+  else if (d.m2_construccion) datos.push(`${n(d.m2_construccion)} m²`);
   return datos;
 }
 
@@ -187,4 +192,19 @@ export function estiloDe(p: Propiedad): Estilo {
   if (sitio.umbralFirmaMXN != null && precio != null && precio >= sitio.umbralFirmaMXN && d.fotos.length >= 12) return 'firma';
   if (d.recorrido_3d || d.unidades.length || d.pagos) return 'completa';
   return 'esencial';
+}
+
+/**
+ * Opciones que el buscador compara: una por unidad disponible [recámaras, precio en pesos].
+ * Sin lista de unidades, la propiedad cuenta como una sola opción; si trae rango de recámaras
+ * ("2 a 3"), cuenta como tal con su precio desde.
+ * Así un desarrollo aparece si AL MENOS una unidad cumple lo que pidió el cliente.
+ */
+export function opcionesBusqueda(p: Propiedad): [number | null, number | null][] {
+  const d = p.data;
+  const aMXN = (v: number | undefined | null) => (v == null ? null : d.moneda === 'USD' ? Math.round(v * sitio.tipoCambioFiltro) : v);
+  const unidades = unidadesDisponibles(p).filter((u) => u.estado === 'disponible');
+  if (unidades.length) return unidades.map((u) => [u.recamaras ?? d.recamaras ?? null, aMXN(u.precio ?? d.precio)]);
+  const rec = d.tipo === 'terreno' ? null : (d.recamaras_hasta ?? d.recamaras ?? null);
+  return [[rec, precioMXN(p)]];
 }

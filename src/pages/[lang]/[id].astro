@@ -294,6 +294,17 @@ const msgVideo = enlaceWhatsApp(tx.mensajeVideollamada(d.ref, urlEsta));
     <div class="contenedor cuerpo">
       <div class="cuerpo__modulos">
         {avisoEstado && <p class="aviso-estado">{avisoEstado}</p>}
+        {
+          disponibles.length > 0 && (
+            <a class="aviso-busqueda" href="#unidades" data-aviso-busqueda hidden>
+              <span>
+                <strong data-aviso-titulo />
+                <span data-aviso-criterios />
+              </span>
+              <span class="aviso-busqueda__ir">{tx.verLasUnidades} ↓</span>
+            </a>
+          )
+        }
 
         <section class="modulo" id="esencial" aria-labelledby="t-esencial">
           <h2 id="t-esencial" class="modulo__titulo">{tx.mEsencial}</h2>
@@ -617,6 +628,19 @@ const msgVideo = enlaceWhatsApp(tx.mensajeVideollamada(d.ref, urlEsta));
     }),
   );
 
+  // El cliente llega del listado con una búsqueda: arriba se le dice cuántas unidades encajan.
+  function avisoBusqueda() {
+    const caja = document.querySelector<HTMLElement>('[data-unidades]');
+    const a = document.querySelector<HTMLElement>('[data-aviso-busqueda]');
+    if (!a) return;
+    a.hidden = !caja?.dataset.avisoTexto;
+    if (a.hidden) return;
+    a.querySelector('[data-aviso-titulo]')!.textContent = caja!.dataset.avisoTexto!;
+    a.querySelector('[data-aviso-criterios]')!.textContent = caja!.dataset.avisoCriterios ?? '';
+  }
+  document.addEventListener('unidades-busqueda', avisoBusqueda);
+  avisoBusqueda();
+
   // Índice: marca la sección que se está leyendo.
   const enlaces = Array.from(document.querySelectorAll<HTMLAnchorElement>('.indice a'));
   if (enlaces.length && 'IntersectionObserver' in window) {
@@ -665,6 +689,25 @@ const msgVideo = enlaceWhatsApp(tx.mensajeVideollamada(d.ref, urlEsta));
   }
   .portada__img {
     object-fit: cover;
+    /* Acercamiento lento: casi imperceptible, solo da vida a la portada */
+    transform-origin: 62% 45%;
+    animation: acercamiento 26s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+    will-change: transform;
+  }
+  @keyframes acercamiento {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.08);
+    }
+  }
+  .cabeza-esencial__galeria :global(.galeria__item:first-child .galeria__abrir) {
+    overflow: hidden;
+  }
+  .cabeza-esencial__galeria :global(.galeria__item:first-child img) {
+    transform-origin: 55% 50%;
+    animation: acercamiento 26s cubic-bezier(0.25, 0.1, 0.25, 1) both;
   }
   .portada__video {
     opacity: 0;
@@ -685,9 +728,11 @@ const msgVideo = enlaceWhatsApp(tx.mensajeVideollamada(d.ref, urlEsta));
     border: 0;
   }
   .portada__velo {
+    /* Velo en tres capas: abajo y a la izquierda, donde va el texto, y arriba para las migas */
     background:
-      linear-gradient(to top, rgb(10 18 16 / 0.78) 0%, rgb(10 18 16 / 0.25) 45%, rgb(10 18 16 / 0) 70%),
-      linear-gradient(to bottom, rgb(10 18 16 / 0.35), rgb(10 18 16 / 0) 22%);
+      linear-gradient(to top, rgb(10 18 16 / 0.8) 0%, rgb(10 18 16 / 0.3) 42%, rgb(10 18 16 / 0) 68%),
+      linear-gradient(to right, rgb(10 18 16 / 0.42) 0%, rgb(10 18 16 / 0) 58%),
+      linear-gradient(to bottom, rgb(10 18 16 / 0.38), rgb(10 18 16 / 0) 22%);
   }
   .portada__contenido {
     position: relative;
@@ -707,6 +752,12 @@ const msgVideo = enlaceWhatsApp(tx.mensajeVideollamada(d.ref, urlEsta));
   .sobretitulo--oscuro {
     color: var(--gris);
     margin-bottom: 1rem;
+  }
+  .portada__texto {
+    text-shadow: 0 1px 24px rgb(10 18 16 / 0.35);
+  }
+  .portada__texto .sobretitulo {
+    font-weight: 500;
   }
   .portada__titulo {
     margin-top: 0.75rem;
@@ -956,6 +1007,39 @@ const msgVideo = enlaceWhatsApp(tx.mensajeVideollamada(d.ref, urlEsta));
     font-family: var(--sans);
     font-size: 0.875rem;
     color: var(--gris);
+  }
+  .aviso-busqueda {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+    padding: 1.1rem 1.35rem;
+    background: var(--verde);
+    color: var(--blanco);
+    text-decoration: none;
+  }
+  .aviso-busqueda > span:first-child {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .aviso-busqueda strong {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.2rem;
+  }
+  .aviso-busqueda [data-aviso-criterios] {
+    font-size: 0.875rem;
+    color: rgb(255 255 255 / 0.8);
+  }
+  .aviso-busqueda__ir {
+    font-size: 0.9rem;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .aviso-busqueda:hover .aviso-busqueda__ir {
+    text-decoration-thickness: 2px;
   }
   .aviso-estado {
     margin-bottom: 2rem;
@@ -1340,7 +1424,8 @@ const msgVideo = enlaceWhatsApp(tx.mensajeVideollamada(d.ref, urlEsta));
     display: none;
   }
 
-  @media (max-width: 1000px) {
+  /* La referencia sale en la barra solo si cabe en una línea; siempre está en la agenda y la letra chica */
+  @media (max-width: 1480px) {
     .barra__ref {
       display: none;
     }

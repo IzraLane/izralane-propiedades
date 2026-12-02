@@ -56,11 +56,32 @@ const resumen = (u: (typeof lista)[number]) =>
     .filter(Boolean)
     .join(' · ');
 const LIMITE = 8;
+
+// "Precio hasta": cortes redondos entre el precio más bajo y el más alto (cada 500 mil o cada millón).
+const precios = lista.map((u) => u.precio).filter((x): x is number => x != null);
+const cortes: number[] = [];
+if (precios.length > 1) {
+  const min = Math.min(...precios);
+  const max = Math.max(...precios);
+  const paso = max - min > 4_000_000 ? 1_000_000 : 500_000;
+  for (let v = Math.ceil(min / paso) * paso; v < max; v += paso) cortes.push(v);
+}
+const textosBusqueda = {
+  ...tx.busquedaAviso,
+  locale: locale[lang],
+  moneda: d.moneda,
+  criterios: { rec: lang === 'es' ? '{n}+ recámaras' : '{n}+ bedrooms', max: lang === 'es' ? 'hasta {p}' : 'up to {p}' },
+};
 ---
 
-<div class="unidades" data-unidades data-conteo={JSON.stringify(conteo)} data-limite={LIMITE}>
+<div class="unidades" data-unidades data-conteo={JSON.stringify(conteo)} data-limite={LIMITE} data-busqueda={JSON.stringify(textosBusqueda)}>
+  <div class="busqueda" data-u-busqueda hidden>
+    <p data-u-busqueda-texto></p>
+    <button type="button" data-u-quitar>{tx.quitarBusqueda}</button>
+  </div>
+
   {
-    filtros.length > 0 && (
+    (filtros.length > 0 || cortes.length > 0) && (
       <div class="unidades__filtros">
         {filtros.map((f) => (
           <fieldset class="chips">
@@ -79,6 +100,17 @@ const LIMITE = 8;
             </div>
           </fieldset>
         ))}
+        {cortes.length > 0 && (
+          <label class="precio-hasta">
+            <span>{tx.precioHasta}</span>
+            <select name="u-max">
+              <option value="">{tx.sinTope}</option>
+              {cortes.map((v) => (
+                <option value={v}>{dinero(v, d.moneda, lang)}</option>
+              ))}
+            </select>
+          </label>
+        )}
       </div>
     )
   }
@@ -101,7 +133,13 @@ const LIMITE = 8;
       <tbody>
         {
           lista.map((u) => (
-            <tr data-torre={u.torre ?? ''} data-recamaras={u.recamaras ?? ''} data-vista={u.vista ?? ''}>
+            <tr
+              data-torre={u.torre ?? ''}
+              data-recamaras={u.recamaras ?? ''}
+              data-vista={u.vista ?? ''}
+              data-precio={u.precio ?? ''}
+              data-unidad={u.unidad}
+            >
               <th scope="row" data-etiqueta={tx.uUnidad}>
                 {u.unidad}
                 {u.estado === 'apartada' && <span class="unidades__apartada">{tx.estado.apartada}</span>}
@@ -150,12 +188,77 @@ const LIMITE = 8;
     const valor = (clave: string) => radios.find((r) => r.name === `u-${clave}` && r.checked)?.value ?? '';
     const limite = Number(caja.dataset.limite);
     const mas = caja.querySelector<HTMLButtonElement>('[data-u-mas]');
+    const selMax = caja.querySelector<HTMLSelectElement>('select[name="u-max"]');
+    const tb = JSON.parse(caja.dataset.busqueda!) as {
+      uno: string;
+      varios: string;
+      ninguna: string;
+      locale: string;
+      moneda: string;
+      criterios: { rec: string; max: string };
+    };
+    const aviso = caja.querySelector<HTMLElement>('[data-u-busqueda]')!;
+    const avisoTexto = caja.querySelector<HTMLElement>('[data-u-busqueda-texto]')!;
+    const dinero = (v: number) =>
+      new Intl.NumberFormat(tb.locale, { style: 'currency', currency: tb.moneda, currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }).format(v) + ` ${tb.moneda}`;
+
+    // Búsqueda que trae el cliente desde el listado: ?rec=3&max=8500000
+    const q = new URLSearchParams(location.search);
+    let busqueda: { rec: number | null; max: number | null } | null = null;
+    if (q.get('rec') || q.get('max')) {
+      busqueda = { rec: q.get('rec') ? Number(q.get('rec')) : null, max: q.get('max') ? Number(q.get('max')) : null };
+      const cumple = (f: HTMLTableRowElement) =>
+        (busqueda!.rec == null || (f.dataset.recamaras !== '' && Number(f.dataset.recamaras) >= busqueda!.rec)) &&
+        (busqueda!.max == null || (f.dataset.precio !== '' && Number(f.dataset.precio) <= busqueda!.max));
+      const encajan = filas.filter(cumple);
+      const criterios = [
+        busqueda.rec != null && tb.criterios.rec.replace('{n}', String(busqueda.rec)),
+        busqueda.max != null && tb.criterios.max.replace('{p}', dinero(busqueda.max)),
+      ]
+        .filter(Boolean)
+        .join(' · ');
+      if (encajan.length === 0) {
+        busqueda = null;
+        avisoTexto.textContent = tb.ninguna;
+        caja.querySelector<HTMLElement>('[data-u-quitar]')!.hidden = true;
+      } else {
+        const titulo =
+          encajan.length === 1 ? tb.uno.replace('{u}', encajan[0].dataset.unidad!) : tb.varios.replace('{n}', String(encajan.length));
+        avisoTexto.innerHTML = '';
+        const fuerte = document.createElement('strong');
+        fuerte.textContent = titulo;
+        const sub = document.createElement('span');
+        sub.textContent = criterios;
+        avisoTexto.append(fuerte, sub);
+        encajan.forEach((f) => f.classList.add('unidades__encaja'));
+      }
+      aviso.hidden = false;
+      // La ficha muestra este resumen arriba; se deja en el DOM y además se avisa por evento.
+      caja.dataset.avisoTexto = avisoTexto.querySelector('strong')?.textContent ?? '';
+      caja.dataset.avisoCriterios = criterios;
+      document.dispatchEvent(new CustomEvent('unidades-busqueda'));
+    }
+    caja.querySelector('[data-u-quitar]')!.addEventListener('click', () => {
+      busqueda = null;
+      aviso.hidden = true;
+      filas.forEach((f) => f.classList.remove('unidades__encaja'));
+      caja.dataset.avisoTexto = '';
+      document.dispatchEvent(new CustomEvent('unidades-busqueda'));
+      history.replaceState(null, '', location.pathname + location.hash);
+      aplicar();
+    });
+
     let todas = false;
     function aplicar() {
       const f = { torre: valor('torre'), recamaras: valor('recamaras'), vista: valor('vista') };
+      const max = selMax?.value ? Number(selMax.value) : null;
       let n = 0;
       for (const fila of filas) {
-        const pasa = (Object.keys(f) as (keyof typeof f)[]).every((k) => !f[k] || fila.dataset[k] === f[k]);
+        const precio = fila.dataset.precio ? Number(fila.dataset.precio) : null;
+        const pasa =
+          (Object.keys(f) as (keyof typeof f)[]).every((k) => !f[k] || fila.dataset[k] === f[k]) &&
+          (max == null || (precio != null && precio <= max)) &&
+          (!busqueda || fila.classList.contains('unidades__encaja'));
         if (pasa) n++;
         // Se muestran las primeras unidades; el resto, al tocar "Ver las N unidades".
         fila.hidden = !pasa || (!todas && n > limite);
@@ -167,6 +270,7 @@ const LIMITE = 8;
       }
     }
     radios.forEach((r) => r.addEventListener('change', aplicar));
+    selMax?.addEventListener('change', aplicar);
     mas?.addEventListener('click', () => {
       todas = true;
       aplicar();
@@ -230,6 +334,65 @@ const LIMITE = 8;
     outline-offset: 2px;
   }
 
+  .busqueda {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    background: var(--verde-claro);
+    border-left: 3px solid var(--verde);
+  }
+  .busqueda p {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .busqueda :global(strong) {
+    font-weight: 500;
+    color: var(--verde);
+  }
+  .busqueda :global(span) {
+    font-size: 0.875rem;
+    color: var(--gris);
+  }
+  .busqueda button {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--verde);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+  .unidades__tabla tbody tr.unidades__encaja > :first-child {
+    box-shadow: inset 3px 0 0 var(--verde);
+  }
+  .precio-hasta {
+    display: grid;
+    align-content: start;
+  }
+  .precio-hasta span {
+    margin-bottom: 0.4rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+  .precio-hasta select {
+    appearance: none;
+    -webkit-appearance: none;
+    min-height: 2.2rem;
+    padding: 0.35rem 2.2rem 0.35rem 0.85rem;
+    border: 1px solid var(--linea);
+    border-radius: 999px;
+    background: var(--blanco)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2317211e' stroke-width='1.3'/%3E%3C/svg%3E")
+      no-repeat right 0.85rem center;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
   .unidades__conteo {
     font-size: 0.875rem;
     color: var(--gris);
@@ -371,6 +534,13 @@ const LIMITE = 8;
     .unidades__precio {
       text-align: right !important;
       font-size: 0.95rem;
+    }
+    .unidades__tabla tbody tr.unidades__encaja > :first-child {
+      box-shadow: none;
+    }
+    .unidades__tabla tbody tr.unidades__encaja {
+      padding-left: 0.85rem;
+      box-shadow: inset 3px 0 0 var(--verde);
     }
   }
 </style>

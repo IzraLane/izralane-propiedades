@@ -89,6 +89,8 @@ Lo esencial (cifras, precio por m² calculado) · La propiedad · Fotos · Recor
 | `completa` | Portada compacta, índice fijo con los módulos presentes, botón "Ver video" | hay recorrido 3D, lista de unidades o esquema de pagos |
 | `esencial` | Fotos arriba, precio junto al título, la carga más ligera | cualquier otro caso |
 
+Búsqueda por unidad: en desarrollos con `unidades:`, los filtros de recámaras y presupuesto del listado se comparan contra cada unidad disponible. El desarrollo aparece si al menos una encaja; la tarjeta muestra cuántas encajan y desde cuánto, y la ficha abre con esas unidades marcadas y un aviso ("Queda 1 unidad con lo que buscas: 3-102").
+
 Favoritos: el corazón guarda la referencia en el navegador, sin registro. En el listado, "Mis favoritos" filtra y ofrece mandarlos por WhatsApp.
 
 Equivalencia en dólares: se muestra solo si `tipoCambioReferencia` en `src/config.ts` tiene valor y fecha.

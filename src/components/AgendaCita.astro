@@ -1,6 +1,7 @@
 ---
-// Solicitud de cita prefiltrada: tipo (videollamada o en persona), día, franja y hasta 3 horas.
-// Sale como mensaje de WhatsApp con un formato fijo que n8n puede leer; tú solo confirmas uno.
+// Videollamada: el cliente elige un día y exactamente 3 horarios (mañana, tarde o noche, mezclados).
+// Sale como mensaje de WhatsApp con formato fijo que n8n puede leer; Izra Lane confirma uno.
+// Visita en persona: se coordina por mensaje (sin calendario).
 // Días y horarios en src/config.ts (citas). Los días se calculan en el navegador, en hora de Cancún.
 import { sitio } from '../config';
 import { t, locale, type Idioma } from '../lib/i18n';
@@ -29,12 +30,13 @@ const datos = {
   textoFranjas: tx.franjas,
   tipos: tx.citaTipoMensaje,
 };
-const plantilla = tx.mensajeCita({ tipo: '{tipo}', ref: '{ref}', titulo: '{titulo}', dia: '{dia}', franja: '{franja}', horas: '{horas}', url: '{url}' });
+const plantilla = tx.mensajeCita({ tipo: '{tipo}', ref: '{ref}', titulo: '{titulo}', dia: '{dia}', franja: '', horas: '{horas}', url: '{url}' });
+const visita = enlaceWhatsApp(tx.mensajeVisita(codigo, titulo, url));
 const difs = { mas: tx.citaDif(1).replace('1', '{h}'), menos: tx.citaDif(-1).replace('1', '{h}'), tuZona: tx.citaTuZona('{d}') };
 const respaldo = enlaceWhatsApp(tx.mensajeWhatsApp(codigo, titulo, url));
 ---
 
-<form class="cita" data-cita={JSON.stringify(datos)} data-plantilla={plantilla} data-difs={JSON.stringify(difs)} onsubmit="return false">
+<form class="cita" data-cita={JSON.stringify(datos)} data-plantilla={plantilla} data-difs={JSON.stringify(difs)} data-contador={tx.citaContador(99)} onsubmit="return false">
   <fieldset class="cita__grupo">
     <legend>{tx.citaTipo}</legend>
     <div class="cita__segmentos">
@@ -43,35 +45,42 @@ const respaldo = enlaceWhatsApp(tx.mensajeWhatsApp(codigo, titulo, url));
     </div>
   </fieldset>
 
-  <fieldset class="cita__grupo">
-    <legend>{tx.citaDia}</legend>
-    <div class="cita__dias" data-dias></div>
-  </fieldset>
+  <div class="cita__video" data-solo="video">
+    <fieldset class="cita__grupo">
+      <legend>{tx.citaDia}</legend>
+      <div class="cita__dias" data-dias></div>
+    </fieldset>
 
-  <fieldset class="cita__grupo">
-    <legend>{tx.citaFranja}</legend>
-    <div class="cita__segmentos">
+    <fieldset class="cita__grupo">
+      <legend>{tx.citaHoras} <span class="cita__contador" data-contador-texto>{tx.citaContador(0)}</span></legend>
       {
-        Object.keys(c.franjas).map((k, i) => (
-          <label>
-            <input type="radio" name="franja" value={k} checked={i === 0} />
-            <span>{tx.franjas[k]}</span>
-          </label>
+        Object.entries(c.franjas).map(([k, horas]) => (
+          <div class="cita__franja">
+            <p class="cita__franja-nombre">{tx.franjas[k]}</p>
+            <div class="cita__horas">
+              {horas.map((h) => (
+                <label>
+                  <input type="checkbox" name="hora" value={h} data-franja={k} />
+                  <span>{h}</span>
+                </label>
+              ))}
+            </div>
+          </div>
         ))
       }
-    </div>
-  </fieldset>
+      <p class="cita__zona">{tx.citaZona} <span data-tu-zona></span></p>
+    </fieldset>
 
-  <fieldset class="cita__grupo">
-    <legend>{tx.citaHoras}</legend>
-    <div class="cita__horas" data-horas></div>
-    <p class="cita__zona">{tx.citaZona} <span data-tu-zona></span></p>
-  </fieldset>
+    <a class="boton boton--ancho cita__enviar" href={respaldo} rel="noopener" data-enviar aria-disabled="true">
+      {tx.citaEnviar}
+    </a>
+    <p class="cita__falta" data-falta>{tx.citaFalta}</p>
+  </div>
 
-  <a class="boton boton--ancho cita__enviar" href={respaldo} rel="noopener" data-enviar aria-disabled="true">
-    {tx.citaEnviar}
-  </a>
-  <p class="cita__falta" data-falta>{tx.citaFalta}</p>
+  <div class="cita__visita" data-solo="presencial" hidden>
+    <p class="cita__visita-texto">{tx.visitaTexto}</p>
+    <a class="boton boton--ancho" href={visita} rel="noopener">{tx.citaEnviarVisita}</a>
+  </div>
 </form>
 
 <script>
@@ -94,7 +103,6 @@ const respaldo = enlaceWhatsApp(tx.mensajeWhatsApp(codigo, titulo, url));
     const d = JSON.parse(form.dataset.cita!) as Datos;
     const difs = JSON.parse(form.dataset.difs!) as { mas: string; menos: string; tuZona: string };
     const cajaDias = form.querySelector<HTMLElement>('[data-dias]')!;
-    const cajaHoras = form.querySelector<HTMLElement>('[data-horas]')!;
     const enviar = form.querySelector<HTMLAnchorElement>('[data-enviar]')!;
     const falta = form.querySelector<HTMLElement>('[data-falta]')!;
 
@@ -136,39 +144,36 @@ const respaldo = enlaceWhatsApp(tx.mensajeWhatsApp(codigo, titulo, url));
     }
 
     const valor = (n: string) => form.querySelector<HTMLInputElement>(`input[name="${n}"]:checked`)?.value ?? '';
-    function pintarHoras() {
-      cajaHoras.replaceChildren(
-        ...(d.franjas[valor('franja')] ?? []).map((h) => {
-          const l = document.createElement('label');
-          l.innerHTML = `<input type="checkbox" name="hora" value="${h}" /><span>${h}</span>`;
-          return l;
-        }),
-      );
-      actualizar();
-    }
+    const contador = form.querySelector<HTMLElement>('[data-contador-texto]')!;
     function actualizar() {
-      const horas = Array.from(cajaHoras.querySelectorAll<HTMLInputElement>('input:checked')).map((i) => i.value);
-      // Máximo 3: las demás se desactivan.
-      cajaHoras.querySelectorAll<HTMLInputElement>('input').forEach((i) => (i.disabled = !i.checked && horas.length >= 3));
+      // Videollamada o visita: cada una muestra su propio bloque.
+      const tipo = valor('tipo');
+      form.querySelectorAll<HTMLElement>('[data-solo]').forEach((b) => (b.hidden = b.dataset.solo !== tipo));
+
+      const marcadas = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="hora"]:checked'));
+      // Exactamente 3: al llegar a 3 se bloquean las demás.
+      form.querySelectorAll<HTMLInputElement>('input[name="hora"]').forEach((i) => (i.disabled = !i.checked && marcadas.length >= 3));
+      contador.textContent = form.dataset.contador!.replace('99', String(marcadas.length));
+      contador.classList.toggle('cita__contador--listo', marcadas.length === 3);
       const dia = form.querySelector<HTMLInputElement>('input[name="dia"]:checked');
-      const listo = !!dia && horas.length > 0;
+      const listo = !!dia && marcadas.length === 3;
       enviar.setAttribute('aria-disabled', String(!listo));
       falta.hidden = listo;
       if (!listo) return;
+      const horas = marcadas
+        .map((i) => i.value)
+        .sort((a, b) => parseInt(a) - parseInt(b))
+        .join(', ');
       const mensaje = form.dataset
-        .plantilla!.replace('{tipo}', d.tipos[valor('tipo')])
+        .plantilla!.replace('{tipo}', d.tipos.video)
         .replace('{ref}', d.ref)
         .replace('{titulo}', d.titulo)
         .replace('{dia}', `${(dia.parentElement as HTMLElement).dataset.largo} (${dia.value})`)
-        .replace('{franja}', d.textoFranjas[valor('franja')])
-        .replace('{horas}', horas.join(', '))
+        .replace('{horas}', horas)
         .replace('{url}', d.url);
       enviar.href = `https://wa.me/${d.numero}?text=${encodeURIComponent(mensaje)}`;
     }
-    form.addEventListener('change', (e) => {
-      if ((e.target as HTMLInputElement).name === 'franja') pintarHoras();
-      else actualizar();
-    });
+    form.addEventListener('change', actualizar);
     enviar.addEventListener('click', (e) => {
       if (enviar.getAttribute('aria-disabled') === 'true') {
         e.preventDefault();
@@ -176,7 +181,7 @@ const respaldo = enlaceWhatsApp(tx.mensajeWhatsApp(codigo, titulo, url));
         setTimeout(() => falta.classList.remove('cita__falta--aviso'), 1200);
       }
     });
-    pintarHoras();
+    actualizar();
   });
 </script>
 
@@ -236,7 +241,7 @@ const respaldo = enlaceWhatsApp(tx.mensajeWhatsApp(codigo, titulo, url));
     padding: 0.5rem 0.4rem;
   }
   .cita__dias :global(span),
-  .cita__horas :global(span) {
+  .cita__horas span {
     min-width: 3.4rem;
     padding: 0.4rem 0.6rem;
     border: 1px solid var(--linea);
@@ -254,6 +259,37 @@ const respaldo = enlaceWhatsApp(tx.mensajeWhatsApp(codigo, titulo, url));
   .cita :global(input:focus-visible + span) {
     outline: 2px solid var(--verde);
     outline-offset: 2px;
+  }
+  .cita__franja + .cita__franja {
+    margin-top: 0.55rem;
+  }
+  .cita__franja-nombre {
+    margin-bottom: 0.3rem;
+    font-size: 0.78rem;
+    color: var(--tinta);
+  }
+  .cita__contador {
+    margin-left: 0.4rem;
+    padding: 0.05rem 0.45rem;
+    border: 1px solid var(--linea);
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .cita__contador--listo {
+    background: var(--verde);
+    border-color: var(--verde);
+    color: var(--blanco);
+  }
+  .cita__video,
+  .cita__visita {
+    display: grid;
+    gap: 1rem;
+  }
+  .cita__visita-texto {
+    font-size: 0.875rem;
+    color: var(--gris);
   }
   .cita__zona {
     margin-top: 0.45rem;

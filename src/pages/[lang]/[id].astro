@@ -6,6 +6,7 @@ import { sitio } from '../../config';
 import { t, idiomas, locale, otroIdioma, type Idioma } from '../../lib/i18n';
 import {
   propiedadesPublicas,
+  propiedadesBorrador,
   type Propiedad,
   urlPropiedad,
   urlAbsoluta,
@@ -21,8 +22,9 @@ import {
 
 export async function getStaticPaths() {
   const lista = await propiedadesPublicas();
+  const paginas = [...lista, ...(await propiedadesBorrador())];
   return idiomas.flatMap((lang) =>
-    lista.map((p) => ({ params: { lang, id: p.id }, props: { p, lista } })),
+    paginas.map((p) => ({ params: { lang, id: p.id }, props: { p, lista } })),
   );
 }
 
@@ -41,9 +43,11 @@ const urlEsta = urlAbsoluta(urlPropiedad(lang, p.id));
 const whatsapp = enlaceWhatsApp(tx.mensajeWhatsApp(d.ref, textos.titulo, urlEsta));
 const num = (n: number) => n.toLocaleString(locale[lang]);
 
+const entrega = typeof d.entrega === 'string' ? d.entrega : d.entrega?.[lang];
+
 const detalles: [string, string][] = [
   [tx.dTipo, nombreTipo(d.tipo, lang)],
-  [tx.dEtapa, d.etapa === 'preventa' ? `${tx.dPreventa}${d.entrega ? `, ${d.entrega}` : ''}` : tx.dInmediata],
+  [tx.dEtapa, d.etapa === 'preventa' ? `${tx.dPreventa}${entrega ? `, ${entrega}` : ''}` : tx.dInmediata],
   ...(d.desarrollo ? [[tx.dDesarrollo, d.desarrollo] as [string, string]] : []),
   ...(d.recamaras != null && d.tipo !== 'terreno' ? [[tx.dRecamaras, String(d.recamaras)] as [string, string]] : []),
   ...(d.banos != null ? [[tx.dBanos, String(d.banos)] as [string, string]] : []),
@@ -73,6 +77,7 @@ const jsonLd = {
   address: { '@type': 'PostalAddress', addressLocality: d.zona, addressCountry: 'MX' },
 };
 
+const esBorrador = d.estado === 'borrador';
 const avisoEstado = d.estado === 'apartada' ? tx.estadoApartada : d.estado === 'vendida' ? tx.estadoVendida : null;
 ---
 
@@ -85,7 +90,15 @@ const avisoEstado = d.estado === 'apartada' ? tx.estadoApartada : d.estado === '
   imagen={fotoOg(p.id)}
   tipoOg="article"
   jsonLd={jsonLd}
+  sinIndice={esBorrador}
 >
+  {esBorrador && (
+    <p class="aviso-borrador" role="status">
+      {lang === 'es'
+        ? `Borrador para revisión · no aparece en el listado ni en Google${d.estilo ? ` · estilo propuesto: ${d.estilo}` : ''}`
+        : `Draft for review · not listed or indexed${d.estilo ? ` · proposed style: ${d.estilo}` : ''}`}
+    </p>
+  )}
   <article class="ficha contenedor">
     <nav class="migas" aria-label={lang === 'es' ? 'Ruta' : 'Breadcrumb'}>
       <a href={`/${lang}/`}>{tx.volver}</a>

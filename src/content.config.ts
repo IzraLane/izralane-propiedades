@@ -19,13 +19,17 @@ const propiedades = defineCollection({
   }),
   schema: z.object({
     ref: z.string().regex(/^IL-\d{4}$/, 'La referencia debe tener el formato IL-0001'),
-    estado: z.enum(['disponible', 'apartada', 'vendida', 'oculta']).default('disponible'),
+    // borrador = se ve solo con su enlace (sin listado, sin Google), para revisarla antes de publicar.
+    estado: z.enum(['disponible', 'apartada', 'vendida', 'borrador', 'oculta']).default('disponible'),
+    // Estilo de ficha propuesto: firma (muy lujo), completa (mucha información), esencial.
+    estilo: z.enum(['firma', 'completa', 'esencial']).optional(),
     destacada: z.boolean().default(false),
     ejemplo: z.boolean().default(false),
 
     operacion: z.enum(['venta', 'renta']).default('venta'),
     etapa: z.enum(['entrega-inmediata', 'preventa']),
-    entrega: z.string().optional(),
+    // Texto libre o uno por idioma: { es: "Diciembre 2026", en: "December 2026" }
+    entrega: z.union([z.string(), z.object({ es: z.string(), en: z.string() })]).optional(),
 
     tipo: z.enum(['departamento', 'casa', 'villa', 'penthouse', 'townhouse', 'estudio', 'terreno', 'local']),
     zona: z.string().min(2),

@@ -33,6 +33,18 @@ Los datos y el diseño están separados: se puede rehacer todo `src/` sin tocar 
 3. Completar `propiedad.yaml` y cambiar `estado: oculta` a `estado: disponible`.
 4. `git add . && git commit -m "Alta IL-0005" && git push`
 
+## Subir desde Google Drive
+
+Para carpetas de desarrolladores compartidas "cualquiera con el enlace":
+
+1. Crear `importar/<id>/propiedad.yaml` (la ficha completa, normalmente `estado: borrador`) y `importar/<id>/fotos.json` con los archivos de Drive en orden: `[{ "drive": "<id del archivo>", "nombre": "Fachada" }]`.
+2. Subir a `main`. El flujo `importar-drive.yml` descarga las fotos dentro de GitHub, las procesa con `nueva-propiedad.mjs` (WebP, og.jpg, sin GPS), mueve la ficha a `contenido/propiedades/<id>/`, borra `importar/<id>/` y publica.
+3. Los originales nunca entran al repositorio. Si un archivo es privado, se salta y el flujo lo reporta.
+
+**Borrador:** `estado: borrador` genera la ficha en su URL con un aviso arriba, sin índice de Google y fuera del listado, el sitemap y el JSON. Para publicarla, cambiar a `disponible`.
+
+`estilo:` (`firma`, `completa`, `esencial`) registra el estilo de ficha propuesto.
+
 ## Cambiar o dar de baja
 
 - **Apartada / vendida:** cambiar `estado:` en su `propiedad.yaml`. Las vendidas siguen visibles con sello (sirven de prueba social); para retirarla, `estado: oculta`.
@@ -43,7 +55,7 @@ Los datos y el diseño están separados: se puede rehacer todo `src/` sin tocar 
 
 | Campo | Valores |
 |---|---|
-| `estado` | `disponible`, `apartada`, `vendida`, `oculta` |
+| `estado` | `disponible`, `apartada`, `vendida`, `borrador`, `oculta` |
 | `operacion` | `venta`, `renta` |
 | `etapa` | `entrega-inmediata`, `preventa` (+ `entrega: "Diciembre 2027"`) |
 | `tipo` | `departamento`, `casa`, `villa`, `penthouse`, `townhouse`, `estudio`, `terreno`, `local` |

@@ -1,0 +1,55 @@
+# IL-0005 · Corasol, Punta Laguna (Origina). Fuente: ficha técnica y lista de precios del desarrollador al 24 nov 2026.
+ref: IL-0005
+estado: borrador
+estilo: completa          # recorrido de amenidades, plantas, avance de obra y lista de unidades
+destacada: false
+
+operacion: venta
+etapa: preventa
+entrega:
+  es: "Dic 2026 (torres 1, 2 y 4) · 1er trimestre 2027 (torre 3)"
+  en: "Dec 2026 (towers 1, 2 and 4) · Q1 2027 (tower 3)"
+
+tipo: departamento
+zona: Playa del Carmen
+desarrollo: "Corasol · Punta Laguna"
+
+precio: 6940000
+moneda: MXN
+precio_desde: true
+
+recamaras: 2              # desde; hay unidades de 2 y 3 recámaras
+m2_construccion: 84.46    # desde; hasta 126.23 m²
+
+amenidades: [alberca, gimnasio, cowork, yoga, padel, asadores, juegos-infantiles, golf, acceso-a-playa, seguridad, acceso-controlado, elevador, cocina-equipada, renta-vacacional]
+
+fotos: ["01"]
+publicada: 2026-12-02
+
+es:
+  titulo: Departamentos de 2 y 3 recámaras frente al hoyo 1 del Gran Coyote
+  resumen: Preventa dentro de Corasol, en Playa del Carmen. Cuatro torres de Artigas Arquitectos con vista al campo de golf, más de 20 amenidades y acceso a la playa de la comunidad.
+  descripcion: |
+    Punta Laguna está dentro de Corasol, la comunidad residencial privada de Playa del Carmen con campo de golf y acceso privado a la playa. El proyecto es de Artigas Arquitectos: cuatro torres, cada una con su propio elevador, frente al hoyo 1 del campo de golf Gran Coyote.
+
+    Hay departamentos de 2 y 3 recámaras, de 84.46 a 126.23 m² de construcción; algunas unidades de planta baja suman jardín. Se entregan equipados con carpintería, cancelería, horno, tarja, campana y parrilla eléctrica.
+
+    Más de 20 amenidades: varias albercas, zona de hamacas y fogateros, asadores, gimnasio, coworking, área de yoga, canchas de pádel y pickleball, kids club y teens club. Concierge 24/7, doble acceso de seguridad, transporte y acceso condominal a la playa, programa de renta vacacional y opción de adquirir la membresía Corasol.
+
+    Disponibles al 24 de noviembre de 2026: 37 departamentos, de $6,940,000 a $10,099,000 MXN. Los de 2 recámaras están en la torre 2, con vista posterior; la torre 3 reúne la mayoría de los de 3 recámaras con vista frontal al campo de golf.
+
+    Entrega de las torres 1, 2 y 4 en diciembre de 2026 y de la torre 3 en el primer trimestre de 2027. Esquema de pago 30% / 70% en las torres 1, 2 y 4, y 30% / 20% / 50% en la torre 3. Se aparta con $50,000 MXN, reembolsables íntegros durante los primeros 15 días. Mantenimiento de $60 MXN por m². Precios en pesos al tipo de cambio del día; precios y disponibilidad sujetos a cambio sin previo aviso.
+
+en:
+  titulo: Two- and three-bedroom condos facing hole 1 at Gran Coyote
+  resumen: Pre-construction homes inside Corasol, Playa del Carmen. Four towers by Artigas Arquitectos overlooking the golf course, more than 20 amenities and access to the community's beach.
+  descripcion: |
+    Punta Laguna sits inside Corasol, the private residential community in Playa del Carmen with its own golf course and private beach access. The architect is Artigas Arquitectos: four towers, each with its own elevator, facing hole 1 of the Gran Coyote golf course.
+
+    Units have two or three bedrooms and range from 84.46 to 126.23 m² (909 to 1,359 sq ft) of interior space; some ground-floor homes add a private garden. Every unit is delivered with built-in carpentry, window systems, oven, sink, hood and electric cooktop.
+
+    More than 20 amenities: several pools, hammock garden and fire pits, barbecue area, gym, coworking, yoga deck, paddle and pickleball courts, kids club and teens club. 24/7 concierge, double security gate, beach shuttle and condominium beach access, a vacation rental program and the option to join the Corasol membership.
+
+    Available as of November 24, 2026: 37 condos, from MXN 6,940,000 to MXN 10,099,000. Two-bedroom units are in tower 2 with rear views; tower 3 holds most of the three-bedroom homes with front views over the golf course.
+
+    Towers 1, 2 and 4 deliver in December 2026; tower 3 in the first quarter of 2027. Payment plan 30% / 70% in towers 1, 2 and 4, and 30% / 20% / 50% in tower 3. A MXN 50,000 deposit holds a unit and is fully refundable within the first 15 days. HOA fee of MXN 60 per m². Prices in Mexican pesos at the day's exchange rate; prices and availability subject to change without notice.

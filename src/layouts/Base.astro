@@ -19,9 +19,11 @@ interface Props {
   imagen?: string;
   tipoOg?: 'website' | 'article';
   jsonLd?: object;
+  /** Fuera de Google aunque el sitio ya no esté en modo previo (borradores). */
+  sinIndice?: boolean;
 }
 
-const { lang, titulo, descripcion, rutaOtroIdioma, alternas, imagen, tipoOg = 'website', jsonLd } = Astro.props;
+const { lang, titulo, descripcion, rutaOtroIdioma, alternas, imagen, tipoOg = 'website', jsonLd, sinIndice = false } = Astro.props;
 const canonica = urlAbsoluta(Astro.url.pathname);
 const imagenAbs = imagen ? urlAbsoluta(imagen) : undefined;
 const tituloCompleto = titulo.includes(sitio.marca) ? titulo : `${titulo} | ${sitio.marca}`;
@@ -38,7 +40,7 @@ const tituloCompleto = titulo.includes(sitio.marca) ? titulo : `${titulo} | ${si
     <link rel="alternate" hreflang="es" href={urlAbsoluta(alternas.es)} />
     <link rel="alternate" hreflang="en" href={urlAbsoluta(alternas.en)} />
     <link rel="alternate" hreflang="x-default" href={urlAbsoluta(alternas.es)} />
-    {sitio.modoPrevio && <meta name="robots" content="noindex, nofollow" />}
+    {(sitio.modoPrevio || sinIndice) && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#00463a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 

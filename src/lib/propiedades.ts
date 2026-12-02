@@ -4,11 +4,16 @@ import { locale, t, tipos, amenidades, type Idioma } from './i18n';
 
 export type Propiedad = CollectionEntry<'propiedades'>;
 
-const pesoEstado = { disponible: 0, apartada: 1, vendida: 2, oculta: 3 } as const;
+const pesoEstado = { disponible: 0, apartada: 1, vendida: 2, borrador: 3, oculta: 4 } as const;
+
+/** Borradores: tienen página propia (sin índice) pero no salen en el listing, el JSON ni el sitemap. */
+export async function propiedadesBorrador(): Promise<Propiedad[]> {
+  return getCollection('propiedades', (p) => p.data.estado === 'borrador');
+}
 
 /** Todas las propiedades visibles, en el orden por defecto del listing. */
 export async function propiedadesPublicas(): Promise<Propiedad[]> {
-  const todas = await getCollection('propiedades', (p) => p.data.estado !== 'oculta');
+  const todas = await getCollection('propiedades', (p) => p.data.estado !== 'oculta' && p.data.estado !== 'borrador');
   return todas.sort((a, b) => {
     const e = pesoEstado[a.data.estado] - pesoEstado[b.data.estado];
     if (e !== 0) return e;

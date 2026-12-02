@@ -1,0 +1,48 @@
+# IL-0007 · Corasol, El Amate lote 28 (Origina). Fuente: disponibilidad del 18 nov 2026, ficha del lote y presentación de ventas.
+# POR CONFIRMAR con el desarrollador: etapa y fecha de entrega, esquema de pago y cuota de mantenimiento.
+ref: IL-0007
+estado: borrador
+estilo: esencial          # un solo lote con renders del conjunto
+destacada: false
+
+operacion: venta
+etapa: preventa           # POR CONFIRMAR
+
+tipo: terreno
+zona: Playa del Carmen
+desarrollo: "Corasol · El Amate"
+
+precio: 8250000
+moneda: MXN
+precio_desde: false
+
+m2_terreno: 633
+
+amenidades: [golf, seguridad]
+
+fotos: ["01"]
+publicada: 2026-12-02
+
+es:
+  titulo: Lote de 633 m² en El Amate, entre los hoyos 15 y 18
+  resumen: El último lote disponible de El Amate, dentro de Corasol, frente a lo que será Downtown Corasol y a 350 metros del mar Caribe.
+  descripcion: |
+    El Amate es un conjunto de 32 lotes residenciales en la zona de selva de Corasol, la comunidad residencial privada de Playa del Carmen con campo de golf y acceso privado a la playa. Según el desarrollador, está a 350 metros del mar Caribe y tiene vista a los hoyos 15 y 18 del campo de golf Gran Coyote.
+
+    El lote 28 mide 633 m² y es el único disponible del conjunto en la lista de noviembre de 2026. Las restricciones de construcción son de 5 metros al frente, 3 metros al fondo y 1 metro por cada lado.
+
+    El Amate queda frente a Downtown Corasol, que reunirá cafetería, farmacia, tiendas, un auditorio al aire libre y la casa club de Gran Coyote. Como propietario, tienes acceso a adquirir la membresía Corasol, con el campo de golf, Costa Beach Club y The Park.
+
+    Precio de $8,250,000 MXN, al tipo de cambio del día. Precio y disponibilidad sujetos a cambio sin previo aviso.
+
+en:
+  titulo: 633 m² homesite at El Amate, between holes 15 and 18
+  resumen: The last available lot at El Amate, inside Corasol, facing the future Downtown Corasol and 350 meters from the Caribbean Sea.
+  descripcion: |
+    El Amate is a collection of 32 homesites in the jungle area of Corasol, the private residential community in Playa del Carmen with its own golf course and private beach access. According to the developer, it sits 350 meters from the Caribbean Sea and overlooks holes 15 and 18 of the Gran Coyote golf course.
+
+    Lot 28 measures 633 m² (6,814 sq ft) and is the only one still available as of November 2026. Building setbacks are 5 meters at the front, 3 meters at the back and 1 meter on each side.
+
+    El Amate faces the future Downtown Corasol, which will bring together a café, pharmacy, shops, an open-air amphitheater and the Gran Coyote clubhouse. Owners are invited to join the Corasol membership, which covers the golf course, Costa Beach Club and The Park.
+
+    Price MXN 8,250,000 at the day's exchange rate. Price and availability subject to change without notice.

@@ -3,6 +3,7 @@ name: Publicar sitio
 on:
   push:
     branches: [main]
+    paths-ignore: ['importar/**']   # eso lo publica importar-drive.yml al terminar
   workflow_dispatch:
 
 permissions:

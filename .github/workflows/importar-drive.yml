@@ -1,0 +1,46 @@
+name: Importar fotos de Drive
+
+# Se activa cuando llega una carpeta nueva a importar/ (la deja Claude o n8n).
+on:
+  push:
+    branches: [main]
+    paths: ['importar/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: importar
+  cancel-in-progress: false
+
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Descargar y procesar fotos
+        run: node scripts/importar-drive.mjs
+      - name: Verificar que el sitio construye
+        run: npm run build
+      - name: Guardar fotos procesadas
+        run: |
+          git config user.name "izralane-bot"
+          git config user.email "izralane-bot@users.noreply.github.com"
+          git add -A contenido importar
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+            exit 0
+          fi
+          git commit -m "Importa fotos desde Drive"
+          git push
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publicar.yml --ref main

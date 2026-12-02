@@ -1,0 +1,51 @@
+# IL-0006 · Corasol, La Escondida (Origina). Fuente: ficha técnica del desarrollador, actualizada 18 nov 2026.
+# OJO: el "desde" usa el precio de beneficio vigente hasta el 31 dic 2026. Después, regresar a 8690000.
+ref: IL-0006
+estado: borrador
+estilo: completa          # masterplan, fichas técnicas, avance de obra y manual de construcción
+destacada: false
+
+operacion: venta
+etapa: preventa
+entrega:
+  es: "Diciembre 2026"
+  en: "December 2026"
+
+tipo: terreno
+zona: Playa del Carmen
+desarrollo: "Corasol · La Escondida"
+
+precio: 6400000
+moneda: MXN
+precio_desde: true
+
+m2_terreno: 390           # desde; hasta 911.90 m²
+
+amenidades: [golf, seguridad, acceso-controlado]
+
+fotos: ["01"]
+publicada: 2026-12-02
+
+es:
+  titulo: Lotes residenciales sobre el campo de golf Gran Coyote
+  resumen: 53 lotes unifamiliares dentro de Corasol, con vista a los hoyos 3 y 4 y acceso directo al campo de golf. Construyes cuando quieras, sin fecha límite.
+  descripcion: |
+    La Escondida es un conjunto de 53 lotes unifamiliares dentro de Corasol, la comunidad residencial privada de Playa del Carmen con campo de golf y acceso privado a la playa. Los lotes miran a los hoyos 3 y 4 del campo de golf Gran Coyote, con acceso directo al campo y doble acceso de seguridad.
+
+    Lotes de 390 a 911.90 m², de $8,690,000 a $18,230,000 MXN. Se pueden construir 3 niveles más rooftop y estacionamiento subterráneo, con COS de 60%, CUS de 200% y CMS de 68%. No hay fecha límite para iniciar la construcción.
+
+    Beneficios vigentes hasta el 31 de diciembre de 2026: lotes grandes a $16,000 MXN por m², cuatro lotes interiores de 390 m² a $6,400,000 MXN y dos lotes de 390 m² con pasillo a $6,600,000 MXN.
+
+    Entrega en diciembre de 2026. Esquema de pago 50% / 50% en los lotes 1 al 15 y 30% / 70% en los lotes 16 al 32. Se aparta con $50,000 MXN, reembolsables íntegros durante los primeros 15 días; si se pide cotizar modificaciones estructurales y no se continúa, se reembolsa el 50%. Cuota de mantenimiento de $4,574 a $10,033 MXN según el lote. Precios en pesos al tipo de cambio del día; información sujeta a cambio sin previo aviso.
+
+en:
+  titulo: Homesites on the Gran Coyote golf course
+  resumen: 53 single-family lots inside Corasol, overlooking holes 3 and 4 with direct access to the course. Build on your own schedule, with no construction deadline.
+  descripcion: |
+    La Escondida is a collection of 53 single-family lots inside Corasol, the private residential community in Playa del Carmen with its own golf course and private beach access. The lots overlook holes 3 and 4 of the Gran Coyote golf course, with direct course access and a double security gate.
+
+    Lots range from 390 to 911.90 m² (4,198 to 9,816 sq ft), priced from MXN 8,690,000 to MXN 18,230,000. Zoning allows three stories plus rooftop and underground parking, with 60% lot coverage and a 200% floor-area ratio. There is no deadline to start building.
+
+    Offers valid through December 31, 2026: large lots at MXN 16,000 per m², four interior 390 m² lots at MXN 6,400,000 and two 390 m² lots with side passage at MXN 6,600,000.
+
+    Delivery in December 2026. Payment plan 50% / 50% for lots 1 to 15 and 30% / 70% for lots 16 to 32. A MXN 50,000 deposit holds a lot and is fully refundable within the first 15 days; if a quote for structural changes is requested and the purchase does not proceed, 50% is refunded. HOA fees from MXN 4,574 to MXN 10,033 depending on the lot. Prices in Mexican pesos at the day's exchange rate; information subject to change without notice.

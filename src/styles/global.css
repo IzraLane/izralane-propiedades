@@ -145,3 +145,14 @@ input {
     scroll-behavior: auto !important;
   }
 }
+
+/* Aviso de borrador: solo en fichas con estado: borrador */
+.aviso-borrador {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  background: #00463a;
+  color: #fff;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  text-align: center;
+}

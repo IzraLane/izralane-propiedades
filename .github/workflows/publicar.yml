@@ -3,7 +3,7 @@ name: Publicar sitio
 on:
   push:
     branches: [main]
-    paths-ignore: ['importar/**']   # eso lo publica importar-drive.yml al terminar
+    paths-ignore: ['importar/**', 'landing/**']   # importar/ lo publica importar-drive.yml; landing/ lo publica Cloudflare Pages
   workflow_dispatch:
 
 permissions:

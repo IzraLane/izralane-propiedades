@@ -1,0 +1,33 @@
+---
+// Entrada: manda a /es/ o /en/ según el idioma guardado o el del navegador. Español por defecto.
+import { sitio } from '../config';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Izra Lane</title>
+    <link rel="canonical" href={`${sitio.dominio}/es/`} />
+    <link rel="alternate" hreflang="es" href={`${sitio.dominio}/es/`} />
+    <link rel="alternate" hreflang="en" href={`${sitio.dominio}/en/`} />
+    <link rel="alternate" hreflang="x-default" href={`${sitio.dominio}/es/`} />
+    {sitio.modoPrevio && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      (function () {
+        var g = null;
+        try { g = localStorage.getItem('idioma'); } catch (e) {}
+        var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'es';
+        var l = g === 'es' || g === 'en' ? g : /^es/i.test(nav) ? 'es' : 'en';
+        location.replace('/' + l + '/' + location.search + location.hash);
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/es/" /></noscript>
+  </head>
+  <body style="font-family:Georgia,serif;display:grid;place-content:center;min-height:100vh;gap:1rem;text-align:center;color:#00463a">
+    <p style="letter-spacing:.26em;text-transform:uppercase">Izra Lane</p>
+    <p><a href="/es/">Español</a> · <a href="/en/" lang="en">English</a></p>
+  </body>
+</html>

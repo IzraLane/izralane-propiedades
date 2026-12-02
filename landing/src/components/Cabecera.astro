@@ -1,0 +1,87 @@
+---
+import { sitio } from '../config';
+import { textos, otroIdioma, type Idioma } from '../lib/textos';
+
+interface Props {
+  lang: Idioma;
+}
+const { lang } = Astro.props;
+const tx = textos[lang].nav;
+const otro = otroIdioma(lang);
+---
+
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a class="marca" href={`/${lang}/`} aria-label={sitio.marca}>Izra Lane</a>
+    <nav class="cabecera__nav" aria-label={tx.principal}>
+      <a class="cabecera__enlace" href={`${sitio.listings}/${lang}/`}>{tx.propiedades}</a>
+      <a class="cabecera__enlace ocultable" href="#interiorismo">{tx.interiorismo}</a>
+      <a class="cabecera__enlace ocultable" href="#proceso">{tx.proceso}</a>
+      <a class="cabecera__enlace ocultable" href="#contacto">{tx.contacto}</a>
+      <a class="cabecera__enlace cabecera__idioma" href={`/${otro}/`} hreflang={otro} lang={otro} data-idioma={otro}>{tx.idioma}</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-idioma]').forEach((a) =>
+    a.addEventListener('click', () => {
+      try {
+        localStorage.setItem('idioma', a.dataset.idioma!);
+      } catch (e) {}
+    }),
+  );
+</script>
+
+<style>
+  .cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--papel) 90%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--linea);
+  }
+  .cabecera__fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--cabecera);
+  }
+  .marca {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--verde);
+  }
+  .cabecera__nav {
+    display: flex;
+    gap: clamp(1rem, 2.6vw, 2.25rem);
+    font-size: 0.9rem;
+  }
+  .cabecera__enlace {
+    text-decoration: none;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid transparent;
+  }
+  .cabecera__enlace:hover {
+    border-bottom-color: currentColor;
+  }
+  .cabecera__idioma {
+    color: var(--verde);
+  }
+  @media (max-width: 860px) {
+    .ocultable {
+      display: none;
+    }
+  }
+  @media (max-width: 480px) {
+    .marca {
+      font-size: 1.05rem;
+      letter-spacing: 0.2em;
+    }
+  }
+</style>

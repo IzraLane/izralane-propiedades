@@ -1,0 +1,21 @@
+{
+  "name": "izralane-landing",
+  "version": "1.0.0",
+  "description": "Landing de marca Izra Lane (vista previa en nuevapagina.izralane.com, luego izralane.com)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "author": "Izra Lane",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/noto-serif-display": "^5.3.0",
+    "astro": "^7.4.13",
+    "yaml": "^2.9.1"
+  },
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" }
+}

@@ -1,0 +1,76 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/noto-serif-display';
+import '../styles/global.css';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import { sitio } from '../config';
+import { textos, type Idioma } from '../lib/textos';
+
+interface Props {
+  lang: Idioma;
+}
+const { lang } = Astro.props;
+const tx = textos[lang];
+const url = (l: Idioma) => `${sitio.dominio}/${l}/`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  name: sitio.marca,
+  url: url(lang),
+  telephone: `+${sitio.whatsapp}`,
+  email: sitio.correo,
+  areaServed: ['Tulum', 'Playa del Carmen', 'Puerto Aventuras', 'Cancún', 'Mérida'],
+  knowsLanguage: ['es', 'en'],
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tx.meta.titulo}</title>
+    <meta name="description" content={tx.meta.descripcion} />
+    <link rel="canonical" href={url(lang)} />
+    <link rel="alternate" hreflang="es" href={url('es')} />
+    <link rel="alternate" hreflang="en" href={url('en')} />
+    <link rel="alternate" hreflang="x-default" href={url('es')} />
+    {sitio.modoPrevio && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#00463a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={sitio.marca} />
+    <meta property="og:title" content={tx.meta.titulo} />
+    <meta property="og:description" content={tx.meta.descripcion} />
+    <meta property="og:url" content={url(lang)} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_MX' : 'en_US'} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      try { localStorage.setItem('idioma', document.documentElement.lang); } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">{tx.nav.saltar}</a>
+    <Cabecera lang={lang} />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Pie lang={lang} />
+  </body>
+</html>
+
+<style>
+  .saltar {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    background: var(--verde);
+    color: var(--blanco);
+  }
+  .saltar:focus {
+    top: 1rem;
+  }
+</style>

@@ -23,7 +23,7 @@ m2_terreno: 390           # desde; hasta 911.90 m²
 
 amenidades: [golf, seguridad, acceso-controlado]
 
-fotos: ["01", "02", "03", "04", "05", "06"]
+fotos: ["02", "01", "03", "04", "05", "06"]
 publicada: 2026-12-02
 
 es:

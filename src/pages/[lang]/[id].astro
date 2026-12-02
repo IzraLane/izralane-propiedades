@@ -10,6 +10,7 @@ import Tarjeta from '../../components/Tarjeta.astro';
 import Unidades from '../../components/Unidades.astro';
 import Favoritos from '../../components/Favoritos.astro';
 import BotonFavorito from '../../components/BotonFavorito.astro';
+import AgendaCita from '../../components/AgendaCita.astro';
 import { sitio } from '../../config';
 import { t, idiomas, locale, otroIdioma, type Idioma } from '../../lib/i18n';
 import {
@@ -105,14 +106,14 @@ const hayPagos = !!(pagos && (pagos.esquemas.length || pagos.apartado || pagos.m
 
 const modulos = [
   { id: 'esencial', titulo: tx.mEsencial, hay: true },
+  { id: 'ubicacion', titulo: tx.mUbicacion, hay: hayUbicacion },
   { id: 'propiedad', titulo: tx.mPropiedad, hay: true },
   { id: 'fotos', titulo: tx.mFotos, hay: estilo !== 'esencial' },
   { id: 'recorrido', titulo: tx.mRecorrido, hay: !!d.recorrido_3d },
   { id: 'unidades', titulo: tx.mUnidades, hay: disponibles.length > 0 },
   { id: 'amenidades', titulo: tx.mAmenidades, hay: d.amenidades.length > 0 },
-  { id: 'ubicacion', titulo: tx.mUbicacion, hay: hayUbicacion },
   { id: 'pagos', titulo: tx.mPagos, hay: hayPagos },
-  { id: 'letra-chica', titulo: tx.mLetraChica, hay: textos.letra_chica.length > 0 },
+  { id: 'agenda', titulo: tx.agendaTitulo, hay: true },
 ].filter((m) => m.hay);
 
 // ---------- Relacionadas ----------
@@ -157,8 +158,6 @@ if (d.zona === 'Mérida') jsonLd.address.addressRegion = 'Yucatán';
 const esBorrador = d.estado === 'borrador';
 const avisoEstado = d.estado === 'apartada' ? tx.estadoApartada : d.estado === 'vendida' ? tx.estadoVendida : null;
 const portada = d.fotos[0];
-const msgPresencial = enlaceWhatsApp(tx.mensajePresencial(d.ref, urlEsta));
-const msgVideo = enlaceWhatsApp(tx.mensajeVideollamada(d.ref, urlEsta));
 ---
 
 <Base
@@ -324,6 +323,37 @@ const msgVideo = enlaceWhatsApp(tx.mensajeVideollamada(d.ref, urlEsta));
           {d.infonavit && <p class="sello-infonavit">{tx.infonavit}</p>}
         </section>
 
+        {
+          hayUbicacion && (
+            <section class="modulo" id="ubicacion" aria-labelledby="t-ubicacion">
+              <h2 id="t-ubicacion" class="modulo__titulo">{tx.mUbicacion}</h2>
+              <p class="sobretitulo sobretitulo--oscuro">{lugar(p)}</p>
+              {ubicacionTexto && (
+                <div class="texto">
+                  {parrafos(ubicacionTexto).map((par) => (
+                    <p>{par}</p>
+                  ))}
+                </div>
+              )}
+              {d.distancias.length > 0 && (
+                <dl class="distancias">
+                  {d.distancias.map((x) => (
+                    <div>
+                      <dt>{textoLocal(x.lugar, lang)}</dt>
+                      <dd class="cifras">{textoLocal(x.tiempo, lang)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {d.mapa && (
+                <a class="enlace-flecha" href={d.mapa} rel="noopener" target="_blank">
+                  {tx.verMapa}
+                </a>
+              )}
+            </section>
+          )
+        }
+
         <section class="modulo" id="propiedad" aria-labelledby="t-propiedad">
           <h2 id="t-propiedad" class="modulo__titulo">{tx.mPropiedad}</h2>
           <p class="entrada">{textos.resumen}</p>
@@ -389,37 +419,6 @@ const msgVideo = enlaceWhatsApp(tx.mensajeVideollamada(d.ref, urlEsta));
         }
 
         {
-          hayUbicacion && (
-            <section class="modulo" id="ubicacion" aria-labelledby="t-ubicacion">
-              <h2 id="t-ubicacion" class="modulo__titulo">{tx.mUbicacion}</h2>
-              <p class="sobretitulo sobretitulo--oscuro">{lugar(p)}</p>
-              {ubicacionTexto && (
-                <div class="texto">
-                  {parrafos(ubicacionTexto).map((par) => (
-                    <p>{par}</p>
-                  ))}
-                </div>
-              )}
-              {d.distancias.length > 0 && (
-                <dl class="distancias">
-                  {d.distancias.map((x) => (
-                    <div>
-                      <dt>{textoLocal(x.lugar, lang)}</dt>
-                      <dd class="cifras">{textoLocal(x.tiempo, lang)}</dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
-              {d.mapa && (
-                <a class="enlace-flecha" href={d.mapa} rel="noopener" target="_blank">
-                  {tx.verMapa}
-                </a>
-              )}
-            </section>
-          )
-        }
-
-        {
           hayPagos && pagos && (
             <section class="modulo" id="pagos" aria-labelledby="t-pagos">
               <h2 id="t-pagos" class="modulo__titulo">{tx.mPagos}</h2>
@@ -477,41 +476,24 @@ const msgVideo = enlaceWhatsApp(tx.mensajeVideollamada(d.ref, urlEsta));
           )
         }
 
-        {
-          textos.letra_chica.length > 0 && (
-            <section class="modulo modulo--chica" id="letra-chica" aria-labelledby="t-chica">
-              <h2 id="t-chica" class="modulo__titulo">{tx.mLetraChica}</h2>
-              <ul>
-                {textos.letra_chica.map((x) => (
-                  <li>{x}</li>
-                ))}
-                <li>
-                  {tx.referencia}: {d.ref} · {nombreTipo(d.tipo, lang)}
-                  {d.desarrollo ? ` · ${d.desarrollo}` : ''}
-                </li>
-              </ul>
-            </section>
-          )
-        }
       </div>
 
       {/* ---------- Lateral: agenda de recorrido y asesor ---------- */}
       <aside class="cuerpo__lateral">
         <div class="lateral">
-          <div class="agenda">
+          <div class="agenda" id="agenda">
             <p class="agenda__precio cifras">{precio}</p>
             {otraMoneda && <p class="agenda__nota">{otraMoneda}</p>}
             <h2 class="agenda__titulo">{tx.agendaTitulo}</h2>
             <p class="agenda__texto">{tx.agendaTexto}</p>
-            <a class="boton boton--ancho" href={msgPresencial} rel="noopener">{tx.agendaPresencial}</a>
-            <a class="boton boton--claro boton--ancho" href={msgVideo} rel="noopener">{tx.agendaVideo}</a>
+            <AgendaCita codigo={d.ref} titulo={textos.titulo} url={urlEsta} lang={lang} />
             <p class="agenda__ref">{tx.notaReferencia(d.ref)}</p>
           </div>
           <div class="asesor">
-            <span class="asesor__monograma" aria-hidden="true">IR</span>
+            <span class="asesor__monograma" aria-hidden="true">IL</span>
             <div>
-              <p class="asesor__nombre">{sitio.asesor}</p>
-              <p class="asesor__rol">{tx.asesorRol} · {sitio.marca}</p>
+              <p class="asesor__nombre">{sitio.marca}</p>
+              <p class="asesor__rol">{tx.asesorRol}</p>
             </div>
             <p class="asesor__texto">{tx.asesorTexto}</p>
             <p class="asesor__contacto">
@@ -519,6 +501,18 @@ const msgVideo = enlaceWhatsApp(tx.mensajeVideollamada(d.ref, urlEsta));
               <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>
             </p>
           </div>
+          <section class="terminos" id="terminos" aria-labelledby="t-terminos">
+            <h2 id="t-terminos">{tx.mLetraChica}</h2>
+            <ul>
+              {textos.letra_chica.map((x) => (
+                <li>{x}</li>
+              ))}
+              <li>
+                {tx.referencia}: {d.ref} · {nombreTipo(d.tipo, lang)}
+                {d.desarrollo ? ` · ${d.desarrollo}` : ''}
+              </li>
+            </ul>
+          </section>
         </div>
       </aside>
     </div>
@@ -637,6 +631,15 @@ const msgVideo = enlaceWhatsApp(tx.mensajeVideollamada(d.ref, urlEsta));
     if (a.hidden) return;
     a.querySelector('[data-aviso-titulo]')!.textContent = caja!.dataset.avisoTexto!;
     a.querySelector('[data-aviso-criterios]')!.textContent = caja!.dataset.avisoCriterios ?? '';
+    // Quien llega buscando algo concreto ve primero las unidades que encajan.
+    const esencial = document.getElementById('esencial');
+    const unidades = document.getElementById('unidades');
+    if (esencial && unidades && esencial.nextElementSibling !== unidades) {
+      esencial.after(unidades);
+      const li = document.querySelector('.indice a[href="#unidades"]')?.parentElement;
+      const liEsencial = document.querySelector('.indice a[href="#esencial"]')?.parentElement;
+      if (li && liEsencial) liEsencial.after(li);
+    }
   }
   document.addEventListener('unidades-busqueda', avisoBusqueda);
   avisoBusqueda();
@@ -856,8 +859,8 @@ const msgVideo = enlaceWhatsApp(tx.mensajeVideollamada(d.ref, urlEsta));
     text-align: right;
   }
   .cabeza-esencial__precio p:first-child {
-    font-family: var(--serif);
-    font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+    font-size: clamp(1.4rem, 2vw, 1.75rem);
+    font-weight: 600;
     color: var(--verde);
     line-height: 1.15;
   }
@@ -918,8 +921,8 @@ const msgVideo = enlaceWhatsApp(tx.mensajeVideollamada(d.ref, urlEsta));
     color: var(--tinta);
   }
   .barra__precio {
-    font-family: var(--serif);
-    font-size: clamp(1.3rem, 2vw, 1.6rem);
+    font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+    font-weight: 600;
     color: var(--verde);
     line-height: 1.2;
     white-space: nowrap;
@@ -1025,9 +1028,8 @@ const msgVideo = enlaceWhatsApp(tx.mensajeVideollamada(d.ref, urlEsta));
     gap: 0.15rem;
   }
   .aviso-busqueda strong {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 1.2rem;
+    font-weight: 500;
+    font-size: 1.05rem;
   }
   .aviso-busqueda [data-aviso-criterios] {
     font-size: 0.875rem;
@@ -1061,13 +1063,14 @@ const msgVideo = enlaceWhatsApp(tx.mensajeVideollamada(d.ref, urlEsta));
   }
   .cifras-lista dd {
     margin: 0.35rem 0 0;
-    font-family: var(--serif);
-    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
-    line-height: 1.25;
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--tinta);
   }
   .cifras-lista__ancha dd {
-    font-size: 1.05rem;
-    line-height: 1.4;
+    font-size: 1rem;
+    line-height: 1.45;
   }
   .cifras-lista__nota {
     display: block;
@@ -1087,11 +1090,10 @@ const msgVideo = enlaceWhatsApp(tx.mensajeVideollamada(d.ref, urlEsta));
   }
 
   .entrada {
-    font-family: var(--serif);
-    font-weight: 300;
-    font-size: clamp(1.3rem, 2vw, 1.6rem);
-    line-height: 1.4;
+    font-size: 1.2rem;
+    line-height: 1.6;
     max-width: 38em;
+    color: var(--tinta);
   }
   .texto {
     display: grid;
@@ -1230,8 +1232,8 @@ const msgVideo = enlaceWhatsApp(tx.mensajeVideollamada(d.ref, urlEsta));
   }
   .pagos-extra dd {
     margin: 0.25rem 0 0;
-    font-family: var(--serif);
-    font-size: 1.25rem;
+    font-size: 1.1rem;
+    font-weight: 500;
   }
 
   .amueblada {
@@ -1263,18 +1265,26 @@ const msgVideo = enlaceWhatsApp(tx.mensajeVideollamada(d.ref, urlEsta));
     background: var(--verde-claro);
   }
 
-  .modulo--chica .modulo__titulo {
-    font-size: 1.1rem;
-    font-family: var(--sans);
-    font-weight: 500;
-    border-top-color: var(--linea);
+  /* Términos y condiciones: al final del lateral, en letra pequeña */
+  .terminos {
+    padding: 1.25rem 0.25rem 0;
   }
-  .modulo--chica ul {
+  .terminos h2 {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gris);
+    margin-bottom: 0.6rem;
+  }
+  .terminos ul {
     margin: 0;
-    padding-left: 1.1rem;
+    padding: 0;
+    list-style: none;
     display: grid;
-    gap: 0.4rem;
-    font-size: 0.8125rem;
+    gap: 0.45rem;
+    font-size: 0.72rem;
     line-height: 1.55;
     color: var(--gris);
   }
@@ -1283,14 +1293,11 @@ const msgVideo = enlaceWhatsApp(tx.mensajeVideollamada(d.ref, urlEsta));
   .cuerpo__lateral {
     position: relative;
   }
+  /* El lateral ya no es fijo: con la agenda completa es más alto que la pantalla.
+     La barra de arriba sí se queda fija con precio y WhatsApp. */
   .lateral {
-    position: sticky;
-    top: calc(var(--cabecera) + 6.5rem);
     display: grid;
     gap: 1rem;
-  }
-  .ficha--completa .lateral {
-    top: calc(var(--cabecera) + 9.5rem);
   }
   .agenda {
     display: grid;
@@ -1300,8 +1307,8 @@ const msgVideo = enlaceWhatsApp(tx.mensajeVideollamada(d.ref, urlEsta));
     border: 1px solid var(--linea);
   }
   .agenda__precio {
-    font-family: var(--serif);
-    font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+    font-size: clamp(1.3rem, 1.8vw, 1.55rem);
+    font-weight: 600;
     color: var(--verde);
     line-height: 1.15;
   }

@@ -1,0 +1,279 @@
+---
+// Solicitud de cita prefiltrada: tipo (videollamada o en persona), día, franja y hasta 3 horas.
+// Sale como mensaje de WhatsApp con un formato fijo que n8n puede leer; tú solo confirmas uno.
+// Días y horarios en src/config.ts (citas). Los días se calculan en el navegador, en hora de Cancún.
+import { sitio } from '../config';
+import { t, locale, type Idioma } from '../lib/i18n';
+import { enlaceWhatsApp } from '../lib/propiedades';
+
+interface Props {
+  codigo: string;
+  titulo: string;
+  url: string;
+  lang: Idioma;
+}
+const { codigo, titulo, url, lang } = Astro.props;
+const tx = t[lang];
+const c = sitio.citas;
+const datos = {
+  lang,
+  locale: locale[lang],
+  numero: sitio.whatsapp,
+  ref: codigo,
+  titulo,
+  url,
+  zona: c.zona,
+  diasAdelante: c.diasAdelante,
+  diasSemana: c.diasSemana,
+  franjas: c.franjas,
+  textoFranjas: tx.franjas,
+  tipos: tx.citaTipoMensaje,
+};
+const plantilla = tx.mensajeCita({ tipo: '{tipo}', ref: '{ref}', titulo: '{titulo}', dia: '{dia}', franja: '{franja}', horas: '{horas}', url: '{url}' });
+const difs = { mas: tx.citaDif(1).replace('1', '{h}'), menos: tx.citaDif(-1).replace('1', '{h}'), tuZona: tx.citaTuZona('{d}') };
+const respaldo = enlaceWhatsApp(tx.mensajeWhatsApp(codigo, titulo, url));
+---
+
+<form class="cita" data-cita={JSON.stringify(datos)} data-plantilla={plantilla} data-difs={JSON.stringify(difs)} onsubmit="return false">
+  <fieldset class="cita__grupo">
+    <legend>{tx.citaTipo}</legend>
+    <div class="cita__segmentos">
+      <label><input type="radio" name="tipo" value="video" checked /><span>{tx.citaVideo}</span></label>
+      <label><input type="radio" name="tipo" value="presencial" /><span>{tx.citaPresencial}</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="cita__grupo">
+    <legend>{tx.citaDia}</legend>
+    <div class="cita__dias" data-dias></div>
+  </fieldset>
+
+  <fieldset class="cita__grupo">
+    <legend>{tx.citaFranja}</legend>
+    <div class="cita__segmentos">
+      {
+        Object.keys(c.franjas).map((k, i) => (
+          <label>
+            <input type="radio" name="franja" value={k} checked={i === 0} />
+            <span>{tx.franjas[k]}</span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <fieldset class="cita__grupo">
+    <legend>{tx.citaHoras}</legend>
+    <div class="cita__horas" data-horas></div>
+    <p class="cita__zona">{tx.citaZona} <span data-tu-zona></span></p>
+  </fieldset>
+
+  <a class="boton boton--ancho cita__enviar" href={respaldo} rel="noopener" data-enviar aria-disabled="true">
+    {tx.citaEnviar}
+  </a>
+  <p class="cita__falta" data-falta>{tx.citaFalta}</p>
+</form>
+
+<script>
+  type Datos = {
+    lang: string;
+    locale: string;
+    numero: string;
+    ref: string;
+    titulo: string;
+    url: string;
+    zona: string;
+    diasAdelante: number;
+    diasSemana: number[];
+    franjas: Record<string, string[]>;
+    textoFranjas: Record<string, string>;
+    tipos: Record<string, string>;
+  };
+
+  document.querySelectorAll<HTMLFormElement>('[data-cita]').forEach((form) => {
+    const d = JSON.parse(form.dataset.cita!) as Datos;
+    const difs = JSON.parse(form.dataset.difs!) as { mas: string; menos: string; tuZona: string };
+    const cajaDias = form.querySelector<HTMLElement>('[data-dias]')!;
+    const cajaHoras = form.querySelector<HTMLElement>('[data-horas]')!;
+    const enviar = form.querySelector<HTMLAnchorElement>('[data-enviar]')!;
+    const falta = form.querySelector<HTMLElement>('[data-falta]')!;
+
+    // Fecha de hoy en Cancún, y los próximos días hábiles según config.
+    const partes = new Intl.DateTimeFormat('en-CA', { timeZone: d.zona, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    const hoy = new Date(`${partes}T12:00:00Z`);
+    const dias: Date[] = [];
+    for (let i = 1; dias.length < 6 && i <= d.diasAdelante; i++) {
+      const f = new Date(hoy.getTime() + i * 86400000);
+      if (d.diasSemana.includes(f.getUTCDay())) dias.push(f);
+    }
+    const corto = new Intl.DateTimeFormat(d.locale, { weekday: 'short', day: 'numeric', timeZone: 'UTC' });
+    const largo = new Intl.DateTimeFormat(d.locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+    dias.forEach((f, i) => {
+      const l = document.createElement('label');
+      const iso = f.toISOString().slice(0, 10);
+      l.innerHTML = `<input type="radio" name="dia" value="${iso}"${i === 0 ? '' : ''} /><span></span>`;
+      l.querySelector('span')!.textContent = corto.format(f).replace('.', '');
+      l.dataset.largo = largo.format(f);
+      cajaDias.appendChild(l);
+    });
+
+    // Diferencia con la zona del cliente (quien compra desde EE. UU. ve cuántas horas más o menos).
+    const desfase = (zona: string) => {
+      const p = new Intl.DateTimeFormat('en-US', { timeZone: zona, hour: 'numeric', hour12: false }).formatToParts(new Date());
+      return Number(p.find((x) => x.type === 'hour')!.value);
+    };
+    const zonaCliente = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    let dif = 0;
+    try {
+      dif = (desfase(zonaCliente) - desfase(d.zona) + 24) % 24;
+      if (dif > 12) dif -= 24;
+    } catch (e) {}
+    if (dif !== 0) {
+      form.querySelector<HTMLElement>('[data-tu-zona]')!.textContent = difs.tuZona.replace(
+        '{d}',
+        (dif > 0 ? difs.mas : difs.menos).replace('{h}', String(Math.abs(dif))),
+      );
+    }
+
+    const valor = (n: string) => form.querySelector<HTMLInputElement>(`input[name="${n}"]:checked`)?.value ?? '';
+    function pintarHoras() {
+      cajaHoras.replaceChildren(
+        ...(d.franjas[valor('franja')] ?? []).map((h) => {
+          const l = document.createElement('label');
+          l.innerHTML = `<input type="checkbox" name="hora" value="${h}" /><span>${h}</span>`;
+          return l;
+        }),
+      );
+      actualizar();
+    }
+    function actualizar() {
+      const horas = Array.from(cajaHoras.querySelectorAll<HTMLInputElement>('input:checked')).map((i) => i.value);
+      // Máximo 3: las demás se desactivan.
+      cajaHoras.querySelectorAll<HTMLInputElement>('input').forEach((i) => (i.disabled = !i.checked && horas.length >= 3));
+      const dia = form.querySelector<HTMLInputElement>('input[name="dia"]:checked');
+      const listo = !!dia && horas.length > 0;
+      enviar.setAttribute('aria-disabled', String(!listo));
+      falta.hidden = listo;
+      if (!listo) return;
+      const mensaje = form.dataset
+        .plantilla!.replace('{tipo}', d.tipos[valor('tipo')])
+        .replace('{ref}', d.ref)
+        .replace('{titulo}', d.titulo)
+        .replace('{dia}', `${(dia.parentElement as HTMLElement).dataset.largo} (${dia.value})`)
+        .replace('{franja}', d.textoFranjas[valor('franja')])
+        .replace('{horas}', horas.join(', '))
+        .replace('{url}', d.url);
+      enviar.href = `https://wa.me/${d.numero}?text=${encodeURIComponent(mensaje)}`;
+    }
+    form.addEventListener('change', (e) => {
+      if ((e.target as HTMLInputElement).name === 'franja') pintarHoras();
+      else actualizar();
+    });
+    enviar.addEventListener('click', (e) => {
+      if (enviar.getAttribute('aria-disabled') === 'true') {
+        e.preventDefault();
+        falta.classList.add('cita__falta--aviso');
+        setTimeout(() => falta.classList.remove('cita__falta--aviso'), 1200);
+      }
+    });
+    pintarHoras();
+  });
+</script>
+
+<style>
+  .cita {
+    display: grid;
+    gap: 1rem;
+  }
+  .cita__grupo {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  .cita__grupo legend {
+    padding: 0;
+    margin-bottom: 0.45rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+  .cita__segmentos {
+    display: flex;
+    border: 1px solid var(--linea);
+  }
+  .cita__segmentos label {
+    flex: 1;
+  }
+  .cita__dias,
+  .cita__horas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .cita :global(label) {
+    position: relative;
+  }
+  .cita :global(input) {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .cita :global(input:disabled) {
+    cursor: not-allowed;
+  }
+  .cita :global(label span) {
+    display: block;
+    text-align: center;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+  .cita__segmentos span {
+    padding: 0.5rem 0.4rem;
+  }
+  .cita__dias :global(span),
+  .cita__horas :global(span) {
+    min-width: 3.4rem;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--linea);
+    text-transform: capitalize;
+    font-variant-numeric: tabular-nums;
+  }
+  .cita :global(input:checked + span) {
+    background: var(--verde);
+    border-color: var(--verde);
+    color: var(--blanco);
+  }
+  .cita :global(input:disabled + span) {
+    opacity: 0.4;
+  }
+  .cita :global(input:focus-visible + span) {
+    outline: 2px solid var(--verde);
+    outline-offset: 2px;
+  }
+  .cita__zona {
+    margin-top: 0.45rem;
+    font-size: 0.75rem;
+    color: var(--gris);
+  }
+  .cita__enviar[aria-disabled='true'] {
+    background: var(--gris);
+    border-color: var(--gris);
+    opacity: 0.55;
+  }
+  .cita__falta {
+    margin-top: -0.5rem;
+    font-size: 0.75rem;
+    color: var(--gris);
+    text-align: center;
+    transition: color 0.2s;
+  }
+  .cita__falta--aviso {
+    color: var(--verde);
+    font-weight: 500;
+  }
+</style>

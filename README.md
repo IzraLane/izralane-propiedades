@@ -81,7 +81,11 @@ El sitio no construye si falta un campo obligatorio o una foto: es intencional, 
 
 Base visual Aaron Kirman: portada grande, barra fija con estado, precio, recámaras y m², galería a un toque, agenda de recorrido (en persona o por videollamada, por WhatsApp) y tarjeta del asesor. Sin bloques de texto: la información va en módulos cortos con título, y **cada módulo aparece solo si la ficha trae datos para él**:
 
-Lo esencial (cifras, precio por m² calculado) · La propiedad · Fotos · Recorrido 3D · Unidades disponibles (tabla filtrable por torre, recámaras y vista) · Amenidades · Ubicación · Entrega y pagos · Entrégala amueblada · Letra chica.
+Lo esencial (cifras, precio por m² calculado) · Ubicación · La propiedad · Fotos · Recorrido 3D · Unidades disponibles (tabla filtrable por torre, recámaras, vista y precio) · Amenidades · Entrega y pagos · Entrégala amueblada. Si el cliente llega con una búsqueda, las unidades que encajan suben justo después de Lo esencial.
+
+En el lateral: agenda de cita, tarjeta Izra Lane y, al final en letra pequeña, **Términos y condiciones** (campo `letra_chica`). La marca que da la cara siempre es Izra Lane; los mensajes de WhatsApp dicen "Hola Izra Lane".
+
+**Citas:** el cliente elige videollamada o en persona, día, franja (mañana, tarde o noche) y hasta 3 horas; le mostramos la diferencia con su zona horaria. Sale un mensaje de WhatsApp con formato fijo (`Día`, `Horario`, `Opciones (hora de Cancún)`) que n8n puede leer. Días y horarios en `citas` de `src/config.ts`.
 
 | Estilo | Cómo se ve | Se elige solo cuando |
 |---|---|---|

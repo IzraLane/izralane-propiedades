@@ -4,6 +4,7 @@
 // Cada carpeta importar/<id>/ trae:
 //   propiedad.yaml  → la ficha ya escrita (normalmente estado: borrador)
 //   fotos.json      → [{ "drive": "<id del archivo en Drive>", "nombre": "Exterior" }, ...] en el orden deseado
+//                     (o { "url": "https://..." } para imágenes públicas de la página del desarrollador)
 //
 // Corre dentro de GitHub Actions (allí sí hay acceso a Drive). Por cada propiedad:
 //   1. descarga las fotos (solo archivos compartidos "cualquiera con el enlace"),
@@ -24,11 +25,12 @@ const existe = async (p) => !!(await stat(p).catch(() => null));
 const extension = (tipo) =>
   ({ 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/heic': '.heic', 'image/tiff': '.tif' })[tipo] ?? null;
 
-async function descargar(driveId, destinoSinExt) {
-  const url = `https://drive.usercontent.google.com/download?id=${encodeURIComponent(driveId)}&export=download&confirm=t`;
+// Cada entrada de fotos.json trae { drive: "<id>" } (Google Drive) o { url: "https://..." } (página del desarrollador).
+async function descargar(f, destinoSinExt) {
+  const url = f.url ?? `https://drive.usercontent.google.com/download?id=${encodeURIComponent(f.drive)}&export=download&confirm=t`;
   for (let intento = 1; intento <= 3; intento++) {
     try {
-      const r = await fetch(url, { redirect: 'follow' });
+      const r = await fetch(url, { redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (izralane-listings importador)' } });
       const tipo = (r.headers.get('content-type') ?? '').split(';')[0].trim();
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const ext = extension(tipo);
@@ -62,11 +64,11 @@ for (const { name: id } of carpetas) {
   for (const [i, f] of lista.entries()) {
     const nombre = `${String(i + 1).padStart(2, '0')}`;
     try {
-      const bytes = await descargar(f.drive, join(tmp, nombre));
+      const bytes = await descargar(f, join(tmp, nombre));
       ok++;
-      console.log(`  ✓ ${nombre} ${f.nombre ?? f.drive} (${(bytes / 1024 / 1024).toFixed(1)} MB)`);
+      console.log(`  ✓ ${nombre} ${f.nombre ?? f.drive ?? f.url} (${(bytes / 1024 / 1024).toFixed(1)} MB)`);
     } catch (e) {
-      console.log(`  ✗ ${nombre} ${f.nombre ?? f.drive}: ${e.message}`);
+      console.log(`  ✗ ${nombre} ${f.nombre ?? f.drive ?? f.url}: ${e.message}`);
     }
   }
   if (!ok) {

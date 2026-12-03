@@ -40,6 +40,7 @@ Para carpetas de desarrolladores compartidas "cualquiera con el enlace":
 1. Crear `importar/<id>/propiedad.yaml` (la ficha completa, normalmente `estado: borrador`) y `importar/<id>/fotos.json` con los archivos de Drive en orden: `[{ "drive": "<id del archivo>", "nombre": "Fachada" }]`.
 2. Subir a `main`. El flujo `importar-drive.yml` descarga las fotos dentro de GitHub, las procesa con `nueva-propiedad.mjs` (WebP, og.jpg, sin GPS), mueve la ficha a `contenido/propiedades/<id>/`, borra `importar/<id>/` y publica.
 3. Los originales nunca entran al repositorio. Si un archivo es privado, se salta y el flujo lo reporta.
+4. También acepta imágenes públicas de la página del desarrollador: en `fotos.json`, `{ "url": "https://...", "nombre": "Alberca" }` en lugar de `drive`. Se procesan igual.
 
 **Borrador:** `estado: borrador` genera la ficha en su URL con un aviso arriba, sin índice de Google y fuera del listado, el sitemap y el JSON. Para publicarla, cambiar a `disponible`.
 

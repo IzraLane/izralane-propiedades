@@ -1,0 +1,255 @@
+# IL-0009 · Sanam Private Community, fase 1 (Urban Homes), Tulum.
+# Fuentes: sanam.mx/media-kit-galeria, presentación PDF del media kit y disponibilidad.aliadosurbanhomes.tech/sanam-private-community
+# ("Disponibilidad Noviembre", consultada el 3 dic 2026). Registro de fuentes: documento "registro-proyectos" del proyecto Izra Lane en Claude (privado).
+# POR CONFIRMAR con el desarrollador: entrega inmediata en todas las torres (las fotos del media kit ya son
+# de obra terminada y portales de terceros la anuncian así), apartado, esquema de pagos y mantenimiento.
+ref: IL-0009
+estado: borrador
+estilo: completa          # lista de unidades por torre y nivel
+destacada: false
+
+operacion: venta
+etapa: entrega-inmediata
+
+tipo: departamento
+zona: Tulum
+desarrollo: "Sanam Private Community"
+
+precio: 2925000
+moneda: MXN
+precio_desde: true
+
+recamaras: 2
+recamaras_hasta: 3
+banos: 2
+m2_construccion: 87
+m2_construccion_hasta: 109
+estacionamientos: 1
+
+amenidades: [alberca, cenote, gimnasio, padel, pickleball, zona-zen, asadores, juegos-infantiles, pet-friendly, acceso-controlado, cocina-equipada]
+
+fotos: ["01"]
+publicada: 2026-12-03
+
+distancias:
+  - { lugar: { es: "Cenote Calavera", en: "Calavera cenote" }, tiempo: "2 min" }
+  - { lugar: { es: "Gran Cenote", en: "Gran Cenote" }, tiempo: "3 min" }
+  - { lugar: { es: "Estación del Tren Maya", en: "Tren Maya station" }, tiempo: "7 min" }
+  - { lugar: { es: "Centro de Tulum", en: "Downtown Tulum" }, tiempo: "8 min" }
+  - { lugar: { es: "Zona hotelera", en: "Hotel zone" }, tiempo: "8 min" }
+  - { lugar: { es: "Zona arqueológica", en: "Mayan ruins" }, tiempo: "8 min" }
+  - { lugar: { es: "Parque del Jaguar", en: "Jaguar Park" }, tiempo: "9 min" }
+  - { lugar: { es: "Playa Paraíso", en: "Playa Paraíso" }, tiempo: "12 min" }
+
+# Precio de promoción del desarrollador por nivel (el dígito después del guion es el nivel: T9-4B = torre 9, nivel 4).
+# Aura 2 rec 87 m² (torres 1 a 19) · Brisa 3 rec 109 m² (torres 20 a 22). "Reservado" se registra como apartada. Vendidas omitidas.
+unidades_al: 2026-12-03
+unidades:
+  - { unidad: "T20-1B", torre: "T20", recamaras: 3, banos: 2, m2_total: 109, precio: 3700000 }
+  - { unidad: "T20-2A", torre: "T20", recamaras: 3, banos: 2, m2_total: 109, precio: 3620000 }
+  - { unidad: "T20-2B", torre: "T20", recamaras: 3, banos: 2, m2_total: 109, precio: 3620000 }
+  - { unidad: "T20-3A", torre: "T20", recamaras: 3, banos: 2, m2_total: 109, precio: 3540000 }
+  - { unidad: "T20-3B", torre: "T20", recamaras: 3, banos: 2, m2_total: 109, precio: 3540000 }
+  - { unidad: "T20-4A", torre: "T20", recamaras: 3, banos: 2, m2_total: 109, precio: 3410000 }
+  - { unidad: "T20-4B", torre: "T20", recamaras: 3, banos: 2, m2_total: 109, precio: 3410000 }
+  - { unidad: "T21-2B", torre: "T21", recamaras: 3, banos: 2, m2_total: 109, precio: 3620000 }
+  - { unidad: "T21-3A", torre: "T21", recamaras: 3, banos: 2, m2_total: 109, precio: 3540000 }
+  - { unidad: "T21-3B", torre: "T21", recamaras: 3, banos: 2, m2_total: 109, precio: 3540000 }
+  - { unidad: "T21-4A", torre: "T21", recamaras: 3, banos: 2, m2_total: 109, precio: 3410000 }
+  - { unidad: "T21-4B", torre: "T21", recamaras: 3, banos: 2, m2_total: 109, precio: 3410000, estado: apartada }
+  - { unidad: "T22-2A", torre: "T22", recamaras: 3, banos: 2, m2_total: 109, precio: 3620000 }
+  - { unidad: "T22-2B", torre: "T22", recamaras: 3, banos: 2, m2_total: 109, precio: 3620000 }
+  - { unidad: "T22-3A", torre: "T22", recamaras: 3, banos: 2, m2_total: 109, precio: 3540000 }
+  - { unidad: "T22-3B", torre: "T22", recamaras: 3, banos: 2, m2_total: 109, precio: 3540000 }
+  - { unidad: "T22-4A", torre: "T22", recamaras: 3, banos: 2, m2_total: 109, precio: 3410000 }
+  - { unidad: "T22-4B", torre: "T22", recamaras: 3, banos: 2, m2_total: 109, precio: 3410000, estado: apartada }
+  - { unidad: "T1-1A", torre: "T1", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T1-2A", torre: "T1", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000, estado: apartada }
+  - { unidad: "T1-2B", torre: "T1", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T1-3A", torre: "T1", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T1-3B", torre: "T1", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T1-4A", torre: "T1", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T1-4B", torre: "T1", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T2-1B", torre: "T2", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000, estado: apartada }
+  - { unidad: "T2-2A", torre: "T2", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000, estado: apartada }
+  - { unidad: "T2-2B", torre: "T2", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T2-3A", torre: "T2", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T2-3B", torre: "T2", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T2-4A", torre: "T2", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T2-4B", torre: "T2", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T3-1A", torre: "T3", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000, estado: apartada }
+  - { unidad: "T3-1B", torre: "T3", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T3-2A", torre: "T3", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T3-2B", torre: "T3", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T3-3A", torre: "T3", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T3-3B", torre: "T3", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T3-4A", torre: "T3", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T3-4B", torre: "T3", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T4-1A", torre: "T4", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T4-1B", torre: "T4", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T4-2A", torre: "T4", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T4-2B", torre: "T4", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T4-3A", torre: "T4", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000, estado: apartada }
+  - { unidad: "T4-3B", torre: "T4", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T4-4A", torre: "T4", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T4-4B", torre: "T4", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T5-1A", torre: "T5", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T5-1B", torre: "T5", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T5-2A", torre: "T5", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000, estado: apartada }
+  - { unidad: "T5-2B", torre: "T5", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T5-3A", torre: "T5", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T5-3B", torre: "T5", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T5-4A", torre: "T5", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T5-4B", torre: "T5", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T6-1A", torre: "T6", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T6-1B", torre: "T6", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T6-2A", torre: "T6", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T6-2B", torre: "T6", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T6-3A", torre: "T6", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T6-3B", torre: "T6", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T6-4A", torre: "T6", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T6-4B", torre: "T6", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T7-1A", torre: "T7", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T7-1B", torre: "T7", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T7-2A", torre: "T7", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T7-2B", torre: "T7", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T7-3A", torre: "T7", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000, estado: apartada }
+  - { unidad: "T7-3B", torre: "T7", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T7-4A", torre: "T7", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T7-4B", torre: "T7", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T8-1A", torre: "T8", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T8-1B", torre: "T8", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T8-2A", torre: "T8", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T8-2B", torre: "T8", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T8-3A", torre: "T8", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T8-3B", torre: "T8", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T8-4A", torre: "T8", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000, estado: apartada }
+  - { unidad: "T8-4B", torre: "T8", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T9-1A", torre: "T9", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000, estado: apartada }
+  - { unidad: "T9-2A", torre: "T9", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T9-2B", torre: "T9", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T9-3A", torre: "T9", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T9-3B", torre: "T9", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T9-4A", torre: "T9", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T9-4B", torre: "T9", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000, estado: apartada }
+  - { unidad: "T10-1A", torre: "T10", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T10-1B", torre: "T10", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T10-2A", torre: "T10", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000, estado: apartada }
+  - { unidad: "T10-2B", torre: "T10", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T10-3A", torre: "T10", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T10-3B", torre: "T10", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T10-4A", torre: "T10", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T10-4B", torre: "T10", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T11-1A", torre: "T11", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T11-1B", torre: "T11", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T11-2A", torre: "T11", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T11-2B", torre: "T11", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T11-3A", torre: "T11", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T11-3B", torre: "T11", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T11-4A", torre: "T11", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T11-4B", torre: "T11", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T12-1A", torre: "T12", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T12-1B", torre: "T12", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T12-2A", torre: "T12", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T12-2B", torre: "T12", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T12-3A", torre: "T12", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T12-3B", torre: "T12", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T12-4A", torre: "T12", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T12-4B", torre: "T12", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T13-2A", torre: "T13", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T13-2B", torre: "T13", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T13-3A", torre: "T13", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000, estado: apartada }
+  - { unidad: "T13-3B", torre: "T13", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T13-4B", torre: "T13", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T14-1A", torre: "T14", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T14-1B", torre: "T14", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000, estado: apartada }
+  - { unidad: "T14-2A", torre: "T14", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T14-2B", torre: "T14", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T14-3A", torre: "T14", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T14-3B", torre: "T14", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T14-4A", torre: "T14", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T14-4B", torre: "T14", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T15-1A", torre: "T15", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T15-1B", torre: "T15", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T15-2A", torre: "T15", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T15-2B", torre: "T15", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T15-3A", torre: "T15", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000, estado: apartada }
+  - { unidad: "T15-3B", torre: "T15", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T15-4A", torre: "T15", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T15-4B", torre: "T15", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T16-1A", torre: "T16", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T16-1B", torre: "T16", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T16-2A", torre: "T16", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T16-2B", torre: "T16", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T16-3A", torre: "T16", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T16-3B", torre: "T16", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T16-4A", torre: "T16", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T16-4B", torre: "T16", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T17-1A", torre: "T17", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T17-1B", torre: "T17", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T17-2A", torre: "T17", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T17-2B", torre: "T17", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T17-3A", torre: "T17", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T17-3B", torre: "T17", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T17-4A", torre: "T17", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T17-4B", torre: "T17", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T18-1A", torre: "T18", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T18-1B", torre: "T18", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T18-2A", torre: "T18", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000, estado: apartada }
+  - { unidad: "T18-2B", torre: "T18", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T18-3A", torre: "T18", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T18-3B", torre: "T18", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T18-4A", torre: "T18", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T18-4B", torre: "T18", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T19-1A", torre: "T19", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000, estado: apartada }
+  - { unidad: "T19-1B", torre: "T19", recamaras: 2, banos: 2, m2_total: 87, precio: 3255000 }
+  - { unidad: "T19-2A", torre: "T19", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T19-2B", torre: "T19", recamaras: 2, banos: 2, m2_total: 87, precio: 3054000 }
+  - { unidad: "T19-3A", torre: "T19", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T19-3B", torre: "T19", recamaras: 2, banos: 2, m2_total: 87, precio: 2975000 }
+  - { unidad: "T19-4A", torre: "T19", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+  - { unidad: "T19-4B", torre: "T19", recamaras: 2, banos: 2, m2_total: 87, precio: 2925000 }
+
+es:
+  titulo: Departamentos de 2 y 3 recámaras con cenote, a minutos del centro de Tulum
+  resumen: Comunidad privada de Urban Homes sobre la Avenida Cobá, con alberca tipo cenote, cenote club y amenidades entre la selva. Dos modelos, de 87 y 109 m².
+  descripcion: |
+    Sanam es una comunidad residencial privada de Urban Homes en Tulum, con acceso directo a la Avenida Cobá. Los edificios se reparten entre jardines y selva conservada, con andadores, un cenote y una alberca de estilo cenote.
+
+    Hay dos modelos. Aura, de 2 recámaras y 2 baños en 87 m². Brisa, de 3 recámaras y 2 baños en 109 m². Ambos tienen recámara principal con walk-in closet y baño propio, cocina integral con barra de granito, terraza o balcón y un cajón de estacionamiento.
+
+    El precio cambia según el nivel: el más accesible es el cuarto nivel y el más alto la planta baja.
+  destacados:
+    - Cenote club y alberca de estilo cenote dentro de la comunidad
+    - Dos modelos, de 2 recámaras (87 m²) y 3 recámaras (109 m²)
+    - Recámara principal con walk-in closet y baño propio
+    - Gimnasio climatizado, pádel, pickleball y cancha de fútbol
+    - Zona zen, área de meditación, invernadero y pet park
+  ubicacion: |
+    Avenida Cobá, en Tulum. A 2 minutos del cenote Calavera, 3 del Gran Cenote y 8 del centro y de la zona hotelera, en auto.
+  letra_chica:
+    - Precios de promoción y disponibilidad del desarrollador, consultados el 3 de diciembre de 2026 y sujetos a cambio sin previo aviso.
+    - Los precios no incluyen gastos notariales.
+    - Tiempos aproximados en auto, según el desarrollador.
+
+en:
+  titulo: Two- and three-bedroom condos with a cenote, minutes from downtown Tulum
+  resumen: A private community by Urban Homes on Avenida Cobá, with a cenote-style pool, a cenote club and amenities set in the jungle. Two floor plans, 87 and 109 m².
+  descripcion: |
+    Sanam is a private residential community by Urban Homes in Tulum, with direct access to Avenida Cobá. Buildings sit among gardens and preserved jungle, linked by walkways, with a natural cenote and a cenote-style pool.
+
+    There are two floor plans. Aura: 2 bedrooms and 2 baths in 87 m² (936 sq ft). Brisa: 3 bedrooms and 2 baths in 109 m² (1,173 sq ft). Both have a primary suite with walk-in closet and en-suite bath, a fitted kitchen with granite counters, a terrace or balcony and one parking space.
+
+    Pricing varies by floor: the fourth floor is the most accessible and the ground floor the highest.
+  destacados:
+    - Cenote club and cenote-style pool inside the community
+    - Two floor plans, 2 bedrooms (87 m²) and 3 bedrooms (109 m²)
+    - Primary suite with walk-in closet and en-suite bath
+    - Climate-controlled gym, padel, pickleball and soccer court
+    - Zen garden, meditation area, greenhouse and dog park
+  ubicacion: |
+    Avenida Cobá, Tulum. About 2 minutes from Calavera cenote, 3 from Gran Cenote and 8 from downtown and the hotel zone by car.
+  letra_chica:
+    - Developer promotional pricing and availability as of December 3, 2026, subject to change without notice.
+    - Prices do not include closing costs.
+    - Approximate drive times, per the developer.

@@ -43,6 +43,8 @@ export const amenidades: Record<string, { es: string; en: string }> = {
   asadores: { es: 'Área de asadores', en: 'Grill area' },
   'juegos-infantiles': { es: 'Juegos infantiles', en: 'Kids area' },
   padel: { es: 'Cancha de pádel', en: 'Padel court' },
+  pickleball: { es: 'Pickleball', en: 'Pickleball' },
+  'zona-zen': { es: 'Zona zen', en: 'Zen garden' },
   cenote: { es: 'Cenote', en: 'Cenote' },
   'renta-vacacional': { es: 'Permite renta vacacional', en: 'Short-term rentals allowed' },
   'administracion-de-rentas': { es: 'Administración de rentas', en: 'Rental management' },

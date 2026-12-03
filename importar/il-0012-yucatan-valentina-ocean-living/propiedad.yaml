@@ -1,0 +1,163 @@
+# IL-0012 · Valentina Ocean Living, Claro de Mar, Santa Clara (Dzidzantún), Yucatán.
+# Fuente: Nuboo (Grupo Pulser), ficha del proyecto, inventario por unidad, financiamiento y promoción vigente, consultados el 3 dic 2026.
+# Registro de fuentes: documento "registro-proyectos" del proyecto Izra Lane en Claude (privado).
+# Fotos: renders del Masterlink de Nuboo (sin logos). Se excluyeron la portada con logotipo y el render de la escultura "V".
+# POR CONFIRMAR con el desarrollador: que las etapas A, B y C de Nuboo sean las tres torres; recámaras y baños por modelo
+# (se tomaron de una unidad de muestra por superficie); si la cuota de mantenimiento de 55 es por m²; cómo aplican
+# 12, 24 y 36 MSI en torres B y C; vista de cada unidad.
+ref: IL-0012
+estado: borrador
+estilo: completa          # lista de unidades por torre y esquema de pagos
+destacada: false
+
+operacion: venta
+etapa: preventa
+entrega: { es: "Diciembre 2029", en: "December 2029" }
+
+tipo: departamento
+zona: Costa de Yucatán
+desarrollo: "Valentina Ocean Living"
+
+precio: 2950000
+moneda: MXN
+precio_desde: true
+
+recamaras: 1
+recamaras_hasta: 4
+m2_construccion: 54.17
+m2_construccion_hasta: 280.41
+estacionamientos: 1
+
+amenidades: [frente-al-mar, vista-al-mar, alberca, gimnasio, yoga, kids-club, lounge-bar, fogatero, minigolf, asadores, elevador, estacionamiento]
+
+fotos: ["01"]
+publicada: 2026-12-03
+
+mapa: "https://www.google.com/maps?q=21.370535,-89.043021"
+
+pagos:
+  apartado: 50000
+  esquemas:
+    - aplica: { es: "Torre A", en: "Tower A" }
+      entrega: { es: "Diciembre 2029", en: "December 2029" }
+      plan: "30% · 20% en 36 MSI · 50% contra entrega"
+    - aplica: { es: "Torres B y C", en: "Towers B and C" }
+      entrega: { es: "Diciembre 2029", en: "December 2029" }
+      plan: { es: "Enganche desde 30% · contado, 12, 24 o 36 MSI", en: "From 30% down · cash, or 12, 24 or 36 interest-free months" }
+
+# Precio de lista por unidad en Nuboo. El primer dígito del número es el nivel (A-202 = torre A, nivel 2).
+# Marina 1 rec · Marina Garden (planta baja) y Marina Loft (nivel 7) 1 rec · Coral 2 rec · Perla 2 rec ·
+# Coral Garden y Coral Residence 3 rec · Perla Garden y Signature Residence 4 rec. Vendidas y apartadas omitidas.
+unidades_al: 2026-12-03
+unidades:
+  - { unidad: "A-202 · Marina", torre: "A", recamaras: 1, banos: 1, m2_total: 54.17, precio: 2950000 }
+  - { unidad: "A-203 · Marina", torre: "A", recamaras: 1, banos: 1, m2_total: 54.17, precio: 2950000 }
+  - { unidad: "C-203 · Marina", torre: "C", recamaras: 1, banos: 1, m2_total: 54.17, precio: 2950000 }
+  - { unidad: "A-302 · Marina", torre: "A", recamaras: 1, banos: 1, m2_total: 54.17, precio: 2980000 }
+  - { unidad: "A-303 · Marina", torre: "A", recamaras: 1, banos: 1, m2_total: 54.17, precio: 2980000 }
+  - { unidad: "C-302 · Marina", torre: "C", recamaras: 1, banos: 1, m2_total: 54.17, precio: 2980000 }
+  - { unidad: "C-303 · Marina", torre: "C", recamaras: 1, banos: 1, m2_total: 54.17, precio: 2980000 }
+  - { unidad: "A-402 · Marina", torre: "A", recamaras: 1, banos: 1, m2_total: 54.17, precio: 3010000 }
+  - { unidad: "A-403 · Marina", torre: "A", recamaras: 1, banos: 1, m2_total: 54.17, precio: 3010000 }
+  - { unidad: "C-402 · Marina", torre: "C", recamaras: 1, banos: 1, m2_total: 54.17, precio: 3010000 }
+  - { unidad: "C-403 · Marina", torre: "C", recamaras: 1, banos: 1, m2_total: 54.17, precio: 3010000 }
+  - { unidad: "A-502 · Marina", torre: "A", recamaras: 1, banos: 1, m2_total: 54.17, precio: 3040000 }
+  - { unidad: "A-503 · Marina", torre: "A", recamaras: 1, banos: 1, m2_total: 54.17, precio: 3040000 }
+  - { unidad: "C-502 · Marina", torre: "C", recamaras: 1, banos: 1, m2_total: 54.17, precio: 3040000 }
+  - { unidad: "C-503 · Marina", torre: "C", recamaras: 1, banos: 1, m2_total: 54.17, precio: 3040000 }
+  - { unidad: "A-603 · Marina", torre: "A", recamaras: 1, banos: 1, m2_total: 54.17, precio: 3070000 }
+  - { unidad: "C-602 · Marina", torre: "C", recamaras: 1, banos: 1, m2_total: 54.17, precio: 3070000 }
+  - { unidad: "C-603 · Marina", torre: "C", recamaras: 1, banos: 1, m2_total: 54.17, precio: 3070000 }
+  - { unidad: "A-102 · Marina Garden", torre: "A", recamaras: 1, banos: 2, m2_total: 76.32, precio: 4700000 }
+  - { unidad: "C-102 · Marina Garden", torre: "C", recamaras: 1, banos: 2, m2_total: 76.32, precio: 4700000 }
+  - { unidad: "C-103 · Marina Garden", torre: "C", recamaras: 1, banos: 2, m2_total: 76.32, precio: 4700000 }
+  - { unidad: "A-702 · Marina Loft", torre: "A", recamaras: 1, banos: 2, m2_total: 76.32, precio: 5700000 }
+  - { unidad: "A-703 · Marina Loft", torre: "A", recamaras: 1, banos: 2, m2_total: 76.32, precio: 5700000 }
+  - { unidad: "C-703 · Marina Loft", torre: "C", recamaras: 1, banos: 2, m2_total: 76.32, precio: 5700000 }
+  - { unidad: "A-204 · Coral", torre: "A", recamaras: 2, banos: 2, m2_total: 117.08, precio: 5730000 }
+  - { unidad: "B-201 · Coral", torre: "B", recamaras: 2, banos: 2, m2_total: 117.08, precio: 5730000 }
+  - { unidad: "C-204 · Coral", torre: "C", recamaras: 2, banos: 2, m2_total: 117.08, precio: 5730000 }
+  - { unidad: "A-304 · Coral", torre: "A", recamaras: 2, banos: 2, m2_total: 117.08, precio: 5760000 }
+  - { unidad: "B-301 · Coral", torre: "B", recamaras: 2, banos: 2, m2_total: 117.08, precio: 5760000 }
+  - { unidad: "B-303 · Coral", torre: "B", recamaras: 2, banos: 2, m2_total: 117.08, precio: 5760000 }
+  - { unidad: "C-304 · Coral", torre: "C", recamaras: 2, banos: 2, m2_total: 117.08, precio: 5760000 }
+  - { unidad: "A-404 · Coral", torre: "A", recamaras: 2, banos: 2, m2_total: 117.08, precio: 5790000 }
+  - { unidad: "B-403 · Coral", torre: "B", recamaras: 2, banos: 2, m2_total: 117.08, precio: 5790000 }
+  - { unidad: "C-404 · Coral", torre: "C", recamaras: 2, banos: 2, m2_total: 117.08, precio: 5790000 }
+  - { unidad: "A-504 · Coral", torre: "A", recamaras: 2, banos: 2, m2_total: 117.08, precio: 5820000 }
+  - { unidad: "B-501 · Coral", torre: "B", recamaras: 2, banos: 2, m2_total: 117.08, precio: 5820000 }
+  - { unidad: "B-503 · Coral", torre: "B", recamaras: 2, banos: 2, m2_total: 117.08, precio: 5820000 }
+  - { unidad: "B-601 · Coral", torre: "B", recamaras: 2, banos: 2, m2_total: 117.08, precio: 5850000 }
+  - { unidad: "B-603 · Coral", torre: "B", recamaras: 2, banos: 2, m2_total: 117.08, precio: 5850000 }
+  - { unidad: "C-604 · Coral", torre: "C", recamaras: 2, banos: 2, m2_total: 117.08, precio: 5850000 }
+  - { unidad: "A-201 · Perla", torre: "A", recamaras: 2, banos: 3, m2_total: 150.54, precio: 7275000 }
+  - { unidad: "B-202 · Perla", torre: "B", recamaras: 2, banos: 3, m2_total: 150.54, precio: 7275000 }
+  - { unidad: "C-201 · Perla", torre: "C", recamaras: 2, banos: 3, m2_total: 150.54, precio: 7275000 }
+  - { unidad: "A-301 · Perla", torre: "A", recamaras: 2, banos: 3, m2_total: 150.54, precio: 7305000 }
+  - { unidad: "B-302 · Perla", torre: "B", recamaras: 2, banos: 3, m2_total: 150.54, precio: 7305000 }
+  - { unidad: "C-301 · Perla", torre: "C", recamaras: 2, banos: 3, m2_total: 150.54, precio: 7305000 }
+  - { unidad: "A-401 · Perla", torre: "A", recamaras: 2, banos: 3, m2_total: 150.54, precio: 7335000 }
+  - { unidad: "B-402 · Perla", torre: "B", recamaras: 2, banos: 3, m2_total: 150.54, precio: 7335000 }
+  - { unidad: "A-501 · Perla", torre: "A", recamaras: 2, banos: 3, m2_total: 150.54, precio: 7365000 }
+  - { unidad: "C-401 · Perla", torre: "C", recamaras: 2, banos: 3, m2_total: 151, precio: 7365000 }
+  - { unidad: "C-501 · Perla", torre: "C", recamaras: 2, banos: 3, m2_total: 150.54, precio: 7365000 }
+  - { unidad: "A-601 · Perla", torre: "A", recamaras: 2, banos: 3, m2_total: 150.54, precio: 7395000 }
+  - { unidad: "B-602 · Perla", torre: "B", recamaras: 2, banos: 3, m2_total: 150.54, precio: 7395000 }
+  - { unidad: "A-104 · Coral Garden", torre: "A", recamaras: 3, banos: 3.5, m2_total: 214.38, precio: 11250000 }
+  - { unidad: "B-101 · Coral Garden", torre: "B", recamaras: 3, banos: 3.5, m2_total: 214.38, precio: 11250000 }
+  - { unidad: "B-103 · Coral Garden", torre: "B", recamaras: 3, banos: 3.5, m2_total: 214.38, precio: 11250000 }
+  - { unidad: "C-104 · Coral Garden", torre: "C", recamaras: 3, banos: 3.5, m2_total: 214.38, precio: 11250000 }
+  - { unidad: "B-701 · Coral Residence", torre: "B", recamaras: 3, banos: 3.5, m2_total: 198.87, precio: 12250000 }
+  - { unidad: "B-703 · Coral Residence", torre: "B", recamaras: 3, banos: 3.5, m2_total: 198.87, precio: 12250000 }
+  - { unidad: "A-101 · Perla Garden", torre: "A", recamaras: 4, banos: 5, m2_total: 280.41, precio: 15850000 }
+  - { unidad: "C-101 · Perla Garden", torre: "C", recamaras: 4, banos: 5, m2_total: 280.41, precio: 15850000 }
+  - { unidad: "A-701 · Signature Residence", torre: "A", recamaras: 4, banos: 5, m2_total: 271.95, precio: 16450000 }
+  - { unidad: "C-701 · Signature Residence", torre: "C", recamaras: 4, banos: 5, m2_total: 271.95, precio: 16450000 }
+
+es:
+  titulo: Departamentos frente al mar en preventa en la costa de Yucatán
+  resumen: Valentina Ocean Living, 76 residencias en tres torres frente al mar en Santa Clara, Yucatán. De 1 a 4 recámaras, de 54 a 280 m², con entrega en diciembre de 2029.
+  descripcion: |
+    Valentina Ocean Living es un desarrollo residencial frente al mar en Claro de Mar, Santa Clara, sobre la carretera costera de Yucatán. Son 76 residencias en tres torres de siete niveles, con terrazas y vista al mar.
+
+    Hay nueve modelos. Marina, de 1 recámara en 54 m². Marina Garden, en planta baja con jardín, y Marina Loft, en el último nivel, de 1 recámara y 2 baños en 76 m². Coral, de 2 recámaras en 117 m², y Perla, de 2 recámaras y 3 baños en 151 m².
+
+    Las residencias mayores son Coral Garden y Coral Residence, de 3 recámaras, y Perla Garden y Valentina Signature Residence, de 4 recámaras y 5 baños, de 272 a 280 m².
+
+    La construcción arranca en diciembre de 2027; la entrega y escrituración están previstas para diciembre de 2029.
+  destacados:
+    - Frente al mar, en la costa norte de Yucatán
+    - De 1 a 4 recámaras, de 54 a 280 m²
+    - Plantas bajas con jardín y residencias en el último nivel
+    - Gimnasio, yoga deck, kids club, minigolf y lounge bar
+    - Preventa con 30% de enganche y meses sin intereses
+  ubicacion: |
+    Claro de Mar, Santa Clara, municipio de Dzidzantún, en el kilómetro 64 de la carretera costera de Yucatán.
+  letra_chica:
+    - Precios de lista y disponibilidad del desarrollador, consultados el 3 de diciembre de 2026 y sujetos a cambio sin previo aviso.
+    - El apartado de $50,000 se considera dentro del precio. Los precios no incluyen gastos de escrituración.
+    - Proyecto en preventa. Imágenes ilustrativas; los acabados y el mobiliario pueden variar.
+
+en:
+  titulo: Pre-construction oceanfront condos on the Yucatán coast
+  resumen: Valentina Ocean Living, 76 residences in three oceanfront towers in Santa Clara, Yucatán. One to four bedrooms, 54 to 280 m², with delivery in December 2029.
+  descripcion: |
+    Valentina Ocean Living is an oceanfront residential development in Claro de Mar, Santa Clara, on the Yucatán coastal highway. It has 76 residences in three seven-story towers, with terraces and ocean views.
+
+    There are nine floor plans. Marina: one bedroom in 54 m² (583 sq ft). Marina Garden, on the ground floor with a garden, and Marina Loft, on the top floor: one bedroom and two baths in 76 m² (822 sq ft). Coral: two bedrooms in 117 m² (1,260 sq ft). Perla: two bedrooms and three baths in 151 m² (1,620 sq ft).
+
+    The largest residences are Coral Garden and Coral Residence, with three bedrooms, and Perla Garden and Valentina Signature Residence, with four bedrooms and five baths in 272 to 280 m² (2,927 to 3,018 sq ft).
+
+    Construction begins in December 2027, with delivery and title transfer planned for December 2029.
+  destacados:
+    - Oceanfront, on Yucatán's north coast
+    - One to four bedrooms, 54 to 280 m²
+    - Ground-floor garden homes and top-floor residences
+    - Gym, yoga deck, kids' club, mini golf and lounge bar
+    - Pre-construction pricing with 30% down and interest-free months
+  ubicacion: |
+    Claro de Mar, Santa Clara, in the municipality of Dzidzantún, at kilometer 64 of the Yucatán coastal highway.
+  letra_chica:
+    - Developer list prices and availability as of December 3, 2026, subject to change without notice.
+    - The MXN 50,000 reservation deposit is credited toward the price. Prices do not include closing costs.
+    - Pre-construction project. Images are illustrative; finishes and furniture may vary.

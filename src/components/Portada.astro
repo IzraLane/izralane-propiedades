@@ -2,6 +2,8 @@
 // Portada del listado: titular de marca sobre fotos reales del inventario que alternan despacio.
 // Al bajar, la foto se encoge y se oscurece y el titular se va; después entra el buscador.
 // Todo con CSS (scroll-driven animations). Sin soporte o con "reducir movimiento", se ve estática.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { sitio } from '../config';
 import { t, type Idioma } from '../lib/i18n';
 import {
@@ -23,10 +25,20 @@ const { lang, lista } = Astro.props;
 const tx = t[lang];
 
 const porId = new Map(lista.map((p) => [p.id, p]));
-let fotos = sitio.portadaListing
-  .map((f) => ({ p: porId.get(f.propiedad), foto: f.foto }))
-  .filter((f): f is { p: Propiedad; foto: string } => !!f.p && f.p.data.fotos.includes(f.foto));
-if (!fotos.length) fotos = lista.slice(0, 3).map((p) => ({ p, foto: p.data.fotos[0] }));
+const anchosPortada = [960, 1600, 2400];
+const altaRes = (clave?: string) =>
+  !!clave && anchosPortada.every((w) => existsSync(join(process.cwd(), 'public/portada', `${clave}-${w}.webp`)));
+
+type Diapositiva = { p: Propiedad; src: string; srcset: string };
+let fotos: Diapositiva[] = sitio.portadaListing.flatMap((f) => {
+  const p = porId.get(f.propiedad);
+  if (!p) return [];
+  if (altaRes(f.imagen)) {
+    return [{ p, src: `/portada/${f.imagen}-1600.webp`, srcset: anchosPortada.map((w) => `/portada/${f.imagen}-${w}.webp ${w}w`).join(', ') }];
+  }
+  return p.data.fotos.includes(f.foto) ? [{ p, src: fotoUrl(p.id, f.foto, 1600), srcset: srcset(p.id, f.foto) }] : [];
+});
+if (!fotos.length) fotos = lista.slice(0, 3).map((p) => ({ p, src: fotoUrl(p.id, p.data.fotos[0], 1600), srcset: srcset(p.id, p.data.fotos[0]) }));
 fotos = fotos.slice(0, 3);
 
 const zonas = [...new Map(lista.map((p) => [zonaSlug(p.data.zona), p.data.zona])).values()];
@@ -43,12 +55,12 @@ const ciclo = fotos.length * 7; // segundos por vuelta completa
 <section class="portada" aria-labelledby="titulo-portada" style={`--n:${fotos.length};--ciclo:${ciclo}s`}>
   <div class="portada__marco">
     {
-      fotos.map(({ p, foto }, i) => (
+      fotos.map(({ src, srcset }, i) => (
         <img
           class="portada__foto"
           style={`--i:${i}`}
-          src={fotoUrl(p.id, foto, 1600)}
-          srcset={srcset(p.id, foto)}
+          src={src}
+          srcset={srcset}
           sizes="100vw"
           alt=""
           loading={i === 0 ? 'eager' : 'lazy'}

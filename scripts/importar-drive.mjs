@@ -45,7 +45,7 @@ async function descargar(f, destinoSinExt) {
   }
 }
 
-const carpetas = (await readdir(IMPORTAR, { withFileTypes: true }).catch(() => [])).filter((d) => d.isDirectory());
+const carpetas = (await readdir(IMPORTAR, { withFileTypes: true }).catch(() => [])).filter((d) => d.isDirectory());  // portada.json lo atiende scripts/portada.mjs
 if (!carpetas.length) {
   console.log('Nada que importar.');
   process.exit(0);

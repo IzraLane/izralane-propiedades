@@ -25,6 +25,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Fotos de portada en alta resolución
+        run: node scripts/portada.mjs
       - name: Descargar y procesar fotos
         run: node scripts/importar-drive.mjs
       - name: Verificar que el sitio construye
@@ -33,7 +35,7 @@ jobs:
         run: |
           git config user.name "izralane-bot"
           git config user.email "izralane-bot@users.noreply.github.com"
-          git add -A contenido importar
+          git add -A contenido importar public/portada
           if git diff --cached --quiet; then
             echo "Sin cambios"
             exit 0

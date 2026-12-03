@@ -46,9 +46,6 @@ const jsonLd = {
     <meta property="og:url" content={url(lang)} />
     <meta property="og:locale" content={lang === 'es' ? 'es_MX' : 'en_US'} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    <script is:inline>
-      try { localStorage.setItem('idioma', document.documentElement.lang); } catch (e) {}
-    </script>
   </head>
   <body>
     <a class="saltar" href="#contenido">{tx.nav.saltar}</a>
@@ -59,6 +56,61 @@ const jsonLd = {
     <Pie lang={lang} />
   </body>
 </html>
+
+<script>
+  // El "sistema detrás": la landing y el listado son sitios independientes, pero comparten contexto.
+  // - Perfil (de campaña con ?perfil=, o elegido en la página) e idioma se guardan en una cookie de
+  //   .izralane.com, que el listado también lee.
+  // - Al salir al listado o a interidesign.com, el enlace lleva perfil, idioma y origen en la URL
+  //   (interidesign.com es otro dominio y no ve la cookie).
+  import { dominioCookie } from '../config';
+
+  const lang = document.documentElement.lang;
+  const enIzra = location.hostname === 'izralane.com' || location.hostname.endsWith('.izralane.com');
+
+  function guardar(clave: string, valor: string) {
+    try {
+      localStorage.setItem(clave, valor);
+    } catch (e) {}
+    const dominio = enIzra ? `; domain=${dominioCookie}` : '';
+    document.cookie = `il_${clave}=${encodeURIComponent(valor)}; path=/; max-age=31536000; SameSite=Lax${dominio}${location.protocol === 'https:' ? '; Secure' : ''}`;
+  }
+  function leer(clave: string): string | null {
+    const c = document.cookie.match(new RegExp(`(?:^|; )il_${clave}=([^;]*)`));
+    if (c) return decodeURIComponent(c[1]);
+    try {
+      return localStorage.getItem(clave);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  guardar('idioma', lang);
+  const params = new URLSearchParams(location.search);
+  const deCampana = params.get('perfil');
+  if (deCampana) guardar('perfil', deCampana);
+  const campana = params.get('utm_campaign');
+  if (campana) guardar('campana', campana);
+
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-salida], a[data-idioma]');
+    if (!a) return;
+    if (a.dataset.idioma) return guardar('idioma', a.dataset.idioma);
+    const url = new URL(a.href);
+    const perfil = leer('perfil');
+    if (perfil) url.searchParams.set('perfil', perfil);
+    url.searchParams.set('lang', lang);
+    url.searchParams.set('utm_source', 'izralane');
+    url.searchParams.set('utm_medium', 'landing');
+    url.searchParams.set('utm_content', a.dataset.salida!);
+    const camp = leer('campana');
+    if (camp) url.searchParams.set('utm_campaign', camp);
+    a.href = url.toString();
+  });
+
+  // Para otras partes de la página.
+  (window as any).izra = { guardar, leer };
+</script>
 
 <style>
   .saltar {

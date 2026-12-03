@@ -5,4 +5,11 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
+  // Miniaturas de Instagram: se descargan y optimizan al construir (las URL de Instagram caducan).
+  image: {
+    remotePatterns: [
+      { protocol: 'https', hostname: '**.cdninstagram.com' },
+      { protocol: 'https', hostname: '**.fbcdn.net' },
+    ],
+  },
 });

@@ -8,20 +8,39 @@ Astro, estático, bilingüe (`/es/` y `/en/`, con detección del idioma). Mismo 
 
 ```
 landing/
-  src/config.ts        ← dominio, WhatsApp, correo, modo previo, fotos de portada, zonas
+  src/config.ts        ← dominio, salidas (listado, interiorismo), WhatsApp, modo previo, fotos y video
   src/lib/textos.ts    ← TODOS los textos ES/EN, incluidos los perfiles y sus mensajes de WhatsApp
   src/lib/destacadas.ts← toma hasta 3 propiedades de ../contenido/propiedades (fotos servidas desde listings)
   src/pages/[lang]/index.astro ← la página
-  public/img/          ← fotos de la landing (crear; WebP, máx. 1600 px)
+  src/lib/instagram.ts ← últimos reels (token en Cloudflare)
+  public/img/, public/video/ ← material de la landing (crear; WebP máx. 1600 px; MP4 ≈1–2 MB sin audio)
   public/_headers      ← caché y noindex (Cloudflare)
 ```
 
+## Estructura (dic 2026)
+
+Landing y listado son sitios independientes con menús distintos; los une el sistema de atrás.
+La landing presenta la marca y solo tiene **tres salidas**: WhatsApp, el listado (listings.izralane.com) e interiorismo (interidesign.com).
+
+Orden: portada con video → banda → propiedades seleccionadas → dos puertas con foto (Propiedades / Interior Design) → reels de Instagram (se ven en un visor dentro de la página) → Izra Lane → "¿Qué te trae al Caribe?" + WhatsApp.
+
+## Lo que conecta los sitios
+
+- Cookies `il_perfil`, `il_idioma` e `il_campana` en `.izralane.com`: el listado puede leer qué eligió el visitante aquí.
+- Al salir al listado o a interidesign.com el enlace lleva `perfil`, `lang` y `utm_*` (interidesign.com es otro dominio y no ve la cookie).
+- Una campaña puede llegar con `?perfil=eeuu|vivir|invertir|propietario|extranjero` y `utm_campaign=...`.
+
+## Instagram
+
+- Al construir se leen los últimos reels con la variable `INSTAGRAM_TOKEN` (Cloudflare Pages → Settings → Variables and secrets). Las miniaturas se descargan y optimizan; el video se abre en un visor sin salir de la página.
+- Para que se actualice solo: n8n llama cada día al *deploy hook* de Cloudflare Pages y renueva el token antes de que caduque (60 días).
+- Sin token: espacios vacíos en modo previo; la sección se oculta en producción.
+
 ## Cómo funciona
 
-- **Perfiles** ("¿Qué te trae al Caribe?"): cambian el texto y el mensaje de WhatsApp, que llega etiquetado. La elección se recuerda y la usan también los botones generales de WhatsApp. Una campaña puede llegar con el perfil ya elegido: `?perfil=eeuu`, `vivir`, `invertir`, `propietario` (en inglés: `extranjero` en lugar de `eeuu`).
+- **Perfiles** ("¿Qué te trae al Caribe?"): cambian el texto y el mensaje de TODOS los botones de WhatsApp, que llega etiquetado. La elección se guarda en la cookie compartida.
 - **Crédito Infonavit / hipotecario** solo aparece en español.
 - **Propiedades seleccionadas**: disponibles o apartadas, primero las `destacada: true`. Las de ejemplo solo salen mientras `modoPrevio` es `true`. Si no hay ninguna, la sección no aparece.
-- **Zonas** enlazan al listado filtrado (`?zona=<slug>`).
 
 ## Publicación (Cloudflare Pages)
 
@@ -43,4 +62,4 @@ El listado sigue en GitHub Pages; `publicar.yml` ignora `landing/**`.
 2. `public/_headers`: borrar el bloque `X-Robots-Tag: noindex`.
 3. Cloudflare Pages → Custom domains → agregar `izralane.com` y `www.izralane.com` (reemplaza los registros que hoy apuntan a HostGator).
 4. **No tocar** MX, SPF, DKIM ni `mail`: el correo sigue en HostGator.
-5. Redirigir las páginas viejas de WordPress que tengan tráfico o enlaces (p. ej. `/terminos-y-condiciones/`) y decidir qué pasa con `interiordesign.izralane.com`.
+5. Redirigir las páginas viejas de WordPress que tengan tráfico o enlaces (p. ej. `/terminos-y-condiciones/`) y redirigir `interiordesign.izralane.com` a interidesign.com.

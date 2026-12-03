@@ -1,37 +1,26 @@
 ---
-import { sitio } from '../config';
+import { sitio, enlaceWhatsApp } from '../config';
 import { textos, otroIdioma, type Idioma } from '../lib/textos';
 
 interface Props {
   lang: Idioma;
 }
 const { lang } = Astro.props;
-const tx = textos[lang].nav;
+const tx = textos[lang];
 const otro = otroIdioma(lang);
 ---
 
 <header class="cabecera">
   <div class="contenedor cabecera__fila">
     <a class="marca" href={`/${lang}/`} aria-label={sitio.marca}>Izra Lane</a>
-    <nav class="cabecera__nav" aria-label={tx.principal}>
-      <a class="cabecera__enlace" href={`${sitio.listings}/${lang}/`}>{tx.propiedades}</a>
-      <a class="cabecera__enlace ocultable" href="#interiorismo">{tx.interiorismo}</a>
-      <a class="cabecera__enlace ocultable" href="#proceso">{tx.proceso}</a>
-      <a class="cabecera__enlace ocultable" href="#contacto">{tx.contacto}</a>
-      <a class="cabecera__enlace cabecera__idioma" href={`/${otro}/`} hreflang={otro} lang={otro} data-idioma={otro}>{tx.idioma}</a>
+    <nav class="cabecera__nav" aria-label={tx.nav.principal}>
+      <a class="cabecera__enlace" href={`${sitio.listings}/${lang}/`} data-salida="listado">{tx.nav.propiedades}</a>
+      <a class="cabecera__enlace" href={sitio.interiorismo} data-salida="interiorismo">{tx.nav.interiorismo}</a>
+      <a class="cabecera__enlace cabecera__idioma" href={`/${otro}/`} hreflang={otro} lang={otro} data-idioma={otro}>{tx.nav.idioma}</a>
+      <a class="cabecera__wa" href={enlaceWhatsApp(tx.contacto.general)} rel="noopener" data-wa>{tx.nav.whatsapp}</a>
     </nav>
   </div>
 </header>
-
-<script>
-  document.querySelectorAll<HTMLAnchorElement>('[data-idioma]').forEach((a) =>
-    a.addEventListener('click', () => {
-      try {
-        localStorage.setItem('idioma', a.dataset.idioma!);
-      } catch (e) {}
-    }),
-  );
-</script>
 
 <style>
   .cabecera {
@@ -47,6 +36,7 @@ const otro = otroIdioma(lang);
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1rem;
     height: var(--cabecera);
   }
   .marca {
@@ -56,16 +46,19 @@ const otro = otroIdioma(lang);
     text-transform: uppercase;
     text-decoration: none;
     color: var(--verde);
+    white-space: nowrap;
   }
   .cabecera__nav {
     display: flex;
-    gap: clamp(1rem, 2.6vw, 2.25rem);
+    align-items: center;
+    gap: clamp(0.9rem, 2.6vw, 2.25rem);
     font-size: 0.9rem;
   }
   .cabecera__enlace {
     text-decoration: none;
     padding-block: 0.5rem;
     border-bottom: 1px solid transparent;
+    white-space: nowrap;
   }
   .cabecera__enlace:hover {
     border-bottom-color: currentColor;
@@ -73,8 +66,19 @@ const otro = otroIdioma(lang);
   .cabecera__idioma {
     color: var(--verde);
   }
-  @media (max-width: 860px) {
-    .ocultable {
+  .cabecera__wa {
+    padding: 0.55rem 1.1rem;
+    background: var(--verde);
+    color: var(--blanco);
+    text-decoration: none;
+    border-radius: 2px;
+  }
+  .cabecera__wa:hover {
+    background: var(--verde-hondo);
+  }
+  @media (max-width: 760px) {
+    .cabecera__wa,
+    .cabecera__enlace[data-salida='interiorismo'] {
       display: none;
     }
   }

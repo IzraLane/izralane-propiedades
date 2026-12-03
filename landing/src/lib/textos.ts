@@ -37,13 +37,13 @@ const es = {
   },
   instagram: { titulo: 'Recorridos recientes', ver: 'Ver video', cerrar: 'Cerrar', pendiente: 'Reel' },
   sobre: {
-    antetitulo: 'Sobre mí',
-    nombre: 'Israel Ramírez',
-    cargo: 'Asesor inmobiliario · Diseñador de interiores',
+    antetitulo: 'Quiénes somos',
+    nombre: 'Detrás de Izra Lane',
+    cargo: 'Asesoría inmobiliaria · Diseño de interiores',
     texto: [
-      'Soy asesor de bienes raíces con más de 10 años en el mercado y diseñador de profesión. Dirijo mi propia agencia inmobiliaria y mi propio estudio de diseño de interiores en el Caribe mexicano.',
-      'Acompaño a compradores e inversionistas en Tulum, Playa del Carmen, Cancún y Mérida: desde encontrar la propiedad correcta, con acceso a preventas y exclusivas, hasta la firma ante notario. Y si lo quieres, la diseñamos juntos.',
-      'Mi objetivo es que tu nueva propiedad, o la que ya tienes, se convierta en tu templo.',
+      'Soy asesor de bienes raíces, con más de 10 años de experiencia, y diseñador de profesión. Por eso no veo una propiedad solo como metros y precio: imagino cómo entra la luz por la mañana, cómo se vive la terraza al atardecer y cuánto puede valer en unos años.',
+      'Acompaño a quienes buscan su casa o una inversión en Tulum, Playa del Carmen, Cancún y Mérida, desde la primera videollamada y las preventas y exclusivas que vale la pena ver, hasta la firma ante notario. Y como Izra Lane también es estudio de diseño de interiores, si lo quieres, la transformamos juntos.',
+      'Hagamos de tu nueva propiedad, o de la que ya tienes, tu templo.',
     ],
   },
   contacto: {
@@ -107,13 +107,13 @@ const en: Textos = {
   },
   instagram: { titulo: 'Recent tours', ver: 'Watch video', cerrar: 'Close', pendiente: 'Reel' },
   sobre: {
-    antetitulo: 'About me',
-    nombre: 'Israel Ramírez',
-    cargo: 'Real estate advisor · Interior designer',
+    antetitulo: 'About us',
+    nombre: 'Behind Izra Lane',
+    cargo: 'Real estate advisory · Interior design',
     texto: [
-      'I’m a real estate advisor with more than 10 years in the market and a designer by training. I run my own real estate agency and my own interior design studio in the Mexican Caribbean.',
-      'I work with buyers and investors in Tulum, Playa del Carmen, Cancún and Mérida, from finding the right property, including pre-construction and exclusive listings, to closing with the notary. And if you’d like, we design it together.',
-      'My goal is simple: to turn your new home, or the one you already own, into your sanctuary.',
+      'I’m a real estate advisor with more than 10 years of experience, and a designer by training. So I never see a property as just square footage and a price: I picture how the morning light comes in, how the terrace feels at sunset and what it could be worth a few years from now.',
+      'I guide people looking for a home or an investment in Tulum, Playa del Carmen, Cancún and Mérida, from the first video call and the pre-construction and exclusive listings worth seeing, to closing with the notary. And because Izra Lane is also an interior design studio, if you’d like, we’ll transform it together.',
+      'Let’s make your new home, or the one you already own, your sanctuary.',
     ],
   },
   contacto: {

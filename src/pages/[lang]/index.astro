@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Tarjeta from '../../components/Tarjeta.astro';
 import Favoritos from '../../components/Favoritos.astro';
+import Portada from '../../components/Portada.astro';
 import { sitio } from '../../config';
 import { t, idiomas, presupuestos, otroIdioma, locale, type Idioma } from '../../lib/i18n';
 import { propiedadesPublicas, nombreTipo, zonaSlug, enlaceWhatsApp, fotoOg } from '../../lib/propiedades';
@@ -37,8 +38,14 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
   alternas={{ es: '/es/', en: '/en/' }}
   imagen={portadaOg}
 >
-  <section class="buscador contenedor" aria-labelledby="titulo-listing">
-    <h1 id="titulo-listing" class="solo-lector">{tx.tituloListing}</h1>
+  {lista.length > 0 && <Portada lang={lang} lista={lista} />}
+
+  <section id="buscador" class="buscador contenedor" aria-labelledby="titulo-listing">
+    {lista.length > 0 ? (
+      <h2 id="titulo-listing" class="solo-lector">{tx.tituloListing}</h2>
+    ) : (
+      <h1 id="titulo-listing" class="solo-lector">{tx.tituloListing}</h1>
+    )}
 
     <form class="frase" role="search" data-filtros data-conteo={JSON.stringify(conteo)} onsubmit="return false">
       {/* Los espacios van explícitos: Astro compacta el espacio entre etiquetas */}
@@ -321,8 +328,29 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
 
 <style>
   .buscador {
+    scroll-margin-top: var(--cabecera);
     padding-top: clamp(3rem, 9vw, 7rem);
     padding-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  /* Con portada arriba, el buscador entra más cerca y aparece con un fundido suave al bajar */
+  .portada + .buscador {
+    padding-top: clamp(2rem, 5vw, 4rem);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .portada + .buscador .frase {
+        animation: frase-entra linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 80%;
+      }
+      @keyframes frase-entra {
+        from {
+          opacity: 0;
+          transform: translateY(1.5rem);
+        }
+      }
+    }
   }
 
   /* La frase del buscador: la única nota fuerte del sitio */

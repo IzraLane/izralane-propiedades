@@ -15,6 +15,14 @@ export const sitio = {
   // Cambiar a false cuando estén publicadas las propiedades reales.
   modoPrevio: true,
 
+  // Portada del listado: fotos que alternan arriba del buscador (carpeta de la propiedad + nombre de foto).
+  // Solo se muestran las de propiedades publicadas; si ninguna lo está, se usan las primeras del listado.
+  portadaListing: [
+    { propiedad: 'il-0005-playa-del-carmen-corasol-punta-laguna', foto: '02' },
+    { propiedad: 'il-0009-tulum-sanam-private-community', foto: '01' },
+    { propiedad: 'il-0006-playa-del-carmen-corasol-la-escondida', foto: '02' },
+  ],
+
   // Solo se usa para que el filtro de presupuesto compare propiedades en USD y MXN.
   // No se muestra al visitante. Actualizar de vez en cuando.
   tipoCambioFiltro: 18,

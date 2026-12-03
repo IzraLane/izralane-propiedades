@@ -1,0 +1,282 @@
+---
+// Portada del listado: titular de marca sobre fotos reales del inventario que alternan despacio.
+// Al bajar, la foto se encoge y se oscurece y el titular se va; después entra el buscador.
+// Todo con CSS (scroll-driven animations). Sin soporte o con "reducir movimiento", se ve estática.
+import { sitio } from '../config';
+import { t, type Idioma } from '../lib/i18n';
+import {
+  type Propiedad,
+  fotoUrl,
+  srcset,
+  lugar,
+  urlPropiedad,
+  precioMXN,
+  dinero,
+  zonaSlug,
+} from '../lib/propiedades';
+
+interface Props {
+  lang: Idioma;
+  lista: Propiedad[];
+}
+const { lang, lista } = Astro.props;
+const tx = t[lang];
+
+const porId = new Map(lista.map((p) => [p.id, p]));
+let fotos = sitio.portadaListing
+  .map((f) => ({ p: porId.get(f.propiedad), foto: f.foto }))
+  .filter((f): f is { p: Propiedad; foto: string } => !!f.p && f.p.data.fotos.includes(f.foto));
+if (!fotos.length) fotos = lista.slice(0, 3).map((p) => ({ p, foto: p.data.fotos[0] }));
+fotos = fotos.slice(0, 3);
+
+const zonas = [...new Map(lista.map((p) => [zonaSlug(p.data.zona), p.data.zona])).values()];
+const zonasTexto =
+  zonas.length > 1 ? `${zonas.slice(0, -1).join(', ')} ${tx.portadaY} ${zonas.at(-1)}` : (zonas[0] ?? '');
+const precios = lista
+  .filter((p) => p.data.operacion === 'venta' && p.data.estado === 'disponible')
+  .map(precioMXN)
+  .filter((n): n is number => n != null);
+const desde = precios.length ? Math.min(...precios) : null;
+const ciclo = fotos.length * 7; // segundos por vuelta completa
+---
+
+<section class="portada" aria-labelledby="titulo-portada" style={`--n:${fotos.length};--ciclo:${ciclo}s`}>
+  <div class="portada__marco">
+    {
+      fotos.map(({ p, foto }, i) => (
+        <img
+          class="portada__foto"
+          style={`--i:${i}`}
+          src={fotoUrl(p.id, foto, 1600)}
+          srcset={srcset(p.id, foto)}
+          sizes="100vw"
+          alt=""
+          loading={i === 0 ? 'eager' : 'lazy'}
+          fetchpriority={i === 0 ? 'high' : 'auto'}
+          decoding="async"
+        />
+      ))
+    }
+    <div class="portada__velo" aria-hidden="true"></div>
+
+    <div class="portada__texto contenedor">
+      <p class="portada__etiqueta">{tx.portadaEtiqueta}</p>
+      <h1 id="titulo-portada" class="portada__titulo">{tx.portadaTitulo}</h1>
+      {zonasTexto && <p class="portada__sub">{tx.portadaSub(zonasTexto)}</p>}
+      <a class="portada__ver" href="#buscador">{tx.portadaVer}<span aria-hidden="true">↓</span></a>
+    </div>
+
+    <ul class="portada__pies" aria-label={tx.propiedades}>
+      {
+        fotos.map(({ p }, i) => (
+          <li style={`--i:${i}`}>
+            <a href={urlPropiedad(lang, p.id)}>{lugar(p)}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <p class="portada__cifras contenedor">
+    <span>{tx.conteo(lista.length)}</span>
+    <span>{tx.portadaZonas(zonas.length)}</span>
+    {desde && <span>{tx.desde} {dinero(desde, 'MXN', lang)}</span>}
+  </p>
+</section>
+
+<style>
+  .portada {
+    --alto: calc(88svh - var(--cabecera));
+    position: relative;
+    padding-bottom: clamp(1rem, 3vw, 2rem);
+  }
+  .portada__marco {
+    position: relative;
+    height: var(--alto);
+    min-height: 26rem;
+    max-height: 56rem;
+    overflow: hidden;
+    background: var(--verde-hondo);
+    transform-origin: 50% 0;
+  }
+  .portada__foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+  }
+  .portada__foto:first-of-type {
+    opacity: 1;
+  }
+  .portada__velo {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgb(0 30 24 / 0.1) 0%, rgb(0 30 24 / 0) 30%, rgb(0 30 24 / 0.62) 100%),
+      linear-gradient(90deg, rgb(0 30 24 / 0.35) 0%, rgb(0 30 24 / 0) 60%);
+  }
+  .portada__texto {
+    position: absolute;
+    inset: auto 0 clamp(2.5rem, 8vh, 5rem);
+    color: var(--blanco);
+  }
+  .portada__etiqueta {
+    margin: 0 0 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .portada__titulo {
+    margin: 0;
+    max-width: 15ch;
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(2.4rem, 6.2vw, 5.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .portada__sub {
+    margin: 1.25rem 0 0;
+    max-width: 38ch;
+    font-size: clamp(1rem, 1.4vw, 1.125rem);
+    opacity: 0.9;
+  }
+  .portada__ver {
+    display: inline-flex;
+    gap: 0.6rem;
+    margin-top: 2rem;
+    padding-bottom: 0.3rem;
+    color: inherit;
+    text-decoration: none;
+    font-size: 0.875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgb(255 255 255 / 0.6);
+  }
+  .portada__ver:hover {
+    border-bottom-color: currentColor;
+  }
+
+  /* Pie de cada foto: a qué propiedad pertenece (abajo a la derecha) */
+  .portada__pies {
+    position: absolute;
+    right: var(--margen);
+    bottom: clamp(1rem, 3vh, 1.75rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+  }
+  .portada__pies li {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    white-space: nowrap;
+    opacity: 0;
+  }
+  .portada__pies li:first-child {
+    position: relative;
+    opacity: 1;
+  }
+  .portada__pies a {
+    color: rgb(255 255 255 / 0.85);
+    text-decoration: none;
+  }
+  .portada__pies a:hover {
+    color: var(--blanco);
+    text-decoration: underline;
+  }
+
+  .portada__cifras {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 2.5rem;
+    margin: clamp(1.75rem, 4vw, 2.75rem) auto 0;
+    color: var(--gris);
+    font-size: 0.8125rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 640px) {
+    .portada__pies {
+      display: none;
+    }
+    .portada__cifras {
+      gap: 0.4rem 1.25rem;
+      letter-spacing: 0.1em;
+    }
+  }
+
+  /* ——— Movimiento: solo si la persona no pidió reducirlo ——— */
+  @media (prefers-reduced-motion: no-preference) {
+    /* Fundido lento entre fotos, con un acercamiento casi imperceptible */
+    .portada__foto,
+    .portada__pies li {
+      animation: portada-turno var(--ciclo) linear infinite;
+      animation-delay: calc(var(--i) * var(--ciclo) / var(--n) - var(--ciclo) * 0.04);
+    }
+    .portada__foto {
+      animation-name: portada-turno, portada-acerca;
+    }
+    .portada__pies li:first-child {
+      position: absolute;
+    }
+    @keyframes portada-turno {
+      0% { opacity: 0; }
+      4% { opacity: 1; }
+      33.3% { opacity: 1; }
+      37.3% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    @keyframes portada-acerca {
+      0% { transform: scale(1.06); }
+      40% { transform: scale(1); }
+      100% { transform: scale(1); }
+    }
+
+    /* Al bajar: la foto se recoge, el titular se va y las cifras entran */
+    @supports (animation-timeline: scroll()) {
+      .portada__marco {
+        animation: portada-recoge linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 var(--alto);
+      }
+      .portada__texto {
+        animation: portada-sale linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 calc(var(--alto) * 0.55);
+      }
+      .portada__cifras {
+        animation: portada-entra linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+      }
+      @keyframes portada-recoge {
+        to {
+          transform: scale(0.93);
+          border-radius: 1.25rem;
+          filter: brightness(0.78);
+        }
+      }
+      @keyframes portada-sale {
+        to {
+          opacity: 0;
+          transform: translateY(-10vh);
+        }
+      }
+      @keyframes portada-entra {
+        from {
+          opacity: 0;
+          transform: translateY(1.25rem);
+        }
+      }
+    }
+  }
+</style>

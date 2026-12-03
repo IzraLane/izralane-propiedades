@@ -86,6 +86,12 @@ export const presupuestos: Record<Idioma, { valor: number; moneda: 'MXN' | 'USD'
 export const t = {
   es: {
     tituloListing: 'Propiedades en la Riviera Maya y Yucatán',
+    portadaEtiqueta: 'Selección Izra Lane',
+    portadaTitulo: 'Propiedades seleccionadas en el Caribe mexicano',
+    portadaSub: (zonas: string) => `Preventa y entrega inmediata en ${zonas}.`,
+    portadaVer: 'Ver propiedades',
+    portadaY: 'y',
+    portadaZonas: (n: number) => (n === 1 ? '1 zona' : `${n} zonas`),
     descripcionListing:
       'Departamentos, casas, villas y terrenos seleccionados por Izra Lane en Tulum, Playa del Carmen, Puerto Aventuras, Cancún y Mérida.',
     busco: 'Busco',
@@ -282,6 +288,12 @@ ${o.url}`,
   },
   en: {
     tituloListing: 'Homes and land in the Riviera Maya and Yucatán',
+    portadaEtiqueta: 'Curated by Izra Lane',
+    portadaTitulo: 'Selected homes in the Mexican Caribbean',
+    portadaSub: (zonas: string) => `Pre-construction and move-in ready homes in ${zonas}.`,
+    portadaVer: 'View properties',
+    portadaY: 'and',
+    portadaZonas: (n: number) => (n === 1 ? '1 area' : `${n} areas`),
     descripcionListing:
       'Condos, houses, villas and lots selected by Izra Lane in Tulum, Playa del Carmen, Puerto Aventuras, Cancún and Mérida, Mexico.',
     busco: "I'm looking for",

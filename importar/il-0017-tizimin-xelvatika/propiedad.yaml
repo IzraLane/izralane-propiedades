@@ -1,0 +1,108 @@
+# IL-0017 · Xelvátika, eco-park residencial cerca de Dzonot Mezo, Tizimín, Yucatán. Comercializa Grupo Pulser.
+# Fuentes: Nuboo (ficha, inventario, financiamiento, memoria descriptiva; 3 dic 2026) y pulser.com.mx/desarrollos/xelvatika-tizimin (servicios, mantenimiento).
+# Registro de fuentes: documento "registro-proyectos" del proyecto Izra Lane en Claude (privado).
+# Terrenos: precio desde, m² y lotes destacados (12 de 108 disponibles en etapas Tierra y Aire); el resto por WhatsApp.
+# Precio de la tabla: mínimo por m² de cada lote en Nuboo (Tierra 720–980; Aire 972–1,470 según tipo de lote).
+# No se publica el esquema de "rentas e ingresos" ni la inversión para rentas vacacionales del material del desarrollador.
+# POR CONFIRMAR: qué determina el precio por m²; si conviene mencionar que está fuera de la zona restringida para extranjeros
+# (lo afirma la memoria descriptiva); recorrido 360 de midairtours.com (revisar logos antes de agregarlo).
+ref: IL-0017
+estado: borrador
+estilo: completa
+destacada: false
+
+operacion: venta
+etapa: preventa
+entrega: { es: "Diciembre 2029", en: "December 2029" }
+
+tipo: terreno
+zona: Tizimín
+desarrollo: "Xelvátika"
+
+precio: 716882
+moneda: MXN
+precio_desde: true
+
+m2_terreno: 1000
+
+amenidades: [cenote, temazcal, lago-artificial, miradores, seguridad]
+
+fotos: ["01"]
+publicada: 2026-12-03
+
+mapa: "https://maps.app.goo.gl/c5ejKtoad2sYa9q96"
+distancias:
+  - { lugar: { es: "Calotmul", en: "Calotmul" }, tiempo: "32 km" }
+  - { lugar: { es: "Tizimín", en: "Tizimín" }, tiempo: "40 km" }
+  - { lugar: { es: "El Cuyo y Las Coloradas", en: "El Cuyo and Las Coloradas" }, tiempo: "90 km" }
+
+pagos:
+  mantenimiento_m2: 3
+  esquemas:
+    - aplica: { es: "Etapas Tierra y Aire", en: "Tierra and Aire phases" }
+      entrega: { es: "Diciembre 2029", en: "December 2029" }
+      plan: { es: "Contado, o enganche desde 20% y de 6 a 84 mensualidades", en: "Cash, or from 20% down and 6 to 84 monthly payments" }
+
+# Selección de lotes disponibles al 3 dic 2026.
+unidades_al: 2026-12-03
+unidades:
+  - { unidad: "Lote Tierra 242", m2_total: 995.67, precio: 716882 }
+  - { unidad: "Lote Tierra 177", m2_total: 1000, precio: 720000 }
+  - { unidad: "Lote Tierra 178", m2_total: 1000, precio: 720000 }
+  - { unidad: "Lote Tierra 179", m2_total: 1000, precio: 720000 }
+  - { unidad: "Lote Tierra 180", m2_total: 1000, precio: 720000 }
+  - { unidad: "Lote Aire 93", m2_total: 1000, precio: 972000 }
+  - { unidad: "Lote Aire 94", m2_total: 1000, precio: 972000 }
+  - { unidad: "Lote Aire 95", m2_total: 1000, precio: 972000 }
+  - { unidad: "Lote Aire 97", m2_total: 1000, precio: 1080000 }
+  - { unidad: "Lote Aire 73", m2_total: 1000, precio: 1176000 }
+  - { unidad: "Lote Aire 74", m2_total: 1000, precio: 1176000 }
+  - { unidad: "Lote Aire 75", m2_total: 1000, precio: 1176000 }
+
+es:
+  titulo: Terrenos de 1,000 m² en un eco-park con cenote en Tizimín, Yucatán
+  resumen: Xelvátika, desarrollo de 66 hectáreas en régimen de condominio entre Tizimín y Valladolid, con cenote natural, lago, temazcal y parques temáticos. Lotes de 1,000 m² para construir una cabaña o casa de descanso.
+  descripcion: |
+    Xelvátika es un desarrollo eco-residencial de 66 hectáreas en régimen de condominio, cerca de Dzonot Mezo, en un corredor de cenotes entre Tizimín y Valladolid.
+
+    Los lotes miden 1,000 m². En cada uno se pueden construir hasta 300 m² para una cabaña o casa de descanso; el resto se conserva como área verde.
+
+    El proyecto contempla cinco parques temáticos (Tierra, Aire, Agua, Fuego y Elementum, de carácter deportivo), cenote natural, lago artificial, temazcal, biopiscina, tirolesas, miradores y senderos.
+
+    Incluye calles blancas internas, electricidad a pie de lote, internet, mojoneras y caseta de vigilancia las 24 horas. La entrega está prevista para diciembre de 2029.
+  destacados:
+    - Lotes de 1,000 m², con hasta 300 m² de construcción
+    - Cenote natural, lago, temazcal y miradores
+    - Cinco parques temáticos, tirolesas y senderos
+    - Electricidad a pie de lote y vigilancia 24/7
+    - Enganche desde 20% y hasta 84 mensualidades
+  ubicacion: |
+    Cerca de Dzonot Mezo, municipio de Tizimín, Yucatán: a 32 km de Calotmul, 40 km de Tizimín y 90 km de las playas de El Cuyo y Las Coloradas.
+  letra_chica:
+    - Precios desde el mínimo por m² de cada lote, consultados el 3 de diciembre de 2026; el precio final depende del plan de pago. Sujetos a cambio sin previo aviso.
+    - Cuota de mantenimiento publicada por el desarrollador.
+    - Proyecto en preventa. Imágenes ilustrativas. Distancias aproximadas según el desarrollador.
+
+en:
+  titulo: 1,000 m² lots in an eco-park with a cenote near Tizimín, Yucatán
+  resumen: Xelvátika, a 66-hectare condominium development between Tizimín and Valladolid, with a natural cenote, lake, temazcal and themed parks. 1,000 m² lots (10,764 sq ft) to build a cabin or vacation home.
+  descripcion: |
+    Xelvátika is a 66-hectare eco-residential development held under a condominium regime, near Dzonot Mezo, in a cenote corridor between Tizimín and Valladolid.
+
+    Lots are 1,000 m² (10,764 sq ft). Each allows up to 300 m² (3,229 sq ft) of construction for a cabin or vacation home; the rest stays as green space.
+
+    Plans include five themed parks (Earth, Air, Water, Fire and Elementum, a sports park), a natural cenote, an artificial lake, a temazcal (traditional sweat lodge), a natural pool, zip lines, lookout points and trails.
+
+    Services include unpaved internal roads, power at each lot, internet, survey markers and a 24/7 guard booth. Delivery is planned for December 2029.
+  destacados:
+    - 1,000 m² lots, up to 300 m² of construction
+    - Natural cenote, lake, temazcal and lookout points
+    - Five themed parks, zip lines and trails
+    - Power at each lot and 24/7 security
+    - From 20% down and up to 84 monthly payments
+  ubicacion: |
+    Near Dzonot Mezo, municipality of Tizimín, Yucatán: 32 km from Calotmul, 40 km from Tizimín and 90 km from the beaches of El Cuyo and Las Coloradas.
+  letra_chica:
+    - Prices from each lot's minimum per m² as of December 3, 2026; the final price depends on the payment plan. Subject to change without notice.
+    - Maintenance fee as published by the developer.
+    - Pre-construction project. Images are illustrative. Approximate distances per the developer.

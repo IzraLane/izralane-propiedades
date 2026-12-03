@@ -3,6 +3,7 @@
 # Registro de fuentes: documento "registro-proyectos" del proyecto Izra Lane en Claude (privado).
 # Terrenos: precio desde, rango de m² y lotes destacados (13 de 45 disponibles en Norte y Sur); el resto por WhatsApp.
 # Precio por m² en Nuboo: de 2,250 a 2,900 MXN. En la tabla va el mínimo (m² × 2,250).
+# Fotos: renders del Masterlink (Drive y Nuboo); se descartaron los que muestran el logotipo en el pórtico, en muros o en fachada.
 # POR CONFIRMAR: qué determina el precio por m²; fecha de entrega y de amenidades; servicios incluidos; tiempos de traslado.
 ref: IL-0016
 estado: borrador
@@ -24,7 +25,7 @@ m2_terreno: 235.8
 
 amenidades: [alberca, gimnasio, padel, pet-friendly, estacionamiento]
 
-fotos: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16"]
+fotos: ["02", "03", "16", "04", "05", "06", "07", "08", "14", "11", "10"]
 publicada: 2026-12-03
 
 mapa: "https://www.google.com/maps?q=21.017063,-89.821188"
@@ -57,14 +58,14 @@ es:
   descripcion: |
     Ukuun es un desarrollo residencial de 412 terrenos en San Antonio Chel, municipio de Hunucmá, al poniente de Mérida. Su plan maestro se reparte en cinco etapas y reúne las amenidades en un área común: alberca con asoleadero, gimnasio, cancha de pádel, cancha deportiva, área para perros y estacionamiento.
 
-    El desarrollo cuenta con licencia de uso de suelo, permiso de construcción y de comercialización, visto bueno del INAH, resolutivo de impacto ambiental, factibilidad eléctrica y contrato de adhesión registrado ante Profeco.
+    El desarrollador comparte licencia de uso de suelo, permisos de construcción y de comercialización, permiso y visto bueno del INAH, documentación de impacto ambiental, factibilidad eléctrica y adhesión a Profeco.
 
     Hay 45 lotes disponibles en las etapas Norte y Sur, de 236 a 294 m². Aquí aparece una selección; el resto se consulta por WhatsApp.
   destacados:
     - Lotes desde 236 m²
     - Alberca, gimnasio y cancha de pádel
     - Permisos de uso de suelo, construcción, INAH e impacto ambiental
-    - Contrato registrado ante Profeco
+    - Adhesión a Profeco
     - Enganche desde 10% y hasta 120 mensualidades
   ubicacion: |
     San Antonio Chel, municipio de Hunucmá, al poniente de Mérida, Yucatán.
@@ -78,14 +79,14 @@ en:
   descripcion: |
     Ukuun is a residential development of 412 lots in San Antonio Chel, in the municipality of Hunucmá, west of Mérida. The master plan spans five phases and groups its amenities in one common area: a pool with sun deck, gym, padel court, sports court, dog park and parking.
 
-    The project holds a land-use license, construction and sales permits, INAH (archaeology) clearance, an environmental impact approval, power supply feasibility and a sales contract registered with Profeco, Mexico's consumer protection agency.
+    The developer provides its land-use license, construction and sales permits, INAH (archaeology) permit and clearance, environmental impact documents, power supply feasibility and its Profeco (consumer protection) registration.
 
     There are 45 lots available in the North and South phases, from 236 to 294 m² (2,538 to 3,169 sq ft). A selection is shown here; ask on WhatsApp for the rest.
   destacados:
     - Lots from 236 m²
     - Pool, gym and padel court
     - Land-use, construction, INAH and environmental permits
-    - Sales contract registered with Profeco
+    - Registered with Profeco
     - From 10% down and up to 120 monthly payments
   ubicacion: |
     San Antonio Chel, municipality of Hunucmá, west of Mérida, Yucatán.

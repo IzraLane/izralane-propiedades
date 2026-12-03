@@ -49,6 +49,7 @@ export const amenidades: Record<string, { es: string; en: string }> = {
   temazcal: { es: 'Temazcal', en: 'Temazcal' },
   'lago-artificial': { es: 'Lago artificial', en: 'Artificial lake' },
   miradores: { es: 'Miradores', en: 'Lookout points' },
+  tenis: { es: 'Cancha de tenis', en: 'Tennis court' },
   padel: { es: 'Cancha de pádel', en: 'Padel court' },
   pickleball: { es: 'Pickleball', en: 'Pickleball' },
   'zona-zen': { es: 'Zona zen', en: 'Zen garden' },

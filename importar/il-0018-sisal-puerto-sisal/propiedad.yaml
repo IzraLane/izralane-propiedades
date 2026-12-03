@@ -1,0 +1,104 @@
+# IL-0018 · Puerto Sisal, condominio de lotes sobre la carretera Hunucmá–Sisal, Yucatán. Comercializa Grupo Pulser.
+# Fuentes: Nuboo (ficha, inventario, financiamiento; 3 dic 2026) y pulser.com.mx/desarrollos/puertosisal (distancias, servicios, escrituración).
+# Registro de fuentes: documento "registro-proyectos" del proyecto Izra Lane en Claude (privado).
+# Terrenos: precio desde, rango de m² y lotes destacados (13 de 60 disponibles en Acqua Rosa 1 y Porto Rosa 2); el resto por WhatsApp.
+# Precio por m² en Nuboo: de 2,500 a 2,900 MXN. En la tabla va el mínimo (m² × 2,500).
+# No se publica la promoción "Inversión Blindada" (ganancia garantizada) ni la plusvalía del material del desarrollador.
+# POR CONFIRMAR: qué determina el precio por m²; mantenimiento (Nuboo: 4, ¿por m²?); qué incluye el club de playa.
+ref: IL-0018
+estado: borrador
+estilo: completa
+destacada: false
+
+operacion: venta
+etapa: preventa
+entrega: { es: "Finales de 2029", en: "Late 2029" }
+
+tipo: terreno
+zona: Sisal
+desarrollo: "Puerto Sisal"
+
+precio: 400175
+moneda: MXN
+precio_desde: true
+
+m2_terreno: 160.07
+
+amenidades: [club-de-playa, casa-club, alberca, gimnasio, padel, tenis, cowork, lounge-bar, acceso-controlado, seguridad]
+
+fotos: ["01"]
+publicada: 2026-12-03
+
+mapa: "https://maps.app.goo.gl/FYGsewzmaUHARZbW7"
+distancias:
+  - { lugar: { es: "Sisal y sus playas", en: "Sisal and its beaches" }, tiempo: "16 km" }
+  - { lugar: { es: "Mérida", en: "Mérida" }, tiempo: "31 km" }
+
+pagos:
+  esquemas:
+    - aplica: { es: "Acqua Rosa 1 y Porto Rosa 2", en: "Acqua Rosa 1 and Porto Rosa 2" }
+      entrega: { es: "Finales de 2029", en: "Late 2029" }
+      plan: { es: "Contado, o enganche desde 11% y de 12 a 120 mensualidades", en: "Cash, or from 11% down and 12 to 120 monthly payments" }
+
+# Selección de lotes disponibles al 3 dic 2026.
+unidades_al: 2026-12-03
+unidades:
+  - { unidad: "Lote Acqua Rosa 275", m2_total: 160.07, precio: 400175 }
+  - { unidad: "Lote Acqua Rosa 276", m2_total: 160.09, precio: 400225 }
+  - { unidad: "Lote Acqua Rosa 321", m2_total: 160.09, precio: 400225 }
+  - { unidad: "Lote Acqua Rosa 231", m2_total: 160.1, precio: 400250 }
+  - { unidad: "Lote Acqua Rosa 322", m2_total: 160.11, precio: 400275 }
+  - { unidad: "Lote Porto Rosa 2 · 732", m2_total: 225.93, precio: 564825 }
+  - { unidad: "Lote Porto Rosa 2 · 735", m2_total: 226.68, precio: 566700 }
+  - { unidad: "Lote Porto Rosa 2 · 734", m2_total: 226.81, precio: 567025 }
+  - { unidad: "Lote Porto Rosa 2 · 753", m2_total: 227.89, precio: 569725 }
+  - { unidad: "Lote Porto Rosa 2 · 756", m2_total: 228.73, precio: 571825 }
+  - { unidad: "Lote Porto Rosa 2 · 591", m2_total: 229.82, precio: 574550 }
+  - { unidad: "Lote Porto Rosa 2 · 594", m2_total: 230.1, precio: 575250 }
+  - { unidad: "Lote Porto Rosa 2 · 577", m2_total: 234.27, precio: 585675 }
+
+es:
+  titulo: Terrenos residenciales con club de playa cerca de Sisal, Yucatán
+  resumen: Puerto Sisal, condominio de lotes sobre la carretera Hunucmá–Sisal con club de playa en Sisal, dos casas club, alberca y canchas. Lotes desde 160 m² y financiamiento hasta en 120 meses.
+  descripcion: |
+    Puerto Sisal es un desarrollo residencial en condominio formado por cuatro privadas contiguas (Porto Rosa 1, 2 y 3 y Acqua Rosa), sobre el tramo pavimentado de la carretera Hunucmá–Sisal.
+
+    Los residentes tienen acceso a un club de playa en Sisal, con transporte desde el desarrollo. Dentro del masterplan hay dos casas club, alberca, gimnasio, canchas de tenis y pádel, coworking, bar y zona comercial.
+
+    Las calles internas son pavimentadas, con luz y agua a pie de lote, acceso controlado y vigilancia las 24 horas. La escritura individual se entrega al liquidar el lote.
+
+    Hay lotes disponibles en Acqua Rosa 1, de unos 160 m², y en Porto Rosa 2, de 226 a 234 m². Aquí aparece una selección; el resto se consulta por WhatsApp.
+  destacados:
+    - Club de playa en Sisal con transporte desde el desarrollo
+    - Dos casas club, alberca, gimnasio, tenis y pádel
+    - Calles pavimentadas, luz y agua a pie de lote
+    - Lotes desde 160 m²
+    - Enganche desde 11% y hasta 120 mensualidades
+  ubicacion: |
+    Carretera Hunucmá–Sisal, Yucatán, a unos 16 km de Sisal y sus playas y a unos 31 km de Mérida.
+  letra_chica:
+    - Precios desde $2,500 por m², consultados el 3 de diciembre de 2026; el precio final de cada lote depende del plan de pago (hasta $2,900 por m²). Sujetos a cambio sin previo aviso.
+    - Proyecto en preventa. Imágenes ilustrativas. Distancias aproximadas según el desarrollador.
+
+en:
+  titulo: Residential lots with a beach club near Sisal, Yucatán
+  resumen: Puerto Sisal, a gated lot community on the Hunucmá–Sisal highway with a beach club in Sisal, two clubhouses, a pool and courts. Lots from 160 m² (1,723 sq ft) and financing up to 120 months.
+  descripcion: |
+    Puerto Sisal is a gated residential development made up of four adjoining communities (Porto Rosa 1, 2 and 3 and Acqua Rosa), on the paved stretch of the Hunucmá–Sisal highway.
+
+    Residents get access to a beach club in Sisal, with transportation from the development. The master plan includes two clubhouses, a pool, gym, tennis and padel courts, coworking, a bar and a retail area.
+
+    Internal streets are paved, with power and water at each lot, controlled access and 24/7 security. Individual title is delivered once the lot is paid in full.
+
+    Lots are available in Acqua Rosa 1, about 160 m² (1,723 sq ft), and in Porto Rosa 2, from 226 to 234 m² (2,432 to 2,522 sq ft). A selection is shown here; ask on WhatsApp for the rest.
+  destacados:
+    - Beach club in Sisal with transportation from the community
+    - Two clubhouses, pool, gym, tennis and padel
+    - Paved streets, power and water at each lot
+    - Lots from 160 m²
+    - From 11% down and up to 120 monthly payments
+  ubicacion: |
+    Hunucmá–Sisal highway, Yucatán, about 16 km from Sisal and its beaches and about 31 km from Mérida.
+  letra_chica:
+    - Prices from MXN 2,500 per m² as of December 3, 2026; each lot's final price depends on the payment plan (up to MXN 2,900 per m²). Subject to change without notice.
+    - Pre-construction project. Images are illustrative. Approximate distances per the developer.

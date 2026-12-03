@@ -7,7 +7,7 @@
 # (se tomaron de una unidad de muestra por superficie); si la cuota de mantenimiento de 55 es por m²; cómo aplican
 # 12, 24 y 36 MSI; vista de cada unidad.
 ref: IL-0012
-estado: borrador
+estado: disponible
 estilo: completa          # lista de unidades por torre y esquema de pagos
 destacada: false
 

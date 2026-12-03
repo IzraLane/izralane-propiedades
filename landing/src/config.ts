@@ -17,13 +17,13 @@ export const sitio = {
 
   // Material en public/img/ y public/video/. null = espacio "foto pendiente".
   fotos: {
-    hero: null as null | string, // imagen fija mientras carga el video, p. ej. '/img/hero.webp'
+    hero: '/img/hero.webp' as null | string, // imagen fija mientras carga el video
     propiedades: null as null | string, // puerta "Propiedades"
     interiorismo: null as null | string, // puerta "Interior Design"
-    sobre: null as null | string, // retrato del fundador (profesional, vertical)
+    sobre: '/img/quienes-somos.webp' as null | string, // retrato (vertical)
   },
   video: {
-    hero: null as null | string, // MP4 comprimido (≈1–2 MB, 1280 px, sin audio), p. ej. '/video/hero.mp4'
+    hero: '/video/hero.mp4' as null | string, // MP4 comprimido (≈3–4 MB, 1280 px, sin audio)
   },
 };
 

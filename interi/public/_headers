@@ -1,0 +1,7 @@
+# Cloudflare Pages: archivos con huella en el nombre se cachean un año.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Mientras sea vista previa, fuera de buscadores también por cabecera (cubre el dominio *.pages.dev).
+/*
+  X-Robots-Tag: noindex

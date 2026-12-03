@@ -1,0 +1,216 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/noto-serif-display';
+import '../styles/global.css';
+import marca from '../interi-wordmark.svg?raw';
+import logo from '../interi-logo.svg?raw';
+import { sitio, enlaceWhatsApp } from '../config';
+import { textos, otroIdioma, type Idioma } from '../lib/textos';
+
+interface Props {
+  lang: Idioma;
+}
+const { lang } = Astro.props;
+const tx = textos[lang];
+const otro = otroIdioma(lang);
+const url = (l: Idioma) => `${sitio.dominio}/${l}/`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'InteriorDesigner',
+  name: 'INTERI Design & Architecture',
+  url: url(lang),
+  telephone: `+${sitio.whatsapp}`,
+  email: sitio.correo,
+  areaServed: ['Playa del Carmen', 'Tulum', 'Cancún'],
+  knowsLanguage: ['es', 'en'],
+  parentOrganization: { '@type': 'RealEstateAgent', name: 'Izra Lane', url: sitio.izralane },
+};
+const anio = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tx.meta.titulo}</title>
+    <meta name="description" content={tx.meta.descripcion} />
+    <link rel="canonical" href={url(lang)} />
+    <link rel="alternate" hreflang="es" href={url('es')} />
+    <link rel="alternate" hreflang="en" href={url('en')} />
+    <link rel="alternate" hreflang="x-default" href={url('es')} />
+    {sitio.modoPrevio && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#2b2420" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="INTERI" />
+    <meta property="og:title" content={tx.meta.titulo} />
+    <meta property="og:description" content={tx.meta.descripcion} />
+    <meta property="og:url" content={url(lang)} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_MX' : 'en_US'} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">{tx.nav.saltar}</a>
+    <header class="cabecera">
+      <div class="contenedor cabecera__fila">
+        <a class="cabecera__marca" href={`/${lang}/`} aria-label="INTERI" set:html={marca} />
+        <nav class="cabecera__nav" aria-label="INTERI">
+          <a class="ocultable" href="#servicios">{tx.nav.servicios}</a>
+          <a class="ocultable" href="#proyectos">{tx.nav.proyectos}</a>
+          <a href="#catalogo">{tx.nav.catalogo}</a>
+          <a class="ocultable" href="#contacto">{tx.nav.contacto}</a>
+          <a href={`/${otro}/`} hreflang={otro} lang={otro} data-idioma={otro}>{tx.nav.idioma}</a>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido"><slot /></main>
+    <footer class="pie">
+      <div class="contenedor pie__rejilla">
+        <div class="pie__logo" set:html={logo} />
+        <div class="pie__datos">
+          <p>{tx.pie.lema}</p>
+          <p><a href={enlaceWhatsApp(tx.contacto.mensaje)} rel="noopener">WhatsApp {sitio.telefonoVisible}</a></p>
+          <p><a href={`mailto:${sitio.correo}`}>{sitio.correo}</a></p>
+          <p class="pie__hermano">
+            {tx.pie.hermano} <a href={`${sitio.izralane}/${lang}/`}>Izra Lane</a>
+          </p>
+        </div>
+      </div>
+      <div class="contenedor"><p class="pie__legal">© {anio} INTERI Design &amp; Architecture. {tx.pie.derechos}</p></div>
+    </footer>
+    <script>
+      document.querySelectorAll<HTMLAnchorElement>('[data-idioma]').forEach((a) =>
+        a.addEventListener('click', () => {
+          try {
+            localStorage.setItem('idioma', a.dataset.idioma!);
+          } catch (e) {}
+        }),
+      );
+      try {
+        localStorage.setItem('idioma', document.documentElement.lang);
+      } catch (e) {}
+    </script>
+  </body>
+</html>
+
+<style>
+  .saltar {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    background: var(--espresso);
+    color: var(--marfil);
+  }
+  .saltar:focus {
+    top: 1rem;
+  }
+  .cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--marfil) 92%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--piedra);
+  }
+  .cabecera__fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: var(--cabecera);
+  }
+  .cabecera__marca {
+    display: block;
+    width: 7.5rem;
+    color: var(--espresso);
+  }
+  .cabecera__marca :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .cabecera__nav {
+    display: flex;
+    gap: clamp(1rem, 2.6vw, 2.25rem);
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .cabecera__nav a {
+    text-decoration: none;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid transparent;
+  }
+  .cabecera__nav a:hover {
+    border-bottom-color: var(--bronce);
+  }
+  .pie {
+    background: var(--espresso);
+    color: #d9cfc2;
+    padding-block: clamp(3.5rem, 7vw, 5rem) 1.5rem;
+  }
+  .pie__rejilla {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3rem;
+    align-items: end;
+  }
+  .pie__logo {
+    max-width: 22rem;
+    color: var(--marfil);
+  }
+  .pie__logo :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .pie__datos {
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+  }
+  .pie__datos a {
+    color: var(--marfil);
+    text-decoration: none;
+    border-bottom: 1px solid rgb(244 240 234 / 0.3);
+  }
+  .pie__hermano {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+  }
+  .pie__hermano a::before {
+    content: '';
+    display: inline-block;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-right: 0.45rem;
+    border-radius: 50%;
+    background: #2f7a68;
+    box-shadow: 0 0 0 2px var(--izra);
+    vertical-align: middle;
+  }
+  .pie__legal {
+    margin-top: 3.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(244 240 234 / 0.15);
+    font-size: 0.8125rem;
+    color: rgb(244 240 234 / 0.65);
+  }
+  .pie :focus-visible {
+    outline-color: var(--marfil);
+  }
+  @media (max-width: 860px) {
+    .ocultable {
+      display: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .pie__rejilla {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

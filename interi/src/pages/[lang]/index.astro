@@ -1,0 +1,391 @@
+---
+import Base from '../../layouts/Base.astro';
+import logo from '../../interi-logo.svg?raw';
+import { sitio, enlaceWhatsApp, enlaceCorreo } from '../../config';
+import { textos, idiomas, type Idioma } from '../../lib/textos';
+
+export function getStaticPaths() {
+  return idiomas.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Idioma;
+const tx = textos[lang];
+const dos = (n: number) => String(n + 1).padStart(2, '0');
+const proyectos = sitio.proyectos;
+const mostrarProyectos = proyectos.length > 0 || sitio.modoPrevio;
+---
+
+<Base lang={lang}>
+  <!-- Portada: el logo es el protagonista -->
+  <section class="hero">
+    <div class="contenedor hero__caja">
+      <div class="hero__logo" set:html={logo} />
+      <span class="hero__linea" aria-hidden="true"></span>
+      <h1 class="hero__titulo">{tx.hero.titulo}</h1>
+      <p class="hero__bajada">{tx.hero.bajada}</p>
+      <div class="acciones">
+        <a class="boton" href="#catalogo">{tx.hero.cta}</a>
+        <a class="boton boton--claro" href={enlaceWhatsApp(tx.contacto.mensaje)} rel="noopener">{tx.hero.cta2}</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="contenedor">
+    {
+      sitio.fotos.portada ? (
+        <img class="banda-foto" src={sitio.fotos.portada} alt="" fetchpriority="high" />
+      ) : (
+        <div class="banda-foto foto-pendiente">
+          <span>{tx.hero.fotoPendiente}</span>
+        </div>
+      )
+    }
+  </div>
+
+  <section class="bloque intro">
+    <p class="contenedor intro__texto">{tx.intro}</p>
+  </section>
+
+  <!-- Servicios -->
+  <section id="servicios" class="bloque servicios" aria-labelledby="t-servicios">
+    <div class="contenedor">
+      <h2 id="t-servicios" class="antetitulo">{tx.servicios.titulo}</h2>
+      <ol class="servicios__lista">
+        {
+          tx.servicios.lista.map((s, i) => (
+            <li class="servicio">
+              <span class="servicio__num">{dos(i)}</span>
+              <h3 class="servicio__titulo">{s.titulo}</h3>
+              <p>{s.texto}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Proyectos -->
+  {
+    mostrarProyectos && (
+      <section id="proyectos" class="bloque proyectos" aria-labelledby="t-proyectos">
+        <div class="contenedor">
+          <h2 id="t-proyectos" class="titulo-seccion">{tx.proyectos.titulo}</h2>
+          <ul class="proyectos__rejilla">
+            {proyectos.length
+              ? proyectos.map((p) => (
+                  <li class="proyecto">
+                    <img src={p.foto} alt={`${p.tipo}, ${p.lugar}`} loading="lazy" />
+                    <p class="proyecto__pie">
+                      {p.tipo} · {p.lugar}
+                    </p>
+                  </li>
+                ))
+              : Array.from({ length: 5 }, () => (
+                  <li class="proyecto">
+                    <div class="proyecto__foto foto-pendiente">
+                      <span>{tx.proyectos.pendiente}</span>
+                    </div>
+                  </li>
+                ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Catálogo -->
+  <section id="catalogo" class="bloque catalogo" aria-labelledby="t-catalogo">
+    <div class="contenedor catalogo__rejilla">
+      <div class="catalogo__texto">
+        <p class="antetitulo">{tx.catalogo.antetitulo}</p>
+        <h2 id="t-catalogo" class="titulo-seccion">{tx.catalogo.titulo}</h2>
+        <p>{tx.catalogo.texto}</p>
+        <div class="acciones">
+          <a class="boton boton--marfil" href={enlaceWhatsApp(tx.catalogo.mensaje)} rel="noopener">{tx.catalogo.whatsapp}</a>
+          <a class="boton boton--borde" href={enlaceCorreo(tx.catalogo.asunto, tx.catalogo.cuerpo)}>{tx.catalogo.correo}</a>
+        </div>
+      </div>
+      {
+        sitio.fotos.estudio ? (
+          <img class="catalogo__foto" src={sitio.fotos.estudio} alt="" loading="lazy" />
+        ) : (
+          <div class="catalogo__foto foto-pendiente">
+            <span>{tx.hero.fotoPendiente}</span>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- Proceso -->
+  <section class="bloque proceso" aria-labelledby="t-proceso">
+    <div class="contenedor">
+      <h2 id="t-proceso" class="titulo-seccion">{tx.proceso.titulo}</h2>
+      <ol class="proceso__pasos">
+        {
+          tx.proceso.pasos.map((p, i) => (
+            <li class="paso">
+              <span class="paso__num">{dos(i)}</span>
+              <h3 class="paso__titulo">{p.titulo}</h3>
+              <p>{p.texto}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="bloque contacto" aria-labelledby="t-contacto">
+    <div class="contenedor contacto__caja">
+      <h2 id="t-contacto" class="contacto__titulo">{tx.contacto.titulo}</h2>
+      <p>{tx.contacto.texto}</p>
+      <div class="acciones">
+        <a class="boton" href={enlaceWhatsApp(tx.contacto.mensaje)} rel="noopener">{tx.contacto.whatsapp}</a>
+        <a class="boton boton--claro" href={enlaceCorreo(tx.contacto.asunto, '')}>{tx.contacto.correo}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(4rem, 9vw, 7.5rem) clamp(3rem, 6vw, 5rem);
+    text-align: center;
+  }
+  .hero__caja {
+    display: grid;
+    justify-items: center;
+  }
+  .hero__logo {
+    width: min(44rem, 88vw);
+    color: var(--espresso);
+  }
+  .hero__logo :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .hero__linea {
+    width: 3.5rem;
+    height: 1px;
+    margin-block: clamp(2.5rem, 5vw, 3.5rem) 2rem;
+    background: var(--bronce);
+  }
+  .hero__titulo {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+  }
+  .hero__bajada {
+    margin-top: 1rem;
+    max-width: 44ch;
+    color: var(--gris);
+  }
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+  .banda-foto {
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+  }
+
+  .intro__texto {
+    max-width: 52rem;
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+    line-height: 1.35;
+    text-align: center;
+    color: var(--espresso);
+  }
+
+  .servicios {
+    padding-top: 0;
+  }
+  .servicios .antetitulo {
+    font-family: var(--sans);
+    text-align: center;
+  }
+  .servicios__lista {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    margin-top: 3rem;
+  }
+  .servicio {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--arena);
+    color: var(--gris);
+  }
+  .servicio__num,
+  .paso__num {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--bronce);
+  }
+  .servicio__titulo {
+    font-size: 1.5rem;
+  }
+
+  .proyectos {
+    padding-top: 0;
+  }
+  .proyectos__rejilla {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+  .proyecto {
+    grid-column: span 2;
+  }
+  .proyecto:nth-child(1),
+  .proyecto:nth-child(2) {
+    grid-column: span 3;
+  }
+  .proyecto img,
+  .proyecto__foto {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .proyecto:nth-child(1) .proyecto__foto,
+  .proyecto:nth-child(2) .proyecto__foto,
+  .proyecto:nth-child(1) img,
+  .proyecto:nth-child(2) img {
+    aspect-ratio: 3 / 2;
+  }
+  .proyecto__pie {
+    margin-top: 0.6rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+
+  .catalogo {
+    background: var(--espresso);
+    color: #d9cfc2;
+  }
+  .catalogo h2 {
+    color: var(--marfil);
+  }
+  .catalogo__rejilla {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2.5rem, 7vw, 7rem);
+    align-items: center;
+  }
+  .catalogo__texto {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+  .catalogo .antetitulo {
+    color: #c79a7c;
+  }
+  .catalogo .acciones {
+    justify-content: start;
+    margin-top: 0.5rem;
+  }
+  .boton--marfil {
+    background: var(--marfil);
+    border-color: var(--marfil);
+    color: var(--espresso);
+  }
+  .boton--marfil:hover {
+    background: var(--arena);
+    border-color: var(--arena);
+  }
+  .boton--borde {
+    background: transparent;
+    border-color: rgb(244 240 234 / 0.6);
+    color: var(--marfil);
+  }
+  .boton--borde:hover {
+    background: rgb(244 240 234 / 0.1);
+    border-color: var(--marfil);
+  }
+  .catalogo :focus-visible {
+    outline-color: var(--marfil);
+  }
+  .catalogo__foto {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .proceso {
+    background: var(--piedra);
+  }
+  .proceso__pasos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+  .paso {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--espresso);
+    color: var(--gris);
+  }
+  .paso__titulo {
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--espresso);
+  }
+
+  .contacto {
+    text-align: center;
+  }
+  .contacto__caja {
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+  }
+  .contacto__titulo {
+    font-size: clamp(2.2rem, 5vw, 3.75rem);
+  }
+  .contacto p {
+    color: var(--gris);
+  }
+
+  @media (max-width: 960px) {
+    .servicios__lista,
+    .proceso__pasos {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 760px) {
+    .banda-foto {
+      aspect-ratio: 4 / 3;
+    }
+    .catalogo__rejilla {
+      grid-template-columns: 1fr;
+    }
+    .servicios__lista,
+    .proceso__pasos {
+      grid-template-columns: 1fr;
+    }
+    .proyectos__rejilla {
+      grid-template-columns: 1fr 1fr;
+    }
+    .proyecto,
+    .proyecto:nth-child(1),
+    .proyecto:nth-child(2) {
+      grid-column: span 1;
+    }
+    .proyecto:nth-child(1) {
+      grid-column: span 2;
+    }
+  }
+</style>

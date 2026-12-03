@@ -9,3 +9,4 @@ Lee `README.md` primero: explica la estructura, cómo dar de alta propiedades y 
 - No inventar precios, disponibilidad ni rendimientos. Si falta un dato, preguntar.
 - Antes de subir: `npm run build` debe terminar sin errores.
 - Landing de marca (izralane.com, hoy vista previa en nuevapagina.izralane.com): carpeta `landing/`, proyecto Astro aparte publicado con Cloudflare Pages. Lee `landing/README.md`. Textos en `landing/src/lib/textos.ts`.
+- INTERI (interidesign.com): carpeta `interi/`, otro proyecto Astro en Cloudflare Pages con paleta propia. Lee `interi/README.md`.

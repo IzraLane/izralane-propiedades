@@ -1,0 +1,99 @@
+# IL-0013 · Alma Condos, Temozón Norte, Mérida (Grupo Pulser).
+# Fuentes: Nuboo (ficha, inventario, promociones; 3 dic 2026) y pulser.com.mx/desarrollos/almacondos (modelos, acabados, distancias).
+# Registro de fuentes: documento "registro-proyectos" del proyecto Izra Lane en Claude (privado).
+# Fotos: carpeta "Fotos Departamento Muestra" del Masterlink (Drive), sin duplicados.
+# POR CONFIRMAR: cuota de mantenimiento (Nuboo dice 2,200 y la página 1,500 al mes); que las 4 unidades ya se puedan
+# escriturar de inmediato; condiciones del crédito bancario y de la promoción "Alma Amueblado".
+ref: IL-0013
+estado: borrador
+estilo: completa
+destacada: false
+
+operacion: venta
+etapa: entrega-inmediata
+
+tipo: departamento
+zona: Mérida
+desarrollo: "Alma Condos"
+
+precio: 2195000
+moneda: MXN
+precio_desde: false
+
+recamaras: 1
+banos: 1.5
+m2_construccion: 52
+estacionamientos: 1
+
+amenidades: [rooftop, alberca, gimnasio, cowork, lounge-bar, estacionamiento]
+
+fotos: ["01"]
+publicada: 2026-12-03
+
+mapa: "https://maps.app.goo.gl/LsiKhLUwDbKPTvM37"
+distancias:
+  - { lugar: { es: "Autopista Mérida–Progreso", en: "Mérida–Progreso highway" }, tiempo: "2 km" }
+  - { lugar: { es: "Progreso", en: "Progreso" }, tiempo: "20 min" }
+
+pagos:
+  esquemas:
+    - aplica: { es: "Contado", en: "Cash" }
+      plan: { es: "30% de enganche · 70% a la escrituración", en: "30% down · 70% at closing" }
+    - aplica: { es: "Enganche bajo", en: "Low down payment" }
+      plan: { es: "10% de enganche · 90% a la escrituración, con contado o crédito bancario", en: "10% down · 90% at closing, cash or bank mortgage" }
+
+# Las 4 unidades disponibles (tercer nivel, 1 recámara). Precio de lista en Nuboo.
+unidades_al: 2026-12-03
+unidades:
+  - { unidad: "3G", recamaras: 1, banos: 1.5, m2_interior: 52, precio: 2195000 }
+  - { unidad: "3H", recamaras: 1, banos: 1.5, m2_interior: 52, precio: 2195000 }
+  - { unidad: "3I", recamaras: 1, banos: 1.5, m2_interior: 52, precio: 2195000 }
+  - { unidad: "3J", recamaras: 1, banos: 1.5, m2_interior: 52, precio: 2195000 }
+
+es:
+  titulo: Departamento de 1 recámara listo para escriturar en Temozón Norte, Mérida
+  resumen: Alma Condos, edificio boutique de 33 departamentos en Temozón Norte con rooftop, alberca, gimnasio y coworking. Quedan cuatro departamentos de 1 recámara en el tercer nivel.
+  descripcion: |
+    Alma Condos es un edificio boutique de tres niveles y solo 33 departamentos en Temozón Norte, al norte de Mérida. Cada departamento tiene entrada independiente y cajón de estacionamiento propio.
+
+    Los cuatro disponibles son de 1 recámara, baño y medio y 52 m² interiores, en el tercer nivel.
+
+    La cocina lleva cubierta de granito White Dallas, tarja de acero inoxidable y parrilla de inducción. Los baños, porcelanato, nichos en muro, cancel de cristal templado y WC de doble descarga. Puertas y clósets en caobilla.
+
+    En el rooftop están la alberca, el bar y las áreas sociales; el edificio suma gimnasio y coworking.
+  destacados:
+    - Listo para escriturar
+    - 1 recámara, baño y medio, 52 m²
+    - Rooftop con alberca y bar
+    - Gimnasio y coworking
+    - Acepta contado y crédito bancario
+  ubicacion: |
+    Calle 23, Temozón Norte, al norte de Mérida, a 2 km de la autopista a Progreso. Cerca de The Harbor, la Universidad Anáhuac Mayab, la Universidad Marista y el Hospital Faro del Mayab.
+  letra_chica:
+    - Precio de lista y disponibilidad del desarrollador al 3 de diciembre de 2026, sujetos a cambio sin previo aviso. No incluye gastos de escrituración.
+    - Esquemas de pago y promociones vigentes hasta diciembre de 2026, sujetos a aprobación del desarrollador y, en su caso, del banco.
+    - Distancias aproximadas según el desarrollador.
+
+en:
+  titulo: Move-in ready one-bedroom condo in Temozón Norte, Mérida
+  resumen: Alma Condos, a boutique building of 33 residences in Temozón Norte with a rooftop pool, gym and coworking. Four one-bedroom condos remain on the third floor.
+  descripcion: |
+    Alma Condos is a boutique three-story building with only 33 residences in Temozón Norte, in north Mérida. Each condo has its own entrance and a dedicated parking space.
+
+    The four available condos have one bedroom, one and a half baths and 52 m² (560 sq ft) of interior space, on the third floor.
+
+    Kitchens have White Dallas granite counters, a stainless-steel sink and an induction cooktop. Bathrooms have porcelain tile, built-in niches, tempered-glass shower doors and dual-flush toilets. Doors and closets are finished in caobilla wood.
+
+    The rooftop holds the pool, bar and lounge areas; the building also has a gym and coworking space.
+  destacados:
+    - Ready for title transfer
+    - One bedroom, 1.5 baths, 52 m²
+    - Rooftop pool and bar
+    - Gym and coworking
+    - Cash or Mexican bank mortgage
+  ubicacion: |
+    Calle 23, Temozón Norte, north Mérida, 2 km from the Progreso highway. Close to The Harbor mall, Anáhuac Mayab and Marista universities and Faro del Mayab hospital.
+  letra_chica:
+    - Developer list price and availability as of December 3, 2026, subject to change without notice. Closing costs not included.
+    - Payment plans and promotions valid through December 2026, subject to developer and, where applicable, bank approval.
+    - Approximate distances per the developer.

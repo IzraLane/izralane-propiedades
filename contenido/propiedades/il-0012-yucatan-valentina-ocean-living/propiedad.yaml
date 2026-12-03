@@ -1,7 +1,8 @@
 # IL-0012 · Valentina Ocean Living, Claro de Mar, Santa Clara (Dzidzantún), Yucatán.
 # Fuente: Nuboo (Grupo Pulser), ficha del proyecto, inventario por unidad, financiamiento y promoción vigente, consultados el 3 dic 2026.
 # Registro de fuentes: documento "registro-proyectos" del proyecto Izra Lane en Claude (privado).
-# Fotos: renders del Masterlink de Nuboo (sin logos). Se excluyeron la portada con logotipo y el render de la escultura "V".
+# Fotos: 14 renders interiores del Masterlink de Nuboo (sin logos). Se excluyeron la portada con logotipo y el render de la escultura "V";
+# las dos vistas del conjunto no se pudieron descargar (pendiente de reintentar).
 # POR CONFIRMAR con el desarrollador: que las etapas A, B y C de Nuboo sean las tres torres; recámaras y baños por modelo
 # (se tomaron de una unidad de muestra por superficie); si la cuota de mantenimiento de 55 es por m²; cómo aplican
 # 12, 24 y 36 MSI en torres B y C; vista de cada unidad.
@@ -30,7 +31,7 @@ estacionamientos: 1
 
 amenidades: [frente-al-mar, vista-al-mar, alberca, gimnasio, yoga, kids-club, lounge-bar, fogatero, minigolf, asadores, elevador, estacionamiento]
 
-fotos: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14"]
+fotos: ["06", "05", "09", "14", "01", "02", "08", "12", "10", "11", "13", "07", "03", "04"]
 publicada: 2026-12-03
 
 mapa: "https://www.google.com/maps?q=21.370535,-89.043021"

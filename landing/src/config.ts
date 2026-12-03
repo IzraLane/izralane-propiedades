@@ -20,7 +20,7 @@ export const sitio = {
     hero: null as null | string, // imagen fija mientras carga el video, p. ej. '/img/hero.webp'
     propiedades: null as null | string, // puerta "Propiedades"
     interiorismo: null as null | string, // puerta "Interior Design"
-    sobre: null as null | string, // bloque "Izra Lane"
+    sobre: null as null | string, // retrato del fundador (profesional, vertical)
   },
   video: {
     hero: null as null | string, // MP4 comprimido (≈1–2 MB, 1280 px, sin audio), p. ej. '/video/hero.mp4'

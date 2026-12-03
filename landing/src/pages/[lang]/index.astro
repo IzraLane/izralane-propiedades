@@ -151,7 +151,11 @@ const perfiles = tx.contacto.perfiles;
     <div class="contenedor sobre__rejilla">
       {sitio.fotos.sobre ? <img class="sobre__foto" src={sitio.fotos.sobre} alt="" loading="lazy" /> : <div class="sobre__foto foto-pendiente"><span>{tx.puertas.fotoPendiente}</span></div>}
       <div class="sobre__texto">
-        <h2 id="t-sobre" class="antetitulo">{tx.sobre.antetitulo}</h2>
+        <p class="antetitulo">{tx.sobre.antetitulo}</p>
+        <div>
+          <h2 id="t-sobre" class="sobre__nombre">{tx.sobre.nombre}</h2>
+          <p class="sobre__cargo">{tx.sobre.cargo}</p>
+        </div>
         <p class="sobre__frase">{tx.sobre.texto}</p>
       </div>
     </div>
@@ -263,7 +267,7 @@ const perfiles = tx.contacto.perfiles;
   }
   .hero__titulo {
     margin-top: 1.75rem;
-    max-width: 17ch;
+    max-width: 20ch;
     font-size: clamp(2.5rem, 5.6vw, 4.75rem);
     line-height: 1.04;
     color: var(--blanco);
@@ -543,11 +547,22 @@ const perfiles = tx.contacto.perfiles;
     display: grid;
     gap: 1.75rem;
   }
-  .sobre__frase {
-    font-family: var(--serif);
-    font-size: clamp(1.6rem, 3vw, 2.5rem);
-    line-height: 1.3;
+  .sobre__nombre {
+    font-size: clamp(2.4rem, 4.6vw, 3.75rem);
     color: var(--verde-hondo);
+  }
+  .sobre__cargo {
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--verde);
+  }
+  .sobre__frase {
+    max-width: 52ch;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--gris);
   }
 
   /* Contacto */

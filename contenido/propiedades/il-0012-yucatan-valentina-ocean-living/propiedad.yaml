@@ -5,7 +5,7 @@
 # las dos vistas del conjunto no se pudieron descargar (pendiente de reintentar).
 # POR CONFIRMAR con el desarrollador: que las etapas A, B y C de Nuboo sean las tres torres; recámaras y baños por modelo
 # (se tomaron de una unidad de muestra por superficie); si la cuota de mantenimiento de 55 es por m²; cómo aplican
-# 12, 24 y 36 MSI en torres B y C; vista de cada unidad.
+# 12, 24 y 36 MSI; vista de cada unidad.
 ref: IL-0012
 estado: borrador
 estilo: completa          # lista de unidades por torre y esquema de pagos
@@ -37,12 +37,8 @@ publicada: 2026-12-03
 mapa: "https://www.google.com/maps?q=21.370535,-89.043021"
 
 pagos:
-  apartado: 50000
   esquemas:
-    - aplica: { es: "Torre A", en: "Tower A" }
-      entrega: { es: "Diciembre 2029", en: "December 2029" }
-      plan: "30% · 20% en 36 MSI · 50% contra entrega"
-    - aplica: { es: "Torres B y C", en: "Towers B and C" }
+    - aplica: { es: "Torres A, B y C", en: "Towers A, B and C" }
       entrega: { es: "Diciembre 2029", en: "December 2029" }
       plan: { es: "Enganche desde 30% · contado, 12, 24 o 36 MSI", en: "From 30% down · cash, or 12, 24 or 36 interest-free months" }
 
@@ -136,7 +132,7 @@ es:
     Claro de Mar, Santa Clara, municipio de Dzidzantún, en el kilómetro 64 de la carretera costera de Yucatán.
   letra_chica:
     - Precios de lista y disponibilidad del desarrollador, consultados el 3 de diciembre de 2026 y sujetos a cambio sin previo aviso.
-    - El apartado de $50,000 se considera dentro del precio. Los precios no incluyen gastos de escrituración.
+    - Los precios no incluyen gastos de escrituración.
     - Proyecto en preventa. Imágenes ilustrativas; los acabados y el mobiliario pueden variar.
 
 en:
@@ -160,5 +156,5 @@ en:
     Claro de Mar, Santa Clara, in the municipality of Dzidzantún, at kilometer 64 of the Yucatán coastal highway.
   letra_chica:
     - Developer list prices and availability as of December 3, 2026, subject to change without notice.
-    - The MXN 50,000 reservation deposit is credited toward the price. Prices do not include closing costs.
+    - Prices do not include closing costs.
     - Pre-construction project. Images are illustrative; finishes and furniture may vary.

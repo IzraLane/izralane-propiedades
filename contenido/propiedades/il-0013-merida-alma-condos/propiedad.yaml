@@ -4,7 +4,7 @@
 # Fotos: carpeta "Fotos Departamento Muestra" del Masterlink (Drive). Son de un departamento muestra en planta baja con patio;
 # se quitaron duplicados y tomas repetidas.
 # POR CONFIRMAR: cuota de mantenimiento (Nuboo dice 2,200 y la página 1,500 al mes); que las 4 unidades ya se puedan
-# escriturar de inmediato; condiciones del crédito bancario y de la promoción "Alma Amueblado".
+# escriturar de inmediato; condiciones del crédito bancario. Promociones: se tratan después de la cita, no en la ficha.
 ref: IL-0013
 estado: borrador
 estilo: completa
@@ -38,10 +38,8 @@ distancias:
 
 pagos:
   esquemas:
-    - aplica: { es: "Contado", en: "Cash" }
-      plan: { es: "30% de enganche · 70% a la escrituración", en: "30% down · 70% at closing" }
-    - aplica: { es: "Enganche bajo", en: "Low down payment" }
-      plan: { es: "10% de enganche · 90% a la escrituración, con contado o crédito bancario", en: "10% down · 90% at closing, cash or bank mortgage" }
+    - aplica: { es: "Las 4 unidades", en: "All 4 units" }
+      plan: { es: "Contado o crédito bancario", en: "Cash or Mexican bank mortgage" }
 
 # Las 4 unidades disponibles (tercer nivel, 1 recámara). Precio de lista en Nuboo.
 unidades_al: 2026-12-03
@@ -72,7 +70,7 @@ es:
     Calle 23, Temozón Norte, al norte de Mérida, a 2 km de la autopista a Progreso. Cerca de The Harbor, la Universidad Anáhuac Mayab, la Universidad Marista y el Hospital Faro del Mayab.
   letra_chica:
     - Precio de lista y disponibilidad del desarrollador al 3 de diciembre de 2026, sujetos a cambio sin previo aviso. No incluye gastos de escrituración.
-    - Esquemas de pago y promociones vigentes hasta diciembre de 2026, sujetos a aprobación del desarrollador y, en su caso, del banco.
+    - Crédito bancario sujeto a aprobación del banco.
     - Fotografías del departamento muestra, amueblado y en planta baja; la distribución y el mobiliario de las unidades disponibles pueden variar.
     - Distancias aproximadas según el desarrollador.
 
@@ -97,6 +95,6 @@ en:
     Calle 23, Temozón Norte, north Mérida, 2 km from the Progreso highway. Close to The Harbor mall, Anáhuac Mayab and Marista universities and Faro del Mayab hospital.
   letra_chica:
     - Developer list price and availability as of December 3, 2026, subject to change without notice. Closing costs not included.
-    - Payment plans and promotions valid through December 2026, subject to developer and, where applicable, bank approval.
+    - Bank financing subject to lender approval.
     - Photos show the furnished ground-floor model unit; layout and furniture of available units may differ.
     - Approximate distances per the developer.

@@ -2,7 +2,7 @@
 # Fuentes: Nuboo (ficha, inventario, financiamiento y promociones, 3 dic 2026) y proyectos.macordesarrollos.com.mx/zenha (servicios y amenidades).
 # Registro de fuentes: documento "registro-proyectos" del proyecto Izra Lane en Claude (privado).
 # Terrenos: precio desde, rango de m² y lotes destacados (16 de 25 disponibles); el resto por WhatsApp.
-# Precios de la tabla: precio de lista mínimo por lote en Nuboo. Las promociones de diciembre bajan el m² a $2,550 (vencen el 30-31 dic 2026).
+# Precios de la tabla: precio de lista mínimo por lote en Nuboo. Promociones: se tratan después de la cita, no en la ficha.
 # Fotos: renders de la carpeta "Renders" del Masterlink, recortados para quitar el logotipo de Grupo Pulser y la dirección web;
 # se descartaron los que muestran el nombre del desarrollo en fachada o muro.
 # POR CONFIRMAR: entrega (Nuboo dice diciembre 2030), mantenimiento (Nuboo: 6.50, ¿por m²?), drenaje sanitario, y si el recorrido de Kuula muestra logos.
@@ -37,8 +37,6 @@ pagos:
   esquemas:
     - aplica: { es: "Plan general", en: "Standard plan" }
       plan: { es: "Contado, o enganche desde 15% y de 12 a 120 mensualidades", en: "Cash, or from 15% down and 12 to 120 monthly payments" }
-    - aplica: { es: "Promoción de diciembre 2026", en: "December 2026 promotion" }
-      plan: { es: "$2,550 por m² · 10% de enganche, 60% en mensualidades y 30% al final, o sin enganche", en: "MXN 2,550 per m² · 10% down, 60% in monthly payments and 30% at the end, or no down payment" }
 
 # Lotes disponibles al 3 dic 2026, ordenados por precio. Precio de lista (sin promoción).
 unidades_al: 2026-12-03
@@ -81,7 +79,6 @@ es:
     Conkal, al norte de Mérida, Yucatán, dentro de la zona metropolitana y a menos de 20 km de la costa.
   letra_chica:
     - Precios de lista y disponibilidad del desarrollador al 3 de diciembre de 2026, sujetos a cambio sin previo aviso.
-    - Las promociones de diciembre son válidas hasta el 30 de diciembre de 2026 y están sujetas a aprobación del desarrollador.
     - Proyecto en preventa. Imágenes ilustrativas.
 
 en:
@@ -105,5 +102,4 @@ en:
     Conkal, just north of Mérida, Yucatán, within the metro area and less than 20 km from the coast.
   letra_chica:
     - Developer list prices and availability as of December 3, 2026, subject to change without notice.
-    - December promotions are valid through December 30, 2026 and subject to developer approval.
     - Pre-construction project. Images are illustrative.

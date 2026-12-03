@@ -1,0 +1,104 @@
+# IL-0014 · Airone, terrenos residenciales al sur de Cancún (Grupo Pulser / ITZAPROYEC).
+# Fuente: Nuboo (ficha, inventario, financiamiento, promoción y fichas técnicas del Masterlink), consultado el 3 dic 2026.
+# Registro de fuentes: documento "registro-proyectos" del proyecto Izra Lane en Claude (privado).
+# Decisión de Israel para terrenos: precio desde, rango de m² y lotes destacados; el resto del inventario (459 lotes) por WhatsApp.
+# Precio por m² en Nuboo: de 673 a 720 MXN. En la tabla va el mínimo (m² × 673).
+# POR CONFIRMAR: qué determina el precio por m² (¿contado vs. plazo?); condiciones de la promoción de enganche diferido.
+# No se publica la "alta plusvalía proyectada" ni el "distrito financiero" del material del desarrollador.
+ref: IL-0014
+estado: borrador
+estilo: completa
+destacada: false
+
+operacion: venta
+etapa: preventa
+entrega: { es: "Diciembre 2030", en: "December 2030" }
+
+tipo: terreno
+zona: Cancún
+desarrollo: "Airone"
+
+precio: 148060
+moneda: MXN
+precio_desde: true
+
+m2_terreno: 220
+
+amenidades: []
+
+fotos: ["01"]
+publicada: 2026-12-03
+
+mapa: "https://www.google.com/maps?q=20.978966,-87.017848"
+distancias:
+  - { lugar: { es: "Aeropuerto Internacional de Cancún", en: "Cancún International Airport" }, tiempo: "25 min" }
+
+pagos:
+  esquemas:
+    - aplica: { es: "Todos los lotes", en: "All lots" }
+      entrega: { es: "Diciembre 2030", en: "December 2030" }
+      plan: { es: "Contado, o enganche desde 15% y 12, 24, 36 o 48 mensualidades", en: "Cash, or from 15% down and 12, 24, 36 or 48 monthly payments" }
+
+# Selección de lotes disponibles al 3 dic 2026: el de mayor superficie, varios de 271.42 m² (12.34 × 22 m) y de 220 m² (10 × 22 m).
+unidades_al: 2026-12-03
+unidades:
+  - { unidad: "Lote 447", m2_total: 305.26, precio: 205440 }
+  - { unidad: "Lote 227", m2_total: 271.42, precio: 182666 }
+  - { unidad: "Lote 228", m2_total: 271.42, precio: 182666 }
+  - { unidad: "Lote 239", m2_total: 271.42, precio: 182666 }
+  - { unidad: "Lote 240", m2_total: 271.42, precio: 182666 }
+  - { unidad: "Lote 263", m2_total: 271.42, precio: 182666 }
+  - { unidad: "Lote 275", m2_total: 271.42, precio: 182666 }
+  - { unidad: "Lote 299", m2_total: 271.42, precio: 182666 }
+  - { unidad: "Lote 14", m2_total: 220, precio: 148060 }
+  - { unidad: "Lote 15", m2_total: 220, precio: 148060 }
+  - { unidad: "Lote 16", m2_total: 220, precio: 148060 }
+  - { unidad: "Lote 17", m2_total: 220, precio: 148060 }
+  - { unidad: "Lote 32", m2_total: 220, precio: 148060 }
+  - { unidad: "Lote 33", m2_total: 220, precio: 148060 }
+
+es:
+  titulo: Terrenos residenciales desde 220 m² al sur de Cancún
+  resumen: Airone, 694 lotes residenciales en propiedad privada al sur de Cancún, desde 220 m². Preventa con entrega en diciembre de 2030 y pagos hasta en 48 meses.
+  descripcion: |
+    Airone es un desarrollo de terrenos residenciales en la zona sur de Cancún, con 694 lotes en régimen de propiedad privada y título individual.
+
+    El lote estándar mide 10 × 22 m (220 m²); hay lotes de 12.34 × 22 m (271.42 m²) y algunos de mayor superficie.
+
+    El proyecto contempla vialidades internas de calle blanca, luz de media tensión a pie del desarrollo y sistema de biodigestores.
+
+    Se vende en preventa, con entrega prevista para diciembre de 2030. Hay más de 450 lotes disponibles; aquí aparece una selección, y el resto se consulta por WhatsApp.
+  destacados:
+    - Lotes residenciales desde 220 m²
+    - Propiedad privada con título individual
+    - Contado o hasta 48 mensualidades, con enganche desde 15%
+    - A unos 25 minutos del aeropuerto de Cancún
+  ubicacion: |
+    Zona sur de Cancún, Quintana Roo, con conexión al Aeropuerto Internacional, a la estación del Tren Maya y a la zona de Cancún Country Club.
+  letra_chica:
+    - Precios desde $673 por m², consultados el 3 de diciembre de 2026; el precio final de cada lote depende del plan de pago (hasta $720 por m²). Sujetos a cambio sin previo aviso.
+    - Proyecto en preventa. Imágenes ilustrativas.
+    - Tiempo aproximado en auto, según el desarrollador.
+
+en:
+  titulo: Residential lots from 220 m² in south Cancún
+  resumen: Airone, 694 privately titled residential lots in south Cancún, from 220 m² (2,368 sq ft). Pre-construction, with delivery in December 2030 and payment plans of up to 48 months.
+  descripcion: |
+    Airone is a residential land development in south Cancún, with 694 lots held as private property with individual title.
+
+    The standard lot is 10 × 22 m (220 m², 2,368 sq ft); there are also 12.34 × 22 m lots (271.42 m², 2,922 sq ft) and a few larger ones.
+
+    Plans include unpaved (sascab) internal roads, medium-voltage power at the entrance and a biodigester system.
+
+    Lots are sold pre-construction, with delivery planned for December 2030. More than 450 lots are available; a selection is shown here, and the rest is available on request via WhatsApp.
+  destacados:
+    - Residential lots from 220 m²
+    - Private property with individual title
+    - Cash or up to 48 monthly payments, from 15% down
+    - About 25 minutes from Cancún airport
+  ubicacion: |
+    South Cancún, Quintana Roo, connected to the international airport, the Tren Maya station and the Cancún Country Club area.
+  letra_chica:
+    - Prices from MXN 673 per m² as of December 3, 2026; each lot's final price depends on the payment plan (up to MXN 720 per m²). Subject to change without notice.
+    - Pre-construction project. Images are illustrative.
+    - Approximate drive time, per the developer.

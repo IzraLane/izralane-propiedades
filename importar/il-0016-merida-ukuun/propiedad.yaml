@@ -1,0 +1,94 @@
+# IL-0016 · Ukuun Desarrollo Residencial, San Antonio Chel, Hunucmá (poniente de Mérida). Comercializa Grupo Pulser.
+# Fuente: Nuboo (ficha, inventario, financiamiento y Masterlink: permisos y renders), consultado el 3 dic 2026. Sin promociones vigentes.
+# Registro de fuentes: documento "registro-proyectos" del proyecto Izra Lane en Claude (privado).
+# Terrenos: precio desde, rango de m² y lotes destacados (13 de 45 disponibles en Norte y Sur); el resto por WhatsApp.
+# Precio por m² en Nuboo: de 2,250 a 2,900 MXN. En la tabla va el mínimo (m² × 2,250).
+# POR CONFIRMAR: qué determina el precio por m²; fecha de entrega y de amenidades; servicios incluidos; tiempos de traslado.
+ref: IL-0016
+estado: borrador
+estilo: completa
+destacada: false
+
+operacion: venta
+etapa: preventa
+
+tipo: terreno
+zona: Mérida
+desarrollo: "Ukuun"
+
+precio: 530550
+moneda: MXN
+precio_desde: true
+
+m2_terreno: 235.8
+
+amenidades: [alberca, gimnasio, padel, pet-friendly, estacionamiento]
+
+fotos: ["01"]
+publicada: 2026-12-03
+
+mapa: "https://www.google.com/maps?q=21.017063,-89.821188"
+
+pagos:
+  esquemas:
+    - aplica: { es: "Etapas Norte y Sur", en: "North and South phases" }
+      plan: { es: "Contado, o enganche desde 10% y de 12 a 120 mensualidades", en: "Cash, or from 10% down and 12 to 120 monthly payments" }
+
+# Selección de lotes disponibles al 3 dic 2026 en las etapas Norte y Sur.
+unidades_al: 2026-12-03
+unidades:
+  - { unidad: "Lote 327", m2_total: 235.8, precio: 530550 }
+  - { unidad: "Lote 334", m2_total: 235.8, precio: 530550 }
+  - { unidad: "Lote 341", m2_total: 235.8, precio: 530550 }
+  - { unidad: "Lote 370", m2_total: 239.62, precio: 539145 }
+  - { unidad: "Lote 402", m2_total: 243.64, precio: 548190 }
+  - { unidad: "Lote 348", m2_total: 246.12, precio: 553770 }
+  - { unidad: "Lote 403", m2_total: 246.56, precio: 554760 }
+  - { unidad: "Lote 404", m2_total: 249.48, precio: 561330 }
+  - { unidad: "Lote 389", m2_total: 251.75, precio: 566438 }
+  - { unidad: "Lote 390", m2_total: 251.75, precio: 566438 }
+  - { unidad: "Lote 405", m2_total: 252.4, precio: 567900 }
+  - { unidad: "Lote 322", m2_total: 255, precio: 573750 }
+  - { unidad: "Lote 384", m2_total: 294.39, precio: 662378 }
+
+es:
+  titulo: Terrenos residenciales desde 236 m² al poniente de Mérida
+  resumen: Ukuun, desarrollo residencial de 412 terrenos en San Antonio Chel, Hunucmá, con alberca, gimnasio y cancha de pádel. Lotes desde 236 m² y financiamiento hasta en 120 meses.
+  descripcion: |
+    Ukuun es un desarrollo residencial de 412 terrenos en San Antonio Chel, municipio de Hunucmá, al poniente de Mérida. Su plan maestro se reparte en cinco etapas y reúne las amenidades en un área común: alberca con asoleadero, gimnasio, cancha de pádel, cancha deportiva, área para perros y estacionamiento.
+
+    El desarrollo cuenta con licencia de uso de suelo, permiso de construcción y de comercialización, visto bueno del INAH, resolutivo de impacto ambiental, factibilidad eléctrica y contrato de adhesión registrado ante Profeco.
+
+    Hay 45 lotes disponibles en las etapas Norte y Sur, de 236 a 294 m². Aquí aparece una selección; el resto se consulta por WhatsApp.
+  destacados:
+    - Lotes desde 236 m²
+    - Alberca, gimnasio y cancha de pádel
+    - Permisos de uso de suelo, construcción, INAH e impacto ambiental
+    - Contrato registrado ante Profeco
+    - Enganche desde 10% y hasta 120 mensualidades
+  ubicacion: |
+    San Antonio Chel, municipio de Hunucmá, al poniente de Mérida, Yucatán.
+  letra_chica:
+    - Precios desde $2,250 por m², consultados el 3 de diciembre de 2026; el precio final de cada lote depende del plan de pago (hasta $2,900 por m²). Sujetos a cambio sin previo aviso.
+    - Imágenes ilustrativas.
+
+en:
+  titulo: Residential lots from 236 m² west of Mérida
+  resumen: Ukuun, a residential development of 412 lots in San Antonio Chel, Hunucmá, with a pool, gym and padel court. Lots from 236 m² (2,538 sq ft) and financing up to 120 months.
+  descripcion: |
+    Ukuun is a residential development of 412 lots in San Antonio Chel, in the municipality of Hunucmá, west of Mérida. The master plan spans five phases and groups its amenities in one common area: a pool with sun deck, gym, padel court, sports court, dog park and parking.
+
+    The project holds a land-use license, construction and sales permits, INAH (archaeology) clearance, an environmental impact approval, power supply feasibility and a sales contract registered with Profeco, Mexico's consumer protection agency.
+
+    There are 45 lots available in the North and South phases, from 236 to 294 m² (2,538 to 3,169 sq ft). A selection is shown here; ask on WhatsApp for the rest.
+  destacados:
+    - Lots from 236 m²
+    - Pool, gym and padel court
+    - Land-use, construction, INAH and environmental permits
+    - Sales contract registered with Profeco
+    - From 10% down and up to 120 monthly payments
+  ubicacion: |
+    San Antonio Chel, municipality of Hunucmá, west of Mérida, Yucatán.
+  letra_chica:
+    - Prices from MXN 2,250 per m² as of December 3, 2026; each lot's final price depends on the payment plan (up to MXN 2,900 per m²). Subject to change without notice.
+    - Images are illustrative.

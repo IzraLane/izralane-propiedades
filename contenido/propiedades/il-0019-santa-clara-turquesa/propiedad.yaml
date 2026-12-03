@@ -3,6 +3,7 @@
 # Registro de fuentes: documento "registro-proyectos" del proyecto Izra Lane en Claude (privado).
 # Terrenos: precio desde, rango de m² y lotes destacados (12 de 38 disponibles); el resto por WhatsApp.
 # Precio por m² en Nuboo: etapas 1 y 2 de 970 a 1,067; etapa 4 de 1,067 a 1,228. En la tabla va el mínimo.
+# Fotos: galería del Masterlink (Drive), recortadas para quitar el logotipo y la franja de contacto; se descartó el pórtico con el nombre.
 # Video de recorrido en YouTube (uuSUTW9-95U) sin agregar: revisar si muestra logotipos.
 # POR CONFIRMAR: qué determina el precio por m²; servicios además de la luz (agua, drenaje); tiempos de traslado.
 ref: IL-0019
@@ -26,7 +27,7 @@ m2_terreno: 292.75
 
 amenidades: [casa-club, cenote, fogatero, yoga, juegos-infantiles, pet-friendly]
 
-fotos: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27"]
+fotos: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"]
 publicada: 2026-12-03
 
 mapa: "https://maps.app.goo.gl/TSGnqox5upf9Ztzw9"
@@ -78,7 +79,7 @@ es:
   letra_chica:
     - Precios desde el mínimo por m² de cada etapa, consultados el 3 de diciembre de 2026; el precio final depende del plan de pago. Sujetos a cambio sin previo aviso.
     - La promoción de 60 meses aplica a la etapa 4 hasta el 30 de diciembre de 2026, sujeta a aprobación del desarrollador.
-    - Imágenes ilustrativas. Tiempos aproximados según el desarrollador.
+    - Fotografías de la playa de Santa Clara y de los caminos de la zona; la casa club es un render ilustrativo. Tiempos aproximados según el desarrollador.
 
 en:
   titulo: Serviced lots 10 minutes from Santa Clara beach, Yucatán
@@ -100,4 +101,4 @@ en:
   letra_chica:
     - Prices from each phase's minimum per m² as of December 3, 2026; the final price depends on the payment plan. Subject to change without notice.
     - The 60-month promotion applies to phase 4 through December 30, 2026, subject to developer approval.
-    - Images are illustrative. Approximate drive times per the developer.
+    - Photos show Santa Clara beach and the roads around the property; the clubhouse is an illustrative rendering. Approximate drive times per the developer.

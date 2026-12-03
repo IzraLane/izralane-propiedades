@@ -243,18 +243,26 @@ const ciclo = fotos.length * 7; // segundos por vuelta completa
 
     /* Al bajar: la foto se recoge, el titular se va y las cifras entran */
     @supports (animation-timeline: scroll()) {
+      /* La línea de tiempo va en una regla aparte: el minificador junta los longhands en un shorthand
+         "animation" con la línea de tiempo dentro, que Chrome descarta. */
       .portada__marco {
         animation: portada-recoge linear both;
-        animation-timeline: scroll(root);
-        animation-range: 0 var(--alto);
       }
       .portada__texto {
         animation: portada-sale linear both;
-        animation-timeline: scroll(root);
-        animation-range: 0 calc(var(--alto) * 0.55);
       }
       .portada__cifras {
         animation: portada-entra linear both;
+      }
+      .portada .portada__marco {
+        animation-timeline: scroll(root);
+        animation-range: 0 var(--alto);
+      }
+      .portada .portada__texto {
+        animation-timeline: scroll(root);
+        animation-range: 0 calc(var(--alto) * 0.55);
+      }
+      .portada .portada__cifras {
         animation-timeline: view();
         animation-range: entry 0% entry 100%;
       }

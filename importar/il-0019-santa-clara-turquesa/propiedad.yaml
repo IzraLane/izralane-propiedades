@@ -1,0 +1,103 @@
+# IL-0019 · Turquesa, la Joya de Yucatán: terrenos cerca de Santa Clara, municipio de Dzidzantún. Comercializa Grupo Pulser.
+# Fuente: Nuboo (ficha, inventario, financiamiento y promociones), consultado el 3 dic 2026.
+# Registro de fuentes: documento "registro-proyectos" del proyecto Izra Lane en Claude (privado).
+# Terrenos: precio desde, rango de m² y lotes destacados (12 de 38 disponibles); el resto por WhatsApp.
+# Precio por m² en Nuboo: etapas 1 y 2 de 970 a 1,067; etapa 4 de 1,067 a 1,228. En la tabla va el mínimo.
+# Video de recorrido en YouTube (uuSUTW9-95U) sin agregar: revisar si muestra logotipos.
+# POR CONFIRMAR: qué determina el precio por m²; servicios además de la luz (agua, drenaje); tiempos de traslado.
+ref: IL-0019
+estado: borrador
+estilo: completa
+destacada: false
+
+operacion: venta
+etapa: preventa
+entrega: { es: "Diciembre 2027", en: "December 2027" }
+
+tipo: terreno
+zona: Costa de Yucatán
+desarrollo: "Turquesa"
+
+precio: 283968
+moneda: MXN
+precio_desde: true
+
+m2_terreno: 292.75
+
+amenidades: [casa-club, cenote, fogatero, yoga, juegos-infantiles, pet-friendly]
+
+fotos: ["01"]
+publicada: 2026-12-03
+
+mapa: "https://maps.app.goo.gl/TSGnqox5upf9Ztzw9"
+distancias:
+  - { lugar: { es: "Playa de Santa Clara", en: "Santa Clara beach" }, tiempo: "10 min" }
+  - { lugar: { es: "Mérida", en: "Mérida" }, tiempo: "60 min" }
+
+pagos:
+  esquemas:
+    - aplica: { es: "Todas las etapas", en: "All phases" }
+      entrega: { es: "Diciembre 2027", en: "December 2027" }
+      plan: { es: "Contado, o enganche desde 10% y de 12 a 48 mensualidades", en: "Cash, or from 10% down and 12 to 48 monthly payments" }
+    - aplica: { es: "Etapa 4, promoción a diciembre 2026", en: "Phase 4, promotion through December 2026" }
+      plan: { es: "15% de enganche y 60 meses sin intereses", en: "15% down and 60 interest-free months" }
+
+# Selección de lotes disponibles al 3 dic 2026.
+unidades_al: 2026-12-03
+unidades:
+  - { unidad: "Lote Etapa 1 · 9", m2_total: 292.75, precio: 283968 }
+  - { unidad: "Lote Etapa 2 · 230", m2_total: 300.89, precio: 291863 }
+  - { unidad: "Lote Etapa 2 · 256", m2_total: 300.89, precio: 291863 }
+  - { unidad: "Lote Etapa 2 · 283", m2_total: 300.89, precio: 291863 }
+  - { unidad: "Lote Etapa 4 · 13", m2_total: 299.24, precio: 319289 }
+  - { unidad: "Lote Etapa 4 · 81", m2_total: 300.75, precio: 320900 }
+  - { unidad: "Lote Etapa 4 · 14", m2_total: 300.86, precio: 321018 }
+  - { unidad: "Lote Etapa 4 · 44", m2_total: 300.89, precio: 321050 }
+  - { unidad: "Lote Etapa 4 · 45", m2_total: 300.89, precio: 321050 }
+  - { unidad: "Lote Etapa 4 · 46", m2_total: 300.89, precio: 321050 }
+  - { unidad: "Lote Etapa 4 · 73", m2_total: 300.89, precio: 321050 }
+  - { unidad: "Lote Etapa 4 · 26", m2_total: 320.33, precio: 341792 }
+
+es:
+  titulo: Terrenos urbanizados a 10 minutos de la playa de Santa Clara, Yucatán
+  resumen: Turquesa, desarrollo de terrenos urbanizados con luz a pie de lote cerca de Santa Clara, con casa club, cenote natural y parques. Lotes de unos 300 m² y entrega en diciembre de 2027.
+  descripcion: |
+    Turquesa es un desarrollo de terrenos urbanizados en el municipio de Dzidzantún, en la costa oriente de Yucatán, a unos 10 minutos de la playa de Santa Clara y a una hora de Mérida.
+
+    Los lotes cuentan con luz a pie de lote. Entre las amenidades hay casa club, cenote natural, parque central, parque de yoga, área de fogata, parque infantil y parque para mascotas.
+
+    Quedan 38 lotes, de 293 a 320 m², con entrega prevista para diciembre de 2027. Aquí aparece una selección; el resto se consulta por WhatsApp.
+  destacados:
+    - A 10 minutos de la playa de Santa Clara
+    - Terrenos urbanizados con luz a pie de lote
+    - Casa club, cenote natural y parque de yoga
+    - Lotes de unos 300 m²
+    - Enganche desde 10% y hasta 48 mensualidades
+  ubicacion: |
+    Municipio de Dzidzantún, cerca de Santa Clara, en la costa oriente de Yucatán: unos 10 minutos de la playa y 60 de Mérida.
+  letra_chica:
+    - Precios desde el mínimo por m² de cada etapa, consultados el 3 de diciembre de 2026; el precio final depende del plan de pago. Sujetos a cambio sin previo aviso.
+    - La promoción de 60 meses aplica a la etapa 4 hasta el 30 de diciembre de 2026, sujeta a aprobación del desarrollador.
+    - Imágenes ilustrativas. Tiempos aproximados según el desarrollador.
+
+en:
+  titulo: Serviced lots 10 minutes from Santa Clara beach, Yucatán
+  resumen: Turquesa, a community of serviced lots with power at each lot near Santa Clara, with a clubhouse, natural cenote and parks. Lots of about 300 m² (3,230 sq ft), delivery December 2027.
+  descripcion: |
+    Turquesa is a community of serviced lots in the municipality of Dzidzantún, on Yucatán's eastern coast, about 10 minutes from Santa Clara beach and one hour from Mérida.
+
+    Every lot has power at the property line. Amenities include a clubhouse, natural cenote, central park, yoga park, fire pit, kids' playground and dog park.
+
+    Thirty-eight lots remain, from 293 to 320 m² (3,153 to 3,448 sq ft), with delivery planned for December 2027. A selection is shown here; ask on WhatsApp for the rest.
+  destacados:
+    - 10 minutes from Santa Clara beach
+    - Serviced lots with power at each lot
+    - Clubhouse, natural cenote and yoga park
+    - Lots of about 300 m²
+    - From 10% down and up to 48 monthly payments
+  ubicacion: |
+    Municipality of Dzidzantún, near Santa Clara on Yucatán's eastern coast: about 10 minutes from the beach and 60 from Mérida.
+  letra_chica:
+    - Prices from each phase's minimum per m² as of December 3, 2026; the final price depends on the payment plan. Subject to change without notice.
+    - The 60-month promotion applies to phase 4 through December 30, 2026, subject to developer approval.
+    - Images are illustrative. Approximate drive times per the developer.

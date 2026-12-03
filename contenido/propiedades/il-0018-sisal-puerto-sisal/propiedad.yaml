@@ -4,6 +4,8 @@
 # Terrenos: precio desde, rango de m² y lotes destacados (13 de 60 disponibles en Acqua Rosa 1 y Porto Rosa 2); el resto por WhatsApp.
 # Precio por m² en Nuboo: de 2,500 a 2,900 MXN. En la tabla va el mínimo (m² × 2,500).
 # No se publica la promoción "Inversión Blindada" (ganancia garantizada) ni la plusvalía del material del desarrollador.
+# Fotos: renders de la carpeta "Renders" del Masterlink, recortados para quitar el logotipo de la comercializadora y la leyenda;
+# se descartaron los que muestran el nombre del desarrollo en pórtico, muros o letreros.
 # POR CONFIRMAR: qué determina el precio por m²; mantenimiento (Nuboo: 4, ¿por m²?); qué incluye el club de playa.
 ref: IL-0018
 estado: borrador
@@ -26,7 +28,7 @@ m2_terreno: 160.07
 
 amenidades: [club-de-playa, casa-club, alberca, gimnasio, padel, tenis, cowork, lounge-bar, acceso-controlado, seguridad]
 
-fotos: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17"]
+fotos: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11"]
 publicada: 2026-12-03
 
 mapa: "https://maps.app.goo.gl/FYGsewzmaUHARZbW7"

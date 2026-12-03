@@ -27,7 +27,7 @@ m2_terreno: 1000
 
 amenidades: [cenote, temazcal, lago-artificial, miradores, seguridad]
 
-fotos: ["01"]
+fotos: ["01", "02", "03", "04"]
 publicada: 2026-12-03
 
 mapa: "https://maps.app.goo.gl/c5ejKtoad2sYa9q96"

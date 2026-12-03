@@ -1,0 +1,107 @@
+# IL-0015 · Zen-Há Comunidad de Paz, Conkal (zona metropolitana de Mérida). Desarrolla Macor Desarrollos; comercializa Grupo Pulser.
+# Fuentes: Nuboo (ficha, inventario, financiamiento y promociones, 3 dic 2026) y proyectos.macordesarrollos.com.mx/zenha (servicios y amenidades).
+# Registro de fuentes: documento "registro-proyectos" del proyecto Izra Lane en Claude (privado).
+# Terrenos: precio desde, rango de m² y lotes destacados (16 de 25 disponibles); el resto por WhatsApp.
+# Precios de la tabla: precio de lista mínimo por lote en Nuboo. Las promociones de diciembre bajan el m² a $2,550 (vencen el 30-31 dic 2026).
+# POR CONFIRMAR: entrega (Nuboo dice diciembre 2030), mantenimiento (Nuboo: 6.50, ¿por m²?), drenaje sanitario, y si el recorrido de Kuula muestra logos.
+ref: IL-0015
+estado: borrador
+estilo: completa
+destacada: false
+
+operacion: venta
+etapa: preventa
+entrega: { es: "Diciembre 2030", en: "December 2030" }
+
+tipo: terreno
+zona: Mérida
+desarrollo: "Zen-Há"
+
+precio: 696028
+moneda: MXN
+precio_desde: true
+
+m2_terreno: 271.58
+
+amenidades: [casa-club, zona-zen, juegos-infantiles, seguridad, acceso-controlado, pet-friendly]
+
+fotos: ["01"]
+publicada: 2026-12-03
+
+recorrido_3d: "https://kuula.co/share/collection/7KQlH?logo=-1&info=0&fs=1&vr=1&zoom=1&sd=1&gyro=0&thumbs=1&inst=0"
+mapa: "https://maps.app.goo.gl/QCnjqB4826mf88vG9"
+
+pagos:
+  esquemas:
+    - aplica: { es: "Plan general", en: "Standard plan" }
+      plan: { es: "Contado, o enganche desde 15% y de 12 a 120 mensualidades", en: "Cash, or from 15% down and 12 to 120 monthly payments" }
+    - aplica: { es: "Promoción de diciembre 2026", en: "December 2026 promotion" }
+      plan: { es: "$2,550 por m² · 10% de enganche, 60% en mensualidades y 30% al final, o sin enganche", en: "MXN 2,550 per m² · 10% down, 60% in monthly payments and 30% at the end, or no down payment" }
+
+# Lotes disponibles al 3 dic 2026, ordenados por precio. Precio de lista (sin promoción).
+unidades_al: 2026-12-03
+unidades:
+  - { unidad: "Lote 201", m2_total: 275.11, precio: 696028 }
+  - { unidad: "Lote 35", m2_total: 300.49, precio: 721176 }
+  - { unidad: "Lote 200", m2_total: 271.58, precio: 916039 }
+  - { unidad: "Lote 197", m2_total: 273.46, precio: 922381 }
+  - { unidad: "Lote 104", m2_total: 273.89, precio: 923831 }
+  - { unidad: "Lote 107", m2_total: 276.8, precio: 933646 }
+  - { unidad: "Lote 195", m2_total: 285.12, precio: 961710 }
+  - { unidad: "Lote 194", m2_total: 294.08, precio: 991932 }
+  - { unidad: "Lote 32", m2_total: 300.49, precio: 1013553 }
+  - { unidad: "Lote 192", m2_total: 313.81, precio: 1058481 }
+  - { unidad: "Lote 191", m2_total: 320.96, precio: 1082598 }
+  - { unidad: "Lote 99", m2_total: 325.01, precio: 1096259 }
+  - { unidad: "Lote 16", m2_total: 343.47, precio: 1158524 }
+  - { unidad: "Lote 15", m2_total: 361.78, precio: 1220284 }
+  - { unidad: "Lote 13", m2_total: 462.67, precio: 1560586 }
+  - { unidad: "Lote 25", m2_total: 919.46, precio: 3101339 }
+
+es:
+  titulo: Terrenos residenciales en privada con casa club en Conkal, Mérida
+  resumen: Zen-Há, privada de 202 lotes en Conkal, al norte de Mérida, con casa club, zona zen y seguridad las 24 horas. Lotes desde 272 m² y financiamiento hasta en 120 meses.
+  descripcion: |
+    Zen-Há es una privada residencial de 202 lotes en Conkal, dentro de la zona metropolitana de Mérida, a menos de 20 km de las playas de Yucatán.
+
+    Tiene pórtico de acceso, casa club, zona kids, zona zen, zona deportiva y juegos recreativos, con acceso controlado, barda perimetral y vigilancia las 24 horas.
+
+    Los servicios incluyen red hidráulica, red eléctrica subterránea con alumbrado público, drenaje pluvial y vialidades de concreto hidráulico.
+
+    Quedan 25 lotes, de 272 a 919 m². Aquí aparece una selección; el resto se consulta por WhatsApp.
+  destacados:
+    - Privada con acceso controlado, barda perimetral y vigilancia 24/7
+    - Casa club, zona zen, zona kids y zona deportiva
+    - Red eléctrica subterránea y calles de concreto hidráulico
+    - Lotes desde 272 m²
+    - Contado o hasta 120 mensualidades
+  ubicacion: |
+    Conkal, al norte de Mérida, Yucatán, dentro de la zona metropolitana y a menos de 20 km de la costa.
+  letra_chica:
+    - Precios de lista y disponibilidad del desarrollador al 3 de diciembre de 2026, sujetos a cambio sin previo aviso.
+    - Las promociones de diciembre son válidas hasta el 30 de diciembre de 2026 y están sujetas a aprobación del desarrollador.
+    - Proyecto en preventa. Imágenes ilustrativas.
+
+en:
+  titulo: Residential lots in a gated community with a clubhouse in Conkal, Mérida
+  resumen: Zen-Há, a gated community of 202 lots in Conkal, just north of Mérida, with a clubhouse, zen garden and 24/7 security. Lots from 272 m² and financing up to 120 months.
+  descripcion: |
+    Zen-Há is a gated residential community of 202 lots in Conkal, part of the Mérida metro area and less than 20 km from the Yucatán coast.
+
+    It has a gated entrance, clubhouse, kids' area, zen garden, sports area and play areas, with controlled access, a perimeter wall and 24/7 security.
+
+    Services include water mains, underground power with street lighting, storm drainage and concrete streets.
+
+    Twenty-five lots remain, from 272 to 919 m² (2,923 to 9,897 sq ft). A selection is shown here; ask on WhatsApp for the rest.
+  destacados:
+    - Gated, with controlled access, perimeter wall and 24/7 security
+    - Clubhouse, zen garden, kids' area and sports area
+    - Underground power and concrete streets
+    - Lots from 272 m²
+    - Cash or up to 120 monthly payments
+  ubicacion: |
+    Conkal, just north of Mérida, Yucatán, within the metro area and less than 20 km from the coast.
+  letra_chica:
+    - Developer list prices and availability as of December 3, 2026, subject to change without notice.
+    - December promotions are valid through December 30, 2026 and subject to developer approval.
+    - Pre-construction project. Images are illustrative.

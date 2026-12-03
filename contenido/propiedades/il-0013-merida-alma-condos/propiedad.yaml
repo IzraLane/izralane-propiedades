@@ -1,7 +1,8 @@
 # IL-0013 · Alma Condos, Temozón Norte, Mérida (Grupo Pulser).
 # Fuentes: Nuboo (ficha, inventario, promociones; 3 dic 2026) y pulser.com.mx/desarrollos/almacondos (modelos, acabados, distancias).
 # Registro de fuentes: documento "registro-proyectos" del proyecto Izra Lane en Claude (privado).
-# Fotos: carpeta "Fotos Departamento Muestra" del Masterlink (Drive), sin duplicados.
+# Fotos: carpeta "Fotos Departamento Muestra" del Masterlink (Drive). Son de un departamento muestra en planta baja con patio;
+# se quitaron duplicados y tomas repetidas.
 # POR CONFIRMAR: cuota de mantenimiento (Nuboo dice 2,200 y la página 1,500 al mes); que las 4 unidades ya se puedan
 # escriturar de inmediato; condiciones del crédito bancario y de la promoción "Alma Amueblado".
 ref: IL-0013
@@ -27,7 +28,7 @@ estacionamientos: 1
 
 amenidades: [rooftop, alberca, gimnasio, cowork, lounge-bar, estacionamiento]
 
-fotos: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]
+fotos: ["09", "11", "01", "14", "13", "19", "07", "12", "10", "17", "08", "06", "04"]
 publicada: 2026-12-03
 
 mapa: "https://maps.app.goo.gl/LsiKhLUwDbKPTvM37"
@@ -72,6 +73,7 @@ es:
   letra_chica:
     - Precio de lista y disponibilidad del desarrollador al 3 de diciembre de 2026, sujetos a cambio sin previo aviso. No incluye gastos de escrituración.
     - Esquemas de pago y promociones vigentes hasta diciembre de 2026, sujetos a aprobación del desarrollador y, en su caso, del banco.
+    - Fotografías del departamento muestra, amueblado y en planta baja; la distribución y el mobiliario de las unidades disponibles pueden variar.
     - Distancias aproximadas según el desarrollador.
 
 en:
@@ -96,4 +98,5 @@ en:
   letra_chica:
     - Developer list price and availability as of December 3, 2026, subject to change without notice. Closing costs not included.
     - Payment plans and promotions valid through December 2026, subject to developer and, where applicable, bank approval.
+    - Photos show the furnished ground-floor model unit; layout and furniture of available units may differ.
     - Approximate distances per the developer.

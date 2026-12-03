@@ -1,7 +1,8 @@
 # IL-0014 · Airone, terrenos residenciales al sur de Cancún (Grupo Pulser / ITZAPROYEC).
 # Fuente: Nuboo (ficha, inventario, financiamiento, promoción y fichas técnicas del Masterlink), consultado el 3 dic 2026.
 # Registro de fuentes: documento "registro-proyectos" del proyecto Izra Lane en Claude (privado).
-# Decisión de Israel para terrenos: precio desde, rango de m² y lotes destacados; el resto del inventario (459 lotes) por WhatsApp.
+# Terrenos: precio desde, rango de m² y lotes destacados; el resto del inventario (459 lotes) por WhatsApp.
+# Fotos: 2 renders (recortados para quitar logotipos) y 4 de avance de obra del Masterlink; se descartaron mapas y piezas con texto.
 # Precio por m² en Nuboo: de 673 a 720 MXN. En la tabla va el mínimo (m² × 673).
 # POR CONFIRMAR: qué determina el precio por m² (¿contado vs. plazo?); condiciones de la promoción de enganche diferido.
 # No se publica la "alta plusvalía proyectada" ni el "distrito financiero" del material del desarrollador.
@@ -26,7 +27,7 @@ m2_terreno: 220
 
 amenidades: []
 
-fotos: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"]
+fotos: ["01", "02", "03", "04", "05", "06"]
 publicada: 2026-12-03
 
 mapa: "https://www.google.com/maps?q=20.978966,-87.017848"
@@ -77,7 +78,7 @@ es:
     Zona sur de Cancún, Quintana Roo, con conexión al Aeropuerto Internacional, a la estación del Tren Maya y a la zona de Cancún Country Club.
   letra_chica:
     - Precios desde $673 por m², consultados el 3 de diciembre de 2026; el precio final de cada lote depende del plan de pago (hasta $720 por m²). Sujetos a cambio sin previo aviso.
-    - Proyecto en preventa. Imágenes ilustrativas.
+    - Proyecto en preventa. Los renders son ilustrativos; las fotografías muestran el avance de las vialidades.
     - Tiempo aproximado en auto, según el desarrollador.
 
 en:
@@ -100,5 +101,5 @@ en:
     South Cancún, Quintana Roo, connected to the international airport, the Tren Maya station and the Cancún Country Club area.
   letra_chica:
     - Prices from MXN 673 per m² as of December 3, 2026; each lot's final price depends on the payment plan (up to MXN 720 per m²). Subject to change without notice.
-    - Pre-construction project. Images are illustrative.
+    - Pre-construction project. Renderings are illustrative; photos show road works in progress.
     - Approximate drive time, per the developer.

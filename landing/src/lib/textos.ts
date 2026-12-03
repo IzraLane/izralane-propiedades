@@ -22,7 +22,8 @@ const es = {
   hero: {
     marca: 'Izra Lane',
     oficio: 'Bienes raíces · Interior Design',
-    titulo: 'Bienes raíces en el Caribe mexicano, con criterio de inversión y ojo de diseñador.',
+    titulo: 'Bienes raíces en el Caribe mexicano.',
+    bajada: 'Preventas y exclusivas en Tulum, Playa del Carmen, Cancún y Mérida.',
     cta: 'Ver propiedades',
     cta2: 'Escribir por WhatsApp',
     fotoPendiente: 'Video pendiente',
@@ -36,10 +37,14 @@ const es = {
   },
   instagram: { titulo: 'Recorridos recientes', ver: 'Ver video', cerrar: 'Cerrar', pendiente: 'Reel' },
   sobre: {
-    antetitulo: 'Fundador',
+    antetitulo: 'Sobre mí',
     nombre: 'Israel Ramírez',
-    cargo: 'Asesor inmobiliario con especialidad en diseño de interiores',
-    texto: 'Acompaña a compradores e inversionistas en la Riviera Maya, Cancún y Mérida, con acceso a preventas y exclusivas de desarrolladores con los que trabaja directamente. Evalúa cada propiedad por su ubicación y sus números, y también por cómo se va a vivir, cómo resiste el clima del Caribe y cuánto vale una vez amueblada.',
+    cargo: 'Asesor inmobiliario · Diseñador de interiores',
+    texto: [
+      'Soy asesor de bienes raíces con más de 10 años en el mercado y diseñador de profesión. Dirijo mi propia agencia inmobiliaria y mi propio estudio de diseño de interiores en el Caribe mexicano.',
+      'Acompaño a compradores e inversionistas en Tulum, Playa del Carmen, Cancún y Mérida: desde encontrar la propiedad correcta, con acceso a preventas y exclusivas, hasta la firma ante notario. Y si lo quieres, la diseñamos juntos.',
+      'Mi objetivo es que tu nueva propiedad, o la que ya tienes, se convierta en tu templo.',
+    ],
   },
   contacto: {
     titulo: '¿Qué te trae al Caribe?',
@@ -87,7 +92,8 @@ const en: Textos = {
   hero: {
     marca: 'Izra Lane',
     oficio: 'Real Estate · Interior Design',
-    titulo: 'Mexican Caribbean real estate, with an investor’s judgment and a designer’s eye.',
+    titulo: 'Mexican Caribbean real estate.',
+    bajada: 'Pre-construction and exclusive homes in Tulum, Playa del Carmen, Cancún and Mérida.',
     cta: 'Browse properties',
     cta2: 'Message us on WhatsApp',
     fotoPendiente: 'Video pending',
@@ -101,10 +107,14 @@ const en: Textos = {
   },
   instagram: { titulo: 'Recent tours', ver: 'Watch video', cerrar: 'Close', pendiente: 'Reel' },
   sobre: {
-    antetitulo: 'Founder',
+    antetitulo: 'About me',
     nombre: 'Israel Ramírez',
-    cargo: 'Real estate advisor specializing in interior design',
-    texto: 'He works with buyers and investors across the Riviera Maya, Cancún and Mérida, with access to pre-construction and exclusive listings from developers he works with directly. He weighs every property on location and numbers, and also on how it lives, how it holds up in Caribbean weather and what it’s worth once furnished.',
+    cargo: 'Real estate advisor · Interior designer',
+    texto: [
+      'I’m a real estate advisor with more than 10 years in the market and a designer by training. I run my own real estate agency and my own interior design studio in the Mexican Caribbean.',
+      'I work with buyers and investors in Tulum, Playa del Carmen, Cancún and Mérida, from finding the right property, including pre-construction and exclusive listings, to closing with the notary. And if you’d like, we design it together.',
+      'My goal is simple: to turn your new home, or the one you already own, into your sanctuary.',
+    ],
   },
   contacto: {
     titulo: 'What brings you to the Caribbean?',

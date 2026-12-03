@@ -23,7 +23,7 @@ export const sitio = {
     sobre: '/img/quienes-somos.webp' as null | string, // retrato (vertical)
   },
   video: {
-    hero: '/video/hero.mp4' as null | string, // MP4 comprimido (≈3–4 MB, 1280 px, sin audio)
+    hero: '/video/hero.mp4' as null | string, // loop de 16 s, tomas tranquilas al 75 %, color nivelado, sin audio (3.5 MB)
   },
 };
 

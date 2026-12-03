@@ -14,24 +14,24 @@ export interface Perfil {
 
 const es = {
   meta: {
-    titulo: 'Izra Lane · Bienes raíces e interiorismo en el Caribe mexicano',
+    titulo: 'Izra Lane · Bienes raíces en Playa del Carmen y el Caribe mexicano',
     descripcion:
-      'Preventas, exclusivas y entrega inmediata en Tulum, Playa del Carmen, Cancún, Puerto Aventuras y Mérida, con interiorismo propio.',
+      'Departamentos y casas de entrega inmediata y preventa en Playa del Carmen, Tulum, Cancún y Mérida, con diseño de interiores propio.',
   },
   nav: { propiedades: 'Propiedades', interiorismo: 'Interior Design', whatsapp: 'WhatsApp', idioma: 'English', saltar: 'Saltar al contenido', principal: 'Principal' },
   hero: {
     marca: 'Izra Lane',
     oficio: 'Bienes raíces · Interior Design',
     titulo: 'Bienes raíces en el Caribe mexicano.',
-    bajada: 'Preventas y exclusivas en Tulum, Playa del Carmen, Cancún y Mérida.',
+    bajada: 'Entrega inmediata y preventas en Playa del Carmen, Tulum, Cancún y Mérida.',
     cta: 'Ver propiedades',
     cta2: 'Escribir por WhatsApp',
     fotoPendiente: 'Video pendiente',
   },
-  banda: ['Bienes raíces de lujo en el Caribe mexicano', 'Preventas y exclusivas', 'Interior Design', 'Tulum · Playa del Carmen · Cancún · Mérida'],
+  banda: ['Bienes raíces de lujo en el Caribe mexicano', 'Entrega inmediata y preventas', 'Interior Design', 'Playa del Carmen · Tulum · Cancún · Mérida'],
   destacadas: { titulo: 'Propiedades seleccionadas', todas: 'Ver todas', ejemplo: 'Ejemplo', consultar: 'Precio a consultar', desde: 'Desde' },
   puertas: {
-    propiedades: { titulo: 'Propiedades', texto: 'Preventa, exclusivas y entrega inmediata.', cta: 'Explorar el listado' },
+    propiedades: { titulo: 'Propiedades', texto: 'Entrega inmediata, preventas y exclusivas.', cta: 'Explorar el listado' },
     interiorismo: { titulo: 'Interior Design', texto: 'Diseño, mobiliario y equipamiento para vivir o rentar.', cta: 'Ver proyectos' },
     fotoPendiente: 'Foto pendiente',
   },
@@ -42,7 +42,7 @@ const es = {
     cargo: 'Asesoría inmobiliaria · Diseño de interiores',
     texto: [
       'Soy asesor de bienes raíces, con más de 10 años de experiencia, y diseñador de profesión. Por eso no veo una propiedad solo como metros y precio: imagino cómo entra la luz por la mañana, cómo se vive la terraza al atardecer y cuánto puede valer en unos años.',
-      'Acompaño a quienes buscan su casa o una inversión en Tulum, Playa del Carmen, Cancún y Mérida, desde la primera videollamada y las preventas y exclusivas que vale la pena ver, hasta la firma ante notario. Y como Izra Lane también es estudio de diseño de interiores, si lo quieres, la transformamos juntos.',
+      'Acompaño a quienes buscan su casa o una inversión en Playa del Carmen, Tulum, Cancún y Mérida, desde la primera videollamada y las propiedades de entrega inmediata, preventas y exclusivas que vale la pena ver, hasta la firma ante notario. Y como Izra Lane también es estudio de diseño de interiores, si lo quieres, la transformamos juntos.',
       'Hagamos de tu nueva propiedad, o de la que ya tienes, tu templo.',
     ],
   },
@@ -66,7 +66,7 @@ const es = {
       {
         id: 'invertir',
         boton: 'Quiero invertir',
-        texto: 'Preventas y exclusivas con los números completos antes de decidir.',
+        texto: 'Entrega inmediata, preventas y exclusivas, con los números completos antes de decidir.',
         mensaje: 'Hola, me interesa invertir en una propiedad en el Caribe mexicano.',
       },
       {
@@ -84,24 +84,24 @@ type Textos = typeof es;
 
 const en: Textos = {
   meta: {
-    titulo: 'Izra Lane · Mexican Caribbean Real Estate & Interior Design',
+    titulo: 'Izra Lane · Playa del Carmen & Mexican Caribbean Real Estate',
     descripcion:
-      'Pre-construction, exclusive and move-in ready homes in Tulum, Playa del Carmen, Cancún, Puerto Aventuras and Mérida, with in-house interior design.',
+      'Move-in ready and pre-construction condos and homes in Playa del Carmen, Tulum, Cancún and Mérida, with in-house interior design.',
   },
   nav: { propiedades: 'Properties', interiorismo: 'Interior Design', whatsapp: 'WhatsApp', idioma: 'Español', saltar: 'Skip to content', principal: 'Main' },
   hero: {
     marca: 'Izra Lane',
     oficio: 'Real Estate · Interior Design',
     titulo: 'Mexican Caribbean real estate.',
-    bajada: 'Pre-construction and exclusive homes in Tulum, Playa del Carmen, Cancún and Mérida.',
+    bajada: 'Move-in ready and pre-construction homes in Playa del Carmen, Tulum, Cancún and Mérida.',
     cta: 'Browse properties',
     cta2: 'Message us on WhatsApp',
     fotoPendiente: 'Video pending',
   },
-  banda: ['Luxury real estate in the Mexican Caribbean', 'Pre-construction & exclusives', 'Interior Design', 'Tulum · Playa del Carmen · Cancún · Mérida'],
+  banda: ['Luxury real estate in the Mexican Caribbean', 'Move-in ready & pre-construction', 'Interior Design', 'Playa del Carmen · Tulum · Cancún · Mérida'],
   destacadas: { titulo: 'Selected properties', todas: 'See all', ejemplo: 'Sample', consultar: 'Price on request', desde: 'From' },
   puertas: {
-    propiedades: { titulo: 'Properties', texto: 'Pre-construction, exclusives and move-in ready.', cta: 'Browse listings' },
+    propiedades: { titulo: 'Properties', texto: 'Move-in ready, pre-construction and exclusives.', cta: 'Browse listings' },
     interiorismo: { titulo: 'Interior Design', texto: 'Design, furniture and turnkey setup to live in or rent out.', cta: 'See projects' },
     fotoPendiente: 'Photo pending',
   },
@@ -112,7 +112,7 @@ const en: Textos = {
     cargo: 'Real estate advisory · Interior design',
     texto: [
       'I’m a real estate advisor with more than 10 years of experience, and a designer by training. So I never see a property as just square footage and a price: I picture how the morning light comes in, how the terrace feels at sunset and what it could be worth a few years from now.',
-      'I guide people looking for a home or an investment in Tulum, Playa del Carmen, Cancún and Mérida, from the first video call and the pre-construction and exclusive listings worth seeing, to closing with the notary. And because Izra Lane is also an interior design studio, if you’d like, we’ll transform it together.',
+      'I guide people looking for a home or an investment in Playa del Carmen, Tulum, Cancún and Mérida, from the first video call and the move-in ready, pre-construction and exclusive listings worth seeing, to closing with the notary. And because Izra Lane is also an interior design studio, if you’d like, we’ll transform it together.',
       'Let’s make your new home, or the one you already own, your sanctuary.',
     ],
   },
@@ -136,7 +136,7 @@ const en: Textos = {
       {
         id: 'invertir',
         boton: 'I’m investing',
-        texto: 'Pre-construction and exclusives, with the full numbers before you commit.',
+        texto: 'Move-in ready, pre-construction and exclusives, with the full numbers before you commit.',
         mensaje: 'Hi, I’m interested in investing in property in the Mexican Caribbean.',
       },
       {

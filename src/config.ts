@@ -13,7 +13,7 @@ export const sitio = {
 
   // true = el sitio no se indexa en Google (noindex + robots.txt cerrado).
   // Cambiar a false cuando estén publicadas las propiedades reales.
-  modoPrevio: true,
+  modoPrevio: false,
 
   // Portada del listado: fotos que alternan arriba del buscador (carpeta de la propiedad + nombre de foto).
   // Solo se muestran las de propiedades publicadas; si ninguna lo está, se usan las primeras del listado.

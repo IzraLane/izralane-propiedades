@@ -1,0 +1,199 @@
+# IL-0008 · Playa Park Country Club, fase Copacabana (Urban Homes).
+# Fuentes: playapark.mx (galería y brochure nov 2026) y disponibilidad.aliadosurbanhomes.tech/playa-park
+# (lista "Copacabana Nov 10", consultada el 3 dic 2026). Registro de fuentes: documento "registro-proyectos" del proyecto Izra Lane en Claude (privado).
+# POR CONFIRMAR con el desarrollador: fecha de entrega, esquema de pagos, apartado y mantenimiento.
+ref: IL-0008
+estado: borrador
+estilo: completa          # lista de unidades por torre y nivel
+destacada: false
+
+operacion: venta
+etapa: preventa
+
+tipo: departamento
+zona: Playa del Carmen
+desarrollo: "Playa Park · Copacabana"
+
+precio: 2555000
+moneda: MXN
+precio_desde: true
+
+recamaras: 2
+recamaras_hasta: 3
+banos: 2
+m2_construccion: 91
+m2_construccion_hasta: 114
+
+amenidades: [alberca, gimnasio, padel, pickleball, zona-zen, asadores, juegos-infantiles, pet-friendly, acceso-controlado, cocina-equipada]
+
+fotos: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"]
+publicada: 2026-12-03
+
+# Lista de precios del desarrollador (precio de venta = valor de avalúo menos descuento). El dígito
+# después del guion es el nivel (T18-4B = torre 18, nivel 4). Vendidas omitidas.
+# Dunna 2 rec 91 m² · Zenit 3 rec 114 m² (torres 23 y 24). Superficie total según brochure.
+unidades_al: 2026-12-03
+unidades:
+  - { unidad: "T18-1A", torre: "T18", recamaras: 2, banos: 2, m2_total: 91, precio: 2970000 }
+  - { unidad: "T18-1B", torre: "T18", recamaras: 2, banos: 2, m2_total: 91, precio: 2970000 }
+  - { unidad: "T18-2A", torre: "T18", recamaras: 2, banos: 2, m2_total: 91, precio: 2790000, estado: apartada }
+  - { unidad: "T18-2B", torre: "T18", recamaras: 2, banos: 2, m2_total: 91, precio: 2790000 }
+  - { unidad: "T18-3A", torre: "T18", recamaras: 2, banos: 2, m2_total: 91, precio: 2675000 }
+  - { unidad: "T18-3B", torre: "T18", recamaras: 2, banos: 2, m2_total: 91, precio: 2675000, estado: apartada }
+  - { unidad: "T18-4A", torre: "T18", recamaras: 2, banos: 2, m2_total: 91, precio: 2555000 }
+  - { unidad: "T18-4B", torre: "T18", recamaras: 2, banos: 2, m2_total: 91, precio: 2555000 }
+  - { unidad: "T25-1A", torre: "T25", recamaras: 2, banos: 2, m2_total: 91, precio: 2970000 }
+  - { unidad: "T25-1B", torre: "T25", recamaras: 2, banos: 2, m2_total: 91, precio: 2970000 }
+  - { unidad: "T25-2A", torre: "T25", recamaras: 2, banos: 2, m2_total: 91, precio: 2790000 }
+  - { unidad: "T25-2B", torre: "T25", recamaras: 2, banos: 2, m2_total: 91, precio: 2790000 }
+  - { unidad: "T25-3A", torre: "T25", recamaras: 2, banos: 2, m2_total: 91, precio: 2675000 }
+  - { unidad: "T25-3B", torre: "T25", recamaras: 2, banos: 2, m2_total: 91, precio: 2675000 }
+  - { unidad: "T25-4A", torre: "T25", recamaras: 2, banos: 2, m2_total: 91, precio: 2555000 }
+  - { unidad: "T25-4B", torre: "T25", recamaras: 2, banos: 2, m2_total: 91, precio: 2555000 }
+  - { unidad: "T26-1A", torre: "T26", recamaras: 2, banos: 2, m2_total: 91, precio: 2970000 }
+  - { unidad: "T26-2A", torre: "T26", recamaras: 2, banos: 2, m2_total: 91, precio: 2790000 }
+  - { unidad: "T26-2B", torre: "T26", recamaras: 2, banos: 2, m2_total: 91, precio: 2790000 }
+  - { unidad: "T26-3A", torre: "T26", recamaras: 2, banos: 2, m2_total: 91, precio: 2675000 }
+  - { unidad: "T26-3B", torre: "T26", recamaras: 2, banos: 2, m2_total: 91, precio: 2675000 }
+  - { unidad: "T26-4A", torre: "T26", recamaras: 2, banos: 2, m2_total: 91, precio: 2555000 }
+  - { unidad: "T26-4B", torre: "T26", recamaras: 2, banos: 2, m2_total: 91, precio: 2555000 }
+  - { unidad: "T27-1A", torre: "T27", recamaras: 2, banos: 2, m2_total: 91, precio: 2970000 }
+  - { unidad: "T27-1B", torre: "T27", recamaras: 2, banos: 2, m2_total: 91, precio: 2970000 }
+  - { unidad: "T27-2B", torre: "T27", recamaras: 2, banos: 2, m2_total: 91, precio: 2790000 }
+  - { unidad: "T27-3A", torre: "T27", recamaras: 2, banos: 2, m2_total: 91, precio: 2675000 }
+  - { unidad: "T27-3B", torre: "T27", recamaras: 2, banos: 2, m2_total: 91, precio: 2675000 }
+  - { unidad: "T27-4A", torre: "T27", recamaras: 2, banos: 2, m2_total: 91, precio: 2555000 }
+  - { unidad: "T27-4B", torre: "T27", recamaras: 2, banos: 2, m2_total: 91, precio: 2555000 }
+  - { unidad: "T34-1B", torre: "T34", recamaras: 2, banos: 2, m2_total: 91, precio: 2970000 }
+  - { unidad: "T34-2A", torre: "T34", recamaras: 2, banos: 2, m2_total: 91, precio: 2790000 }
+  - { unidad: "T34-3A", torre: "T34", recamaras: 2, banos: 2, m2_total: 91, precio: 2675000 }
+  - { unidad: "T34-3B", torre: "T34", recamaras: 2, banos: 2, m2_total: 91, precio: 2675000 }
+  - { unidad: "T34-4A", torre: "T34", recamaras: 2, banos: 2, m2_total: 91, precio: 2555000 }
+  - { unidad: "T34-4B", torre: "T34", recamaras: 2, banos: 2, m2_total: 91, precio: 2555000 }
+  - { unidad: "T19-1A", torre: "T19", recamaras: 2, banos: 2, m2_total: 91, precio: 3020000 }
+  - { unidad: "T19-1B", torre: "T19", recamaras: 2, banos: 2, m2_total: 91, precio: 3020000 }
+  - { unidad: "T19-2A", torre: "T19", recamaras: 2, banos: 2, m2_total: 91, precio: 2840000 }
+  - { unidad: "T19-2B", torre: "T19", recamaras: 2, banos: 2, m2_total: 91, precio: 2840000 }
+  - { unidad: "T19-3A", torre: "T19", recamaras: 2, banos: 2, m2_total: 91, precio: 2725000 }
+  - { unidad: "T19-3B", torre: "T19", recamaras: 2, banos: 2, m2_total: 91, precio: 2725000 }
+  - { unidad: "T19-4A", torre: "T19", recamaras: 2, banos: 2, m2_total: 91, precio: 2605000 }
+  - { unidad: "T19-4B", torre: "T19", recamaras: 2, banos: 2, m2_total: 91, precio: 2605000 }
+  - { unidad: "T20-1A", torre: "T20", recamaras: 2, banos: 2, m2_total: 91, precio: 3020000 }
+  - { unidad: "T20-1B", torre: "T20", recamaras: 2, banos: 2, m2_total: 91, precio: 3020000 }
+  - { unidad: "T20-2A", torre: "T20", recamaras: 2, banos: 2, m2_total: 91, precio: 2840000 }
+  - { unidad: "T20-2B", torre: "T20", recamaras: 2, banos: 2, m2_total: 91, precio: 2840000 }
+  - { unidad: "T20-3A", torre: "T20", recamaras: 2, banos: 2, m2_total: 91, precio: 2725000 }
+  - { unidad: "T20-3B", torre: "T20", recamaras: 2, banos: 2, m2_total: 91, precio: 2725000 }
+  - { unidad: "T20-4A", torre: "T20", recamaras: 2, banos: 2, m2_total: 91, precio: 2605000 }
+  - { unidad: "T20-4B", torre: "T20", recamaras: 2, banos: 2, m2_total: 91, precio: 2605000 }
+  - { unidad: "T21-1A", torre: "T21", recamaras: 2, banos: 2, m2_total: 91, precio: 3020000 }
+  - { unidad: "T21-2A", torre: "T21", recamaras: 2, banos: 2, m2_total: 91, precio: 2840000 }
+  - { unidad: "T21-2B", torre: "T21", recamaras: 2, banos: 2, m2_total: 91, precio: 2840000, estado: apartada }
+  - { unidad: "T21-3A", torre: "T21", recamaras: 2, banos: 2, m2_total: 91, precio: 2725000 }
+  - { unidad: "T21-3B", torre: "T21", recamaras: 2, banos: 2, m2_total: 91, precio: 2725000 }
+  - { unidad: "T21-4A", torre: "T21", recamaras: 2, banos: 2, m2_total: 91, precio: 2605000 }
+  - { unidad: "T21-4B", torre: "T21", recamaras: 2, banos: 2, m2_total: 91, precio: 2605000 }
+  - { unidad: "T32-1A", torre: "T32", recamaras: 2, banos: 2, m2_total: 91, precio: 3020000 }
+  - { unidad: "T32-1B", torre: "T32", recamaras: 2, banos: 2, m2_total: 91, precio: 3020000 }
+  - { unidad: "T32-2A", torre: "T32", recamaras: 2, banos: 2, m2_total: 91, precio: 2840000 }
+  - { unidad: "T32-2B", torre: "T32", recamaras: 2, banos: 2, m2_total: 91, precio: 2840000 }
+  - { unidad: "T32-3A", torre: "T32", recamaras: 2, banos: 2, m2_total: 91, precio: 2725000 }
+  - { unidad: "T32-3B", torre: "T32", recamaras: 2, banos: 2, m2_total: 91, precio: 2725000 }
+  - { unidad: "T32-4A", torre: "T32", recamaras: 2, banos: 2, m2_total: 91, precio: 2605000 }
+  - { unidad: "T32-4B", torre: "T32", recamaras: 2, banos: 2, m2_total: 91, precio: 2605000 }
+  - { unidad: "T33-1A", torre: "T33", recamaras: 2, banos: 2, m2_total: 91, precio: 3020000 }
+  - { unidad: "T33-1B", torre: "T33", recamaras: 2, banos: 2, m2_total: 91, precio: 3020000 }
+  - { unidad: "T33-2A", torre: "T33", recamaras: 2, banos: 2, m2_total: 91, precio: 2840000 }
+  - { unidad: "T33-2B", torre: "T33", recamaras: 2, banos: 2, m2_total: 91, precio: 2840000 }
+  - { unidad: "T33-3A", torre: "T33", recamaras: 2, banos: 2, m2_total: 91, precio: 2725000 }
+  - { unidad: "T33-3B", torre: "T33", recamaras: 2, banos: 2, m2_total: 91, precio: 2725000 }
+  - { unidad: "T33-4A", torre: "T33", recamaras: 2, banos: 2, m2_total: 91, precio: 2605000 }
+  - { unidad: "T33-4B", torre: "T33", recamaras: 2, banos: 2, m2_total: 91, precio: 2605000 }
+  - { unidad: "T22-1A", torre: "T22", recamaras: 2, banos: 2, m2_total: 91, precio: 3070000 }
+  - { unidad: "T22-1B", torre: "T22", recamaras: 2, banos: 2, m2_total: 91, precio: 3070000 }
+  - { unidad: "T22-2B", torre: "T22", recamaras: 2, banos: 2, m2_total: 91, precio: 2890000 }
+  - { unidad: "T22-3A", torre: "T22", recamaras: 2, banos: 2, m2_total: 91, precio: 2775000 }
+  - { unidad: "T22-3B", torre: "T22", recamaras: 2, banos: 2, m2_total: 91, precio: 2775000 }
+  - { unidad: "T22-4A", torre: "T22", recamaras: 2, banos: 2, m2_total: 91, precio: 2655000 }
+  - { unidad: "T22-4B", torre: "T22", recamaras: 2, banos: 2, m2_total: 91, precio: 2655000 }
+  - { unidad: "T28-1A", torre: "T28", recamaras: 2, banos: 2, m2_total: 91, precio: 3070000 }
+  - { unidad: "T28-1B", torre: "T28", recamaras: 2, banos: 2, m2_total: 91, precio: 3070000 }
+  - { unidad: "T28-2A", torre: "T28", recamaras: 2, banos: 2, m2_total: 91, precio: 2890000 }
+  - { unidad: "T28-2B", torre: "T28", recamaras: 2, banos: 2, m2_total: 91, precio: 2890000 }
+  - { unidad: "T28-3A", torre: "T28", recamaras: 2, banos: 2, m2_total: 91, precio: 2775000 }
+  - { unidad: "T28-3B", torre: "T28", recamaras: 2, banos: 2, m2_total: 91, precio: 2775000 }
+  - { unidad: "T28-4A", torre: "T28", recamaras: 2, banos: 2, m2_total: 91, precio: 2655000 }
+  - { unidad: "T28-4B", torre: "T28", recamaras: 2, banos: 2, m2_total: 91, precio: 2655000 }
+  - { unidad: "T29-1A", torre: "T29", recamaras: 2, banos: 2, m2_total: 91, precio: 3070000 }
+  - { unidad: "T29-1B", torre: "T29", recamaras: 2, banos: 2, m2_total: 91, precio: 3070000 }
+  - { unidad: "T29-3A", torre: "T29", recamaras: 2, banos: 2, m2_total: 91, precio: 2775000 }
+  - { unidad: "T29-3B", torre: "T29", recamaras: 2, banos: 2, m2_total: 91, precio: 2775000 }
+  - { unidad: "T29-4A", torre: "T29", recamaras: 2, banos: 2, m2_total: 91, precio: 2655000 }
+  - { unidad: "T29-4B", torre: "T29", recamaras: 2, banos: 2, m2_total: 91, precio: 2655000 }
+  - { unidad: "T30-1A", torre: "T30", recamaras: 2, banos: 2, m2_total: 91, precio: 3070000 }
+  - { unidad: "T30-1B", torre: "T30", recamaras: 2, banos: 2, m2_total: 91, precio: 3070000 }
+  - { unidad: "T30-2A", torre: "T30", recamaras: 2, banos: 2, m2_total: 91, precio: 2890000 }
+  - { unidad: "T30-2B", torre: "T30", recamaras: 2, banos: 2, m2_total: 91, precio: 2890000 }
+  - { unidad: "T30-3A", torre: "T30", recamaras: 2, banos: 2, m2_total: 91, precio: 2775000 }
+  - { unidad: "T30-3B", torre: "T30", recamaras: 2, banos: 2, m2_total: 91, precio: 2775000 }
+  - { unidad: "T30-4A", torre: "T30", recamaras: 2, banos: 2, m2_total: 91, precio: 2655000, estado: apartada }
+  - { unidad: "T30-4B", torre: "T30", recamaras: 2, banos: 2, m2_total: 91, precio: 2655000 }
+  - { unidad: "T31-1A", torre: "T31", recamaras: 2, banos: 2, m2_total: 91, precio: 3070000 }
+  - { unidad: "T31-1B", torre: "T31", recamaras: 2, banos: 2, m2_total: 91, precio: 3070000 }
+  - { unidad: "T31-2A", torre: "T31", recamaras: 2, banos: 2, m2_total: 91, precio: 2890000 }
+  - { unidad: "T31-2B", torre: "T31", recamaras: 2, banos: 2, m2_total: 91, precio: 2890000, estado: apartada }
+  - { unidad: "T31-3A", torre: "T31", recamaras: 2, banos: 2, m2_total: 91, precio: 2775000 }
+  - { unidad: "T31-3B", torre: "T31", recamaras: 2, banos: 2, m2_total: 91, precio: 2775000 }
+  - { unidad: "T31-4A", torre: "T31", recamaras: 2, banos: 2, m2_total: 91, precio: 2655000 }
+  - { unidad: "T31-4B", torre: "T31", recamaras: 2, banos: 2, m2_total: 91, precio: 2655000, estado: apartada }
+  - { unidad: "T23-3A", torre: "T23", recamaras: 3, banos: 2, m2_total: 114, precio: 3150000 }
+  - { unidad: "T23-4A", torre: "T23", recamaras: 3, banos: 2, m2_total: 114, precio: 3070000 }
+  - { unidad: "T23-4B", torre: "T23", recamaras: 3, banos: 2, m2_total: 114, precio: 3070000 }
+  - { unidad: "T24-3A", torre: "T24", recamaras: 3, banos: 2, m2_total: 114, precio: 3150000 }
+  - { unidad: "T24-3B", torre: "T24", recamaras: 3, banos: 2, m2_total: 114, precio: 3150000 }
+  - { unidad: "T24-4A", torre: "T24", recamaras: 3, banos: 2, m2_total: 114, precio: 3070000, estado: apartada }
+  - { unidad: "T24-4B", torre: "T24", recamaras: 3, banos: 2, m2_total: 114, precio: 3070000 }
+
+es:
+  titulo: Departamentos de 2 y 3 recámaras en comunidad privada en Playa del Carmen
+  resumen: Preventa en Playa Park, comunidad privada de Urban Homes en Villamar, Playa del Carmen. Dos modelos, de 91 y 114 m², con amenidades de club.
+  descripcion: |
+    Playa Park es una comunidad residencial privada de Urban Homes, con arquitectura del despacho RAYAS. Su primera fase, Copacabana, reúne edificios de cuatro niveles alrededor de jardines y amenidades.
+
+    Hay dos modelos. Dunna, de 2 recámaras y 2 baños en 91 m². Zenit, de 3 recámaras y 2 baños en 114 m². En ambos la recámara principal tiene walk-in closet y baño propio, con cocina integral, barra desayunador, área de lavado y balcón.
+
+    El precio cambia según el nivel: el más accesible es el cuarto nivel y el más alto la planta baja.
+  destacados:
+    - Dos modelos, de 2 recámaras (91 m²) y 3 recámaras (114 m²)
+    - Recámara principal con walk-in closet y baño propio
+    - Hasta 2 cajones de estacionamiento (no aplica en cuarto nivel)
+    - Alberca, gimnasio climatizado, pádel, pickleball y pet park
+    - Comunidad privada con pórticos de acceso
+  ubicacion: |
+    Calle 65 Norte, en Villamar, Playa del Carmen. Zona residencial con conexión a las avenidas principales de la ciudad y a pocos minutos de la Quinta Avenida y de la playa.
+  letra_chica:
+    - Precios y disponibilidad del desarrollador, consultados el 3 de diciembre de 2026 y sujetos a cambio sin previo aviso.
+    - El precio publicado ya incluye el descuento vigente del desarrollador. No incluye gastos notariales.
+    - Las imágenes son representaciones del proyecto.
+
+en:
+  titulo: Two- and three-bedroom condos in a gated community in Playa del Carmen
+  resumen: Pre-construction homes at Playa Park, a private community by Urban Homes in Villamar, Playa del Carmen. Two floor plans, 91 and 114 m², with club-style amenities.
+  descripcion: |
+    Playa Park is a private residential community by Urban Homes, designed by the architecture firm RAYAS. Its first phase, Copacabana, sets four-story buildings around gardens and shared amenities.
+
+    There are two floor plans. Dunna: 2 bedrooms and 2 baths in 91 m² (980 sq ft). Zenit: 3 bedrooms and 2 baths in 114 m² (1,227 sq ft). Both have a primary suite with walk-in closet and en-suite bath, a fitted kitchen with breakfast bar, laundry area and balcony.
+
+    Pricing varies by floor: the fourth floor is the most accessible and the ground floor the highest.
+  destacados:
+    - Two floor plans, 2 bedrooms (91 m²) and 3 bedrooms (114 m²)
+    - Primary suite with walk-in closet and en-suite bath
+    - Up to 2 parking spaces (not on the fourth floor)
+    - Pool, climate-controlled gym, padel, pickleball and dog park
+    - Gated community with controlled entrances
+  ubicacion: |
+    Calle 65 Norte, in Villamar, Playa del Carmen. A residential area connected to the city's main avenues, a few minutes from Fifth Avenue and the beach.
+  letra_chica:
+    - Developer pricing and availability as of December 3, 2026, subject to change without notice.
+    - Listed prices already include the developer's current discount. Closing costs are not included.
+    - Images are renderings of the project.

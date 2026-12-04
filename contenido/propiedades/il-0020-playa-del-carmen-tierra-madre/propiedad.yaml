@@ -1,11 +1,13 @@
 # IL-0020 · Tierra Madre (Tierramadre), terrenos residenciales en Playa del Carmen. Desarrolla Grupo Emerita.
 # Fuentes: Drive de brokers de Grupo Emerita "2. TIERRA MADRE" (brochure nov 2026, renders, esquema de pago ago 2025) y tierramadre.com.mx.
 # Registro de fuentes: documento "registro-proyectos" del proyecto Izra Lane en Claude (privado).
-# BORRADOR: falta lista de precios y disponibilidad (la carpeta "1. Precios y disponibilidad" no es visible), fecha de entrega,
-# mantenimiento y apartado. Esquema de pago: imagen del desarrollador "válido desde el 10 de enero de 2025 y hasta nuevo aviso"; confirmar vigencia.
+# Precios: "DRIVE-LISTA DE PRECIOS TIERRA MADRE - OCTUBRE 2026.xlsx" (carpeta 1. Precios y disponibilidad, actualizada 3 dic 2026).
+# Se publica el precio de lista del desarrollador (columna base de la lista).
+# Estado por color de la lista: rojo vendido (293), amarillo apartado (12), sin color disponible (98).
+# POR CONFIRMAR: fecha de entrega, apartado, mantenimiento y precio de contado.
 # Fotos: renders de "4. Imágenes / a. Renders". Se retiraron el jacuzzi (celosía con el nombre del desarrollo), el cine (logo de Universal en pantalla) y el acceso nocturno (repetido).
 ref: IL-0020
-estado: borrador
+estado: disponible
 estilo: completa
 destacada: false
 
@@ -16,7 +18,7 @@ tipo: terreno
 zona: Playa del Carmen
 desarrollo: "Tierra Madre"
 
-precio: null
+precio: 1713775
 moneda: MXN
 precio_desde: true
 
@@ -32,7 +34,23 @@ pagos:
     - aplica: { es: "De contado", en: "Cash" }
       plan: { es: "90% de enganche y 10% contra entrega", en: "90% down, 10% on delivery" }
     - aplica: { es: "Plan tradicional", en: "Standard plan" }
-      plan: { es: "20% de enganche, 40% en 12, 24, 36 o 48 meses y 40% contra entrega", en: "20% down, 40% over 12, 24, 36 or 48 months, 40% on delivery" }
+      plan: { es: "20% de enganche, 40% en 12, 24 o 36 meses y 40% contra entrega", en: "20% down, 40% over 12, 24 or 36 months, 40% on delivery" }
+
+# Lotes disponibles al 3 dic 2026 (98 de 403). Selección de 12 por tamaño y ubicación; el resto por WhatsApp. Precio de lista.
+unidades_al: 2026-12-03
+unidades:
+  - { unidad: "Lote 113", m2_total: 180, precio: 1713775 }
+  - { unidad: "Lote 119", m2_total: 180, precio: 1713775 }
+  - { unidad: "Lote 46", m2_total: 250, precio: 2380242 }
+  - { unidad: "Lote 243 · con andador", m2_total: 250, precio: 2499252 }
+  - { unidad: "Lote 3", m2_total: 300, precio: 2856291 }
+  - { unidad: "Lote 165", m2_total: 300, precio: 3089079 }
+  - { unidad: "Lote 115 · esquina", m2_total: 318.41, precio: 3183148 }
+  - { unidad: "Lote 181", m2_total: 310, precio: 3192048 }
+  - { unidad: "Lote 233", m2_total: 330, precio: 3397987 }
+  - { unidad: "Lote 42", m2_total: 363.29, precio: 3458873 }
+  - { unidad: "Lote 301", m2_total: 362.5, precio: 3732637 }
+  - { unidad: "Lote 131", m2_total: 496.5, precio: 4727162 }
 
 es:
   titulo: Terrenos residenciales en la selva de Playa del Carmen, con casa club y parque lineal
@@ -44,17 +62,17 @@ es:
 
     El Santuario es la casa club: 3,966 m² diseñados por Arkham Projects, con alberca semiolímpica, spa con sauna, vapor y jacuzzi frío y caliente, gimnasio, canchas de tenis y pádel, cine, ludoteca, salón de eventos con terraza y alberca, terraza de asadores y una cava subterránea.
 
-    Los lotes van de 180 a 544 m², con acceso controlado desde el pórtico principal.
+    El proyecto tiene 403 lotes de 180 a 544 m², con acceso controlado desde el pórtico principal. Quedan 98, de 180 a 497 m²; aquí aparece una selección y el resto se consulta por WhatsApp.
   destacados:
     - Comunidad privada de 15.2 hectáreas en Playa del Carmen
     - Parque lineal de 12,600 m² entre la selva
     - Casa club de 3,966 m² con más de 20 amenidades
     - Lotes de 180 a 544 m²
-    - Contado o plan de pagos hasta en 48 meses
+    - Contado o plan de pagos hasta en 36 meses
   ubicacion: |
     Al poniente de Playa del Carmen, en la zona de universidades, rodeada de selva y con acceso rápido a la Quinta Avenida, Playacar y la carretera federal.
   letra_chica:
-    - Precios, disponibilidad y esquemas de pago del desarrollador, sujetos a cambio sin previo aviso.
+    - Precios de lista y disponibilidad del desarrollador al 3 de diciembre de 2026, sujetos a cambio sin previo aviso.
     - Proyecto en desarrollo. Imágenes ilustrativas.
 
 en:
@@ -67,15 +85,15 @@ en:
 
     El Santuario is the clubhouse: 3,966 m² designed by Arkham Projects, with a semi-Olympic pool, a spa with sauna, steam room and hot and cold plunge pools, a gym, tennis and padel courts, a movie room, a kids' club, an event space with its own terrace and pool, a grill terrace and an underground cellar.
 
-    Lots range from 180 to 544 m² (1,940 to 5,855 sq ft), with controlled access through the main gate.
+    The community has 403 lots from 180 to 544 m² (1,940 to 5,855 sq ft), with controlled access through the main gate. Ninety-eight remain, from 180 to 497 m²; a selection is shown here, and you can ask on WhatsApp for the rest.
   destacados:
     - 37-acre gated community in Playa del Carmen
     - 12,600 m² linear park through the jungle
     - 3,966 m² clubhouse with 20+ amenities
     - Lots from 180 to 544 m²
-    - Cash or payment plans up to 48 months
+    - Cash or payment plans up to 36 months
   ubicacion: |
     West Playa del Carmen, in the university district, surrounded by jungle and a short drive from Fifth Avenue, Playacar and the main highway.
   letra_chica:
-    - Developer prices, availability and payment plans, subject to change without notice.
+    - Developer list prices and availability as of December 3, 2026, subject to change without notice.
     - Project under development. Images are illustrative.

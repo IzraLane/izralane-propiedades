@@ -24,7 +24,7 @@ m2_terreno: 180
 
 amenidades: [casa-club, alberca, gimnasio, spa, yoga, tenis, padel, minigolf, juegos-infantiles, kids-club, asadores, fogatero, pet-friendly, acceso-controlado]
 
-fotos: []
+fotos: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18"]
 publicada: 2026-12-04
 
 pagos:

@@ -1,0 +1,81 @@
+# IL-0020 · Tierra Madre (Tierramadre), terrenos residenciales en Playa del Carmen. Desarrolla Grupo Emerita.
+# Fuentes: Drive de brokers de Grupo Emerita "2. TIERRA MADRE" (brochure nov 2026, renders, esquema de pago ago 2025) y tierramadre.com.mx.
+# Registro de fuentes: documento "registro-proyectos" del proyecto Izra Lane en Claude (privado).
+# BORRADOR: falta lista de precios y disponibilidad (la carpeta "1. Precios y disponibilidad" no es visible), fecha de entrega,
+# mantenimiento y apartado. Esquema de pago: imagen del desarrollador "válido desde el 10 de enero de 2025 y hasta nuevo aviso"; confirmar vigencia.
+# Fotos: renders de "4. Imágenes / a. Renders"; revisar logos después de importar.
+ref: IL-0020
+estado: borrador
+estilo: completa
+destacada: false
+
+operacion: venta
+etapa: preventa
+
+tipo: terreno
+zona: Playa del Carmen
+desarrollo: "Tierra Madre"
+
+precio: null
+moneda: MXN
+precio_desde: true
+
+m2_terreno: 180
+
+amenidades: [casa-club, alberca, gimnasio, spa, yoga, tenis, padel, minigolf, juegos-infantiles, kids-club, asadores, fogatero, pet-friendly, acceso-controlado]
+
+fotos: []
+publicada: 2026-12-04
+
+pagos:
+  esquemas:
+    - aplica: { es: "De contado", en: "Cash" }
+      plan: { es: "90% de enganche y 10% contra entrega", en: "90% down, 10% on delivery" }
+    - aplica: { es: "Plan tradicional", en: "Standard plan" }
+      plan: { es: "20% de enganche, 40% en 12, 24, 36 o 48 meses y 40% contra entrega", en: "20% down, 40% over 12, 24, 36 or 48 months, 40% on delivery" }
+
+es:
+  titulo: Terrenos residenciales en la selva de Playa del Carmen, con casa club y parque lineal
+  resumen: Tierra Madre, comunidad residencial de 15.2 hectáreas en Playa del Carmen, con un parque lineal de 12,600 m² y una casa club de más de 20 amenidades. Lotes de 180 a 544 m².
+  descripcion: |
+    Tierra Madre es una comunidad residencial privada de 15.2 hectáreas, rodeada de selva y dentro de Playa del Carmen. Las calles están pensadas para caminar, con andadores peatonales entre los lotes.
+
+    Su eje es La Jungla, un parque lineal de más de 12,600 m² con templo de yoga, espejo de agua, laberinto, anfiteatro, minigolf, canchas de fútbol 5, básquetbol y multiusos, circuito de calistenia, parque de mascotas y juegos infantiles.
+
+    El Santuario es la casa club: 3,966 m² diseñados por Arkham Projects, con alberca semiolímpica, spa con sauna, vapor y jacuzzi frío y caliente, gimnasio, canchas de tenis y pádel, cine, ludoteca, salón de eventos con terraza y alberca, terraza de asadores y una cava subterránea.
+
+    Los lotes van de 180 a 544 m², con acceso controlado desde el pórtico principal.
+  destacados:
+    - Comunidad privada de 15.2 hectáreas en Playa del Carmen
+    - Parque lineal de 12,600 m² entre la selva
+    - Casa club de 3,966 m² con más de 20 amenidades
+    - Lotes de 180 a 544 m²
+    - Contado o plan de pagos hasta en 48 meses
+  ubicacion: |
+    Al poniente de Playa del Carmen, en la zona de universidades, rodeada de selva y con acceso rápido a la Quinta Avenida, Playacar y la carretera federal.
+  letra_chica:
+    - Precios, disponibilidad y esquemas de pago del desarrollador, sujetos a cambio sin previo aviso.
+    - Proyecto en desarrollo. Imágenes ilustrativas.
+
+en:
+  titulo: Residential lots in the Playa del Carmen jungle, with a clubhouse and linear park
+  resumen: Tierra Madre, a 37-acre gated community in Playa del Carmen built around a 12,600 m² linear park and a clubhouse with more than 20 amenities. Lots from 180 to 544 m².
+  descripcion: |
+    Tierra Madre is a 15.2-hectare (37-acre) private residential community set in the jungle, within Playa del Carmen. Streets are designed for walking, with pedestrian paths between the lots.
+
+    At its heart is La Jungla, a linear park of more than 12,600 m² with a yoga temple, reflecting pool, labyrinth, amphitheater, mini golf, soccer, basketball and multi-use courts, a calisthenics circuit, a dog park and playgrounds.
+
+    El Santuario is the clubhouse: 3,966 m² designed by Arkham Projects, with a semi-Olympic pool, a spa with sauna, steam room and hot and cold plunge pools, a gym, tennis and padel courts, a movie room, a kids' club, an event space with its own terrace and pool, a grill terrace and an underground cellar.
+
+    Lots range from 180 to 544 m² (1,940 to 5,855 sq ft), with controlled access through the main gate.
+  destacados:
+    - 37-acre gated community in Playa del Carmen
+    - 12,600 m² linear park through the jungle
+    - 3,966 m² clubhouse with 20+ amenities
+    - Lots from 180 to 544 m²
+    - Cash or payment plans up to 48 months
+  ubicacion: |
+    West Playa del Carmen, in the university district, surrounded by jungle and a short drive from Fifth Avenue, Playacar and the main highway.
+  letra_chica:
+    - Developer prices, availability and payment plans, subject to change without notice.
+    - Project under development. Images are illustrative.

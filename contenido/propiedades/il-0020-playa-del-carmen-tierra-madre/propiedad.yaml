@@ -3,7 +3,7 @@
 # Registro de fuentes: documento "registro-proyectos" del proyecto Izra Lane en Claude (privado).
 # BORRADOR: falta lista de precios y disponibilidad (la carpeta "1. Precios y disponibilidad" no es visible), fecha de entrega,
 # mantenimiento y apartado. Esquema de pago: imagen del desarrollador "válido desde el 10 de enero de 2025 y hasta nuevo aviso"; confirmar vigencia.
-# Fotos: renders de "4. Imágenes / a. Renders"; revisar logos después de importar.
+# Fotos: renders de "4. Imágenes / a. Renders". Se retiraron el jacuzzi (celosía con el nombre del desarrollo), el cine (logo de Universal en pantalla) y el acceso nocturno (repetido).
 ref: IL-0020
 estado: borrador
 estilo: completa
@@ -24,7 +24,7 @@ m2_terreno: 180
 
 amenidades: [casa-club, alberca, gimnasio, spa, yoga, tenis, padel, minigolf, juegos-infantiles, kids-club, asadores, fogatero, pet-friendly, acceso-controlado]
 
-fotos: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18"]
+fotos: ["05", "01", "02", "03", "09", "08", "07", "06", "04", "12", "11", "14", "16", "15", "18"]
 publicada: 2026-12-04
 
 pagos:

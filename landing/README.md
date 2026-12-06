@@ -32,9 +32,9 @@ Orden: portada con video → banda → propiedades seleccionadas → dos puertas
 
 ## Instagram
 
-- Al construir se leen los últimos reels con la variable `INSTAGRAM_TOKEN` (Cloudflare Pages → Settings → Variables and secrets). Las miniaturas se descargan y optimizan; el video se abre en un visor sin salir de la página.
-- Para que se actualice solo: n8n llama cada día al *deploy hook* de Cloudflare Pages y renueva el token antes de que caduque (60 días).
-- Sin token: espacios vacíos en modo previo; la sección se oculta en producción.
+- Al construir se leen los últimos reels con la variable `INSTAGRAM_TOKEN` (secreto en Cloudflare Pages → Settings → Variables and secrets): token de usuario del sistema de Meta, app "Izra Lane Web", que no caduca. Se consulta graph.facebook.com con el ID de la cuenta de Instagram (`INSTAGRAM_USER_ID`, por defecto el de izralane). Las miniaturas se descargan y optimizan; el video se abre en un visor sin salir de la página.
+- Para que se actualice solo: n8n llama cada día al *deploy hook* de Cloudflare Pages (el token no se renueva).
+- Sin token o si Instagram falla: fotos del listado en modo previo; la sección se oculta en producción. El motivo del fallo sale en el log del build (`[instagram] sin reels: ...`).
 
 ## Cómo funciona
 

@@ -6,6 +6,7 @@ export const sitio = {
   dominio: 'https://nuevapagina.izralane.com',
   listings: 'https://listings.izralane.com',
   interiorismo: 'https://interidesign.com',
+  instagram: 'https://www.instagram.com/izralane/',
   marca: 'Izra Lane',
 
   whatsapp: '525554610277',
@@ -18,7 +19,7 @@ export const sitio = {
   // Material en public/img/ y public/video/. null = espacio "foto pendiente".
   fotos: {
     hero: '/img/hero.webp' as null | string, // imagen fija mientras carga el video
-    propiedades: null as null | string, // puerta "Propiedades"
+    propiedades: 'https://listings.izralane.com/portada/portada-1-1600.webp' as null | string, // puerta "Propiedades" (portada del listado)
     interiorismo: null as null | string, // puerta "Interior Design"
     sobre: '/img/quienes-somos.webp' as null | string, // retrato (vertical)
   },

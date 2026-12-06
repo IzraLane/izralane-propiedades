@@ -13,7 +13,7 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Idioma;
 const tx = textos[lang];
 const listado = `${sitio.listings}/${lang}/`;
-const seleccion = destacadas(lang);
+const seleccion = destacadas(lang, 8);
 
 // Miniaturas de Instagram descargadas y optimizadas al construir.
 const listaReels = await Promise.all(
@@ -26,14 +26,20 @@ const listaReels = await Promise.all(
     }
   }),
 ).then((l) => l.filter((r) => r !== null));
-const mostrarReels = listaReels.length > 0 || sitio.modoPrevio;
-const huecos = listaReels.length ? 0 : 6;
+// Polaroids: los reels reales. Sin token y en modo previo, fotos del listado para ver el efecto.
+const polaroids = listaReels.length
+  ? listaReels.map((r) => ({ reel: r.permalink as string | null, href: r.permalink, src: r.src, texto: r.texto }))
+  : sitio.modoPrevio
+    ? seleccion.slice(0, 6).map((d) => ({ reel: null as string | null, href: d.url, src: d.foto, texto: d.titulo }))
+    : [];
+const mostrarReels = polaroids.length > 0;
 const perfiles = tx.contacto.perfiles;
 ---
 
 <Base lang={lang}>
   <!-- Portada: video a pantalla completa, imagen fija mientras carga -->
-  <section class="hero">
+  <section class="hero" data-mov="fijo">
+    <div class="hero__fijo">
     {
       sitio.video.hero ? (
         <video class="hero__medio" autoplay muted loop playsinline preload="none" poster={sitio.fotos.hero ?? undefined} data-video>
@@ -46,6 +52,8 @@ const perfiles = tx.contacto.perfiles;
       )
     }
     <div class="hero__velo"></div>
+    <!-- Al abrir: el video se ve a través de IZRA LANE; al bajar la máscara se abre y queda el video completo -->
+    <div class="hero__mascara" aria-hidden="true"><span>Izra</span> <span>Lane</span></div>
     <div class="contenedor hero__contenido">
       <h1 class="hero__h1">
         <span class="hero__marca">{tx.hero.marca}</span>
@@ -58,6 +66,8 @@ const perfiles = tx.contacto.perfiles;
       </div>
       {!sitio.video.hero && !sitio.fotos.hero && <span class="hero__aviso">{tx.hero.fotoPendiente}</span>}
     </div>
+    <span class="hero__baja" aria-hidden="true">{tx.hero.baja}</span>
+    </div>
   </section>
 
   <!-- Banda -->
@@ -69,21 +79,21 @@ const perfiles = tx.contacto.perfiles;
 
   {
     seleccion.length > 0 && (
-      <section class="bloque destacadas" aria-labelledby="t-destacadas">
-        <div class="contenedor">
-          <div class="cabeza-seccion">
+      <section class="destacadas" data-mov="horizontal" aria-labelledby="t-destacadas">
+        <div class="destacadas__fijo">
+          <div class="contenedor cabeza-seccion">
             <h2 id="t-destacadas" class="titulo-seccion">{tx.destacadas.titulo}</h2>
             <a class="enlace-flecha" href={listado} data-salida="listado-seleccion">{tx.destacadas.todas}</a>
           </div>
-          <ul class="destacadas__rejilla">
-            {seleccion.map((d) => (
-              <li>
+          <ul class="destacadas__pista">
+            {seleccion.map((d, i) => (
+              <li class="destacadas__item">
                 <a class="tarjeta" href={d.url} data-salida="ficha">
                   <div class="tarjeta__marco">
-                    <img src={d.foto} srcset={d.srcset} sizes="(max-width: 760px) 92vw, 30vw" alt="" width="960" height="640" loading="lazy" decoding="async" />
+                    <img src={d.foto} srcset={d.srcset} sizes="(max-width: 760px) 80vw, 26rem" alt="" width="960" height="640" loading="lazy" decoding="async" />
                     {d.ejemplo && <span class="tarjeta__sello">{tx.destacadas.ejemplo}</span>}
                   </div>
-                  <p class="tarjeta__lugar">{d.lugar}</p>
+                  <p class="tarjeta__lugar"><span class="tarjeta__num">{String(i + 1).padStart(2, '0')}</span>{d.lugar}</p>
                   <h3 class="tarjeta__titulo">{d.titulo}</h3>
                   <p class="tarjeta__precio">
                     {d.precio ? `${d.desde ? `${tx.destacadas.desde} ` : ''}${d.precio}` : tx.destacadas.consultar}
@@ -91,7 +101,14 @@ const perfiles = tx.contacto.perfiles;
                 </a>
               </li>
             ))}
+            <li class="destacadas__item">
+              <a class="destacadas__fin" href={listado} data-salida="listado-seleccion">
+                <span>{tx.destacadas.fin}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </li>
           </ul>
+          <div class="contenedor"><div class="destacadas__barra" aria-hidden="true"><span /></div></div>
         </div>
       </section>
     )
@@ -104,7 +121,7 @@ const perfiles = tx.contacto.perfiles;
         { ...tx.puertas.propiedades, href: listado, foto: sitio.fotos.propiedades, salida: 'listado-puerta' },
         { ...tx.puertas.interiorismo, href: sitio.interiorismo, foto: sitio.fotos.interiorismo, salida: 'interiorismo-puerta' },
       ].map((p) => (
-        <a class="puerta" href={p.href} data-salida={p.salida}>
+        <a class="puerta" href={p.href} data-salida={p.salida} data-mov="vista">
           {p.foto ? <img class="puerta__foto" src={p.foto} alt="" loading="lazy" /> : <div class="puerta__foto foto-pendiente"><span>{tx.puertas.fotoPendiente}</span></div>}
           <div class="puerta__texto">
             <h2 class="puerta__titulo">{p.titulo}</h2>
@@ -119,26 +136,32 @@ const perfiles = tx.contacto.perfiles;
   <!-- Instagram: los reels se ven aquí mismo (no sacan al visitante de la página) -->
   {
     mostrarReels && (
-      <section class="bloque reels" aria-labelledby="t-reels">
+      <section class="bloque reels" data-mov="vista" aria-labelledby="t-reels">
         <div class="contenedor">
           <h2 id="t-reels" class="titulo-seccion">{tx.instagram.titulo}</h2>
-          <ul class="reels__fila">
-            {listaReels.map((r) => (
-              <li>
-                <button class="reel" type="button" data-reel={r.permalink} aria-label={`${tx.instagram.ver}: ${r.texto}`}>
-                  <img src={r.src} alt="" loading="lazy" decoding="async" />
-                  <span class="reel__play" aria-hidden="true" />
-                </button>
-              </li>
-            ))}
-            {Array.from({ length: huecos }, () => (
-              <li>
-                <div class="reel foto-pendiente">
-                  <span>{tx.instagram.pendiente}</span>
-                </div>
+          <ul class="polaroids">
+            {polaroids.map((r) => (
+              <li class="polaroid">
+                {r.reel ? (
+                  <button class="polaroid__marco" type="button" data-reel={r.reel} aria-label={`${tx.instagram.ver}: ${r.texto}`}>
+                    <span class="polaroid__img">
+                      <img src={r.src} alt="" loading="lazy" decoding="async" />
+                      <span class="reel__play" aria-hidden="true" />
+                    </span>
+                    <span class="polaroid__pie">{r.texto}</span>
+                  </button>
+                ) : (
+                  <a class="polaroid__marco" href={r.href} data-salida="ficha">
+                    <span class="polaroid__img">
+                      <img src={r.src} alt="" loading="lazy" decoding="async" />
+                    </span>
+                    <span class="polaroid__pie">{r.texto}</span>
+                  </a>
+                )}
               </li>
             ))}
           </ul>
+          {!listaReels.length && <p class="reels__aviso">{tx.instagram.previo}</p>}
         </div>
         <dialog class="visor" aria-label={tx.instagram.titulo}>
           <button class="visor__cerrar" type="button" aria-label={tx.instagram.cerrar}>×</button>
@@ -158,7 +181,7 @@ const perfiles = tx.contacto.perfiles;
           <h2 id="t-sobre" class="sobre__nombre">{tx.sobre.nombre}</h2>
           <p class="sobre__cargo">{tx.sobre.cargo}</p>
         </div>
-        <div class="sobre__frase">{tx.sobre.texto.map((t) => <p>{t}</p>)}</div>
+        <div class="sobre__frase" data-mov="llenar">{tx.sobre.texto.map((t) => <p>{t}</p>)}</div>
       </div>
     </div>
   </section>
@@ -183,6 +206,91 @@ const perfiles = tx.contacto.perfiles;
 </Base>
 
 <script>
+  // Scrollytelling sin librerías: cada [data-mov] recibe --p (0 → 1) según el scroll.
+  //   fijo / horizontal: sección con contenido fijo (sticky) mientras se recorre.
+  //   vista: avance mientras la sección cruza la pantalla (parallax).
+  //   llenar: las palabras se encienden una a una.
+  // Con movimiento reducido no se activa nada y la página queda estática.
+  const raiz = document.documentElement;
+  const conMovimiento = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const movibles = [...document.querySelectorAll<HTMLElement>('[data-mov]')];
+  const limitar = (n: number) => Math.min(1, Math.max(0, n));
+  let alto = innerHeight;
+  let cabecera = 0;
+
+  const escapar = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const palabras = new Map<HTMLElement, { lista: HTMLElement[]; n: number }>();
+
+  function medir() {
+    alto = innerHeight;
+    cabecera = document.querySelector('.cabecera')?.getBoundingClientRect().height ?? 0;
+    document.querySelectorAll<HTMLElement>('[data-mov="horizontal"]').forEach((s) => {
+      const pista = s.querySelector<HTMLElement>('.destacadas__pista')!;
+      const fijo = s.querySelector<HTMLElement>('.destacadas__fijo')!;
+      const ultimo = pista.lastElementChild as HTMLElement;
+      const recorrido = Math.max(0, ultimo.offsetLeft + ultimo.offsetWidth + parseFloat(getComputedStyle(pista).paddingRight) - pista.clientWidth);
+      s.style.setProperty('--recorrido', `${recorrido}px`);
+      s.style.height = `${fijo.offsetHeight + recorrido * 1.1}px`;
+    });
+  }
+
+  function actualizar() {
+    for (const el of movibles) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -alto || r.top > alto * 2) continue;
+      const tipo = el.dataset.mov;
+      if (tipo === 'llenar') {
+        const pal = palabras.get(el);
+        if (!pal) continue;
+        const n = Math.round(limitar((alto * 0.85 - r.top) / (alto * 0.3 + r.height)) * pal.lista.length);
+        if (n !== pal.n) {
+          pal.lista.forEach((w, i) => w.classList.toggle('on', i < n));
+          pal.n = n;
+        }
+        continue;
+      }
+      const p = tipo === 'vista' ? (alto - r.top) / (alto + r.height) : (cabecera - r.top) / Math.max(1, r.height - (alto - cabecera));
+      el.style.setProperty('--p', limitar(p).toFixed(4));
+    }
+  }
+
+  if (conMovimiento) {
+    raiz.classList.add('mov');
+    document.querySelectorAll<HTMLElement>('[data-mov="llenar"]').forEach((el) => {
+      el.querySelectorAll('p').forEach((p) => {
+        p.innerHTML = (p.textContent ?? '')
+          .split(/(\s+)/)
+          .map((w) => (/^\s*$/.test(w) ? w : `<span class="palabra">${escapar(w)}</span>`))
+          .join('');
+      });
+      palabras.set(el, { lista: [...el.querySelectorAll<HTMLElement>('.palabra')], n: -1 });
+    });
+    let pendiente = false;
+    const pedir = () => {
+      if (pendiente) return;
+      pendiente = true;
+      requestAnimationFrame(() => {
+        pendiente = false;
+        actualizar();
+      });
+    };
+    medir();
+    actualizar();
+    addEventListener('scroll', pedir, { passive: true });
+    addEventListener('resize', () => {
+      medir();
+      pedir();
+    });
+    document.fonts?.ready.then(() => {
+      medir();
+      actualizar();
+    });
+    addEventListener('load', () => {
+      medir();
+      actualizar();
+    });
+  }
+
   // Perfil: cambia el texto y el mensaje de TODOS los botones de WhatsApp, y se guarda para el listado.
   const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-perfil]')];
   const texto = document.querySelector<HTMLElement>('.contacto__texto')!;
@@ -227,7 +335,7 @@ const perfiles = tx.contacto.perfiles;
 
 <style>
   /* Portada */
-  .hero {
+  .hero__fijo {
     position: relative;
     display: grid;
     align-items: end;
@@ -348,12 +456,6 @@ const perfiles = tx.contacto.perfiles;
     align-items: end;
     gap: 1rem 2rem;
   }
-  .destacadas__rejilla {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(1.25rem, 2.5vw, 2rem);
-    margin-top: clamp(2rem, 4vw, 3rem);
-  }
   .tarjeta {
     display: grid;
     gap: 0.4rem;
@@ -453,39 +555,6 @@ const perfiles = tx.contacto.perfiles;
   }
 
   /* Reels */
-  .reels__fila {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(10.5rem, 1fr);
-    gap: 1rem;
-    margin-top: clamp(2rem, 4vw, 3rem);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-bottom: 0.5rem;
-  }
-  .reels__fila li {
-    scroll-snap-align: start;
-  }
-  .reel {
-    position: relative;
-    display: grid;
-    width: 100%;
-    aspect-ratio: 9 / 16;
-    padding: 0;
-    border: 0;
-    background: var(--piedra);
-    cursor: pointer;
-    overflow: hidden;
-  }
-  .reel img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-  }
-  .reel:hover img {
-    transform: scale(1.04);
-  }
   .reel__play {
     position: absolute;
     inset: 0;
@@ -628,18 +697,12 @@ const perfiles = tx.contacto.perfiles;
     color: var(--gris);
   }
 
-  @media (max-width: 960px) {
-    .destacadas__rejilla {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
   @media (max-width: 760px) {
-    .hero {
+    .hero__fijo {
       min-height: 82svh;
     }
     .puertas,
-    .sobre__rejilla,
-    .destacadas__rejilla {
+    .sobre__rejilla {
       grid-template-columns: 1fr;
     }
     .puerta {
@@ -648,10 +711,284 @@ const perfiles = tx.contacto.perfiles;
     .sobre__foto {
       aspect-ratio: 4 / 3;
     }
-    .reels__fila {
-      grid-auto-columns: 62%;
+  }
+  /* ── Scrollytelling ─────────────────────────────────────────── */
+
+  /* Portada: IZRA LANE con el video dentro; al bajar se abre la máscara */
+  .hero__mascara {
+    position: absolute;
+    inset: 0;
+    display: none;
+    place-content: center;
+    background: var(--papel);
+    color: #000;
+    mix-blend-mode: screen;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 15.5vw;
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    text-align: center;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+  .hero__baja {
+    display: none;
+    position: absolute;
+    left: 50%;
+    bottom: 1.75rem;
+    translate: -50% 0;
+    color: var(--verde);
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+  .hero__baja::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 2.5rem;
+    margin: 0.75rem auto 0;
+    background: currentColor;
+    animation: baja 2.2s ease-in-out infinite;
+    transform-origin: top;
+  }
+  @keyframes baja {
+    0% { transform: scaleY(0); }
+    50% { transform: scaleY(1); }
+    100% { transform: scaleY(1); opacity: 0; }
+  }
+  :global(html.mov) .hero {
+    height: 230vh;
+  }
+  :global(html.mov) .hero__fijo {
+    position: sticky;
+    top: var(--cabecera);
+    height: calc(100svh - var(--cabecera));
+    min-height: 0;
+  }
+  :global(html.mov) .hero__mascara {
+    display: grid;
+    opacity: calc(1 - var(--p, 0) * 2.4);
+    transform: scale(calc(1 + var(--p, 0) * 1.6));
+  }
+  :global(html.mov) .hero__baja {
+    display: block;
+    opacity: calc(1 - var(--p, 0) * 8);
+  }
+  :global(html.mov) .hero__medio {
+    transform: scale(calc(1.12 - var(--p, 0) * 0.12));
+  }
+  :global(html.mov) .hero__velo {
+    opacity: calc(var(--p, 0) * 1.6);
+  }
+  :global(html.mov) .hero__contenido {
+    opacity: calc((var(--p, 0) - 0.38) * 2.6);
+    transform: translateY(calc((1 - min(1, var(--p, 0) * 1.5)) * 3rem));
+  }
+
+  /* Propiedades: la sección se queda fija y las tarjetas pasan de lado */
+  .destacadas {
+    padding-block: var(--bloque);
+  }
+  .destacadas__pista {
+    display: flex;
+    gap: clamp(1.25rem, 2.5vw, 2.25rem);
+    margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
+    padding-inline: max(var(--margen), calc((100% - var(--ancho)) / 2 + var(--margen)));
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .destacadas__item {
+    flex: 0 0 min(clamp(16rem, 27vw, 24rem), calc((100svh - var(--cabecera) - 17rem) * 0.8));
+    scroll-snap-align: start;
+  }
+  .tarjeta__num {
+    margin-right: 0.9rem;
+    color: var(--verde);
+    font-variant-numeric: tabular-nums;
+  }
+  .destacadas__fin {
+    display: grid;
+    align-content: space-between;
+    aspect-ratio: 4 / 5;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--verde);
+    color: var(--blanco);
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    line-height: 1.15;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+  }
+  .destacadas__fin:hover {
+    background: var(--verde-hondo);
+  }
+  .destacadas__fin span:last-child {
+    justify-self: end;
+    font-family: var(--sans);
+    font-size: 2rem;
+  }
+  .destacadas__barra {
+    display: none;
+    height: 1px;
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--linea);
+  }
+  .destacadas__barra span {
+    display: block;
+    height: 100%;
+    background: var(--verde);
+    transform-origin: left;
+    transform: scaleX(var(--p, 0));
+  }
+  :global(html.mov) .destacadas {
+    padding-block: 0;
+  }
+  :global(html.mov) .destacadas__fijo {
+    position: sticky;
+    top: var(--cabecera);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: calc(100svh - var(--cabecera));
+    overflow: hidden;
+  }
+  :global(html.mov) .destacadas__pista {
+    overflow: visible;
+    transform: translateX(calc(var(--p, 0) * var(--recorrido, 0px) * -1));
+    will-change: transform;
+  }
+  :global(html.mov) .destacadas__barra {
+    display: block;
+  }
+
+  /* Puertas: la foto se desliza más lento que la página */
+  :global(html.mov) .puerta__foto {
+    transform: translateY(calc((var(--p, 0.5) - 0.5) * -14%)) scale(1.16);
+  }
+  :global(html.mov) .puerta:hover .puerta__foto {
+    transform: translateY(calc((var(--p, 0.5) - 0.5) * -14%)) scale(1.2);
+  }
+
+  /* Instagram en polaroids: dispersos, inclinados, cada uno a su velocidad */
+  .reels {
+    background: var(--piedra);
+    overflow: hidden;
+  }
+  .reels + .sobre {
+    padding-top: var(--bloque);
+  }
+  .polaroids {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0 clamp(1rem, 2.2vw, 2.25rem);
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-bottom: clamp(2rem, 5vw, 4rem);
+  }
+  .polaroid {
+    --r: 0deg;
+    --v: 0;
+    --y: 0rem;
+    grid-column: span 3;
+    margin-top: var(--y);
+    transform: translateY(calc((var(--p, 0.5) - 0.5) * var(--v) * 1px));
+  }
+  .polaroid:nth-child(1) { grid-column: 1 / span 3; --r: -5deg; --v: 70; }
+  .polaroid:nth-child(2) { grid-column: 4 / span 3; --r: 4deg; --v: -50; --y: 6rem; }
+  .polaroid:nth-child(3) { grid-column: 7 / span 3; --r: -2deg; --v: 110; --y: 1rem; }
+  .polaroid:nth-child(4) { grid-column: 10 / span 3; --r: 6deg; --v: -30; --y: 7rem; }
+  .polaroid:nth-child(5) { grid-column: 2 / span 3; --r: 3deg; --v: 50; --y: -2rem; }
+  .polaroid:nth-child(6) { grid-column: 8 / span 3; --r: -6deg; --v: -70; --y: -4rem; }
+  .polaroid__marco {
+    display: block;
+    width: 100%;
+    padding: 0.65rem 0.65rem 0;
+    border: 0;
+    background: var(--blanco);
+    color: var(--tinta);
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgb(0 30 25 / 0.08), 0 22px 45px -22px rgb(0 30 25 / 0.45);
+    transform: rotate(var(--r));
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.5s ease;
+  }
+  .polaroid__marco:hover,
+  .polaroid__marco:focus-visible {
+    transform: rotate(0deg) scale(1.04);
+    box-shadow: 0 1px 2px rgb(0 30 25 / 0.08), 0 30px 60px -24px rgb(0 30 25 / 0.5);
+  }
+  .polaroid__img {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--piedra);
+  }
+  .polaroid__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .polaroid__pie {
+    display: block;
+    padding: 0.85rem 0.15rem 1.15rem;
+    overflow: hidden;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.98rem;
+    color: var(--gris);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .reels__aviso {
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    color: var(--gris);
+    text-align: center;
+  }
+
+  /* Quiénes somos: las palabras se encienden al bajar */
+  .sobre__frase :global(.palabra) {
+    color: color-mix(in srgb, currentColor 20%, transparent);
+    transition: color 0.35s ease;
+  }
+  .sobre__frase :global(.palabra.on) {
+    color: inherit;
+  }
+
+  @media (max-width: 760px) {
+    .hero__mascara {
+      font-size: 31vw;
+    }
+    .hero__mascara span {
+      display: block;
+    }
+    :global(html.mov) .hero {
+      height: 200vh;
+    }
+    .destacadas__item {
+      flex-basis: min(78vw, calc((100svh - var(--cabecera) - 15rem) * 0.8));
+    }
+    .polaroids {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 1rem;
+    }
+    .polaroid:nth-child(n) {
+      grid-column: auto;
+      --y: 0rem;
+      --v: 30;
+    }
+    .polaroid:nth-child(even) {
+      --y: 3rem;
+      --v: -30;
     }
   }
+
   @media (prefers-reduced-motion: reduce) {
     .banda__pista {
       animation: none;

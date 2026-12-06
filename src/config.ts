@@ -3,12 +3,14 @@
 export const sitio = {
   dominio: 'https://listings.izralane.com',
   sitioPrincipal: 'https://izralane.com',
+  // Dónde viven el aviso de privacidad y los términos (la landing). Cambiar a izralane.com al publicarla ahí.
+  paginasLegales: 'https://nuevapagina.izralane.com',
   marca: 'Izra Lane',
   asesor: 'Israel Ramírez',
 
   // WhatsApp en formato internacional, sin "+" ni espacios.
-  whatsapp: '525554610277',
-  telefonoVisible: '55 5461 0277',
+  whatsapp: '529996384689', // línea oficial: atención personal y asistente automatizado
+  telefonoVisible: '999 638 4689',
   correo: 'israel.asesorinmobiliario@gmail.com',
 
   // true = el sitio no se indexa en Google (noindex + robots.txt cerrado).

@@ -9,10 +9,13 @@ import { textos, type Idioma } from '../lib/textos';
 
 interface Props {
   lang: Idioma;
+  titulo?: string;
+  descripcion?: string;
+  ruta?: string; // subpágina, p. ej. 'privacidad/'
 }
-const { lang } = Astro.props;
+const { lang, titulo, descripcion, ruta = '' } = Astro.props;
 const tx = textos[lang];
-const url = (l: Idioma) => `${sitio.dominio}/${l}/`;
+const url = (l: Idioma) => `${sitio.dominio}/${l}/${ruta}`;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'RealEstateAgent',
@@ -31,8 +34,8 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{tx.meta.titulo}</title>
-    <meta name="description" content={tx.meta.descripcion} />
+    <title>{titulo ? `${titulo} · ${sitio.marca}` : tx.meta.titulo}</title>
+    <meta name="description" content={descripcion ?? tx.meta.descripcion} />
     <link rel="canonical" href={url(lang)} />
     <link rel="alternate" hreflang="es" href={url('es')} />
     <link rel="alternate" hreflang="en" href={url('en')} />

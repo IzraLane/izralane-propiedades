@@ -1,0 +1,11 @@
+---
+import Legal from '../../components/Legal.astro';
+import { idiomas, type Idioma } from '../../lib/textos';
+
+export function getStaticPaths() {
+  return idiomas.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Idioma;
+---
+
+<Legal lang={lang} doc="privacidad" />

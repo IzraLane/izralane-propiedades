@@ -13,7 +13,7 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Idioma;
 const tx = textos[lang];
 const listado = `${sitio.listings}/${lang}/`;
-const seleccion = destacadas(lang, 8);
+const seleccion = destacadas(lang, 3);
 
 // Miniaturas de Instagram descargadas y optimizadas al construir.
 const listaReels = await Promise.all(
@@ -30,7 +30,7 @@ const listaReels = await Promise.all(
 const polaroids = listaReels.length
   ? listaReels.map((r) => ({ reel: r.permalink as string | null, href: r.permalink, src: r.src, texto: r.texto }))
   : sitio.modoPrevio
-    ? seleccion.slice(0, 6).map((d) => ({ reel: null as string | null, href: d.url, src: d.foto, texto: d.titulo }))
+    ? destacadas(lang, 6).map((d) => ({ reel: null as string | null, href: d.url, src: d.foto, texto: d.titulo }))
     : [];
 const mostrarReels = polaroids.length > 0;
 const perfiles = tx.contacto.perfiles;
@@ -77,20 +77,53 @@ const perfiles = tx.contacto.perfiles;
     </div>
   </div>
 
+  <!-- Izra Lane -->
+  <section class="bloque sobre" aria-labelledby="t-sobre">
+    <div class="contenedor sobre__rejilla">
+      {sitio.fotos.sobre ? <img class="sobre__foto" src={sitio.fotos.sobre} alt={`Izra Lane · ${tx.sobre.cargo}`} loading="lazy" /> : <div class="sobre__foto foto-pendiente"><span>{tx.puertas.fotoPendiente}</span></div>}
+      <div class="sobre__texto">
+        <p class="antetitulo">{tx.sobre.antetitulo}</p>
+        <div>
+          <h2 id="t-sobre" class="sobre__nombre">{tx.sobre.nombre}</h2>
+          <p class="sobre__cargo">{tx.sobre.cargo}</p>
+        </div>
+        <div class="sobre__frase" data-mov="llenar">{tx.sobre.texto.map((t) => <p>{t}</p>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dos puertas: listado e interiorismo (sitios aparte) -->
+  <section class="puertas" data-mov="fijo" aria-label={`${tx.nav.propiedades} · ${tx.nav.interiorismo}`}>
+    <div class="puertas__fijo">
+    {
+      [
+        { ...tx.puertas.propiedades, href: listado, foto: sitio.fotos.propiedades, salida: 'listado-puerta' },
+        { ...tx.puertas.interiorismo, href: sitio.interiorismo, foto: sitio.fotos.interiorismo, salida: 'interiorismo-puerta' },
+      ].map((p) => (
+        <a class="puerta" href={p.href} data-salida={p.salida}>
+          {p.foto ? <img class="puerta__foto" src={p.foto} alt="" loading="lazy" /> : <div class="puerta__foto foto-pendiente"><span>{tx.puertas.fotoPendiente}</span></div>}
+          <div class="puerta__texto">
+            <h2 class="puerta__titulo">{p.titulo}</h2>
+            <p>{p.texto}</p>
+            <span class="puerta__cta">{p.cta} →</span>
+          </div>
+        </a>
+      ))
+    }
+    </div>
+  </section>
+
   {
     seleccion.length > 0 && (
-      <section class="destacadas" data-mov="horizontal" aria-labelledby="t-destacadas">
-        <div class="destacadas__fijo">
-          <div class="contenedor cabeza-seccion">
-            <h2 id="t-destacadas" class="titulo-seccion">{tx.destacadas.titulo}</h2>
-            <a class="enlace-flecha" href={listado} data-salida="listado-seleccion">{tx.destacadas.todas}</a>
-          </div>
-          <ul class="destacadas__pista">
+      <section class="bloque destacadas" aria-labelledby="t-destacadas">
+        <div class="contenedor">
+          <h2 id="t-destacadas" class="titulo-seccion">{tx.destacadas.titulo}</h2>
+          <ul class="destacadas__rejilla">
             {seleccion.map((d, i) => (
-              <li class="destacadas__item">
+              <li data-mov="vista">
                 <a class="tarjeta" href={d.url} data-salida="ficha">
                   <div class="tarjeta__marco">
-                    <img src={d.foto} srcset={d.srcset} sizes="(max-width: 760px) 80vw, 26rem" alt="" width="960" height="640" loading="lazy" decoding="async" />
+                    <img src={d.foto} srcset={d.srcset} sizes="(max-width: 760px) 92vw, 30vw" alt="" width="960" height="640" loading="lazy" decoding="async" />
                     {d.ejemplo && <span class="tarjeta__sello">{tx.destacadas.ejemplo}</span>}
                   </div>
                   <p class="tarjeta__lugar"><span class="tarjeta__num">{String(i + 1).padStart(2, '0')}</span>{d.lugar}</p>
@@ -101,37 +134,14 @@ const perfiles = tx.contacto.perfiles;
                 </a>
               </li>
             ))}
-            <li class="destacadas__item">
-              <a class="destacadas__fin" href={listado} data-salida="listado-seleccion">
-                <span>{tx.destacadas.fin}</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </li>
           </ul>
-          <div class="contenedor"><div class="destacadas__barra" aria-hidden="true"><span /></div></div>
+          <div class="seccion-cta">
+            <a class="boton" href={listado} data-salida="listado-seleccion">{tx.destacadas.fin}</a>
+          </div>
         </div>
       </section>
     )
   }
-
-  <!-- Dos puertas: listado e interiorismo (sitios aparte) -->
-  <section class="puertas" aria-label={`${tx.nav.propiedades} · ${tx.nav.interiorismo}`}>
-    {
-      [
-        { ...tx.puertas.propiedades, href: listado, foto: sitio.fotos.propiedades, salida: 'listado-puerta' },
-        { ...tx.puertas.interiorismo, href: sitio.interiorismo, foto: sitio.fotos.interiorismo, salida: 'interiorismo-puerta' },
-      ].map((p) => (
-        <a class="puerta" href={p.href} data-salida={p.salida} data-mov="vista">
-          {p.foto ? <img class="puerta__foto" src={p.foto} alt="" loading="lazy" /> : <div class="puerta__foto foto-pendiente"><span>{tx.puertas.fotoPendiente}</span></div>}
-          <div class="puerta__texto">
-            <h2 class="puerta__titulo">{p.titulo}</h2>
-            <p>{p.texto}</p>
-            <span class="puerta__cta">{p.cta} →</span>
-          </div>
-        </a>
-      ))
-    }
-  </section>
 
   <!-- Instagram: los reels se ven aquí mismo (no sacan al visitante de la página) -->
   {
@@ -161,6 +171,9 @@ const perfiles = tx.contacto.perfiles;
               </li>
             ))}
           </ul>
+          <div class="seccion-cta">
+            <a class="boton boton--borde" href={sitio.instagram} rel="noopener" data-salida="instagram">{tx.instagram.seguir}</a>
+          </div>
           {!listaReels.length && <p class="reels__aviso">{tx.instagram.previo}</p>}
         </div>
         <dialog class="visor" aria-label={tx.instagram.titulo}>
@@ -170,21 +183,6 @@ const perfiles = tx.contacto.perfiles;
       </section>
     )
   }
-
-  <!-- Izra Lane -->
-  <section class="bloque sobre" aria-labelledby="t-sobre">
-    <div class="contenedor sobre__rejilla">
-      {sitio.fotos.sobre ? <img class="sobre__foto" src={sitio.fotos.sobre} alt={`Izra Lane · ${tx.sobre.cargo}`} loading="lazy" /> : <div class="sobre__foto foto-pendiente"><span>{tx.puertas.fotoPendiente}</span></div>}
-      <div class="sobre__texto">
-        <p class="antetitulo">{tx.sobre.antetitulo}</p>
-        <div>
-          <h2 id="t-sobre" class="sobre__nombre">{tx.sobre.nombre}</h2>
-          <p class="sobre__cargo">{tx.sobre.cargo}</p>
-        </div>
-        <div class="sobre__frase" data-mov="llenar">{tx.sobre.texto.map((t) => <p>{t}</p>)}</div>
-      </div>
-    </div>
-  </section>
 
   <!-- Contacto con perfil: el mensaje de WhatsApp llega etiquetado y el perfil viaja al listado -->
   <section class="bloque contacto" aria-labelledby="t-contacto">
@@ -207,7 +205,7 @@ const perfiles = tx.contacto.perfiles;
 
 <script>
   // Scrollytelling sin librerías: cada [data-mov] recibe --p (0 → 1) según el scroll.
-  //   fijo / horizontal: sección con contenido fijo (sticky) mientras se recorre.
+  //   fijo: sección con contenido fijo (sticky) mientras se recorre.
   //   vista: avance mientras la sección cruza la pantalla (parallax).
   //   llenar: las palabras se encienden una a una.
   // Con movimiento reducido no se activa nada y la página queda estática.
@@ -224,14 +222,6 @@ const perfiles = tx.contacto.perfiles;
   function medir() {
     alto = innerHeight;
     cabecera = document.querySelector('.cabecera')?.getBoundingClientRect().height ?? 0;
-    document.querySelectorAll<HTMLElement>('[data-mov="horizontal"]').forEach((s) => {
-      const pista = s.querySelector<HTMLElement>('.destacadas__pista')!;
-      const fijo = s.querySelector<HTMLElement>('.destacadas__fijo')!;
-      const ultimo = pista.lastElementChild as HTMLElement;
-      const recorrido = Math.max(0, ultimo.offsetLeft + ultimo.offsetWidth + parseFloat(getComputedStyle(pista).paddingRight) - pista.clientWidth);
-      s.style.setProperty('--recorrido', `${recorrido}px`);
-      s.style.height = `${fijo.offsetHeight + recorrido * 1.1}px`;
-    });
   }
 
   function actualizar() {
@@ -501,10 +491,7 @@ const perfiles = tx.contacto.perfiles;
   }
 
   /* Puertas */
-  .puertas {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
+
   .puerta {
     position: relative;
     display: grid;
@@ -620,9 +607,6 @@ const perfiles = tx.contacto.perfiles;
     object-position: center 30%;
     filter: grayscale(1);
   }
-  .reels + .sobre {
-    padding-top: 0;
-  }
   .sobre__texto {
     display: grid;
     gap: 1.75rem;
@@ -701,8 +685,9 @@ const perfiles = tx.contacto.perfiles;
     .hero__fijo {
       min-height: 82svh;
     }
-    .puertas,
-    .sobre__rejilla {
+    .puertas__fijo,
+    .sobre__rejilla,
+    .destacadas__rejilla {
       grid-template-columns: 1fr;
     }
     .puerta {
@@ -788,98 +773,76 @@ const perfiles = tx.contacto.perfiles;
     transform: translateY(calc((1 - min(1, var(--p, 0) * 1.5)) * 3rem));
   }
 
-  /* Propiedades: la sección se queda fija y las tarjetas pasan de lado */
-  .destacadas {
-    padding-block: var(--bloque);
-  }
-  .destacadas__pista {
-    display: flex;
-    gap: clamp(1.25rem, 2.5vw, 2.25rem);
-    margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
-    padding-inline: max(var(--margen), calc((100% - var(--ancho)) / 2 + var(--margen)));
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-  .destacadas__item {
-    flex: 0 0 min(clamp(16rem, 27vw, 24rem), calc((100svh - var(--cabecera) - 17rem) * 0.8));
-    scroll-snap-align: start;
+  /* Propiedades: tres tarjetas que suben a distinta velocidad + invitación al listado */
+  .destacadas__rejilla {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+    margin-top: clamp(2rem, 4vw, 3rem);
   }
   .tarjeta__num {
     margin-right: 0.9rem;
     color: var(--verde);
     font-variant-numeric: tabular-nums;
   }
-  .destacadas__fin {
-    display: grid;
-    align-content: space-between;
-    aspect-ratio: 4 / 5;
-    padding: clamp(1.5rem, 3vw, 2.25rem);
+  :global(html.mov) .destacadas__rejilla li {
+    transform: translateY(calc((0.5 - var(--p, 0.5)) * var(--v, 0) * 1px));
+  }
+  :global(html.mov) .destacadas__rejilla li:nth-child(1) { --v: 40; }
+  :global(html.mov) .destacadas__rejilla li:nth-child(2) { --v: 110; }
+  :global(html.mov) .destacadas__rejilla li:nth-child(3) { --v: 70; }
+  .seccion-cta {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+  .boton--borde {
+    background: transparent;
+    border-color: var(--verde);
+    color: var(--verde);
+  }
+  .boton--borde:hover {
     background: var(--verde);
     color: var(--blanco);
-    font-family: var(--serif);
-    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
-    line-height: 1.15;
-    text-decoration: none;
-    transition: background-color 0.3s ease;
-  }
-  .destacadas__fin:hover {
-    background: var(--verde-hondo);
-  }
-  .destacadas__fin span:last-child {
-    justify-self: end;
-    font-family: var(--sans);
-    font-size: 2rem;
-  }
-  .destacadas__barra {
-    display: none;
-    height: 1px;
-    margin-top: clamp(1.5rem, 3vw, 2.25rem);
-    background: var(--linea);
-  }
-  .destacadas__barra span {
-    display: block;
-    height: 100%;
-    background: var(--verde);
-    transform-origin: left;
-    transform: scaleX(var(--p, 0));
-  }
-  :global(html.mov) .destacadas {
-    padding-block: 0;
-  }
-  :global(html.mov) .destacadas__fijo {
-    position: sticky;
-    top: var(--cabecera);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    height: calc(100svh - var(--cabecera));
-    overflow: hidden;
-  }
-  :global(html.mov) .destacadas__pista {
-    overflow: visible;
-    transform: translateX(calc(var(--p, 0) * var(--recorrido, 0px) * -1));
-    will-change: transform;
-  }
-  :global(html.mov) .destacadas__barra {
-    display: block;
   }
 
-  /* Puertas: la foto se desliza más lento que la página */
-  :global(html.mov) .puerta__foto {
-    transform: translateY(calc((var(--p, 0.5) - 0.5) * -14%)) scale(1.16);
+  /* Puertas: al bajar, las dos fotos se abren desde el centro hasta llenar la pantalla */
+  .puertas__fijo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
-  :global(html.mov) .puerta:hover .puerta__foto {
-    transform: translateY(calc((var(--p, 0.5) - 0.5) * -14%)) scale(1.2);
+  :global(html.mov) .puertas {
+    --c: max(0, 1 - var(--p, 0) * 1.35);
+    height: 230vh;
+    background: var(--papel);
+  }
+  :global(html.mov) .puertas__fijo {
+    position: sticky;
+    top: var(--cabecera);
+    height: calc(100svh - var(--cabecera));
+  }
+  :global(html.mov) .puerta {
+    min-height: 0;
+    transition: none;
+  }
+  :global(html.mov) .puerta:first-child {
+    clip-path: inset(calc(var(--c) * 22%) calc(var(--c) * 4%) calc(var(--c) * 22%) calc(var(--c) * 34%));
+  }
+  :global(html.mov) .puerta:last-child {
+    clip-path: inset(calc(var(--c) * 22%) calc(var(--c) * 34%) calc(var(--c) * 22%) calc(var(--c) * 4%));
+  }
+  :global(html.mov) .puerta__foto {
+    transform: scale(calc(1 + var(--c) * 0.25));
+  }
+  :global(html.mov) .puerta__texto {
+    opacity: calc((var(--p, 0) - 0.6) * 3.5);
+    transform: translateY(calc(var(--c) * 2rem));
   }
 
   /* Instagram en polaroids: dispersos, inclinados, cada uno a su velocidad */
   .reels {
     background: var(--piedra);
     overflow: hidden;
-  }
-  .reels + .sobre {
-    padding-top: var(--bloque);
   }
   .polaroids {
     display: grid;
@@ -973,6 +936,16 @@ const perfiles = tx.contacto.perfiles;
     }
     .destacadas__item {
       flex-basis: min(78vw, calc((100svh - var(--cabecera) - 15rem) * 0.8));
+    }
+    :global(html.mov) .puertas__fijo {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+    :global(html.mov) .puerta:first-child {
+      clip-path: inset(calc(var(--c) * 30%) calc(var(--c) * 14%) calc(var(--c) * 4%) calc(var(--c) * 14%));
+    }
+    :global(html.mov) .puerta:last-child {
+      clip-path: inset(calc(var(--c) * 4%) calc(var(--c) * 14%) calc(var(--c) * 30%) calc(var(--c) * 14%));
     }
     .polaroids {
       grid-template-columns: repeat(2, minmax(0, 1fr));

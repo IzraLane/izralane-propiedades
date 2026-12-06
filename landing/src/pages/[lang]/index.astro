@@ -88,6 +88,7 @@ const perfiles = tx.contacto.perfiles;
           <p class="sobre__cargo">{tx.sobre.cargo}</p>
         </div>
         <div class="sobre__frase" data-mov="llenar">{tx.sobre.texto.map((t) => <p>{t}</p>)}</div>
+        <a class="boton sobre__cta" href={enlaceWhatsApp(tx.sobre.ctaMensaje)} rel="noopener" data-wa>{tx.sobre.cta}</a>
       </div>
     </div>
   </section>
@@ -115,15 +116,17 @@ const perfiles = tx.contacto.perfiles;
 
   {
     seleccion.length > 0 && (
-      <section class="bloque destacadas" aria-labelledby="t-destacadas">
-        <div class="contenedor">
-          <h2 id="t-destacadas" class="titulo-seccion">{tx.destacadas.titulo}</h2>
-          <ul class="destacadas__rejilla">
+      <section class="destacadas" data-mov="fijo" aria-labelledby="t-destacadas">
+        <div class="destacadas__fijo">
+          <div class="contenedor cabeza-seccion">
+            <h2 id="t-destacadas" class="titulo-seccion">{tx.destacadas.titulo}</h2>
+          </div>
+          <ul class="destacadas__pista">
             {seleccion.map((d, i) => (
-              <li data-mov="vista">
+              <li class="destacadas__item" style={`--i:${i}`}>
                 <a class="tarjeta" href={d.url} data-salida="ficha">
                   <div class="tarjeta__marco">
-                    <img src={d.foto} srcset={d.srcset} sizes="(max-width: 760px) 92vw, 30vw" alt="" width="960" height="640" loading="lazy" decoding="async" />
+                    <img src={d.foto} srcset={d.srcset} sizes="(max-width: 760px) 78vw, 30rem" alt="" width="960" height="640" loading="lazy" decoding="async" />
                     {d.ejemplo && <span class="tarjeta__sello">{tx.destacadas.ejemplo}</span>}
                   </div>
                   <p class="tarjeta__lugar"><span class="tarjeta__num">{String(i + 1).padStart(2, '0')}</span>{d.lugar}</p>
@@ -134,10 +137,18 @@ const perfiles = tx.contacto.perfiles;
                 </a>
               </li>
             ))}
+            <li class="destacadas__item" style={`--i:${seleccion.length}`}>
+              <a class="destacadas__fin" href={listado} data-salida="listado-seleccion">
+                <img src={`${sitio.listings}/portada/portada-2-1600.webp`} alt="" loading="lazy" decoding="async" />
+                <span class="destacadas__fin-texto">
+                  <span class="destacadas__fin-ante">{tx.destacadas.finAnte}</span>
+                  <span class="destacadas__fin-titulo">{tx.destacadas.fin}</span>
+                  <span class="destacadas__fin-flecha" aria-hidden="true">→</span>
+                </span>
+              </a>
+            </li>
           </ul>
-          <div class="seccion-cta">
-            <a class="boton" href={listado} data-salida="listado-seleccion">{tx.destacadas.fin}</a>
-          </div>
+          <div class="contenedor"><div class="destacadas__barra" aria-hidden="true"><span /></div></div>
         </div>
       </section>
     )
@@ -147,23 +158,28 @@ const perfiles = tx.contacto.perfiles;
   {
     mostrarReels && (
       <section class="bloque reels" data-mov="vista" aria-labelledby="t-reels">
-        <div class="contenedor">
-          <h2 id="t-reels" class="titulo-seccion">{tx.instagram.titulo}</h2>
+        <div class="reels__lienzo">
+          <div class="reels__centro">
+            <h2 id="t-reels" class="titulo-seccion">{tx.instagram.titulo}</h2>
+            <p class="reels__pista-texto">{tx.instagram.arrastra}</p>
+            <a class="boton boton--borde" href={sitio.instagram} rel="noopener" data-salida="instagram">{tx.instagram.seguir}</a>
+            {!listaReels.length && <p class="reels__aviso">{tx.instagram.previo}</p>}
+          </div>
           <ul class="polaroids">
             {polaroids.map((r) => (
               <li class="polaroid">
                 {r.reel ? (
                   <button class="polaroid__marco" type="button" data-reel={r.reel} aria-label={`${tx.instagram.ver}: ${r.texto}`}>
                     <span class="polaroid__img">
-                      <img src={r.src} alt="" loading="lazy" decoding="async" />
+                      <img src={r.src} alt="" loading="lazy" decoding="async" draggable="false" />
                       <span class="reel__play" aria-hidden="true" />
                     </span>
                     <span class="polaroid__pie">{r.texto}</span>
                   </button>
                 ) : (
-                  <a class="polaroid__marco" href={r.href} data-salida="ficha">
+                  <a class="polaroid__marco" href={r.href} data-salida="ficha" draggable="false">
                     <span class="polaroid__img">
-                      <img src={r.src} alt="" loading="lazy" decoding="async" />
+                      <img src={r.src} alt="" loading="lazy" decoding="async" draggable="false" />
                     </span>
                     <span class="polaroid__pie">{r.texto}</span>
                   </a>
@@ -171,10 +187,6 @@ const perfiles = tx.contacto.perfiles;
               </li>
             ))}
           </ul>
-          <div class="seccion-cta">
-            <a class="boton boton--borde" href={sitio.instagram} rel="noopener" data-salida="instagram">{tx.instagram.seguir}</a>
-          </div>
-          {!listaReels.length && <p class="reels__aviso">{tx.instagram.previo}</p>}
         </div>
         <dialog class="visor" aria-label={tx.instagram.titulo}>
           <button class="visor__cerrar" type="button" aria-label={tx.instagram.cerrar}>×</button>
@@ -222,6 +234,14 @@ const perfiles = tx.contacto.perfiles;
   function medir() {
     alto = innerHeight;
     cabecera = document.querySelector('.cabecera')?.getBoundingClientRect().height ?? 0;
+    document.querySelectorAll<HTMLElement>('.destacadas[data-mov]').forEach((s) => {
+      const pista = s.querySelector<HTMLElement>('.destacadas__pista')!;
+      const fijo = s.querySelector<HTMLElement>('.destacadas__fijo')!;
+      const ultimo = pista.lastElementChild as HTMLElement;
+      const recorrido = Math.max(0, ultimo.offsetLeft + ultimo.offsetWidth + parseFloat(getComputedStyle(pista).paddingRight) - pista.clientWidth);
+      s.style.setProperty('--recorrido', `${recorrido}px`);
+      s.style.height = `${fijo.offsetHeight + Math.max(recorrido * 1.2, alto * 0.6)}px`;
+    });
   }
 
   function actualizar() {
@@ -278,6 +298,46 @@ const perfiles = tx.contacto.perfiles;
     addEventListener('load', () => {
       medir();
       actualizar();
+    });
+  }
+
+  // Polaroids arrastrables (solo computadora con mouse). Si se arrastró, no se abre el reel.
+  if (matchMedia('(min-width: 761px) and (pointer: fine)').matches) {
+    raiz.classList.add('arrastre');
+    let capa = 10;
+    document.querySelectorAll<HTMLElement>('.polaroid').forEach((li) => {
+      let dx = 0, dy = 0, inicioX = 0, inicioY = 0, baseX = 0, baseY = 0, movido = false;
+      const mover = (e: PointerEvent) => {
+        if (Math.hypot(e.clientX - inicioX, e.clientY - inicioY) > 5) movido = true;
+        dx = baseX + e.clientX - inicioX;
+        dy = baseY + e.clientY - inicioY;
+        li.style.setProperty('--dx', `${dx}px`);
+        li.style.setProperty('--dy', `${dy}px`);
+      };
+      const soltar = () => {
+        li.classList.remove('arrastrando');
+        removeEventListener('pointermove', mover);
+        removeEventListener('pointerup', soltar);
+      };
+      li.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        inicioX = e.clientX;
+        inicioY = e.clientY;
+        baseX = dx;
+        baseY = dy;
+        movido = false;
+        li.classList.add('arrastrando');
+        li.style.zIndex = String(++capa);
+        addEventListener('pointermove', mover);
+        addEventListener('pointerup', soltar);
+      });
+      li.addEventListener('click', (e) => {
+        if (!movido) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        movido = false;
+      }, true);
     });
   }
 
@@ -686,8 +746,7 @@ const perfiles = tx.contacto.perfiles;
       min-height: 82svh;
     }
     .puertas__fijo,
-    .sobre__rejilla,
-    .destacadas__rejilla {
+    .sobre__rejilla {
       grid-template-columns: 1fr;
     }
     .puerta {
@@ -773,24 +832,136 @@ const perfiles = tx.contacto.perfiles;
     transform: translateY(calc((1 - min(1, var(--p, 0) * 1.5)) * 3rem));
   }
 
-  /* Propiedades: tres tarjetas que suben a distinta velocidad + invitación al listado */
-  .destacadas__rejilla {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1.25rem, 2.5vw, 2rem);
-    margin-top: clamp(2rem, 4vw, 3rem);
+  /* Propiedades: carrusel fijo; las tarjetas pasan de lado al bajar y la 4ª invita al listado */
+  .destacadas {
+    padding-block: var(--bloque);
+  }
+  .destacadas__pista {
+    display: flex;
+    gap: clamp(1.25rem, 2.5vw, 2.25rem);
+    margin: clamp(1.75rem, 3.5vw, 2.75rem) 0 0;
+    padding-inline: max(var(--margen), calc((100% - var(--ancho)) / 2 + var(--margen)));
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .destacadas__item {
+    flex: 0 0 min(clamp(17rem, 30vw, 28rem), calc((100svh - var(--cabecera) - 17rem) * 0.8));
+    scroll-snap-align: start;
   }
   .tarjeta__num {
     margin-right: 0.9rem;
     color: var(--verde);
     font-variant-numeric: tabular-nums;
   }
-  :global(html.mov) .destacadas__rejilla li {
-    transform: translateY(calc((0.5 - var(--p, 0.5)) * var(--v, 0) * 1px));
+  .destacadas__fin {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--verde-hondo);
+    color: var(--blanco);
+    text-decoration: none;
   }
-  :global(html.mov) .destacadas__rejilla li:nth-child(1) { --v: 40; }
-  :global(html.mov) .destacadas__rejilla li:nth-child(2) { --v: 110; }
-  :global(html.mov) .destacadas__rejilla li:nth-child(3) { --v: 70; }
+  .destacadas__fin img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.06);
+    transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .destacadas__fin::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(0 70 58 / 0.1) 20%, rgb(0 38 31 / 0.82));
+  }
+  .destacadas__fin:hover img {
+    transform: scale(1.12);
+  }
+  .destacadas__fin-texto {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    display: grid;
+    gap: 0.6rem;
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  .destacadas__fin-ante {
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .destacadas__fin-titulo {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 2.4vw, 2.15rem);
+    line-height: 1.1;
+  }
+  .destacadas__fin-flecha {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-top: 0.4rem;
+    border: 1px solid rgb(255 255 255 / 0.6);
+    border-radius: 50%;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  }
+  .destacadas__fin:hover .destacadas__fin-flecha {
+    background: var(--blanco);
+    color: var(--verde);
+    transform: translateX(0.4rem);
+  }
+  .destacadas__barra {
+    display: none;
+    height: 1px;
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--linea);
+  }
+  .destacadas__barra span {
+    display: block;
+    height: 100%;
+    background: var(--verde);
+    transform-origin: left;
+    transform: scaleX(var(--p, 0));
+  }
+  :global(html.mov) .destacadas {
+    padding-block: 0;
+  }
+  :global(html.mov) .destacadas__fijo {
+    position: sticky;
+    top: var(--cabecera);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: calc(100svh - var(--cabecera));
+    overflow: hidden;
+  }
+  :global(html.mov) .destacadas__pista {
+    overflow: visible;
+    transform: translateX(calc(var(--p, 0) * var(--recorrido, 0px) * -1));
+    will-change: transform;
+  }
+  :global(html.mov) .destacadas__barra {
+    display: block;
+  }
+  /* Detalles sutiles: el título se desliza poco, y cada foto se mueve dentro de su marco */
+  :global(html.mov) .destacadas .titulo-seccion {
+    transform: translateX(calc(var(--p, 0) * -2.5rem));
+  }
+  :global(html.mov) .destacadas .tarjeta__marco img,
+  :global(html.mov) .destacadas__fin img {
+    transform: translateX(calc((var(--p, 0) * 3 - var(--i, 0)) * -3%)) scale(1.16);
+    transition: none;
+  }
+  :global(html.mov) .destacadas__item {
+    opacity: calc(0.45 + (var(--p, 0) * 4 - var(--i, 0) + 1.6) * 0.5);
+  }
+
   .seccion-cta {
     display: flex;
     justify-content: center;
@@ -839,32 +1010,54 @@ const perfiles = tx.contacto.perfiles;
     transform: translateY(calc(var(--c) * 2rem));
   }
 
-  /* Instagram en polaroids: dispersos, inclinados, cada uno a su velocidad */
+  /* Instagram: polaroids alrededor del título; en computadora se pueden arrastrar */
   .reels {
     background: var(--piedra);
     overflow: hidden;
   }
+  .reels__lienzo {
+    position: relative;
+    width: min(100%, 92rem);
+    margin-inline: auto;
+    padding-inline: var(--margen);
+  }
+  .reels__centro {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: 1.1rem;
+    max-width: 30rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .reels__pista-texto {
+    display: none;
+    font-size: 0.85rem;
+    color: var(--gris);
+  }
   .polaroids {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 0 clamp(1rem, 2.2vw, 2.25rem);
-    margin-top: clamp(2.5rem, 5vw, 4rem);
-    padding-bottom: clamp(2rem, 5vw, 4rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1rem;
+    margin: 2.5rem 0 0;
+    padding: 0 0 3rem;
+    list-style: none;
   }
   .polaroid {
-    --r: 0deg;
-    --v: 0;
+    --r: -3deg;
+    --v: 30;
+    --g: 8deg;
     --y: 0rem;
-    grid-column: span 3;
     margin-top: var(--y);
-    transform: translateY(calc((var(--p, 0.5) - 0.5) * var(--v) * 1px));
+    transform: translate(var(--dx, 0px), var(--dy, 0px)) translateY(calc((var(--p, 0.5) - 0.5) * var(--v) * 1px));
   }
-  .polaroid:nth-child(1) { grid-column: 1 / span 3; --r: -5deg; --v: 70; }
-  .polaroid:nth-child(2) { grid-column: 4 / span 3; --r: 4deg; --v: -50; --y: 6rem; }
-  .polaroid:nth-child(3) { grid-column: 7 / span 3; --r: -2deg; --v: 110; --y: 1rem; }
-  .polaroid:nth-child(4) { grid-column: 10 / span 3; --r: 6deg; --v: -30; --y: 7rem; }
-  .polaroid:nth-child(5) { grid-column: 2 / span 3; --r: 3deg; --v: 50; --y: -2rem; }
-  .polaroid:nth-child(6) { grid-column: 8 / span 3; --r: -6deg; --v: -70; --y: -4rem; }
+  .polaroid:nth-child(even) {
+    --r: 4deg;
+    --v: -30;
+    --g: -8deg;
+    --y: 3rem;
+  }
   .polaroid__marco {
     display: block;
     width: 100%;
@@ -877,13 +1070,18 @@ const perfiles = tx.contacto.perfiles;
     text-decoration: none;
     cursor: pointer;
     box-shadow: 0 1px 2px rgb(0 30 25 / 0.08), 0 22px 45px -22px rgb(0 30 25 / 0.45);
-    transform: rotate(var(--r));
+    transform: rotate(calc(var(--r) + (var(--p, 0.5) - 0.5) * var(--g)));
     transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.5s ease;
   }
   .polaroid__marco:hover,
   .polaroid__marco:focus-visible {
-    transform: rotate(0deg) scale(1.04);
+    transform: rotate(0deg) scale(1.05);
     box-shadow: 0 1px 2px rgb(0 30 25 / 0.08), 0 30px 60px -24px rgb(0 30 25 / 0.5);
+  }
+  .polaroid.arrastrando .polaroid__marco {
+    transform: rotate(0deg) scale(1.08);
+    box-shadow: 0 1px 2px rgb(0 30 25 / 0.08), 0 40px 70px -24px rgb(0 30 25 / 0.55);
+    cursor: grabbing;
   }
   .polaroid__img {
     position: relative;
@@ -909,13 +1107,60 @@ const perfiles = tx.contacto.perfiles;
     text-overflow: ellipsis;
   }
   .reels__aviso {
-    margin-top: 1rem;
     font-size: 0.8rem;
     color: var(--gris);
-    text-align: center;
+  }
+  @media (min-width: 761px) {
+    .reels__lienzo {
+      height: clamp(46rem, 64vw, 58rem);
+    }
+    .reels__centro {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      translate: -50% -50%;
+      pointer-events: none;
+    }
+    .reels__centro a {
+      pointer-events: auto;
+    }
+    .polaroids {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: block;
+      margin: 0;
+      padding: 0;
+      pointer-events: none;
+    }
+    .polaroid {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--w);
+      margin: 0;
+      pointer-events: auto;
+      user-select: none;
+    }
+    .polaroid:nth-child(1) { --x: 3%; --y: 6%; --w: 16vw; --r: -7deg; --v: 80; --g: 10deg; }
+    .polaroid:nth-child(2) { --x: 18%; --y: 52%; --w: 14vw; --r: 5deg; --v: -60; --g: -9deg; }
+    .polaroid:nth-child(3) { --x: 36%; --y: 0%; --w: 12.5vw; --r: -3deg; --v: 120; --g: 7deg; }
+    .polaroid:nth-child(4) { --x: 63%; --y: 4%; --w: 15vw; --r: 6deg; --v: -40; --g: -11deg; }
+    .polaroid:nth-child(5) { --x: 80%; --y: 33%; --w: 16vw; --r: -4deg; --v: 90; --g: 8deg; }
+    .polaroid:nth-child(6) { --x: 57%; --y: 63%; --w: 13.5vw; --r: 3deg; --v: -70; --g: -7deg; }
+    :global(html.arrastre) .polaroid {
+      cursor: grab;
+    }
+    :global(html.arrastre) .reels__pista-texto {
+      display: block;
+    }
   }
 
   /* Quiénes somos: las palabras se encienden al bajar */
+  .sobre__cta {
+    justify-self: start;
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  }
   .sobre__frase :global(.palabra) {
     color: color-mix(in srgb, currentColor 20%, transparent);
     transition: color 0.35s ease;
@@ -946,19 +1191,6 @@ const perfiles = tx.contacto.perfiles;
     }
     :global(html.mov) .puerta:last-child {
       clip-path: inset(calc(var(--c) * 4%) calc(var(--c) * 14%) calc(var(--c) * 30%) calc(var(--c) * 14%));
-    }
-    .polaroids {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0 1rem;
-    }
-    .polaroid:nth-child(n) {
-      grid-column: auto;
-      --y: 0rem;
-      --v: 30;
-    }
-    .polaroid:nth-child(even) {
-      --y: 3rem;
-      --v: -30;
     }
   }
 

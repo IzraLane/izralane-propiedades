@@ -9,8 +9,8 @@ export const sitio = {
   instagram: 'https://www.instagram.com/izralane/',
   marca: 'Izra Lane',
 
-  whatsapp: '525554610277',
-  telefonoVisible: '55 5461 0277',
+  whatsapp: '529996384689', // línea oficial de Izra Lane: atención personal y asistente automatizado
+  telefonoVisible: '999 638 4689',
   correo: 'israel.asesorinmobiliario@gmail.com', // solo para datos estructurados (Google), no se muestra
 
   // true = fuera de Google (noindex + robots.txt cerrado). Cambiar a false al pasar a izralane.com.
@@ -20,7 +20,7 @@ export const sitio = {
   fotos: {
     hero: '/img/hero.webp' as null | string, // imagen fija mientras carga el video
     propiedades: 'https://listings.izralane.com/portada/portada-1-1600.webp' as null | string, // puerta "Propiedades" (portada del listado)
-    interiorismo: null as null | string, // puerta "Interior Design"
+    interiorismo: '/img/interiorismo.webp' as null | string, // puerta "Interior Design" (imagen de ambiente, generada con IA)
     sobre: '/img/quienes-somos.webp' as null | string, // retrato (vertical)
   },
   video: {

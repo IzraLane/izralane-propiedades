@@ -211,6 +211,7 @@ const perfiles = tx.contacto.perfiles;
       </div>
       <p class="contacto__texto" aria-live="polite" hidden></p>
       <a class="boton" href={enlaceWhatsApp(tx.contacto.general)} rel="noopener" data-wa>{tx.contacto.cta}</a>
+      <p class="contacto__aviso">{tx.pie.avisoWa} <a href={`/${lang}/privacidad/`}>{tx.pie.privacidad.toLowerCase()}</a>.</p>
     </div>
   </section>
 </Base>
@@ -1157,6 +1158,15 @@ const perfiles = tx.contacto.perfiles;
   }
 
   /* Quiénes somos: las palabras se encienden al bajar */
+  .contacto__aviso {
+    margin-top: 1rem;
+    font-size: 0.78rem;
+    color: var(--gris);
+  }
+  .contacto__aviso a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
   .sobre__cta {
     justify-self: start;
     margin-top: clamp(1.75rem, 3vw, 2.5rem);

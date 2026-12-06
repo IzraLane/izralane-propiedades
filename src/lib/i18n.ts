@@ -172,6 +172,9 @@ export const t = {
     volver: 'Todas las propiedades',
     pie: 'Bienes raíces e interiorismo en el Caribe mexicano.',
     derechos: 'Todos los derechos reservados.',
+    empresa: 'Izra Lane es una marca de Grupo Guerram, S.A.S.',
+    privacidad: 'Aviso de privacidad',
+    terminos: 'Términos y condiciones',
     noEncontrada: 'Esta página no existe o la propiedad ya no está publicada.',
 
     // Listado: filtros nuevos
@@ -374,6 +377,9 @@ ${o.url}`,
     volver: 'All properties',
     pie: 'Real estate and interior design in the Mexican Caribbean.',
     derechos: 'All rights reserved.',
+    empresa: 'Izra Lane is a brand of Grupo Guerram, S.A.S.',
+    privacidad: 'Privacy notice',
+    terminos: 'Terms and conditions',
     noEncontrada: "This page doesn't exist or the property is no longer listed.",
 
     operacion: 'Listing',

@@ -24,7 +24,13 @@ const anio = new Date().getFullYear();
     </ul>
   </div>
   <div class="contenedor">
-    <p class="pie__legal">© {anio} {sitio.marca}. {tx.derechos}</p>
+    <p class="pie__legal">
+      © {anio} {sitio.marca}. {tx.derechos} {tx.empresa}
+      <span class="pie__enlaces-legales">
+        <a href={`${sitio.paginasLegales}/${lang}/privacidad/`}>{tx.privacidad}</a>
+        <a href={`${sitio.paginasLegales}/${lang}/terminos/`}>{tx.terminos}</a>
+      </span>
+    </p>
   </div>
 </footer>
 
@@ -76,5 +82,15 @@ const anio = new Date().getFullYear();
   }
   .pie :focus-visible {
     outline-color: var(--blanco);
+  }
+  .pie__enlaces-legales {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    margin-left: 0.75rem;
+  }
+  .pie__enlaces-legales a {
+    color: inherit;
+    text-underline-offset: 3px;
   }
 </style>

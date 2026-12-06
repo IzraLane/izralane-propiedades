@@ -81,7 +81,7 @@ const es = {
       },
     ] as Perfil[],
   },
-  pie: { lema: 'Bienes raíces e interiorismo en el Caribe mexicano.', derechos: 'Todos los derechos reservados.' },
+  pie: { lema: 'Bienes raíces e interiorismo en el Caribe mexicano.', derechos: 'Todos los derechos reservados.', privacidad: 'Aviso de privacidad', terminos: 'Términos y condiciones', empresa: 'Izra Lane es una marca de Grupo Guerram, S.A.S.', avisoWa: 'Al escribirnos aceptas nuestro', volver: 'Volver al inicio' },
 };
 
 type Textos = typeof es;
@@ -155,7 +155,7 @@ const en: Textos = {
       },
     ],
   },
-  pie: { lema: 'Real estate and interior design in the Mexican Caribbean.', derechos: 'All rights reserved.' },
+  pie: { lema: 'Real estate and interior design in the Mexican Caribbean.', derechos: 'All rights reserved.', privacidad: 'Privacy notice', terminos: 'Terms and conditions', empresa: 'Izra Lane is a brand of Grupo Guerram, S.A.S.', avisoWa: 'By messaging us you accept our', volver: 'Back to home' },
 };
 
 export const textos: Record<Idioma, Textos> = { es, en };

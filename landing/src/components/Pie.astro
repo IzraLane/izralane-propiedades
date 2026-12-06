@@ -23,7 +23,13 @@ const anio = new Date().getFullYear();
     </ul>
   </div>
   <div class="contenedor">
-    <p class="pie__legal">© {anio} {sitio.marca}. {tx.pie.derechos}</p>
+    <p class="pie__legal">
+      © {anio} {sitio.marca}. {tx.pie.derechos} {tx.pie.empresa}
+      <span class="pie__enlaces-legales">
+        <a href={`/${lang}/privacidad/`}>{tx.pie.privacidad}</a>
+        <a href={`/${lang}/terminos/`}>{tx.pie.terminos}</a>
+      </span>
+    </p>
   </div>
 </footer>
 
@@ -77,5 +83,15 @@ const anio = new Date().getFullYear();
     .pie__rejilla {
       grid-template-columns: 1fr;
     }
+  }
+  .pie__enlaces-legales {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    margin-left: 0.75rem;
+  }
+  .pie__enlaces-legales a {
+    color: inherit;
+    text-underline-offset: 3px;
   }
 </style>

@@ -21,7 +21,7 @@ export interface Documento {
 
 const responsable = 'Grupo Guerram, S.A.S.';
 const domicilio = 'Calle Ónix 402, manzana 40, lote 2, edificio G1, Aldea Tulum, Tulum, Quintana Roo, C.P. 77763, México';
-const correo = 'info@izralane.com';
+const correo = 'contact@izralane.com';
 const whatsapp = '999 638 4689';
 
 const privacidadEs: Documento = {

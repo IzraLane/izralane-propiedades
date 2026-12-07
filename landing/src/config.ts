@@ -11,7 +11,7 @@ export const sitio = {
 
   whatsapp: '529996384689', // línea oficial de Izra Lane: atención personal y asistente automatizado
   telefonoVisible: '999 638 4689',
-  correo: 'israel.asesorinmobiliario@gmail.com', // solo para datos estructurados (Google), no se muestra
+  correo: 'contact@izralane.com', // datos estructurados (Google) y aviso de privacidad
 
   // true = fuera de Google (noindex + robots.txt cerrado). Cambiar a false al pasar a izralane.com.
   modoPrevio: true,

@@ -11,7 +11,7 @@ export const sitio = {
   // WhatsApp en formato internacional, sin "+" ni espacios.
   whatsapp: '529996384689', // línea oficial: atención personal y asistente automatizado
   telefonoVisible: '999 638 4689',
-  correo: 'israel.asesorinmobiliario@gmail.com',
+  correo: 'contact@izralane.com',
 
   // true = el sitio no se indexa en Google (noindex + robots.txt cerrado).
   // Cambiar a false cuando estén publicadas las propiedades reales.

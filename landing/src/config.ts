@@ -20,7 +20,7 @@ export const sitio = {
   fotos: {
     hero: '/img/hero.webp' as null | string, // imagen fija mientras carga el video
     propiedades: 'https://listings.izralane.com/portada/portada-1-1600.webp' as null | string, // puerta "Propiedades" (portada del listado)
-    interiorismo: null as null | string, // puerta "Interior Design"
+    interiorismo: '/img/interiorismo.webp' as null | string, // puerta "Interior Design"
     sobre: '/img/quienes-somos.webp' as null | string, // retrato (vertical)
   },
   video: {

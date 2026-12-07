@@ -24,7 +24,7 @@ export const sitio = {
     sobre: '/img/quienes-somos.webp' as null | string, // retrato (vertical)
   },
   video: {
-    hero: '/video/hero.mp4' as null | string, // loop de 16 s, tomas tranquilas al 75 %, color nivelado, sin audio (3.5 MB)
+    hero: '/video/hero.mp4' as null | string, // loop de 15 s (playa, alberca, terraza, spa, alberca infinita, torre, mar), tomas al 75 %, color nivelado, sin audio, H.264 yuv420p (3.8 MB)
   },
 };
 

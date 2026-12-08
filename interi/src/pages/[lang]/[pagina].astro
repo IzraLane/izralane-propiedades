@@ -1,0 +1,198 @@
+---
+// Página de servicio o de ciudad (SEO). Contenido en src/lib/paginas.ts; aquí solo la forma.
+// Orden: título y bajada → imagen que crece → tres bloques → qué incluye + pasos → preguntas → relacionadas → contacto.
+import Base from '../../layouts/Base.astro';
+import Foto from '../../components/Foto.astro';
+import { sitio, enlaceWhatsApp } from '../../config';
+import { textos, idiomas, type Idioma } from '../../lib/textos';
+import { paginas, pagina, rutaPagina, type Pagina } from '../../lib/paginas';
+
+export function getStaticPaths() {
+  return idiomas.flatMap((lang) => paginas.map((p) => ({ params: { lang, pagina: p.slug[lang] }, props: { id: p.id } })));
+}
+const lang = Astro.params.lang as Idioma;
+const { id } = Astro.props as { id: string };
+const p: Pagina = pagina(id);
+const t = p.t[lang];
+const tx = textos[lang];
+const tp = tx.pagina;
+const url = `${sitio.dominio}${rutaPagina(p, lang)}`;
+const wa = enlaceWhatsApp(t.mensaje);
+const rel = p.relacionadas.map(pagina);
+const zonas = p.ciudad ? [p.ciudad] : ['Tulum', 'Playa del Carmen', 'Cancún'];
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: `${t.h1} ${t.cursiva}`.replace(/[.,]$/, ''),
+      description: t.descripcion,
+      url,
+      inLanguage: lang,
+      areaServed: zonas.map((c) => ({ '@type': 'City', name: c })),
+      provider: {
+        '@type': 'InteriorDesigner',
+        name: 'INTERI Design & Architecture',
+        url: `${sitio.dominio}/${lang}/`,
+        telephone: `+${sitio.whatsapp}`,
+        address: { '@type': 'PostalAddress', addressLocality: 'Playa del Carmen', addressRegion: 'Quintana Roo', addressCountry: 'MX' },
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: t.preguntas.map((q) => ({ '@type': 'Question', name: q.p, acceptedAnswer: { '@type': 'Answer', text: q.r } })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'INTERI', item: `${sitio.dominio}/${lang}/` },
+        { '@type': 'ListItem', position: 2, name: t.miga, item: url },
+      ],
+    },
+  ],
+};
+---
+
+<Base lang={lang} titulo={t.titulo} descripcion={t.descripcion} ruta={{ es: `${p.slug.es}/`, en: `${p.slug.en}/` }} imagen={p.foto} jsonLd={ld}>
+  <section class="banda ph">
+    <nav class="miga" aria-label="Breadcrumb">
+      <a href={`/${lang}/`}>INTERI</a><span aria-hidden="true">/</span><span aria-current="page">{t.miga}</span>
+    </nav>
+    <h1>{t.h1} <span class="it">{t.cursiva}</span></h1>
+    <div class="ph__pie">
+      <p class="entrada">{t.bajada}</p>
+      <a class="boton" href={wa} rel="noopener">{tp.cotizar}</a>
+    </div>
+  </section>
+
+  <section class="crece" data-escena="crece">
+    <div class="pin">
+      <Foto foto={p.foto} movil={p.fotoMovil} lang={lang} clase="crece__foto" />
+    </div>
+  </section>
+
+  <section class="banda">
+    <div class="bloques">
+      {t.bloques.map((b, i) => (
+        <div class="rv" style={`transition-delay:${i * 0.1}s`}>
+          <i>0{i + 1}</i>
+          <h2>{b.titulo}</h2>
+          <p>{b.texto}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="banda" data-tono="arena">
+    <div class="dos">
+      <h2 class="titulo rv">{t.incluyeTitulo}</h2>
+      <ul class="lista rv">{t.incluye.map((x) => <li>{x}</li>)}</ul>
+    </div>
+    <div class="cabeza como rv"><h2 class="titulo">{tp.como} <span class="it">{tp.comoCursiva}</span></h2></div>
+    <ol class="pasos">
+      {tp.pasos.map((s, i) => (<li class="rv"><i>{tx.estudio.paso} {i + 1}</i><b>{s.titulo}</b><span>{s.texto}</span></li>))}
+    </ol>
+  </section>
+
+  <section class="banda">
+    <div class="dos">
+      <h2 class="titulo rv">{tp.preguntas} <span class="it">{tp.preguntasCursiva}</span></h2>
+      <div class="faq rv">
+        {t.preguntas.map((q, i) => (
+          <details open={i === 0}>
+            <summary>{q.p}</summary>
+            <p>{q.r}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="banda rel">
+    <p class="rel__t">{tp.relacionadas}</p>
+    <ul>
+      {rel.map((r) => (
+        <li class="rv"><a href={rutaPagina(r, lang)}>{r.t[lang].miga} <span aria-hidden="true">→</span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="banda cta" data-tono="noche">
+    <h2 class="rv">{tp.cta} <span class="it">{tp.ctaCursiva}</span></h2>
+    <div class="contacto rv">
+      <a href={wa} rel="noopener"><small>{tx.contacto.whatsapp}</small>{sitio.telefonoVisible}</a>
+      <a href={`mailto:${sitio.correo}`}><small>{tx.contacto.correo}</small>{sitio.correo}</a>
+      <div><small>{tx.contacto.zonas}</small>{tx.contacto.zonasTexto}</div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ph { padding-top: calc(var(--cab) + clamp(48px, 9vw, 120px)); padding-bottom: clamp(48px, 6vw, 80px); }
+  .miga { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--mute); margin-bottom: 28px; }
+  .miga a:hover { color: var(--ink); }
+  h1 { margin: 0; font-weight: 300; font-size: clamp(44px, 7.4vw, 116px); line-height: 0.98; letter-spacing: -0.025em; max-width: 13em; text-wrap: balance; }
+  .ph__pie { display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 24px 5vw; align-items: end; margin-top: clamp(32px, 4vw, 56px); }
+  .boton {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px;
+    background: var(--ink); color: var(--bg); font-size: 14px; white-space: nowrap; transition: background-color 0.3s;
+  }
+  .boton:hover { background: var(--acc); }
+
+  .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .crece { height: 190vh; position: relative; }
+  .crece .pin { padding-top: var(--cab); display: grid; }
+  .crece :global(.crece__foto) {
+    width: 100%; height: 100%;
+    clip-path: inset(calc((1 - var(--p, 0)) * 14vh) calc((1 - var(--p, 0)) * 16vw) round calc((1 - var(--p, 0)) * 40px));
+  }
+
+  .bloques { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px clamp(24px, 4vw, 64px); }
+  .bloques i { font-style: normal; color: var(--acc); font-size: 13px; display: block; border-top: 1px solid var(--line); padding-top: 14px; margin-bottom: 18px; }
+  .bloques h2 { margin: 0 0 14px; font-weight: 300; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; letter-spacing: -0.01em; }
+  .bloques p { margin: 0; color: var(--mute); font-size: 17px; }
+
+  .dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 32px 5vw; align-items: start; }
+  .lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .lista li { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 18px; font-weight: 300; }
+  .como { margin-top: var(--bloque); }
+  .pasos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 28px; }
+  .pasos li { border-top: 1px solid var(--line); padding-top: 14px; }
+  .pasos i { font-style: normal; color: var(--acc); font-size: 13px; display: block; margin-bottom: 6px; }
+  .pasos b { font-weight: 400; display: block; margin-bottom: 4px; font-size: 17px; }
+  .pasos span { color: var(--mute); }
+
+  .faq { border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; font-size: 19px; font-weight: 300; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--acc); font-size: 22px; line-height: 1; transition: transform 0.3s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin: 0 0 22px; color: var(--mute); max-width: 60ch; }
+
+  .rel { padding-top: 0; }
+  .rel__t { margin: 0 0 16px; font-size: 13px; color: var(--mute); }
+  .rel ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .rel li { border-bottom: 1px solid var(--line); }
+  .rel a { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; font-weight: 300; font-size: clamp(24px, 3.2vw, 44px); line-height: 1.1; letter-spacing: -0.01em; transition: color 0.3s, padding 0.4s; }
+  .rel a span { color: var(--acc); }
+  .rel a:hover { color: var(--acc); padding-left: 12px; }
+
+  .cta h2 { font-weight: 300; font-size: clamp(46px, 8vw, 128px); line-height: 0.98; margin: 0 0 48px; letter-spacing: -0.02em; }
+  .contacto { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; font-size: 22px; font-weight: 300; overflow-wrap: anywhere; }
+  .contacto small { display: block; font-size: 13px; color: var(--mute); font-weight: 400; }
+
+  @media (max-width: 900px) {
+    .bloques { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .ph__pie, .dos { grid-template-columns: minmax(0, 1fr); }
+    .boton { justify-self: start; }
+    .crece { height: 150vh; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .crece { height: auto; }
+    .pin { position: relative; height: 70vh; }
+  }
+</style>

@@ -1,13 +1,22 @@
 import { sitio } from '../config';
+import { paginas } from '../lib/paginas';
+
+type Rutas = { es: string; en: string };
+const igual = (r: string): Rutas => ({ es: r, en: r });
 
 export const GET = () => {
-  const rutas = ['', ...sitio.proyectos.map((p) => `proyectos/${p.slug}/`)];
+  const rutas: Rutas[] = [
+    igual(''),
+    ...paginas.map((p) => ({ es: `${p.slug.es}/`, en: `${p.slug.en}/` })),
+    ...sitio.proyectos.map((p) => igual(`proyectos/${p.slug}/`)),
+  ];
   const urls = rutas
     .flatMap((r) =>
-      ['es', 'en'].map(
+      (['es', 'en'] as const).map(
         (l) =>
-          `<url><loc>${sitio.dominio}/${l}/${r}</loc>` +
-          ['es', 'en'].map((h) => `<xhtml:link rel="alternate" hreflang="${h}" href="${sitio.dominio}/${h}/${r}"/>`).join('') +
+          `<url><loc>${sitio.dominio}/${l}/${r[l]}</loc>` +
+          (['es', 'en'] as const).map((h) => `<xhtml:link rel="alternate" hreflang="${h}" href="${sitio.dominio}/${h}/${r[h]}"/>`).join('') +
+          `<xhtml:link rel="alternate" hreflang="x-default" href="${sitio.dominio}/es/${r.es}"/>` +
           `</url>`,
       ),
     )

@@ -4,6 +4,8 @@ import Foto from '../../components/Foto.astro';
 import logo from '../../interi-logo.svg?raw';
 import { sitio, enlaceWhatsApp } from '../../config';
 import { textos, idiomas, type Idioma } from '../../lib/textos';
+import { pagina, rutaPagina } from '../../lib/paginas';
+const ciudadesInteriores = ['interiores-tulum', 'interiores-playa', 'interiores-cancun'].map(pagina);
 
 export function getStaticPaths() {
   return idiomas.map((lang) => ({ params: { lang } }));
@@ -81,7 +83,15 @@ const ciudades = [...new Set(P.map((p) => p.ciudad))].join(' · ');
       {f.estudio && <Foto foto={f.estudio} lang={lang} clase="estudio__foto rv" sizes="(max-width:760px) 100vw, 40vw" />}
     </div>
     <div class="cols">
-      {tx.estudio.servicios.map((s) => (<div class="rv"><h3>{s.titulo}</h3><p>{s.texto}</p></div>))}
+      {tx.estudio.servicios.map((s) => (
+        <div class="rv">
+          <h3><a href={rutaPagina(pagina(s.pagina), lang)}>{s.titulo} <span aria-hidden="true">→</span></a></h3>
+          <p>{s.texto}</p>
+          {s.pagina === 'interiores-playa' && (
+            <p class="ciud">{ciudadesInteriores.map((c) => <a href={rutaPagina(c, lang)}>{c.t[lang].nav}</a>)}</p>
+          )}
+        </div>
+      ))}
     </div>
     <ol class="pasos">
       {tx.estudio.pasos.map((s, i) => (<li class="rv"><i>{tx.estudio.paso} {i + 1}</i><b>{s.titulo}</b><span>{s.texto}</span></li>))}
@@ -196,6 +206,10 @@ const ciudades = [...new Set(P.map((p) => p.ciudad))].join(' · ');
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 36px 28px; margin-top: 56px; }
   .cols h3 { font-weight: 400; font-size: 19px; margin: 0 0 8px; }
   .cols p { margin: 0; color: var(--mute); }
+  .cols h3 a span { color: var(--acc); font-size: 0.85em; }
+  .cols h3 a:hover { color: var(--acc); }
+  .ciud { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px !important; font-size: 14px; }
+  .ciud a { color: var(--acc); border-bottom: 1px solid currentColor; }
   .pasos { list-style: none; padding: 0; margin: 64px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; }
   .pasos li { border-top: 1px solid var(--line); padding-top: 14px; }
   .pasos i { font-style: normal; color: var(--acc); font-size: 13px; display: block; margin-bottom: 6px; }

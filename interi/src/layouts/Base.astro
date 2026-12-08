@@ -5,19 +5,23 @@ import '../styles/global.css';
 import marca from '../interi-wordmark.svg?raw';
 import { sitio } from '../config';
 import { textos, otroIdioma, type Idioma } from '../lib/textos';
+import { paginas, rutaPagina } from '../lib/paginas';
 
 interface Props {
   lang: Idioma;
   titulo?: string;
   descripcion?: string;
-  ruta?: string; // después de /es/, ej. 'proyectos/residencia-tulum-01/'
+  ruta?: string | Record<Idioma, string>; // después de /es/; objeto si la URL cambia por idioma
   imagen?: string | null; // nombre de foto para redes
   jsonLd?: object;
 }
 const { lang, titulo, descripcion, ruta = '', imagen, jsonLd } = Astro.props;
 const tx = textos[lang];
 const otro = otroIdioma(lang);
-const url = (l: Idioma) => `${sitio.dominio}/${l}/${ruta}`;
+const rutaDe = (l: Idioma) => (typeof ruta === 'string' ? ruta : ruta[l]);
+const url = (l: Idioma) => `${sitio.dominio}/${l}/${rutaDe(l)}`;
+const servicios = paginas.filter((p) => p.grupo === 'servicio');
+const ciudades = paginas.filter((p) => p.grupo === 'ciudad');
 const og = imagen ? `${sitio.dominio}/img/${imagen}-1600.webp` : sitio.fotos.portada ? `${sitio.dominio}/img/og.jpg` : null;
 const ld = jsonLd ?? {
   '@context': 'https://schema.org',
@@ -68,12 +72,22 @@ const anclas = [
     <header class="top" style={`--n:${anclas.length}`}>
       <a class="logo" href={`/${lang}/`} aria-label={tx.nav.inicio} set:html={marca} />
       {anclas.map(([id, t]) => <a class="nv" href={`/${lang}/#${id}`}>{t}</a>)}
-      <a class="idioma" href={`/${otro}/${ruta}`} hreflang={otro} lang={otro} data-idioma={otro} aria-label={tx.nav.idiomaLargo}>{tx.nav.idioma}</a>
+      <a class="idioma" href={`/${otro}/${rutaDe(otro)}`} hreflang={otro} lang={otro} data-idioma={otro} aria-label={tx.nav.idiomaLargo}>{tx.nav.idioma}</a>
     </header>
     <nav class="mnav" aria-label="INTERI">
       {anclas.map(([id, t]) => <a href={`/${lang}/#${id}`}>{t}</a>)}
     </nav>
     <main id="contenido" tabindex="-1"><slot /></main>
+    <nav class="mapa" aria-label={tx.pie.servicios}>
+      <div>
+        <small>{tx.pie.servicios}</small>
+        {servicios.map((p) => <a href={rutaPagina(p, lang)}>{p.t[lang].nav}</a>)}
+      </div>
+      <div>
+        <small>{tx.pie.ciudades}</small>
+        {ciudades.map((p) => <a href={rutaPagina(p, lang)}>{p.t[lang].miga}</a>)}
+      </div>
+    </nav>
     <footer class="pie">
       <span>© {new Date().getFullYear()} {tx.pie.estudio}</span>
       <a href={`${sitio.izralane}/${lang}/`}>{tx.pie.hermano}</a>
@@ -108,9 +122,15 @@ const anclas = [
   .logo { color: var(--ink) !important; }
   .logo :global(svg) { width: 96px; height: auto; display: block; }
   .mnav { display: none; }
+  .mapa { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 5vw; padding: 56px var(--m) 40px; border-top: 1px solid var(--line); font-size: 14px; }
+  .mapa div { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .mapa small { color: var(--mute); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+  .mapa a { color: var(--mute); transition: color 0.3s; }
+  .mapa a:hover { color: var(--ink); }
   @media (max-width: 760px) {
     .top { grid-template-columns: 1fr auto; height: 52px; }
     .top > .nv { display: none; }
+    .mapa { grid-template-columns: minmax(0, 1fr); }
     .mnav {
       display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; justify-content: space-around;
       padding: 10px 8px calc(10px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); font-size: 14px;

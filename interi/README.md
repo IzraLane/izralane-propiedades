@@ -9,6 +9,7 @@ Landing de INTERI (interidesign.com), estudio de interiorismo hermano de Izra La
 - Imágenes generadas con IA: solo ambiente y ediciones. Proyectos, antes/después y la foto de Israel, siempre reales.
 - Logo vectorizado: `src/interi-logo.svg` (completo) y `src/interi-wordmark.svg` (solo INTERI). Usan `currentColor`, así que toman el color del texto.
 - Paleta: blanco, arena `#EFE7DB`, noche `#1B1612`, tinta `#221C18`, acento tabaco `#7A4E2D`. Tipografía Jost + Cormorant Garamond cursiva. El verde Izra `#00463A` solo en micro detalles (foco de teclado, punto del pie).
+- Páginas de servicio y ciudad (SEO): contenido en `src/lib/paginas.ts`, plantilla `src/pages/[lang]/[pagina].astro`. Cada página tiene URL propia por idioma (`/es/amueblado-de-departamentos-tulum/` ↔ `/en/furniture-package-tulum/`), FAQ, datos estructurados (Service, FAQPage, Breadcrumb) y entra sola al sitemap y al pie. Sin precios ni plazos inventados.
 - Catálogo: se pide por WhatsApp o por correo (mensaje y asunto ya escritos).
 
 ## Cloudflare Pages

@@ -1,0 +1,37 @@
+---
+// Imagen optimizada (WebP en 3 anchos) o, si no hay foto, un espacio cálido con aviso discreto.
+import { textos, type Idioma } from '../lib/textos';
+
+interface Props {
+  foto: string | null | undefined;
+  movil?: string | null; // versión vertical para pantallas chicas
+  alt?: string;
+  lang: Idioma;
+  sizes?: string;
+  prioridad?: boolean;
+  clase?: string;
+}
+const { foto, movil, alt = '', lang, sizes = '100vw', prioridad = false, clase = '' } = Astro.props;
+const set = (n: string) => [800, 1600, 2400].map((w) => `/img/${n}-${w}.webp ${w}w`).join(', ');
+---
+
+<div class:list={['foto', clase]}>
+  {
+    foto ? (
+      <picture>
+        {movil && <source media="(max-width: 760px)" srcset={set(movil)} sizes="100vw" />}
+        <img
+          src={`/img/${foto}-1600.webp`}
+          srcset={set(foto)}
+          sizes={sizes}
+          alt={alt}
+          loading={prioridad ? 'eager' : 'lazy'}
+          fetchpriority={prioridad ? 'high' : 'auto'}
+          decoding="async"
+        />
+      </picture>
+    ) : (
+      <span class="foto__pendiente">{textos[lang].pendiente}</span>
+    )
+  }
+</div>

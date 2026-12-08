@@ -1,0 +1,154 @@
+---
+// Ficha de proyecto, al estilo Keiji Ashizawa: portada fija, créditos, historia, paleta, antes/después y galería.
+import Base from '../../../layouts/Base.astro';
+import Foto from '../../../components/Foto.astro';
+import { sitio, enlaceWhatsApp, type Proyecto } from '../../../config';
+import { textos, idiomas, type Idioma } from '../../../lib/textos';
+
+export function getStaticPaths() {
+  return idiomas.flatMap((lang) => sitio.proyectos.map((p, i) => ({ params: { lang, slug: p.slug }, props: { i } })));
+}
+const lang = Astro.params.lang as Idioma;
+const { i } = Astro.props as { i: number };
+const P = sitio.proyectos;
+const p: Proyecto = P[i];
+const sig = P[(i + 1) % P.length];
+const tx = textos[lang];
+const ft = tx.ficha;
+const nombre = p.nombre[lang];
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: nombre,
+  dateCreated: String(p.anio),
+  locationCreated: { '@type': 'Place', name: `${p.ciudad}, Quintana Roo, México` },
+  image: `${sitio.dominio}/img/${p.portada}-1600.webp`,
+  creator: { '@type': 'InteriorDesigner', name: 'INTERI Design & Architecture', url: sitio.dominio },
+};
+---
+
+<Base
+  lang={lang}
+  titulo={`${nombre} · ${p.ciudad} · INTERI`}
+  descripcion={`${p.tipo[lang]} en ${p.ciudad}, ${p.anio}. ${p.historia[lang][0] ?? ''}`.slice(0, 158)}
+  ruta={`proyectos/${p.slug}/`}
+  imagen={p.portada}
+  jsonLd={ld}
+>
+  <section class="fh" data-escena="ficha">
+    <div class="pin">
+      <Foto foto={p.portada} alt={nombre} lang={lang} prioridad clase="fh__foto" />
+      <p class="meta">{p.ciudad} · {p.anio} · {p.tipo[lang]}</p>
+      <h1>{nombre}</h1>
+    </div>
+  </section>
+
+  <section class="banda">
+    <div class="fgrid">
+      <dl class="rv">
+        <dt>{ft.ubicacion}</dt><dd>{p.ciudad}, Quintana Roo</dd>
+        <dt>{ft.anio}</dt><dd>{p.anio}</dd>
+        <dt>{ft.tipo}</dt><dd>{p.tipo[lang]}</dd>
+        {p.m2 && <><dt>{ft.superficie}</dt><dd>{p.m2} m²</dd></>}
+        <dt>{ft.alcance}</dt><dd>{p.alcance[lang]}</dd>
+        {p.fotografia && <><dt>{ft.fotografia}</dt><dd>{p.fotografia}</dd></>}
+      </dl>
+      <div class="txt rv">
+        {p.historia[lang].map((t) => <p>{t}</p>)}
+        <a class="enlace" href={enlaceWhatsApp(ft.mensaje.replace('{p}', nombre))} rel="noopener">{ft.cotizar}</a>
+      </div>
+    </div>
+  </section>
+
+  {
+    p.materiales.length > 0 && (
+      <section class="banda" data-tono="arena">
+        <div class="cabeza"><h2 class="titulo">{ft.paleta}</h2><span class="cuenta">{ft.muestras}</span></div>
+        <div class="pal">
+          {p.materiales.map((m, j) => (
+            <div class="rv" style={`transition-delay:${j * 0.12}s`}>
+              <div class="sw" style={`background:${m.color}`} />
+              <p>{m.nombre[lang]}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    p.antes && p.despues && (
+      <section class="banda">
+        <div class="cabeza"><h2 class="titulo">{ft.antes} <span class="it">{ft.despues}</span></h2></div>
+        <div class="ba rv" id="ba">
+          <Foto foto={p.antes} alt={ft.antesCorto} lang={lang} />
+          <Foto foto={p.despues} alt={ft.despuesCorto} lang={lang} clase="despues" />
+          <span class="mano" />
+          <span class="lab" style="left:12px">{ft.antesCorto}</span>
+          <span class="lab" style="right:12px">{ft.despuesCorto}</span>
+          <input type="range" min="0" max="100" value="50" aria-label={ft.comparar} />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    p.galeria.length > 0 && (
+      <section class="banda galeria" aria-label={ft.galeria}>
+        {p.galeria.map((g, j) => (
+          <Foto foto={g} alt={`${nombre} · ${j + 1}`} lang={lang} clase={`rv g${j % 3}`} sizes={j % 3 === 0 ? '90vw' : '(max-width:760px) 90vw, 45vw'} />
+        ))}
+      </section>
+    )
+  }
+
+  <a class="sig" href={`/${lang}/proyectos/${sig.slug}/`}>
+    <small>{ft.siguiente}</small>
+    <b>{sig.nombre[lang]} →</b>
+  </a>
+</Base>
+
+<script>
+  const ba = document.getElementById('ba');
+  const r = ba?.querySelector('input');
+  r?.addEventListener('input', () => ba!.style.setProperty('--x', r.value + '%'));
+</script>
+
+<style>
+  .fh { height: 150vh; position: relative; }
+  .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .fh :global(.fh__foto) { position: absolute; inset: 0; transform: scale(calc(1 + var(--p, 0) * 0.08)); }
+  .fh .pin::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgb(27 22 18 / 0.35)); }
+  h1 {
+    position: absolute; z-index: 1; left: var(--m); right: var(--m); bottom: 7vh; margin: 0; color: #fbf8f2; font-weight: 300;
+    font-size: clamp(42px, 7vw, 110px); line-height: 1; letter-spacing: -0.02em; transform: translateY(calc(var(--p, 0) * -6vh));
+  }
+  .meta { position: absolute; z-index: 1; left: var(--m); top: 84px; margin: 0; color: #fbf8f2; font-size: 15px; }
+  .fgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(24px, 6vw, 96px); }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 22px; margin: 0; font-size: 15px; align-content: start; }
+  dt { color: var(--mute); }
+  dd { margin: 0; }
+  .txt p { margin: 0 0 16px; max-width: 60ch; font-size: 19px; font-weight: 300; }
+  .pal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .sw { aspect-ratio: 3/4; border-radius: 2px; }
+  .pal p { margin: 10px 0 0; font-size: 14px; }
+  .ba { position: relative; aspect-ratio: 16/9; user-select: none; }
+  .ba :global(.foto) { position: absolute; inset: 0; }
+  .ba :global(.despues) { clip-path: inset(0 0 0 var(--x, 50%)); }
+  .mano { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 2px; background: #fff; pointer-events: none; }
+  .lab { position: absolute; top: 12px; font-size: 12px; color: #fff; text-shadow: 0 1px 2px rgb(0 0 0 / 0.4); }
+  .ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+  .galeria { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .galeria :global(.g0) { grid-column: 1 / -1; aspect-ratio: 16/9; }
+  .galeria :global(.g1), .galeria :global(.g2) { aspect-ratio: 4/5; }
+  .galeria :global(.g2) { margin-top: 12vh; }
+  .sig { display: block; padding: var(--bloque) var(--m); border-top: 1px solid var(--line); }
+  .sig small { color: var(--mute); }
+  .sig b { display: block; font-weight: 300; font-size: clamp(36px, 6vw, 88px); line-height: 1; letter-spacing: -0.02em; }
+  @media (max-width: 760px) {
+    .fgrid, .galeria { grid-template-columns: minmax(0, 1fr); }
+    .pal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .galeria :global(.g2) { margin-top: 0; }
+    .galeria :global(.g0) { aspect-ratio: 4/3; }
+  }
+</style>

@@ -1,4 +1,25 @@
 // Ajustes de INTERI. Cambiar aquí, no en las páginas.
+// Fotos: poner el original en interi/fotos/<nombre>.jpg y correr `npm run fotos`.
+// Aquí se escribe solo <nombre> (sin extensión). null = espacio "imagen pendiente".
+
+type Texto = { es: string; en: string };
+
+export type Proyecto = {
+  slug: string; // ej. 'residencia-tulum-01'
+  nombre: Texto;
+  ciudad: string;
+  anio: number;
+  tipo: Texto;
+  m2?: number;
+  alcance: Texto;
+  fotografia?: string;
+  historia: { es: string[]; en: string[] };
+  materiales: { nombre: Texto; color: string }[];
+  portada: string; // foto
+  galeria: string[]; // fotos
+  antes?: string; // foto del estado original (mismo ángulo que `despues`)
+  despues?: string;
+};
 
 export const sitio = {
   dominio: 'https://interidesign.com',
@@ -9,16 +30,31 @@ export const sitio = {
   telefonoVisible: '55 5461 0277',
   correo: 'israel.asesorinmobiliario@gmail.com', // cambiar por hola@interidesign.com cuando exista
 
-  // true = fuera de Google (noindex). Cambiar a false cuando haya fotos de proyectos reales.
+  // true = fuera de Google (noindex). Cambiar a false para lanzar.
   modoPrevio: true,
 
-  // Fotos en public/img/. null = espacio "foto pendiente".
+  // Imágenes de ambiente (pueden ser generadas). Nunca se presentan como proyectos.
   fotos: {
-    portada: null as null | string,
-    estudio: null as null | string,
+    portada: null as string | null, // horizontal 3:2
+    portadaMovil: null as string | null, // vertical 4:5
+    terraza: null as string | null, // 16:9, la imagen que crece
+    estudio: null as string | null, // 4:5, mesa de materiales
+    paleta: null as string | null, // 1:1, muestras vistas desde arriba
+    israel: null as string | null, // foto real; si es null no se muestra "Hola, soy Israel"
   },
-  // Proyectos reales para la galería: { foto: '/img/proyectos/x.webp', lugar: 'Playa del Carmen', tipo: 'Departamento' }
-  proyectos: [] as { foto: string; lugar: string; tipo: string }[],
+
+  // Piezas del catálogo: se piden por WhatsApp.
+  ediciones: [
+    { foto: null, grupo: { es: 'Asientos', en: 'Seating' }, nombre: { es: 'Banco de tzalam', en: 'Tzalam bench' }, detalle: { es: 'Madera maciza, acabado aceite', en: 'Solid wood, oil finish' } },
+    { foto: null, grupo: { es: 'Asientos', en: 'Seating' }, nombre: { es: 'Butaca de ratán', en: 'Rattan armchair' }, detalle: { es: 'Estructura de parota', en: 'Parota wood frame' } },
+    { foto: null, grupo: { es: 'Mesas', en: 'Tables' }, nombre: { es: 'Mesa de centro en travertino', en: 'Travertine coffee table' }, detalle: { es: 'Piedra con canto vivo', en: 'Raw-edged stone' } },
+    { foto: null, grupo: { es: 'Mesas', en: 'Tables' }, nombre: { es: 'Mesa lateral de barro', en: 'Clay side table' }, detalle: { es: 'Hecha a mano', en: 'Handmade' } },
+    { foto: null, grupo: { es: 'Iluminación', en: 'Lighting' }, nombre: { es: 'Lámpara de henequén', en: 'Henequen pendant' }, detalle: { es: 'Pantalla tejida, luz cálida', en: 'Woven shade, warm light' } },
+    { foto: null, grupo: { es: 'Accesorios', en: 'Objects' }, nombre: { es: 'Jarrón de barro negro', en: 'Black clay vase' }, detalle: { es: 'Pieza única', en: 'One of a kind' } },
+  ] as { foto: string | null; grupo: Texto; nombre: Texto; detalle: Texto }[],
+
+  // Proyectos reales, solo con fotos reales. Si está vacío, la sección no aparece.
+  proyectos: [] as Proyecto[],
 };
 
 export const enlaceWhatsApp = (mensaje: string) =>

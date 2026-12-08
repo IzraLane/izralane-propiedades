@@ -44,7 +44,7 @@ const ciudades = [...new Set(P.map((p) => p.ciudad))].join(' · ');
   <!-- Imagen que crece hasta llenar la pantalla -->
   <section class="crece" data-escena="crece">
     <div class="pin">
-      <Foto foto={f.terraza} lang={lang} clase="crece__foto" />
+      <Foto foto={f.terraza} movil={f.terrazaMovil} lang={lang} clase="crece__foto" />
     </div>
   </section>
 
@@ -86,6 +86,11 @@ const ciudades = [...new Set(P.map((p) => p.ciudad))].join(' · ');
     <ol class="pasos">
       {tx.estudio.pasos.map((s, i) => (<li class="rv"><i>{tx.estudio.paso} {i + 1}</i><b>{s.titulo}</b><span>{s.texto}</span></li>))}
     </ol>
+    <div class="red">
+      <h3 class="rv">{tx.estudio.red.titulo}</h3>
+      <p class="entrada rv">{tx.estudio.red.texto}</p>
+      <ul class="rv">{tx.estudio.red.oficios.map((o) => <li>{o}</li>)}</ul>
+    </div>
   </section>
 
   {
@@ -199,12 +204,16 @@ const ciudades = [...new Set(P.map((p) => p.ciudad))].join(' · ');
 
   .paleta { height: 160vh; position: relative; }
   .paleta .pin { display: grid; place-items: center; }
-  .paleta :global(.paleta__foto) { width: min(60vw, 70vh); aspect-ratio: 1; transform: rotate(calc((1 - var(--p, 0)) * -6deg)) scale(calc(0.85 + var(--p, 0) * 0.15)); }
+  .paleta :global(.paleta__foto) { width: min(52vw, 60vh); aspect-ratio: 3/4; transform: rotate(calc((1 - var(--p, 0)) * -6deg)) scale(calc(0.85 + var(--p, 0) * 0.15)); }
 
   .quien { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 5vw; align-items: end; }
   .quien .titulo { margin-bottom: 24px; }
   .quien :global(.quien__foto) { aspect-ratio: 4/5; border-radius: 999px 999px 24px 24px; }
 
+  .red { margin-top: 96px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px 5vw; border-top: 1px solid var(--line); padding-top: 40px; }
+  .red h3 { margin: 0; font-weight: 300; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.01em; }
+  .red ul { grid-column: 2; list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .red li { font-size: 13px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; color: var(--mute); }
   .flechas { display: flex; gap: 8px; }
   .flechas button { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; }
   .riel { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 26vw); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-width: thin; }
@@ -222,7 +231,8 @@ const ciudades = [...new Set(P.map((p) => p.ciudad))].join(' · ');
     .grande { bottom: calc(5vh + 56px); }
     .frase { height: 180vh; }
     .crece { height: 160vh; }
-    .mos, .estudio, .quien { grid-template-columns: minmax(0, 1fr); }
+    .mos, .estudio, .quien, .red { grid-template-columns: minmax(0, 1fr); }
+    .red ul { grid-column: auto; }
     .col:last-child { margin-top: 0; }
     .riel { grid-auto-columns: 78vw; }
     .paleta :global(.paleta__foto) { width: 86vw; }

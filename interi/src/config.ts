@@ -35,11 +35,12 @@ export const sitio = {
 
   // Imágenes de ambiente (pueden ser generadas). Nunca se presentan como proyectos.
   fotos: {
-    portada: null as string | null, // horizontal 3:2
-    portadaMovil: null as string | null, // vertical 4:5
-    terraza: null as string | null, // 16:9, la imagen que crece
-    estudio: null as string | null, // 4:5, mesa de materiales
-    paleta: null as string | null, // 1:1, muestras vistas desde arriba
+    portada: 'portada' as string | null, // horizontal
+    portadaMovil: 'portada-movil' as string | null, // vertical 4:5
+    terraza: 'sala' as string | null, // horizontal, la imagen que crece
+    terrazaMovil: 'terraza' as string | null, // vertical, la misma escena en celular
+    estudio: 'estudio' as string | null, // 4:5, mesa de materiales
+    paleta: 'paleta' as string | null, // 3:4, muestras vistas desde arriba
     israel: null as string | null, // foto real; si es null no se muestra "Hola, soy Israel"
   },
 

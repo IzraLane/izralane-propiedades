@@ -6,33 +6,40 @@ export const otroIdioma = (l: Idioma): Idioma => (l === 'es' ? 'en' : 'es');
 
 const es = {
   meta: {
-    titulo: 'INTERI · Diseño de interiores en Tulum, Playa del Carmen y Cancún',
+    titulo: 'INTERI · Diseño de interiores y muebles a medida en Playa del Carmen y Tulum',
     descripcion:
-      'Estudio de diseño de interiores en el Caribe mexicano: residencias, departamentos, cocinas, remodelación y amueblado para renta vacacional en Tulum, Playa del Carmen y Cancún.',
+      'Estudio de diseño de interiores y muebles a medida en Tulum, Playa del Carmen y Cancún: mobiliario de diseño, amueblado de departamentos, rentas vacacionales y desarrollos.',
   },
   nav: { proyectos: 'Proyectos', estudio: 'Estudio', ediciones: 'Ediciones', contacto: 'Contacto', idioma: 'EN', idiomaLargo: 'English', saltar: 'Saltar al contenido', inicio: 'INTERI, inicio' },
   pendiente: 'Imagen pendiente',
-  hero: { bajada: 'Estudio de diseño de interiores en Tulum, Playa del Carmen y Cancún.' },
+  hero: { bajada: 'Diseño de interiores y mobiliario a medida en Tulum, Playa del Carmen y Cancún.' },
   frase: { antes: 'Interiores que respiran el Caribe:', cursiva: 'luz filtrada,', despues: 'materiales que envejecen bien y piezas elegidas una por una.' },
   terraza: 'Terraza',
   proyectos: { titulo: 'Proyectos', zonas: 'Tulum · Playa del Carmen' },
   estudio: {
     titulo: 'Diseño que',
     cursiva: 'permanece.',
-    texto: 'INTERI diseña interiores para el clima del Caribe: materiales que aguantan la humedad y el salitre, luz natural bien aprovechada y piezas elegidas una por una.',
+    texto: 'Somos un estudio de diseño de interiores y mobiliario. Diseñamos, fabricamos e instalamos: desde una pieza a medida hasta el amueblado completo de un desarrollo, con un solo equipo responsable de principio a fin.',
     servicios: [
-      { titulo: 'Diseño de interiores', texto: 'Concepto, distribución, paleta de materiales y selección de cada pieza.' },
-      { titulo: 'Diseño de cocinas', texto: 'Cocinas abiertas pensadas para la luz, la ventilación y el uso diario.' },
+      { titulo: 'Diseño de interiores', texto: 'Concepto, distribución, paleta de materiales y selección de cada pieza para casas, departamentos y villas.' },
+      { titulo: 'Muebles a medida', texto: 'Muebles mandados a hacer para tu espacio: cocinas, closets, camas, mesas y libreros en maderas tropicales y piedra.' },
+      { titulo: 'Mobiliario de diseño', texto: 'Muebles, iluminación, textiles y accesorios seleccionados o importados, listos para entregar e instalar.' },
+      { titulo: 'Amueblado llave en mano', texto: 'Departamentos y casas para vivir o para renta vacacional, entregados completos y listos para fotografiar.' },
+      { titulo: 'Desarrollos y hospitalidad', texto: 'Departamentos muestra, áreas comunes y amueblado por lote para desarrolladores, hoteles y rentas.' },
       { titulo: 'Remodelación', texto: 'Dirección de obra con especialistas, de la demolición a la entrega.' },
-      { titulo: 'Amueblado para renta vacacional', texto: 'Equipamiento completo, listo para fotografiar y rentar.' },
     ],
     paso: 'Paso',
     pasos: [
       { titulo: 'Visita y medición', texto: 'Conocemos el espacio y medimos en sitio.' },
       { titulo: 'Concepto y paleta', texto: 'Moodboard, distribución y muestras reales de material.' },
-      { titulo: 'Proyecto y piezas', texto: 'Planos, presupuesto y selección de mobiliario.' },
-      { titulo: 'Obra y entrega', texto: 'Coordinamos la ejecución hasta la última pieza.' },
+      { titulo: 'Fabricación', texto: 'Cada pieza se fabrica o se importa y pasa control de calidad antes de salir.' },
+      { titulo: 'Instalación y entrega', texto: 'Instalamos, ajustamos y entregamos hasta la última pieza.' },
     ],
+    red: {
+      titulo: 'Un estudio, un equipo completo detrás.',
+      texto: 'La dirección de diseño es de Izra Lane. Detrás trabaja un grupo de diseñadores, talleres y especialistas aliados de la Riviera Maya, coordinados por nosotros para que cada pieza y cada entrega salgan perfectas.',
+      oficios: ['Diseño', 'Carpintería fina', 'Tapicería', 'Piedra y travertino', 'Herrería', 'Iluminación', 'Textiles', 'Instalación'],
+    },
   },
   israel: { hola: 'Hola, soy', nombre: 'Israel.', texto: 'Dirijo INTERI desde Playa del Carmen y coordino cada proyecto con un equipo de especialistas, del primer boceto a la última pieza.' },
   ediciones: {
@@ -66,33 +73,40 @@ type Textos = typeof es;
 
 const en: Textos = {
   meta: {
-    titulo: 'INTERI · Interior Design in Tulum, Playa del Carmen & Cancún',
+    titulo: 'INTERI · Interior Design & Custom Furniture in Playa del Carmen and Tulum',
     descripcion:
-      'Interior design studio in the Mexican Caribbean: residences, condos, kitchens, renovations and vacation rental furnishing in Tulum, Playa del Carmen and Cancún.',
+      'Interior design and custom furniture studio in Tulum, Playa del Carmen and Cancún: designer furniture, condo and vacation rental furnishing, and developments.',
   },
   nav: { proyectos: 'Projects', estudio: 'Studio', ediciones: 'Editions', contacto: 'Contact', idioma: 'ES', idiomaLargo: 'Español', saltar: 'Skip to content', inicio: 'INTERI, home' },
   pendiente: 'Image pending',
-  hero: { bajada: 'Interior design studio in Tulum, Playa del Carmen and Cancún.' },
+  hero: { bajada: 'Interior design and custom furniture in Tulum, Playa del Carmen and Cancún.' },
   frase: { antes: 'Interiors that breathe the Caribbean:', cursiva: 'filtered light,', despues: 'materials that age gracefully and pieces chosen one by one.' },
   terraza: 'Terrace',
   proyectos: { titulo: 'Projects', zonas: 'Tulum · Playa del Carmen' },
   estudio: {
     titulo: 'Design that',
     cursiva: 'endures.',
-    texto: 'INTERI designs interiors for Caribbean weather: materials that stand up to humidity and salt air, natural light used well, and every piece chosen with intent.',
+    texto: 'We are an interior and furniture design studio. We design, build and install: from a single custom piece to furnishing an entire development, with one team accountable from start to finish.',
     servicios: [
-      { titulo: 'Interior design', texto: 'Concept, layout, material palette and every piece selected.' },
-      { titulo: 'Kitchen design', texto: 'Open kitchens planned around light, airflow and everyday use.' },
+      { titulo: 'Interior design', texto: 'Concept, layout, material palette and every piece selected for homes, condos and villas.' },
+      { titulo: 'Custom furniture', texto: 'Made-to-measure kitchens, closets, beds, tables and shelving in tropical hardwoods and stone.' },
+      { titulo: 'Designer furniture', texto: 'Curated and imported furniture, lighting, textiles and objects, delivered and installed.' },
+      { titulo: 'Turnkey furnishing', texto: 'Homes and condos, to live in or to rent, handed over complete and ready to photograph.' },
+      { titulo: 'Developments & hospitality', texto: 'Model units, amenities and furniture packages for developers, hotels and rentals.' },
       { titulo: 'Renovation', texto: 'We run the build with trusted specialists, from demolition to handover.' },
-      { titulo: 'Vacation rental furnishing', texto: 'Fully equipped, ready to photograph and rent.' },
     ],
     paso: 'Step',
     pasos: [
       { titulo: 'Visit & measure', texto: 'We get to know the space and measure on site.' },
       { titulo: 'Concept & palette', texto: 'Moodboard, layout and real material samples.' },
-      { titulo: 'Plans & pieces', texto: 'Drawings, budget and furniture selection.' },
-      { titulo: 'Build & handover', texto: 'We see it through to the very last piece.' },
+      { titulo: 'Production', texto: 'Every piece is built or sourced and checked before it leaves.' },
+      { titulo: 'Install & handover', texto: 'We install, fine-tune and hand over down to the last piece.' },
     ],
+    red: {
+      titulo: 'One studio, a full team behind it.',
+      texto: 'Design direction by Izra Lane, backed by a group of designers, workshops and trusted specialists across the Riviera Maya — coordinated by us so every piece, and every handover, comes out right.',
+      oficios: ['Design', 'Fine carpentry', 'Upholstery', 'Stone & travertine', 'Metalwork', 'Lighting', 'Textiles', 'Installation'],
+    },
   },
   israel: { hola: 'Hi, I’m', nombre: 'Israel.', texto: 'I run INTERI from Playa del Carmen and lead every project with a team of specialists, from the first sketch to the final piece.' },
   ediciones: {

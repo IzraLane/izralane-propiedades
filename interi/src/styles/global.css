@@ -74,6 +74,34 @@ section[id] { scroll-margin-top: var(--cab); }
 .rv.in { opacity: 1; transform: none; }
 .sin-js .rv { opacity: 1; transform: none; }
 
+/* Títulos que suben palabra por palabra (JS envuelve cada palabra en .pz) */
+.pz { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.06em 0.12em 0; margin: 0 -0.06em -0.12em 0; }
+.pz > span { display: inline-block; transform: translateY(108%); transition: transform 1.15s cubic-bezier(0.2, 0.75, 0.1, 1) calc(var(--i, 0) * 55ms); }
+[data-split].in .pz > span { transform: none; }
+
+/* Foto que se descubre como un telón al entrar */
+.cortina { clip-path: inset(100% 0 0 0); transition: clip-path 1.4s cubic-bezier(0.7, 0, 0.2, 1); }
+.cortina img { transform: scale(1.18); transition: transform 2.2s cubic-bezier(0.2, 0.7, 0.1, 1); }
+.cortina.in { clip-path: inset(0 0 0 0); }
+.cortina.in img { transform: scale(1); }
+.sin-js .cortina { clip-path: none; }
+.sin-js .cortina img { transform: none; }
+
+/* Línea que se dibuja al entrar */
+.traza { position: relative; }
+.traza::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--line); transform: scaleX(0); transform-origin: left; transition: transform 1.4s cubic-bezier(0.7, 0, 0.2, 1) var(--d, 0s); }
+.traza.in::before, .sin-js .traza::before { transform: none; }
+
+/* Etiqueta de sección: guion que crece + texto */
+.etiqueta { display: flex; align-items: center; gap: 12px; margin: 0 0 28px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); }
+.etiqueta::before { content: ''; width: 36px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(0.7, 0, 0.2, 1) 0.2s; }
+.etiqueta.in::before, .sin-js .etiqueta::before { transform: none; }
+
+/* Cinta que corre sola */
+.cinta { display: flex; width: max-content; animation: correr var(--t, 40s) linear infinite; }
+.cinta.inversa { animation-direction: reverse; }
+@keyframes correr { to { transform: translateX(-50%); } }
+
 /* Pie */
 .pie { padding: 22px var(--m); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 13px; color: var(--mute); }
 .pie a { display: inline-flex; align-items: center; gap: 8px; }
@@ -83,4 +111,7 @@ body.tono-noche .pie a::before { background: #2f7a68; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .rv { opacity: 1; transform: none; }
+  .cortina { clip-path: none; }
+  .cortina img { transform: none; }
+  .traza::before, .etiqueta::before { transform: none; }
 }

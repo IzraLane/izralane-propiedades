@@ -19,6 +19,11 @@ const tp = tx.pagina;
 const url = `${sitio.dominio}${rutaPagina(p, lang)}`;
 const wa = enlaceWhatsApp(t.mensaje);
 const rel = p.relacionadas.map(pagina);
+// Primera frase de cada bloque como entrada; el resto, más chico. Así el texto se lee por capas.
+const partir = (t: string) => {
+  const m = t.match(/^(.+?\.)\s+(.*)$/s);
+  return m ? [m[1], m[2]] : [t, ''];
+};
 const zonas = p.ciudad ? [p.ciudad] : ['Tulum', 'Playa del Carmen', 'Cancún'];
 
 const ld = {
@@ -59,10 +64,10 @@ const ld = {
     <nav class="miga" aria-label="Breadcrumb">
       <a href={`/${lang}/`}>INTERI</a><span aria-hidden="true">/</span><span aria-current="page">{t.miga}</span>
     </nav>
-    <h1>{t.h1} <span class="it">{t.cursiva}</span></h1>
+    <h1 data-split>{t.h1} <span class="it">{t.cursiva}</span></h1>
     <div class="ph__pie">
-      <p class="entrada">{t.bajada}</p>
-      <a class="boton" href={wa} rel="noopener">{tp.cotizar}</a>
+      <p class="entrada rv">{t.bajada}</p>
+      <a class="boton rv" style="transition-delay:.15s" href={wa} rel="noopener">{tp.cotizar}</a>
     </div>
   </section>
 
@@ -74,30 +79,38 @@ const ld = {
 
   <section class="banda">
     <div class="bloques">
-      {t.bloques.map((b, i) => (
-        <div class="rv" style={`transition-delay:${i * 0.1}s`}>
-          <i>0{i + 1}</i>
-          <h2>{b.titulo}</h2>
-          <p>{b.texto}</p>
-        </div>
-      ))}
+      {t.bloques.map((b, i) => {
+        const [lead, resto] = partir(b.texto);
+        return (
+          <article class="bloque traza">
+            <div class="bloque__cab">
+              <i>0{i + 1}</i>
+              <h2 data-split>{b.titulo}</h2>
+            </div>
+            <div class="bloque__txt">
+              <p class="bloque__lead rv">{lead}</p>
+              {resto && <p class="rv" style="transition-delay:.12s">{resto}</p>}
+            </div>
+          </article>
+        );
+      })}
     </div>
   </section>
 
   <section class="banda" data-tono="arena">
     <div class="dos">
-      <h2 class="titulo rv">{t.incluyeTitulo}</h2>
-      <ul class="lista rv">{t.incluye.map((x) => <li>{x}</li>)}</ul>
+      <h2 class="titulo" data-split>{t.incluyeTitulo}</h2>
+      <ul class="lista">{t.incluye.map((x, i) => <li class="rv" style={`transition-delay:${i * 0.06}s`}>{x}</li>)}</ul>
     </div>
-    <div class="cabeza como rv"><h2 class="titulo">{tp.como} <span class="it">{tp.comoCursiva}</span></h2></div>
+    <div class="cabeza como"><h2 class="titulo" data-split>{tp.como} <span class="it">{tp.comoCursiva}</span></h2></div>
     <ol class="pasos">
-      {tp.pasos.map((s, i) => (<li class="rv"><i>{tx.estudio.paso} {i + 1}</i><b>{s.titulo}</b><span>{s.texto}</span></li>))}
+      {tp.pasos.map((s, i) => (<li class="rv" style={`transition-delay:${i * 0.1}s`}><i>{tx.estudio.paso} {i + 1}</i><b>{s.titulo}</b><span>{s.texto}</span></li>))}
     </ol>
   </section>
 
   <section class="banda">
     <div class="dos">
-      <h2 class="titulo rv">{tp.preguntas} <span class="it">{tp.preguntasCursiva}</span></h2>
+      <h2 class="titulo" data-split>{tp.preguntas} <span class="it">{tp.preguntasCursiva}</span></h2>
       <div class="faq rv">
         {t.preguntas.map((q, i) => (
           <details open={i === 0}>
@@ -119,7 +132,7 @@ const ld = {
   </section>
 
   <section class="banda cta" data-tono="noche">
-    <h2 class="rv">{tp.cta} <span class="it">{tp.ctaCursiva}</span></h2>
+    <h2 data-split>{tp.cta} <span class="it">{tp.ctaCursiva}</span></h2>
     <div class="contacto rv">
       <a href={wa} rel="noopener"><small>{tx.contacto.whatsapp}</small>{sitio.telefonoVisible}</a>
       <a href={`mailto:${sitio.correo}`}><small>{tx.contacto.correo}</small>{sitio.correo}</a>
@@ -143,15 +156,19 @@ const ld = {
   .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
   .crece { height: 190vh; position: relative; }
   .crece .pin { padding-top: var(--cab); display: grid; }
+  .crece :global(.crece__foto img) { transform: scale(calc(1.15 - var(--p, 0) * 0.15)); }
   .crece :global(.crece__foto) {
     width: 100%; height: 100%;
     clip-path: inset(calc((1 - var(--p, 0)) * 14vh) calc((1 - var(--p, 0)) * 16vw) round calc((1 - var(--p, 0)) * 40px));
   }
 
-  .bloques { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px clamp(24px, 4vw, 64px); }
-  .bloques i { font-style: normal; color: var(--acc); font-size: 13px; display: block; border-top: 1px solid var(--line); padding-top: 14px; margin-bottom: 18px; }
-  .bloques h2 { margin: 0 0 14px; font-weight: 300; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; letter-spacing: -0.01em; }
-  .bloques p { margin: 0; color: var(--mute); font-size: 17px; }
+  .bloques { display: grid; gap: 0; }
+  .bloque { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 24px 6vw; padding: clamp(40px, 6vw, 88px) 0; }
+  .bloque__cab { position: sticky; top: calc(var(--cab) + 32px); align-self: start; }
+  .bloques i { font-style: normal; color: var(--acc); font-size: 13px; display: block; margin-bottom: 14px; letter-spacing: 0.1em; }
+  .bloques h2 { margin: 0; font-weight: 300; font-size: clamp(28px, 3.4vw, 50px); line-height: 1.08; letter-spacing: -0.015em; max-width: 14em; }
+  .bloque__txt p { margin: 0; color: var(--mute); font-size: 17px; max-width: 54ch; }
+  .bloque__txt .bloque__lead { color: var(--ink); font-size: clamp(21px, 1.9vw, 27px); font-weight: 300; line-height: 1.35; margin-bottom: 20px; }
 
   .dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 32px 5vw; align-items: start; }
   .lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -184,7 +201,8 @@ const ld = {
   .contacto small { display: block; font-size: 13px; color: var(--mute); font-weight: 400; }
 
   @media (max-width: 900px) {
-    .bloques { grid-template-columns: minmax(0, 1fr); }
+    .bloque { grid-template-columns: minmax(0, 1fr); }
+    .bloque__cab { position: static; }
   }
   @media (max-width: 760px) {
     .ph__pie, .dos { grid-template-columns: minmax(0, 1fr); }

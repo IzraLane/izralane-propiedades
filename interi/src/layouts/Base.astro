@@ -73,6 +73,7 @@ const anclas = [
       <a class="logo" href={`/${lang}/`} aria-label={tx.nav.inicio} set:html={marca} />
       {anclas.map(([id, t]) => <a class="nv" href={`/${lang}/#${id}`}>{t}</a>)}
       <a class="idioma" href={`/${otro}/${rutaDe(otro)}`} hreflang={otro} lang={otro} data-idioma={otro} aria-label={tx.nav.idiomaLargo}>{tx.nav.idioma}</a>
+      <span class="avance" aria-hidden="true"></span>
     </header>
     <nav class="mnav" aria-label="INTERI">
       {anclas.map(([id, t]) => <a href={`/${lang}/#${id}`}>{t}</a>)}
@@ -115,7 +116,10 @@ const anclas = [
     background: color-mix(in srgb, var(--bg) 90%, transparent);
     backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line); transition: background-color 0.7s, border-color 0.7s;
+    animation: bajar 1s cubic-bezier(0.2, 0.7, 0.1, 1) 0.9s backwards;
   }
+  @keyframes bajar { from { transform: translateY(-100%); opacity: 0; } }
+  .top > .avance { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; padding: 0; border: 0; background: var(--acc); transform: scaleX(var(--avance, 0)); transform-origin: left; }
   .top > * { padding: 0 14px; height: 100%; display: flex; align-items: center; border-left: 1px solid var(--line); font-size: 14px; color: var(--mute); transition: color 0.3s; }
   .top > :first-child { border-left: 0; padding-left: 0; }
   .top a:hover { color: var(--ink); }

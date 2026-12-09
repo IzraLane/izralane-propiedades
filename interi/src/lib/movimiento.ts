@@ -47,7 +47,28 @@ export function iniciarMovimiento() {
     (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
     { rootMargin: '0px 0px -10% 0px' },
   );
-  document.querySelectorAll('.rv, [data-split], .cortina, .traza, .etiqueta').forEach((el) => io.observe(el));
+  document.querySelectorAll('.rv, [data-split], .cortina, .traza, .etiqueta, .capitulo').forEach((el) => io.observe(el));
+
+  // Cabecera: clara sobre la foto de portada, se esconde al bajar y vuelve al subir.
+  const top = document.querySelector<HTMLElement>('.top');
+  const sobreFoto = document.body.hasAttribute('data-sobre-foto');
+  const contacto = document.getElementById('contacto');
+  const pie = document.querySelector<HTMLElement>('.pie');
+  let yAnt = scrollY;
+  function cabecera() {
+    const y = scrollY, H = innerHeight;
+    if (top && !document.body.classList.contains('menu-abierto')) {
+      top.classList.toggle('claro', sobreFoto && y < H * 0.92 - 64);
+      if (Math.abs(y - yAnt) > 6) { top.classList.toggle('oculto', y > yAnt && y > H * 0.6); yAnt = y; }
+    }
+    const fin = [contacto, pie].some((el) => el && el.getBoundingClientRect().top < H * 0.9);
+    document.body.classList.toggle('con-flota', y > H * 0.8 && !fin);
+  }
+
+  // Tarjetas apiladas: la de abajo se encoge y oscurece cuando la siguiente la cubre.
+  const pilas = [...document.querySelectorAll<HTMLElement>('[data-apilar]')].map((c) => [...c.querySelectorAll<HTMLElement>('.tarjeta')]);
+  // Líneas de tiempo: la línea se llena y cada paso se enciende al cruzar el 60 % de la pantalla.
+  const lineas = [...document.querySelectorAll<HTMLElement>('[data-linea]')].map((l) => ({ l, pasos: [...l.querySelectorAll<HTMLElement>('[data-paso]')] }));
 
   // Listas que se activan al cruzar el centro de la pantalla (servicios)
   document.querySelectorAll<HTMLElement>('[data-lista]').forEach((lista) => {
@@ -85,6 +106,19 @@ export function iniciarMovimiento() {
   function cuadro() {
     pendiente = false;
     const H = innerHeight;
+    cabecera();
+    for (const cartas of pilas) {
+      for (let i = 0; i < cartas.length - 1; i++) {
+        const a = cartas[i].getBoundingClientRect(), b = cartas[i + 1].getBoundingClientRect();
+        const q = clamp(1 - (b.top - a.top) / Math.max(1, a.height));
+        cartas[i].style.setProperty('--q', q.toFixed(3));
+      }
+    }
+    for (const { l, pasos } of lineas) {
+      const r = l.getBoundingClientRect();
+      l.style.setProperty('--p', clamp((H * 0.6 - r.top) / Math.max(1, r.height)).toFixed(4));
+      pasos.forEach((p) => p.classList.toggle('on', p.getBoundingClientRect().top < H * 0.6));
+    }
     const max = raiz.scrollHeight - H;
     raiz.style.setProperty('--avance', (max > 0 ? clamp(scrollY / max) : 0).toFixed(4));
     for (const s of escenas) {
@@ -121,7 +155,7 @@ export function iniciarMovimiento() {
       const r = d.getBoundingClientRect();
       if (r.top < mitad && r.bottom > mitad) t = d.dataset.tono!;
     }
-    document.body.classList.toggle('tono-arena', t === 'arena');
+    document.body.classList.toggle('tono-losa', t === 'losa' || t === 'arena');
     document.body.classList.toggle('tono-noche', t === 'noche');
   }
   const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(cuadro); } };

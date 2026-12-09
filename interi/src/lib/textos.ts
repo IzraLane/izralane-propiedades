@@ -10,12 +10,14 @@ const es = {
     descripcion:
       'Estudio de diseño de interiores y muebles a medida en Tulum, Playa del Carmen y Cancún: mobiliario de diseño, amueblado de departamentos, rentas vacacionales y desarrollos.',
   },
-  nav: { proyectos: 'Proyectos', estudio: 'Estudio', ediciones: 'Ediciones', contacto: 'Contacto', idioma: 'EN', idiomaLargo: 'English', saltar: 'Saltar al contenido', inicio: 'INTERI, inicio' },
+  nav: { proyectos: 'Proyectos', estudio: 'Estudio', servicios: 'Servicios', proceso: 'Proceso', zonas: 'Zonas', ediciones: 'Ediciones', contacto: 'Contacto', idioma: 'EN', idiomaLargo: 'English', saltar: 'Saltar al contenido', inicio: 'INTERI, inicio', menu: 'Menú', cerrar: 'Cerrar', cotizar: 'Cotizar', cotizarLargo: 'Cotizar por WhatsApp', escribenos: 'Escríbenos' },
   pendiente: 'Imagen pendiente',
   hero: {
     bajada: 'Diseño de interiores, muebles a medida y amueblado de departamentos en Tulum, Playa del Carmen y Cancún.',
     linea: 'Design & Architecture',
     lugar: 'Riviera Maya · México',
+    h1: 'Interiorismo y muebles a medida',
+    h1b: 'en la Riviera Maya.',
     desliza: 'Desliza',
   },
   tres: {
@@ -133,12 +135,14 @@ const en: Textos = {
     descripcion:
       'Interior design and custom furniture studio in Tulum, Playa del Carmen and Cancún: designer furniture, condo and vacation rental furnishing, and developments.',
   },
-  nav: { proyectos: 'Projects', estudio: 'Studio', ediciones: 'Editions', contacto: 'Contact', idioma: 'ES', idiomaLargo: 'Español', saltar: 'Skip to content', inicio: 'INTERI, home' },
+  nav: { proyectos: 'Projects', estudio: 'Studio', servicios: 'Services', proceso: 'Process', zonas: 'Locations', ediciones: 'Editions', contacto: 'Contact', idioma: 'ES', idiomaLargo: 'Español', saltar: 'Skip to content', inicio: 'INTERI, home', menu: 'Menu', cerrar: 'Close', cotizar: 'Get a quote', cotizarLargo: 'Get a quote on WhatsApp', escribenos: 'Write to us' },
   pendiente: 'Image pending',
   hero: {
     bajada: 'Interior design, custom furniture and condo furniture packages in Tulum, Playa del Carmen and Cancun.',
     linea: 'Design & Architecture',
     lugar: 'Riviera Maya · Mexico',
+    h1: 'Interior design and custom furniture',
+    h1b: 'in the Riviera Maya.',
     desliza: 'Scroll',
   },
   tres: {

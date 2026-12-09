@@ -1,9 +1,10 @@
 ---
-import '@fontsource-variable/jost';
-import '@fontsource/cormorant-garamond/400-italic.css';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/instrument-sans';
 import '../styles/global.css';
 import marca from '../interi-wordmark.svg?raw';
-import { sitio } from '../config';
+import { sitio, enlaceWhatsApp } from '../config';
 import { textos, otroIdioma, type Idioma } from '../lib/textos';
 import { paginas, rutaPagina } from '../lib/paginas';
 
@@ -14,8 +15,10 @@ interface Props {
   ruta?: string | Record<Idioma, string>; // después de /es/; objeto si la URL cambia por idioma
   imagen?: string | null; // nombre de foto para redes
   jsonLd?: object;
+  sobreFoto?: boolean; // la página abre con foto a pantalla completa: cabecera clara al inicio
+  intro?: boolean; // telón de entrada (solo portada, una vez por sesión)
 }
-const { lang, titulo, descripcion, ruta = '', imagen, jsonLd } = Astro.props;
+const { lang, titulo, descripcion, ruta = '', imagen, jsonLd, sobreFoto = false, intro = false } = Astro.props;
 const tx = textos[lang];
 const otro = otroIdioma(lang);
 const rutaDe = (l: Idioma) => (typeof ruta === 'string' ? ruta : ruta[l]);
@@ -36,18 +39,22 @@ const ld = jsonLd ?? {
   parentOrganization: { '@type': 'Organization', name: 'Izra Lane', url: sitio.izralane },
 };
 const anclas = [
-  ['proyectos', tx.nav.proyectos],
   ['estudio', tx.nav.estudio],
+  ['servicios', tx.nav.servicios],
+  ['proyectos', tx.nav.proyectos],
+  ['proceso', tx.nav.proceso],
+  ['zonas', tx.nav.zonas],
   ['ediciones', tx.nav.ediciones],
   ['contacto', tx.nav.contacto],
 ].filter(([id]) => id !== 'proyectos' || sitio.proyectos.length > 0);
+const wa = enlaceWhatsApp(tx.contacto.mensaje);
 ---
 
 <!doctype html>
 <html lang={lang} class="sin-js">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{titulo ?? tx.meta.titulo}</title>
     <meta name="description" content={descripcion ?? tx.meta.descripcion} />
     <link rel="canonical" href={url(lang)} />
@@ -55,7 +62,7 @@ const anclas = [
     <link rel="alternate" hreflang="en" href={url('en')} />
     <link rel="alternate" hreflang="x-default" href={url('es')} />
     {sitio.modoPrevio && <meta name="robots" content="noindex, nofollow" />}
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#efeae2" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="INTERI" />
@@ -66,36 +73,105 @@ const anclas = [
     {og && <meta property="og:image" content={og} />}
     {og && <meta name="twitter:card" content="summary_large_image" />}
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    {intro && <script is:inline>try{if(sessionStorage.getItem('interi-intro'))document.documentElement.classList.add('visto');sessionStorage.setItem('interi-intro','1')}catch(e){}</script>}
   </head>
-  <body>
+  <body data-sobre-foto={sobreFoto ? '' : undefined}>
+    {
+      intro && (
+        <div class="intro" aria-hidden="true">
+          <span class="intro__marca" set:html={marca} />
+          <span class="intro__linea" />
+        </div>
+      )
+    }
     <a class="saltar" href="#contenido">{tx.nav.saltar}</a>
-    <header class="top" style={`--n:${anclas.length}`}>
+
+    <header class:list={['top', { claro: sobreFoto }]}>
+      <button class="top__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu>
+        <span class="hamb" aria-hidden="true"><i></i><i></i></span><span class="top__txt" data-abrir>{tx.nav.menu}</span><span class="top__txt" data-cerrar hidden>{tx.nav.cerrar}</span>
+      </button>
       <a class="logo" href={`/${lang}/`} aria-label={tx.nav.inicio} set:html={marca} />
-      {anclas.map(([id, t]) => <a class="nv" href={`/${lang}/#${id}`}>{t}</a>)}
-      <a class="idioma" href={`/${otro}/${rutaDe(otro)}`} hreflang={otro} lang={otro} data-idioma={otro} aria-label={tx.nav.idiomaLargo}>{tx.nav.idioma}</a>
+      <div class="top__der">
+        <a class="idioma" href={`/${otro}/${rutaDe(otro)}`} hreflang={otro} lang={otro} data-idioma={otro} aria-label={tx.nav.idiomaLargo}>{tx.nav.idioma}</a>
+        <a class="top__cta" href={wa} rel="noopener">{tx.nav.cotizar}</a>
+      </div>
       <span class="avance" aria-hidden="true"></span>
     </header>
-    <nav class="mnav" aria-label="INTERI">
-      {anclas.map(([id, t]) => <a href={`/${lang}/#${id}`}>{t}</a>)}
-    </nav>
+
+    <div class="menu" id="menu" hidden>
+      <nav class="menu__prin" aria-label="INTERI">
+        <ol>
+          {anclas.map(([id, t], i) => (
+            <li style={`--i:${i}`}><a href={`/${lang}/#${id}`} data-cierra><span class="menu__n">{String(i + 1).padStart(2, '0')}</span><span class="menu__t">{t}</span></a></li>
+          ))}
+        </ol>
+      </nav>
+      <div class="menu__pie">
+        <div>
+          <p class="mini">{tx.pie.servicios}</p>
+          {servicios.map((p) => <a href={rutaPagina(p, lang)}>{p.t[lang].nav}</a>)}
+        </div>
+        <div>
+          <p class="mini">{tx.pie.ciudades}</p>
+          {ciudades.slice(0, 3).map((p) => <a href={rutaPagina(p, lang)}>{p.t[lang].miga}</a>)}
+        </div>
+        <div>
+          <p class="mini">{tx.contacto.whatsapp}</p>
+          <a href={wa} rel="noopener">{sitio.telefonoVisible}</a>
+          <a href={`mailto:${sitio.correo}`}>{tx.contacto.correo}</a>
+        </div>
+      </div>
+    </div>
+
     <main id="contenido" tabindex="-1"><slot /></main>
-    <nav class="mapa" aria-label={tx.pie.servicios}>
-      <div>
-        <small>{tx.pie.servicios}</small>
-        {servicios.map((p) => <a href={rutaPagina(p, lang)}>{p.t[lang].nav}</a>)}
+
+    <a class="flota" href={wa} rel="noopener" aria-label={tx.nav.cotizarLargo}>
+      <span class="flota__punto" aria-hidden="true"></span>{tx.nav.cotizarLargo}
+    </a>
+
+    <footer class="pie" data-tono="noche">
+      <div class="pie__cols">
+        <div>
+          <p class="mini">{tx.pie.servicios}</p>
+          {servicios.map((p) => <a href={rutaPagina(p, lang)}>{p.t[lang].nav}</a>)}
+        </div>
+        <div>
+          <p class="mini">{tx.pie.ciudades}</p>
+          {ciudades.map((p) => <a href={rutaPagina(p, lang)}>{p.t[lang].miga}</a>)}
+        </div>
+        <div>
+          <p class="mini">{tx.nav.contacto}</p>
+          <a href={wa} rel="noopener">WhatsApp · {sitio.telefonoVisible}</a>
+          <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>
+          <span>{tx.contacto.zonasTexto}</span>
+        </div>
       </div>
-      <div>
-        <small>{tx.pie.ciudades}</small>
-        {ciudades.map((p) => <a href={rutaPagina(p, lang)}>{p.t[lang].miga}</a>)}
+      <div class="pie__marca rv" aria-hidden="true" set:html={marca} />
+      <div class="pie__base">
+        <span>© {new Date().getFullYear()} {tx.pie.estudio}</span>
+        <a href={`${sitio.izralane}/${lang}/`} class="pie__izra">{tx.pie.hermano}</a>
       </div>
-    </nav>
-    <footer class="pie">
-      <span>© {new Date().getFullYear()} {tx.pie.estudio}</span>
-      <a href={`${sitio.izralane}/${lang}/`}>{tx.pie.hermano}</a>
     </footer>
+
     <script>
       import { iniciarMovimiento } from '../lib/movimiento';
       iniciarMovimiento();
+
+      // Menú a pantalla completa
+      const boton = document.querySelector<HTMLButtonElement>('[data-menu]')!;
+      const menu = document.getElementById('menu')!;
+      const abrir = (si: boolean) => {
+        boton.setAttribute('aria-expanded', String(si));
+        boton.querySelector<HTMLElement>('[data-abrir]')!.hidden = si;
+        boton.querySelector<HTMLElement>('[data-cerrar]')!.hidden = !si;
+        document.body.classList.toggle('menu-abierto', si);
+        if (si) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('abierto')); }
+        else { menu.classList.remove('abierto'); setTimeout(() => { if (!menu.classList.contains('abierto')) menu.hidden = true; }, 700); }
+      };
+      boton.addEventListener('click', () => abrir(boton.getAttribute('aria-expanded') !== 'true'));
+      menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => abrir(false)));
+      addEventListener('keydown', (e) => { if (e.key === 'Escape' && boton.getAttribute('aria-expanded') === 'true') { abrir(false); boton.focus(); } });
+
       document.querySelectorAll<HTMLAnchorElement>('[data-idioma]').forEach((a) =>
         a.addEventListener('click', () => {
           try { localStorage.setItem('idioma', a.dataset.idioma!); } catch (e) {}
@@ -109,38 +185,106 @@ const anclas = [
 <style>
   .saltar { position: absolute; left: 1rem; top: -4rem; z-index: 100; padding: 0.75rem 1rem; background: var(--noche); color: var(--crema); }
   .saltar:focus { top: 1rem; }
-  .top {
-    position: fixed; inset: 0 0 auto 0; z-index: 10; display: grid;
-    grid-template-columns: minmax(140px, 1.4fr) repeat(var(--n, 4), minmax(0, 1fr)) auto;
-    align-items: center; height: var(--cab); padding: 0 20px;
-    background: color-mix(in srgb, var(--bg) 90%, transparent);
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line); transition: background-color 0.7s, border-color 0.7s;
-    animation: bajar 1s cubic-bezier(0.2, 0.7, 0.1, 1) 0.9s backwards;
+
+  /* Telón de entrada */
+  .intro {
+    position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: var(--noche); color: var(--crema);
+    animation: intro-sube 1s var(--telon) 1.5s forwards; pointer-events: none;
   }
-  @keyframes bajar { from { transform: translateY(-100%); opacity: 0; } }
-  .top > .avance { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; padding: 0; border: 0; background: var(--acc); transform: scaleX(var(--avance, 0)); transform-origin: left; }
-  .top > * { padding: 0 14px; height: 100%; display: flex; align-items: center; border-left: 1px solid var(--line); font-size: 14px; color: var(--mute); transition: color 0.3s; }
-  .top > :first-child { border-left: 0; padding-left: 0; }
-  .top a:hover { color: var(--ink); }
-  .logo { color: var(--ink) !important; }
-  .logo :global(svg) { width: 96px; height: auto; display: block; }
-  .mnav { display: none; }
-  .mapa { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 5vw; padding: 56px var(--m) 40px; border-top: 1px solid var(--line); font-size: 14px; }
-  .mapa div { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-  .mapa small { color: var(--mute); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
-  .mapa a { color: var(--mute); transition: color 0.3s; }
-  .mapa a:hover { color: var(--ink); }
+  .intro__marca { width: min(62vw, 520px); clip-path: inset(0 100% 0 0); animation: intro-marca 1.1s var(--telon) 0.15s forwards; }
+  .intro__marca :global(svg) { width: 100%; height: auto; display: block; }
+  .intro__linea { position: absolute; left: var(--m); right: var(--m); bottom: 12vh; height: 1px; background: currentColor; opacity: 0.4; transform: scaleX(0); transform-origin: left; animation: intro-linea 1.4s var(--telon) forwards; }
+  @keyframes intro-marca { to { clip-path: inset(0 0 0 0); } }
+  @keyframes intro-linea { to { transform: scaleX(1); } }
+  @keyframes intro-sube { to { transform: translateY(-100%); visibility: hidden; } }
+  :global(html.visto) .intro, :global(html.sin-js) .intro { display: none; }
+
+  /* Cabecera: logo al centro, menú a la izquierda, idioma y cotizar a la derecha.
+     Clara sobre la foto de portada; se esconde al bajar y vuelve al subir. */
+  .top {
+    position: fixed; inset: 0 0 auto 0; z-index: 40; height: var(--cab); padding: 0 var(--m);
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; color: var(--ink);
+    background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    transition: transform 0.7s var(--telon), background-color 0.6s, color 0.6s;
+  }
+  .top.claro { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; color: #f7f2ea; }
+  :global(.top.oculto) { transform: translateY(-100%); }
+  :global(body.menu-abierto) .top { color: var(--crema); background: transparent; backdrop-filter: none; transform: none; }
+  .top__menu { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; justify-self: start; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .hamb { position: relative; width: 22px; height: 8px; }
+  .hamb i { position: absolute; left: 0; right: 0; height: 1px; background: currentColor; transition: transform 0.6s var(--telon), top 0.6s var(--telon); }
+  .hamb i:first-child { top: 0; }
+  .hamb i:last-child { top: 7px; }
+  [aria-expanded='true'] .hamb i:first-child { top: 4px; transform: rotate(45deg); }
+  [aria-expanded='true'] .hamb i:last-child { top: 4px; transform: rotate(-45deg); }
+  .logo { display: block; }
+  .logo :global(svg) { width: clamp(84px, 8vw, 112px); height: auto; display: block; }
+  .top__der { justify-self: end; display: flex; align-items: center; gap: 22px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .top__der a { min-height: 44px; display: inline-flex; align-items: center; }
+  .top__cta { border-bottom: 1px solid currentColor; min-height: 0 !important; padding-bottom: 2px; }
+  .avance { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; opacity: 0.5; transform: scaleX(var(--avance, 0)); transform-origin: left; }
+  .top.claro .avance { opacity: 0; }
+
+  /* Menú a pantalla completa */
+  .menu {
+    position: fixed; inset: 0; z-index: 35; background: var(--noche); color: var(--crema); overflow-y: auto;
+    padding: calc(var(--cab) + 4vh) var(--m) calc(32px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: space-between; gap: 48px;
+    clip-path: inset(0 0 100% 0); transition: clip-path 0.8s var(--telon);
+  }
+  .menu:global(.abierto) { clip-path: inset(0 0 0 0); }
+  .menu ol { list-style: none; margin: 0; padding: 0; }
+  .menu li { overflow: hidden; border-bottom: 1px solid rgb(236 229 218 / 0.12); }
+  .menu li a { display: flex; align-items: baseline; gap: 18px; padding: 10px 0; transform: translateY(105%); transition: transform 0.9s var(--ease) calc(0.25s + var(--i) * 0.06s); }
+  .menu:global(.abierto) li a { transform: none; }
+  .menu__n { font-size: 11px; letter-spacing: 0.14em; color: #a1988c; width: 2.2em; }
+  .menu__t { font-family: var(--serif); font-size: clamp(40px, 7vw, 96px); line-height: 1; transition: transform 0.6s var(--ease), font-style 0s; }
+  .menu li a:hover .menu__t { transform: translateX(14px); font-style: italic; }
+  .menu__pie { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; font-size: 14px; opacity: 0; transition: opacity 0.6s 0.6s; }
+  .menu:global(.abierto) .menu__pie { opacity: 1; }
+  .menu__pie div { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .menu__pie a { color: #cfc6b9; }
+  .menu__pie a:hover { color: var(--crema); }
+  .menu__pie .mini { margin: 0 0 6px; color: #8d857a; }
+
+  /* Botón fijo de WhatsApp (celular) */
+  .flota {
+    position: fixed; z-index: 30; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); display: none; align-items: center; gap: 10px;
+    padding: 0 22px; min-height: 50px; border-radius: 999px; background: var(--tinta); color: var(--crema); font-size: 14px; white-space: nowrap;
+    box-shadow: 0 12px 40px -12px rgb(0 0 0 / 0.45); transform: translate(-50%, 160%); transition: transform 0.7s var(--telon), background-color 0.4s;
+  }
+  :global(body.con-flota) .flota { transform: translate(-50%, 0); }
+  .flota__punto { width: 7px; height: 7px; border-radius: 50%; background: #5fbf86; box-shadow: 0 0 0 0 rgb(95 191 134 / 0.6); animation: latido 2.4s infinite; }
+  @keyframes latido { 70% { box-shadow: 0 0 0 9px rgb(95 191 134 / 0); } 100% { box-shadow: 0 0 0 0 rgb(95 191 134 / 0); } }
+
+  /* Pie */
+  .pie { background: var(--noche); color: var(--crema); padding: var(--bloque) var(--m) 28px; font-size: 14px; }
+  .pie__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 5vw; }
+  .pie__cols div { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .pie__cols a, .pie__cols span { color: #b9b0a3; transition: color 0.3s; }
+  .pie__cols a:hover { color: var(--crema); }
+  .pie .mini { margin: 0 0 8px; color: #7f776c; }
+  .pie__marca { margin: clamp(56px, 10vw, 140px) 0 24px; color: var(--crema); }
+  .pie__marca :global(svg) { width: 100%; height: auto; display: block; }
+  .pie__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 20px; border-top: 1px solid rgb(236 229 218 / 0.14); font-size: 12px; color: #8d857a; }
+  .pie__izra { display: inline-flex; align-items: center; gap: 8px; }
+  .pie__izra::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #2f7a68; }
+
   @media (max-width: 760px) {
-    .top { grid-template-columns: 1fr auto; height: 52px; }
-    .top > .nv { display: none; }
-    .mapa { grid-template-columns: minmax(0, 1fr); }
-    .mnav {
-      display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; justify-content: space-around;
-      padding: 10px 8px calc(10px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); font-size: 14px;
-      transition: background-color 0.7s;
-    }
-    .mnav a { min-height: 32px; display: flex; align-items: center; }
-    :global(.pie) { padding-bottom: 72px; }
+    :root { --cab: 58px; }
+    .top__cta { display: none !important; }
+    .top__txt { display: none; }
+    .top__menu { min-width: 44px; }
+    .hamb { width: 26px; }
+    .menu { justify-content: flex-start; }
+    .menu__t { font-size: clamp(36px, 11vw, 52px); }
+    .menu__pie { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .menu__pie div:last-child { grid-column: 1 / -1; }
+    .flota { display: inline-flex; }
+    .pie { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+    .pie__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .pie__cols div:last-child { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .intro { display: none; }
   }
 </style>

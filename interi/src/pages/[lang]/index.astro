@@ -53,7 +53,9 @@ const oficios = tx.estudio.red.oficios;
       </div>
       <div class="hero__marca">
         <span class="hero__interior" set:html={interior} />
-        <span class="hero__desc">{tx.hero.linea}</span>
+        <span class="hero__desc" aria-label={tx.hero.linea}>
+          {tx.hero.linea.split('').map((c) => (c === ' ' ? <i aria-hidden="true"></i> : <span aria-hidden="true">{c}</span>))}
+        </span>
       </div>
       <div class="desliza" aria-hidden="true"><span>{tx.hero.desliza}</span><i></i></div>
       <div class="hero__txt">
@@ -329,7 +331,12 @@ const oficios = tx.estudio.red.oficios;
   }
   .hero__ventana { position: absolute; inset: 0; clip-path: inset(calc(50% - var(--a) * 50%) calc(8vw - var(--a) * 8vw)); }
   .hero :global(.hero__foto) { position: absolute; inset: -6vh 0; transform: scale(calc(1.25 - var(--a) * 0.23 + var(--c) * 0.06)) translateY(calc(var(--c) * -4vh)); will-change: transform; }
-  .hero__sombra { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(18 16 14 / 0.25), rgb(18 16 14 / 0.05) 35%, rgb(18 16 14 / 0.65)); opacity: calc(0.4 + var(--b) * 0.6); }
+  /* Velo para que el titular se lea: más oscuro donde está el texto (abajo en escritorio, arriba en celular) */
+  .hero__sombra {
+    position: absolute; inset: 0; opacity: calc(0.35 + var(--b) * 0.65);
+    background: linear-gradient(180deg, rgb(18 16 14 / 0.3), rgb(18 16 14 / 0.12) 35%, rgb(18 16 14 / 0.55) 68%, rgb(18 16 14 / 0.82)), rgb(18 16 14 / 0.12);
+  }
+  .hero__txt { text-shadow: 0 1px 24px rgb(18 16 14 / 0.35); }
   .hero__marca {
     position: absolute; left: 50%; top: 50%; display: grid; justify-items: center; gap: 22px; width: min(78vw, 640px);
     transform: translate(-50%, calc(-50% - var(--a) * 22vh)) scale(calc(1 - var(--a) * 0.45)); opacity: calc(1 - var(--b) * 1.6);
@@ -337,7 +344,14 @@ const oficios = tx.estudio.red.oficios;
   .hero__interior { width: 100%; clip-path: inset(0 100% 0 0); animation: marca-entra 1s var(--telon) 0.2s forwards; }
   .hero__interior :global(svg) { width: 100%; height: auto; display: block; overflow: visible; animation: marca-centra 0.9s var(--telon) 1.4s forwards; }
   .hero__interior :global(.or) { animation: marca-or 0.7s var(--telon) 1.3s forwards; }
-  .hero__desc { font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: #b9b0a3; opacity: 0; transform: translateY(8px); animation: marca-desc 0.8s var(--ease) 1.9s forwards; }
+  /* Descriptor repartido de orilla a orilla bajo INTERI (INTERI ocupa el 70.4 % del ancho del dibujo INTERIOR) */
+  .hero__marca { justify-items: stretch; }
+  .hero__desc {
+    display: flex; justify-content: space-between; align-items: baseline; width: 70.4%; justify-self: center;
+    font-size: clamp(10px, 1vw, 13px); text-transform: uppercase; color: #c9c0b3; line-height: 1;
+    opacity: 0; transform: translateY(8px); animation: marca-desc 0.8s var(--ease) 1.9s forwards;
+  }
+  .hero__desc i { width: 0.5em; }
   @keyframes marca-entra { to { clip-path: inset(0 0 0 0); } }
   @keyframes marca-or { to { opacity: 0; transform: translateX(6%); } }
   @keyframes marca-centra { to { transform: translateX(14.8%); } }
@@ -535,6 +549,8 @@ const oficios = tx.estudio.red.oficios;
     .hero__gancho { font-size: clamp(44px, 12.4vw, 62px); }
     .hero__h1 { font-size: 17px; }
     .hero__txt { top: calc(var(--cab) + 14svh); bottom: auto; }
+    .hero__sombra { background: linear-gradient(180deg, rgb(18 16 14 / 0.62), rgb(18 16 14 / 0.5) 45%, rgb(18 16 14 / 0.12) 70%, rgb(18 16 14 / 0.55)); }
+    .hero__desc { font-size: 9px; }
     .hero__base { font-size: 9px; flex-direction: column; gap: 4px; }
     .mani { height: 200vh; }
     .mani__txt { font-size: clamp(32px, 9.4vw, 44px); line-height: 1.12; }

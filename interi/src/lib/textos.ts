@@ -14,8 +14,9 @@ const es = {
   pendiente: 'Imagen pendiente',
   hero: {
     bajada: 'Diseño de interiores, muebles a medida y amueblado de departamentos en Tulum, Playa del Carmen y Cancún.',
-    linea: 'Design & Architecture',
+    linea: 'Interior Design Studio',
     lugar: 'Riviera Maya · México',
+    gancho: 'Diseñamos, fabricamos e instalamos.',
     h1: 'Interiorismo y muebles a medida',
     h1b: 'en la Riviera Maya.',
     desliza: 'Desliza',
@@ -46,7 +47,25 @@ const es = {
       'interiores-cancun': 'Departamentos, casas y desarrollos',
     } as Record<string, string>,
   },
-  frase: { antes: 'Interiores que respiran el Caribe:', cursiva: 'luz filtrada,', despues: 'materiales que envejecen bien y piezas elegidas una por una.' },
+  frase: { antes: 'Diseño de interiores, carpintería a medida y amueblado completo.', cursiva: 'Un solo estudio responsable,', despues: 'del plano a la entrega.' },
+  obras: {
+    etiqueta: 'Nuestros proyectos',
+    titulo: 'Obras',
+    cursiva: 'seleccionadas.',
+    texto: 'Una muestra de nuestro trabajo reciente.',
+    privado: 'El book completo de proyectos se comparte en privado.',
+    obra: 'Obra',
+    pendiente: 'Foto por confirmar',
+    boton: 'Solicitar el book completo',
+    mensaje: 'Hola, me gustaría solicitar el book completo de proyectos de INTERI.',
+  },
+  cta: {
+    boton: 'Agenda una presentación',
+    corto: 'Agendar',
+    sub: 'Videollamada y propuesta inicial sin costo.',
+    mensaje: 'Hola, quiero agendar una videollamada con INTERI para presentar mi proyecto.',
+  },
+  testimonios: { etiqueta: 'Clientes', titulo: 'En palabras de', cursiva: 'nuestros clientes.' },
   terraza: 'Terraza',
   proyectos: { titulo: 'Proyectos', zonas: 'Tulum · Playa del Carmen' },
   estudio: {
@@ -123,7 +142,7 @@ const es = {
     cta: 'Cuéntanos de tu',
     ctaCursiva: 'proyecto.',
   },
-  pie: { estudio: 'INTERI Design & Architecture · Tulum · Playa del Carmen · Cancún', hermano: 'Estudio hermano de Izra Lane', servicios: 'Servicios', ciudades: 'Ciudades' },
+  pie: { estudio: 'INTERI Interior Design Studio · Tulum · Playa del Carmen · Cancún', hermano: 'Estudio hermano de Izra Lane', servicios: 'Servicios', ciudades: 'Ciudades' },
   error: { titulo: 'Esta página no existe.', volver: 'Volver al inicio' },
 };
 
@@ -139,8 +158,9 @@ const en: Textos = {
   pendiente: 'Image pending',
   hero: {
     bajada: 'Interior design, custom furniture and condo furniture packages in Tulum, Playa del Carmen and Cancun.',
-    linea: 'Design & Architecture',
+    linea: 'Interior Design Studio',
     lugar: 'Riviera Maya · Mexico',
+    gancho: 'You’re miles away. We’re on site.',
     h1: 'Interior design and custom furniture',
     h1b: 'in the Riviera Maya.',
     desliza: 'Scroll',
@@ -171,7 +191,25 @@ const en: Textos = {
       'interiores-cancun': 'Condos, homes and developments',
     } as Record<string, string>,
   },
-  frase: { antes: 'Interiors that breathe the Caribbean:', cursiva: 'filtered light,', despues: 'materials that age gracefully and pieces chosen one by one.' },
+  frase: { antes: 'Your home in Mexico, designed, built and installed while you’re away.', cursiva: 'One studio, one point of contact,', despues: 'from first sketch to handover.' },
+  obras: {
+    etiqueta: 'Our work',
+    titulo: 'Selected',
+    cursiva: 'projects.',
+    texto: 'A glimpse of our recent work.',
+    privado: 'Our full project portfolio is shared privately.',
+    obra: 'Project',
+    pendiente: 'Photo coming soon',
+    boton: 'Request the full portfolio',
+    mensaje: 'Hi, I’d like to request INTERI’s full project portfolio.',
+  },
+  cta: {
+    boton: 'Book a presentation',
+    corto: 'Book a call',
+    sub: 'Video call and initial proposal at no cost.',
+    mensaje: 'Hi, I’d like to book a video call with INTERI to discuss my project.',
+  },
+  testimonios: { etiqueta: 'Clients', titulo: 'In our', cursiva: 'clients’ words.' },
   terraza: 'Terrace',
   proyectos: { titulo: 'Projects', zonas: 'Tulum · Playa del Carmen' },
   estudio: {
@@ -248,7 +286,7 @@ const en: Textos = {
     cta: 'Tell us about your',
     ctaCursiva: 'project.',
   },
-  pie: { estudio: 'INTERI Design & Architecture · Tulum · Playa del Carmen · Cancún', hermano: 'A sister studio of Izra Lane', servicios: 'Services', ciudades: 'Locations' },
+  pie: { estudio: 'INTERI Interior Design Studio · Tulum · Playa del Carmen · Cancún', hermano: 'A sister studio of Izra Lane', servicios: 'Services', ciudades: 'Locations' },
   error: { titulo: 'This page doesn’t exist.', volver: 'Back home' },
 };
 

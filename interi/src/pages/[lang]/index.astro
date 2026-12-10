@@ -14,14 +14,15 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Idioma;
 const tx = textos[lang];
 const f = sitio.fotos;
-const P = sitio.proyectos;
 const zonas = ['interiores-tulum', 'interiores-playa', 'interiores-cancun'].map(pagina);
 const R = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 let cap = 0;
 const sig = () => R[cap++];
 
 // Manifiesto: palabras que se encienden; tras ciertas palabras entra una foto en línea.
-const PASTILLAS: Record<number, string | null> = { 4: f.estudio, 9: f.paleta, 15: 'sala-2' };
+// Índices por idioma: tras qué palabra entra cada foto.
+const PASTILLAS: Record<number, string | null> =
+  lang === 'es' ? { 2: f.estudio, 5: f.paleta, 14: 'sala-2' } : { 3: f.terraza, 7: f.estudio, 19: f.paleta };
 const manifiesto = [
   ...tx.frase.antes.split(' ').map((w) => ({ w, it: false })),
   ...tx.frase.cursiva.split(' ').map((w) => ({ w, it: true })),
@@ -32,7 +33,11 @@ const FOTO_SERVICIO: Record<string, string | null> = {
   'interiores-playa': f.portada, muebles: f.estudio, mobiliario: 'sala-2', paquetes: f.terraza, desarrollos: 'sala', renovacion: f.paleta,
 };
 const MUESTRAS = ['#7c5a3c', '#a06b43', '#d9cfbf', '#cbbba2', '#e6ded0', '#b7a07a', '#a3593a', '#b0894e'];
-const wa = enlaceWhatsApp(tx.contacto.mensaje);
+const wa = enlaceWhatsApp(tx.cta.mensaje);
+const waBook = enlaceWhatsApp(tx.obras.mensaje);
+const obras = sitio.obras;
+const testimonios = sitio.testimonios;
+const conEdiciones = sitio.ediciones.some((e) => e.foto);
 const oficios = tx.estudio.red.oficios;
 ---
 
@@ -44,10 +49,9 @@ const oficios = tx.estudio.red.oficios;
       <div class="hero__sombra"></div>
       <div class="hero__txt">
         <p class="mini hero__sobre"><span>{tx.hero.linea}</span></p>
-        <h1 class="hero__h1">
-          <span class="ln"><span>{tx.hero.h1}</span></span>
-          <span class="ln it"><span>{tx.hero.h1b}</span></span>
-        </h1>
+        <p class="hero__gancho" aria-hidden="true"><span class="ln"><span>{tx.hero.gancho}</span></span></p>
+        <h1 class="hero__h1"><span class="ln"><span>{tx.hero.h1} <span class="it">{tx.hero.h1b}</span></span></span></h1>
+        <a class="hero__cta" href={wa} rel="noopener"><span>{tx.cta.boton}</span> <span class="flecha">→</span></a>
       </div>
       <div class="hero__base">
         <span>{tx.contacto.zonasTexto}</span>
@@ -117,21 +121,29 @@ const oficios = tx.estudio.red.oficios;
     </div>
   </section>
 
-  {
-    P.length > 0 && (
-      <section class="banda proy" id="proyectos">
-        <p class="capitulo"><b>{sig()}</b>{tx.proyectos.titulo}</p>
-        <div class="proy__lista">
-          {P.map((p) => (
-            <a class="proy__item" href={`/${lang}/proyectos/${p.slug}/`}>
-              <Foto foto={p.portada} alt={p.nombre[lang]} lang={lang} clase="cortina" sizes="(max-width:760px) 100vw, 50vw" />
-              <div class="proy__cap"><span class="serif">{p.nombre[lang]}</span><span class="mini">{p.ciudad} · {p.anio}</span></div>
-            </a>
-          ))}
-        </div>
-      </section>
-    )
-  }
+  <!-- Obras seleccionadas: muestra corta y exclusiva; el book completo se pide por WhatsApp (lo recibe el bot) -->
+  <section class="banda obras" id="proyectos">
+    <p class="capitulo"><b>{sig()}</b>{tx.obras.etiqueta}</p>
+    <div class="obras__cab">
+      <h2 class="titulo" data-split>{tx.obras.titulo} <span class="it">{tx.obras.cursiva}</span></h2>
+      <p class="entrada rv">{tx.obras.texto}</p>
+    </div>
+    <ul class="obras__lista">
+      {obras.map((o, i) => (
+        <li class="rv" style={`transition-delay:${(i % 2) * 0.12}s`}>
+          <Foto foto={o.foto} alt={o.tipo ? `${o.tipo[lang]}${o.ciudad ? ', ' + o.ciudad : ''}` : ''} lang={lang} clase="cortina" sizes="(max-width:760px) 50vw, 25vw" />
+          <div class="obras__cap">
+            <span class="serif">{o.tipo ? o.tipo[lang] : `${tx.obras.obra} 0${i + 1}`}</span>
+            <span class="mini">{o.ciudad ?? tx.obras.pendiente}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <div class="obras__book rv">
+      <p class="serif">{tx.obras.privado}</p>
+      <a class="boton" href={waBook} rel="noopener">{tx.obras.boton} <span class="flecha">→</span></a>
+    </div>
+  </section>
 
   <!-- III · Materiales -->
   <section class="banda mat" data-tono="losa">
@@ -176,6 +188,11 @@ const oficios = tx.estudio.red.oficios;
     </div>
   </section>
 
+  <aside class="banda franja">
+    <p class="serif rv">{tx.cta.sub}</p>
+    <a class="boton rv" href={wa} rel="noopener">{tx.cta.boton} <span class="flecha">→</span></a>
+  </aside>
+
   <!-- V · A distancia: capítulo oscuro con foto que se abre -->
   <section class="lejos" data-tono="noche">
     <div class="banda lejos__cab">
@@ -201,6 +218,23 @@ const oficios = tx.estudio.red.oficios;
     </div>
   </section>
 
+  {
+    testimonios.length > 0 && (
+      <section class="banda testi">
+        <p class="capitulo"><b>{sig()}</b>{tx.testimonios.etiqueta}</p>
+        <h2 class="titulo" data-split>{tx.testimonios.titulo} <span class="it">{tx.testimonios.cursiva}</span></h2>
+        <ul class="testi__lista">
+          {testimonios.map((t, i) => (
+            <li class="traza rv" style={`--d:${i * 0.1}s`}>
+              <blockquote class="serif">“{t.texto[lang]}”</blockquote>
+              <p class="mini">{t.nombre} · {t.proyecto[lang]}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
   <!-- VI · Zonas: tarjetas altas, en celular se deslizan de lado -->
   <section class="banda zonas" id="zonas">
     <p class="capitulo"><b>{sig()}</b>{tx.ciudades.etiqueta}</p>
@@ -221,7 +255,8 @@ const oficios = tx.estudio.red.oficios;
     </ul>
   </section>
 
-  <!-- VII · Ediciones -->
+  <!-- VII · Ediciones (se muestra cuando haya fotos de las piezas) -->
+  {conEdiciones && (
   <section class="banda ed" id="ediciones">
     <p class="capitulo"><b>{sig()}</b>{tx.ediciones.titulo}</p>
     <div class="ed__cab">
@@ -249,12 +284,13 @@ const oficios = tx.estudio.red.oficios;
       </div>
     </div>
   </section>
+  )}
 
   <!-- Contacto -->
   <section class="banda cta" id="contacto" data-tono="noche">
     <h2 class="gigante" data-split>{tx.contacto.titulo} <span class="it">{tx.contacto.cursiva}</span></h2>
     <div class="cta__fila">
-      <a class="boton cta__wa rv" href={wa} rel="noopener">{tx.nav.cotizarLargo} <span class="flecha">→</span></a>
+      <div class="cta__bot rv"><a class="boton cta__wa" href={wa} rel="noopener">{tx.cta.boton} <span class="flecha">→</span></a><span class="mini">{tx.cta.sub}</span></div>
       <a class="cta__dato rv" style="transition-delay:.1s" href={`mailto:${sitio.correo}`}><span class="mini">{tx.contacto.correo}</span>{sitio.correo}</a>
       <div class="cta__dato rv" style="transition-delay:.2s"><span class="mini">{tx.contacto.whatsapp}</span>{sitio.telefonoVisible}</div>
     </div>
@@ -272,7 +308,7 @@ const oficios = tx.estudio.red.oficios;
   .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 
   /* Portada */
-  .hero { height: 165vh; position: relative; background: var(--noche); --d0: 1.7s; }
+  .hero { height: 165vh; position: relative; background: var(--noche); --d0: 2.6s; }
   :global(html.visto) .hero { --d0: 0.2s; }
   .hero :global(.hero__foto) {
     position: absolute; inset: -16vh 0 0 0; transform: translateY(calc(var(--p, 0) * 14vh)) scale(calc(1.02 + var(--p, 0) * 0.08)); will-change: transform;
@@ -286,10 +322,12 @@ const oficios = tx.estudio.red.oficios;
   }
   .hero__sobre { color: rgb(247 242 234 / 0.8); margin: 0 0 18px; overflow: hidden; }
   .hero__sobre span { display: inline-block; animation: sube 1.2s var(--ease) var(--d0) backwards; }
-  .hero__h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 8.6vw, 138px); line-height: 0.95; letter-spacing: -0.015em; max-width: 14em; }
+  .hero__gancho { margin: 0 0 18px; font-family: var(--serif); font-size: clamp(48px, 8.4vw, 136px); line-height: 0.95; letter-spacing: -0.015em; max-width: 11em; }
+  .hero__h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(20px, 2vw, 30px); line-height: 1.2; max-width: 26em; color: rgb(247 242 234 / 0.9); }
+  .hero__cta { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 20px; font-size: 14px; letter-spacing: 0.04em; border-bottom: 1px solid rgb(247 242 234 / 0.6); animation: aparece 1s ease calc(var(--d0) + 0.5s) backwards; }
   .ln { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
   .ln > span { display: block; animation: sube 1.4s var(--ease) calc(var(--d0) + 0.1s) backwards; }
-  .ln + .ln > span { animation-delay: calc(var(--d0) + 0.22s); }
+  .hero__h1 .ln > span { animation-delay: calc(var(--d0) + 0.25s); }
   @keyframes sube { from { transform: translateY(110%); } }
   .hero__base {
     position: absolute; left: var(--m); right: var(--m); bottom: calc(28px + env(safe-area-inset-bottom)); display: flex; justify-content: space-between; align-items: center;
@@ -346,10 +384,25 @@ const oficios = tx.estudio.red.oficios;
   .tarjeta p { margin: 0; color: var(--mute); max-width: 34ch; }
   .tarjeta .enlace { align-self: flex-start; margin-top: 8px; }
 
-  /* Proyectos */
-  .proy__lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6vw 3vw; }
-  .proy__item :global(.foto) { aspect-ratio: 4 / 5; }
-  .proy__cap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 12px; font-size: 26px; }
+  /* Obras seleccionadas */
+  .obras__cab { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 20px 6vw; align-items: end; margin-bottom: clamp(36px, 5vw, 72px); }
+  .obras__lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .obras__lista li:nth-child(even) { margin-top: 8vh; }
+  .obras__lista :global(.foto) { aspect-ratio: 3 / 4; }
+  .obras__cap { display: flex; flex-direction: column; gap: 2px; padding-top: 12px; }
+  .obras__cap .serif { font-size: clamp(22px, 2vw, 30px); line-height: 1.1; }
+  .obras__book { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin-top: clamp(48px, 7vw, 104px); padding: clamp(28px, 4vw, 56px); border: 1px solid var(--line); }
+  .obras__book .serif { margin: 0; font-size: clamp(28px, 3vw, 46px); line-height: 1.08; max-width: 16em; }
+
+  /* Franja de invitación */
+  .franja { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding-top: 0; }
+  .franja .serif { margin: 0; font-size: clamp(30px, 3.6vw, 56px); line-height: 1.05; max-width: 14em; }
+
+  /* Testimonios */
+  .testi .titulo { margin-bottom: clamp(36px, 5vw, 64px); }
+  .testi__lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 5vw; }
+  .testi__lista li { padding: 28px 0 40px; }
+  .testi blockquote { margin: 0 0 16px; font-size: clamp(24px, 2.4vw, 36px); line-height: 1.2; }
 
   /* III · Materiales */
   .mat__grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: 6vw; align-items: start; }
@@ -433,13 +486,15 @@ const oficios = tx.estudio.red.oficios;
   .cta { padding-bottom: clamp(64px, 8vw, 120px); }
   .cta .gigante { max-width: 9em; }
   .cta__fila { display: grid; grid-template-columns: auto 1fr 1fr; gap: 28px 5vw; align-items: end; margin-top: clamp(40px, 6vw, 88px); }
+  .cta__bot { display: flex; flex-direction: column; gap: 12px; }
   .cta__wa { min-height: 60px; padding: 0 32px; font-size: 15px; background: var(--crema); color: var(--noche); }
   .cta__dato { display: flex; flex-direction: column; gap: 4px; font-size: clamp(17px, 1.6vw, 22px); overflow-wrap: anywhere; }
 
   /* Celular */
   @media (max-width: 760px) {
     .hero { height: 150vh; }
-    .hero__h1 { font-size: clamp(44px, 12.6vw, 64px); }
+    .hero__gancho { font-size: clamp(44px, 12.4vw, 62px); }
+    .hero__h1 { font-size: 18px; }
     .hero__txt { bottom: calc(86px + env(safe-area-inset-bottom)); }
     .hero__base { font-size: 10px; }
     .mani { height: 200vh; }
@@ -454,7 +509,12 @@ const oficios = tx.estudio.red.oficios;
     .tarjeta__txt { gap: 10px; padding: 22px 20px 24px; }
     .tarjeta h3 { font-size: 38px; }
     .tarjeta p { font-size: 15px; }
-    .proy__lista { grid-template-columns: minmax(0, 1fr); }
+    .obras__cab { grid-template-columns: minmax(0, 1fr); }
+    .obras__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .obras__lista li:nth-child(even) { margin-top: 6vh; }
+    .obras__book { padding: 24px 20px; }
+    .obras__book .boton, .franja .boton { width: 100%; }
+    .testi__lista { grid-template-columns: minmax(0, 1fr); }
     .mat__foto { position: relative; top: 0; margin: 0 calc(var(--m) * -1); }
     .mat__foto :global(.foto) { aspect-ratio: 4 / 4.4; }
     .muestra { width: 28px; height: 28px; }

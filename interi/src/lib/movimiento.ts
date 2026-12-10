@@ -43,8 +43,12 @@ export function iniciarMovimiento() {
   if (!reducir) document.querySelectorAll<HTMLElement>('[data-split]').forEach(partir);
 
   // Aparecer al entrar
+  // Aparece al entrar; si sale por abajo (al subir) se reinicia, para que bajar y subir siempre se sienta vivo.
   const io = new IntersectionObserver(
-    (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
+    (es) => es.forEach((e) => {
+      if (e.isIntersecting) e.target.classList.add('in');
+      else if (!reducir && e.boundingClientRect.top > innerHeight * 0.5) e.target.classList.remove('in');
+    }),
     { rootMargin: '0px 0px -10% 0px' },
   );
   document.querySelectorAll('.rv, [data-split], .cortina, .traza, .etiqueta, .capitulo').forEach((el) => io.observe(el));
@@ -54,16 +58,31 @@ export function iniciarMovimiento() {
   const sobreFoto = document.body.hasAttribute('data-sobre-foto');
   const contacto = document.getElementById('contacto');
   const pie = document.querySelector<HTMLElement>('.pie');
-  let yAnt = scrollY;
+  const apertura = document.querySelector<HTMLElement>('[data-apertura]');
+  let yAnt = scrollY, bajando = false, quieto: number | undefined;
   function cabecera() {
     const y = scrollY, H = innerHeight;
+    const finApertura = apertura ? apertura.offsetTop + apertura.offsetHeight - H * 1.05 : H * 0.92 - 64;
+    document.body.classList.toggle('en-apertura', !!apertura && y < H * 0.5);
     if (top && !document.body.classList.contains('menu-abierto')) {
-      top.classList.toggle('claro', sobreFoto && y < H * 0.92 - 64);
-      if (Math.abs(y - yAnt) > 6) { top.classList.toggle('oculto', y > yAnt && y > H * 0.6); yAnt = y; }
+      top.classList.toggle('claro', sobreFoto && y < finApertura);
+      if (Math.abs(y - yAnt) > 6) {
+        bajando = y > yAnt;
+        top.classList.toggle('oculto', bajando && y > H * 0.6);
+        yAnt = y;
+      }
     }
+    // Botón flotante: solo al subir o al detenerse, nunca mientras el pulgar baja la página.
     const fin = [contacto, pie].some((el) => el && el.getBoundingClientRect().top < H * 0.9);
-    document.body.classList.toggle('con-flota', y > H * 0.8 && !fin);
+    const listo = y > (apertura ? finApertura : H * 0.8) && !fin;
+    document.body.classList.toggle('con-flota', listo && !bajando);
+    clearTimeout(quieto);
+    if (listo && bajando) quieto = window.setTimeout(() => document.body.classList.add('con-flota'), 1100);
   }
+
+  // Cintas que corren solas y se aceleran (o cambian de sentido) con el scroll.
+  const cintas = [...document.querySelectorAll<HTMLElement>('[data-cinta]')].map((c) => ({ c, x: 0 }));
+  let yCinta = scrollY;
 
   // Tarjetas apiladas: la de abajo se encoge y oscurece cuando la siguiente la cubre.
   const pilas = [...document.querySelectorAll<HTMLElement>('[data-apilar]')].map((c) => [...c.querySelectorAll<HTMLElement>('.tarjeta')]);
@@ -98,7 +117,8 @@ export function iniciarMovimiento() {
   function medir() {
     for (const s of pistas) {
       const p = s.querySelector<HTMLElement>('.pista');
-      s.style.setProperty('--dist', ancho() && p ? `${Math.max(0, p.scrollWidth - innerWidth)}px` : '0px');
+      const vale = ancho() || s.hasAttribute('data-movil');
+      s.style.setProperty('--dist', vale && p ? `${Math.max(0, p.scrollWidth - innerWidth)}px` : '0px');
     }
   }
 
@@ -207,6 +227,15 @@ export function iniciarMovimiento() {
   const lenis = new Lenis({ lerp: 0.085, smoothWheel: true, anchors: { offset: -56 } });
   const bucle = (t: number) => {
     lenis.raf(t);
+    if (cintas.length) {
+      const v = scrollY - yCinta; yCinta = scrollY;
+      for (const k of cintas) {
+        const w = k.c.scrollWidth / 2 || 1;
+        k.x -= 0.35 + Math.max(-40, Math.min(40, v)) * 0.6;
+        if (k.x <= -w) k.x += w; if (k.x > 0) k.x -= w;
+        k.c.style.transform = `translate3d(${k.x.toFixed(1)}px,0,0)`;
+      }
+    }
     if (ojo && (seguir.vivo || ojo.classList.contains('vis'))) {
       seguir.x += (seguir.tx - seguir.x) * 0.14;
       seguir.y += (seguir.ty - seguir.y) * 0.14;

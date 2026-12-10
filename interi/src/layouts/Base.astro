@@ -4,7 +4,6 @@ import '@fontsource/instrument-serif/400-italic.css';
 import '@fontsource-variable/instrument-sans';
 import '../styles/global.css';
 import marca from '../interi-wordmark.svg?raw';
-import interior from '../interior-intro.svg?raw';
 import { sitio, enlaceWhatsApp } from '../config';
 import { textos, otroIdioma, type Idioma } from '../lib/textos';
 import { paginas, rutaPagina } from '../lib/paginas';
@@ -74,18 +73,8 @@ const wa = enlaceWhatsApp(tx.cta.mensaje);
     {og && <meta property="og:image" content={og} />}
     {og && <meta name="twitter:card" content="summary_large_image" />}
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
-    {intro && <script is:inline>try{if(sessionStorage.getItem('interi-intro'))document.documentElement.classList.add('visto');sessionStorage.setItem('interi-intro','1')}catch(e){}</script>}
   </head>
   <body data-sobre-foto={sobreFoto ? '' : undefined}>
-    {
-      intro && (
-        <div class="intro" aria-hidden="true">
-          <span class="intro__marca" set:html={interior} />
-          <span class="intro__desc">{tx.hero.linea}</span>
-          <span class="intro__linea" />
-        </div>
-      )
-    }
     <a class="saltar" href="#contenido">{tx.nav.saltar}</a>
 
     <header class:list={['top', { claro: sobreFoto }]}>
@@ -128,7 +117,7 @@ const wa = enlaceWhatsApp(tx.cta.mensaje);
     <main id="contenido" tabindex="-1"><slot /></main>
 
     <a class="flota" href={wa} rel="noopener" aria-label={`${tx.cta.boton}. ${tx.cta.sub}`}>
-      <span class="flota__punto" aria-hidden="true"></span>{tx.cta.boton}
+      <span class="flota__punto" aria-hidden="true"></span>{tx.cta.corto}
     </a>
 
     <footer class="pie" data-tono="noche">
@@ -189,24 +178,6 @@ const wa = enlaceWhatsApp(tx.cta.mensaje);
   .saltar:focus { top: 1rem; }
 
   /* Telón de entrada */
-  /* INTERIOR → se van la O y la R → INTERI + «Interior Design Studio» → sube el telón */
-  .intro {
-    position: fixed; inset: 0; z-index: 60; display: grid; place-content: center; justify-items: center; gap: 22px; background: var(--noche); color: var(--crema);
-    animation: intro-sube 0.9s var(--telon) 2.35s forwards; pointer-events: none;
-  }
-  .intro__marca { width: min(78vw, 640px); clip-path: inset(0 100% 0 0); animation: intro-marca 0.9s var(--telon) 0.1s forwards; }
-  .intro__marca :global(svg) { width: 100%; height: auto; display: block; overflow: visible; animation: intro-centra 0.9s var(--telon) 1.2s forwards; }
-  .intro__marca :global(.or) { animation: intro-or 0.7s var(--telon) 1.1s forwards; }
-  .intro__desc { font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: #b9b0a3; opacity: 0; transform: translateY(8px); animation: intro-desc 0.8s var(--ease) 1.65s forwards; }
-  @keyframes intro-or { to { opacity: 0; transform: translateX(6%); } }
-  @keyframes intro-centra { to { transform: translateX(14.8%); } }
-  @keyframes intro-desc { to { opacity: 1; transform: none; } }
-  .intro__linea { position: absolute; left: var(--m); right: var(--m); bottom: 12vh; height: 1px; background: currentColor; opacity: 0.4; transform: scaleX(0); transform-origin: left; animation: intro-linea 2.3s var(--telon) forwards; }
-  @keyframes intro-marca { to { clip-path: inset(0 0 0 0); } }
-  @keyframes intro-linea { to { transform: scaleX(1); } }
-  @keyframes intro-sube { to { transform: translateY(-100%); visibility: hidden; } }
-  :global(html.visto) .intro, :global(html.sin-js) .intro { display: none; }
-
   /* Cabecera: logo al centro, menú a la izquierda, idioma y cotizar a la derecha.
      Clara sobre la foto de portada; se esconde al bajar y vuelve al subir. */
   .top {
@@ -225,7 +196,8 @@ const wa = enlaceWhatsApp(tx.cta.mensaje);
   .hamb i:last-child { top: 7px; }
   [aria-expanded='true'] .hamb i:first-child { top: 4px; transform: rotate(45deg); }
   [aria-expanded='true'] .hamb i:last-child { top: 4px; transform: rotate(-45deg); }
-  .logo { display: block; }
+  .logo { display: block; transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+  :global(body.en-apertura) .logo { opacity: 0; transform: translateY(-6px); pointer-events: none; }
   .logo :global(svg) { width: clamp(84px, 8vw, 112px); height: auto; display: block; }
   .top__der { justify-self: end; display: flex; align-items: center; gap: 22px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
   .top__der a { min-height: 44px; display: inline-flex; align-items: center; }
@@ -255,12 +227,15 @@ const wa = enlaceWhatsApp(tx.cta.mensaje);
   .menu__pie .mini { margin: 0 0 6px; color: #8d857a; }
 
   /* Botón fijo de WhatsApp (celular) */
+  /* Botón flotante: chico y pegado a la orilla derecha, fuera del centro donde corre el pulgar.
+     Se esconde mientras bajas (no estorba ni se toca por accidente) y vuelve al subir o al detenerte. */
   .flota {
-    position: fixed; z-index: 30; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); display: none; align-items: center; gap: 10px;
-    padding: 0 22px; min-height: 50px; border-radius: 999px; background: var(--tinta); color: var(--crema); font-size: 14px; white-space: nowrap;
-    box-shadow: 0 12px 40px -12px rgb(0 0 0 / 0.45); transform: translate(-50%, 160%); transition: transform 0.7s var(--telon), background-color 0.4s;
+    position: fixed; z-index: 30; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); display: none; align-items: center; gap: 9px;
+    padding: 0 16px; min-height: 44px; border-radius: 999px; background: var(--tinta); color: var(--crema); font-size: 13px; white-space: nowrap;
+    box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.5); transform: translateY(calc(100% + 30px)); transition: transform 0.6s var(--telon);
   }
-  :global(body.con-flota) .flota { transform: translate(-50%, 0); }
+  :global(body.con-flota) .flota { transform: none; }
+  .flota__largo { display: none; }
   .flota__punto { width: 7px; height: 7px; border-radius: 50%; background: #5fbf86; box-shadow: 0 0 0 0 rgb(95 191 134 / 0.6); animation: latido 2.4s infinite; }
   @keyframes latido { 70% { box-shadow: 0 0 0 9px rgb(95 191 134 / 0); } 100% { box-shadow: 0 0 0 0 rgb(95 191 134 / 0); } }
 
@@ -291,8 +266,5 @@ const wa = enlaceWhatsApp(tx.cta.mensaje);
     .pie { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
     .pie__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .pie__cols div:last-child { grid-column: 1 / -1; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .intro { display: none; }
   }
 </style>

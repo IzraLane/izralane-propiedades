@@ -13,7 +13,7 @@ landing/
   src/lib/destacadas.ts← toma hasta 3 propiedades de ../contenido/propiedades (fotos servidas desde listings)
   src/pages/[lang]/index.astro ← la página
   src/lib/instagram.ts ← últimos reels (token en Cloudflare)
-  public/img/, public/video/ ← material de la landing (crear; WebP máx. 1600 px; MP4 ≈1–2 MB sin audio)
+  public/img/, public/video/ ← material de la landing (WebP máx. 1600 px; MP4 ≈1–2 MB sin audio; hero-movil.mp4 = franja vertical para celular)
   public/_headers      ← caché y noindex (Cloudflare)
 ```
 
@@ -22,7 +22,7 @@ landing/
 Landing y listado son sitios independientes con menús distintos; los une el sistema de atrás.
 La landing presenta la marca y solo tiene **tres salidas**: WhatsApp, el listado (listings.izralane.com) e interiorismo (interidesign.com).
 
-Orden: portada con video → banda → propiedades seleccionadas → dos puertas con foto (Propiedades / Interior Design) → reels de Instagram (se ven en un visor dentro de la página) → Izra Lane → "¿Qué te trae al Caribe?" + WhatsApp.
+Orden: portada con video (se abre sola si nadie baja en ~4 s) → banda → Detrás de Izra Lane (dos fotos + un párrafo + tres datos) → dos puertas con foto (Propiedades / Interior Design) → propiedades destacadas (carrusel arrastrable; la tarjeta final "Ver todas" mide el doble) → reels de Instagram en polaroids (se ven en un visor dentro de la página) → "¿Qué te trae al Caribe?" + WhatsApp.
 
 ## Lo que conecta los sitios
 

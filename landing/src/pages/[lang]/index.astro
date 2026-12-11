@@ -5,6 +5,7 @@ import { sitio, enlaceWhatsApp } from '../../config';
 import { textos, idiomas, type Idioma } from '../../lib/textos';
 import { destacadas } from '../../lib/destacadas';
 import { reels } from '../../lib/instagram';
+import { titular } from '../../lib/titular';
 
 export function getStaticPaths() {
   return idiomas.map((lang) => ({ params: { lang } }));
@@ -32,11 +33,10 @@ const polaroids = listaReels.length
   : sitio.modoPrevio
     ? destacadas(lang, 6).map((d) => ({ reel: null as string | null, href: d.url, src: d.foto, texto: d.titulo }))
     : [];
+// El pie de cada polaroid es un titular corto y completo (no el texto cortado a media palabra).
+polaroids.forEach((r) => ((r as any).pie = titular(r.texto)));
 const mostrarReels = polaroids.length > 0;
 const perfiles = tx.contacto.perfiles;
-// **concepto** → <strong>: el ojo lo capta al escanear; el texto completo queda para Google.
-const negritas = (t: string) =>
-  t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 ---
 
 <Base lang={lang}>
@@ -45,7 +45,7 @@ const negritas = (t: string) =>
     <div class="hero__fijo">
     {
       sitio.video.hero ? (
-        <video class="hero__medio" autoplay muted loop playsinline preload="none" poster={sitio.fotos.hero ?? undefined} data-video>
+        <video class="hero__medio" autoplay muted loop playsinline preload="none" poster={sitio.fotos.hero ?? undefined} data-video data-movil={sitio.video.heroMovil ?? undefined}>
           <source src={sitio.video.hero} type="video/mp4" />
         </video>
       ) : sitio.fotos.hero ? (
@@ -80,30 +80,39 @@ const negritas = (t: string) =>
     </div>
   </div>
 
-  <!-- Izra Lane -->
-  <section class="bloque sobre" aria-labelledby="t-sobre">
+  <!-- Detrás de Izra Lane: dos fotos en composición editorial + un párrafo + tres datos -->
+  <section class="bloque sobre" data-mov="vista" aria-labelledby="t-sobre">
     <div class="contenedor sobre__rejilla">
-      {sitio.fotos.sobre ? <img class="sobre__foto" data-aparece src={sitio.fotos.sobre} alt={`Izra Lane · ${tx.sobre.cargo}`} loading="lazy" /> : <div class="sobre__foto foto-pendiente"><span>{tx.puertas.fotoPendiente}</span></div>}
+      <div class="sobre__fotos" data-aparece>
+        {sitio.fotos.sobreAmbiente && (
+          <img
+            class="sobre__ambiente"
+            src={sitio.fotos.sobreAmbiente}
+            srcset={sitio.fotos.sobreAmbiente.includes('-1600.webp') ? [960, 1600].map((w) => `${sitio.fotos.sobreAmbiente!.replace('-1600.webp', `-${w}.webp`)} ${w}w`).join(', ') : undefined}
+            sizes="(max-width: 760px) 80vw, 34vw"
+            alt="" loading="lazy" decoding="async"
+          />
+        )}
+        {sitio.fotos.sobre ? (
+          <img class="sobre__retrato" src={sitio.fotos.sobre} alt={`Izra Lane · ${tx.sobre.cargo}`} loading="lazy" decoding="async" />
+        ) : (
+          <div class="sobre__retrato foto-pendiente"><span>{tx.puertas.fotoPendiente}</span></div>
+        )}
+      </div>
       <div class="sobre__texto" data-aparece>
         <p class="antetitulo" style="--k:0">{tx.sobre.antetitulo}</p>
-        <div style="--k:1">
-          <h2 id="t-sobre" class="sobre__nombre">{tx.sobre.nombre}</h2>
-          <p class="sobre__cargo">{tx.sobre.cargo}</p>
-        </div>
-        <p class="sobre__entrada" style="--k:2">{tx.sobre.entrada}</p>
-        <ol class="pilares">
-          {tx.sobre.pilares.map((pl, i) => (
-            <li class="pilar" style={`--k:${3 + i}`}>
-              <span class="pilar__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <div>
-                <h3 class="pilar__titulo">{pl.titulo}</h3>
-                <p class="pilar__texto" set:html={negritas(pl.texto)} />
-              </div>
-            </li>
+        <h2 id="t-sobre" class="sobre__titulo" style="--k:1">{tx.sobre.titulo}</h2>
+        <p class="sobre__cargo" style="--k:2">{tx.sobre.cargo}</p>
+        <p class="sobre__parrafo" style="--k:3">{tx.sobre.texto}</p>
+        <dl class="sobre__datos" style="--k:4">
+          {tx.sobre.datos.map((d) => (
+            <div class="sobre__dato">
+              <dt>{d.valor}</dt>
+              <dd>{d.texto}</dd>
+            </div>
           ))}
-        </ol>
-        <p class="sobre__cierre" style="--k:6">{tx.sobre.cierre}</p>
-        <a class="boton sobre__cta" style="--k:7" href={enlaceWhatsApp(tx.sobre.ctaMensaje)} rel="noopener" data-wa>{tx.sobre.cta}</a>
+        </dl>
+        <a class="boton sobre__cta" style="--k:5" href={enlaceWhatsApp(tx.sobre.ctaMensaje)} rel="noopener" data-wa>{tx.sobre.cta}</a>
       </div>
     </div>
   </section>
@@ -157,11 +166,20 @@ const negritas = (t: string) =>
             ))}
             <li class="destacadas__item destacadas__item--fin" style={`--i:${seleccion.length}`}>
               <a class="destacadas__fin" href={listado} data-salida="listado-seleccion" draggable="false">
-                <img src={`${sitio.listings}/portada/portada-2-1600.webp`} alt="" loading="lazy" decoding="async" draggable="false" />
+                <img
+                  src={`${sitio.listings}/portada/portada-2-1600.webp`}
+                  srcset={[960, 1600, 2400].map((w) => `${sitio.listings}/portada/portada-2-${w}.webp ${w}w`).join(', ')}
+                  sizes="(max-width: 760px) 92vw, 60rem"
+                  alt="" loading="lazy" decoding="async" draggable="false"
+                />
                 <span class="destacadas__fin-texto">
                   <span class="destacadas__fin-ante">{tx.destacadas.finAnte}</span>
                   <span class="destacadas__fin-titulo">{tx.destacadas.fin}</span>
-                  <span class="destacadas__fin-flecha" aria-hidden="true">→</span>
+                  <span class="destacadas__fin-sub">{tx.destacadas.finTexto}</span>
+                  <span class="destacadas__fin-accion">
+                    <span class="destacadas__fin-flecha" aria-hidden="true">→</span>
+                    {tx.destacadas.finBoton}
+                  </span>
                 </span>
               </a>
             </li>
@@ -182,23 +200,23 @@ const negritas = (t: string) =>
             <a class="boton boton--borde" href={sitio.instagram} rel="noopener" data-salida="instagram">{tx.instagram.seguir}</a>
             {!listaReels.length && <p class="reels__aviso">{tx.instagram.previo}</p>}
           </div>
-          <ul class="polaroids">
-            {polaroids.map((r) => (
-              <li class="polaroid">
+          <ul class="polaroids" data-aparece>
+            {polaroids.map((r, i) => (
+              <li class="polaroid" style={`--k:${i}`}>
                 {r.reel ? (
                   <button class="polaroid__marco" type="button" data-reel={r.reel} aria-label={`${tx.instagram.ver}: ${r.texto}`}>
                     <span class="polaroid__img">
                       <img src={r.src} alt="" loading="lazy" decoding="async" draggable="false" />
                       <span class="reel__play" aria-hidden="true" />
                     </span>
-                    <span class="polaroid__pie">{r.texto}</span>
+                    <span class="polaroid__pie">{(r as any).pie}</span>
                   </button>
                 ) : (
                   <a class="polaroid__marco" href={r.href} data-salida="ficha" draggable="false">
                     <span class="polaroid__img">
                       <img src={r.src} alt="" loading="lazy" decoding="async" draggable="false" />
                     </span>
-                    <span class="polaroid__pie">{r.texto}</span>
+                    <span class="polaroid__pie">{(r as any).pie}</span>
                   </a>
                 )}
               </li>
@@ -414,6 +432,23 @@ const negritas = (t: string) =>
     });
   }
 
+  // Fotos dentro de secciones fijas (carrusel, puertas, polaroids): Safari en iPhone a veces no carga
+  // una imagen "lazy" que entra a la pantalla por transform o clip-path. Cuando la sección se acerca
+  // (1.5 pantallas antes), sus fotos pasan a carga normal; así siempre están listas al llegar.
+  const conFotosFijas = document.querySelectorAll<HTMLElement>('.destacadas, .puertas, .reels, .sobre');
+  const cargar = (sec: Element) =>
+    sec.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => (img.loading = 'eager'));
+  if ('IntersectionObserver' in window) {
+    const cerca = new IntersectionObserver((lista) => lista.forEach((e) => {
+      if (!e.isIntersecting) return;
+      cargar(e.target);
+      cerca.unobserve(e.target);
+    }), { rootMargin: '150% 0px' });
+    conFotosFijas.forEach((sec) => cerca.observe(sec));
+  } else {
+    conFotosFijas.forEach(cargar);
+  }
+
   // Aparición suave (una vez) de bloques marcados con data-aparece.
   const vistos = document.querySelectorAll<HTMLElement>('[data-aparece]');
   if (conMovimiento && 'IntersectionObserver' in window) {
@@ -504,6 +539,12 @@ const negritas = (t: string) =>
   const video = document.querySelector<HTMLVideoElement>('[data-video]');
   const ahorro = (navigator as any).connection?.saveData;
   if (video && !ahorro && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Celular en vertical: versión ligera (misma toma, recortada a lo que cabe en la pantalla).
+    const movil = video.dataset.movil;
+    if (movil && matchMedia('(max-width: 760px) and (orientation: portrait)').matches) {
+      video.querySelector('source')?.setAttribute('src', movil);
+      video.load();
+    }
     video.preload = 'auto';
     video.play().catch(() => {});
   }
@@ -791,103 +832,119 @@ const negritas = (t: string) =>
     cursor: pointer;
   }
 
-  /* Izra Lane */
+
+  /* Detrás de Izra Lane */
   .sobre__rejilla {
     display: grid;
-    grid-template-columns: 0.8fr 1.2fr;
-    gap: clamp(2.5rem, 7vw, 7rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(3rem, 8vw, 8rem);
     align-items: center;
   }
-  .sobre__foto {
-    width: 100%;
+  /* Composición: foto de ambiente grande a color + retrato en blanco y negro encimado */
+  .sobre__fotos {
+    position: relative;
+    padding: 0 0 18% 0;
+  }
+  .sobre__ambiente {
+    display: block;
+    width: 78%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    object-position: center 30%;
+    background: var(--piedra);
+  }
+  .sobre__retrato {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 50%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 28%;
     filter: grayscale(1);
+    border: clamp(0.4rem, 0.8vw, 0.65rem) solid var(--papel);
+    box-shadow: 0 30px 60px -35px rgb(0 30 25 / 0.45);
+  }
+  .sobre__retrato.foto-pendiente {
+    display: grid;
   }
   .sobre__texto {
     display: grid;
-    gap: 1.75rem;
+    gap: 1.5rem;
+    max-width: 34rem;
   }
-  .sobre__nombre {
-    font-size: clamp(2.4rem, 4.6vw, 3.75rem);
+  .sobre__titulo {
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    line-height: 1.12;
     color: var(--verde-hondo);
+    text-wrap: balance;
   }
   .sobre__cargo {
-    margin-top: 0.75rem;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--verde);
   }
-  .sobre__entrada {
-    max-width: 30ch;
-    font-family: var(--serif);
-    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-    line-height: 1.3;
-    color: var(--verde-hondo);
-  }
-  /* Tres ideas que se captan escaneando: número, subtítulo corto y 1–2 líneas con conceptos en negritas */
-  .pilares {
-    display: grid;
-    max-width: 54ch;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .pilar {
-    position: relative;
-    display: grid;
-    grid-template-columns: 2.5rem 1fr;
-    gap: 0 1rem;
-    padding-block: 1.15rem;
-  }
-  .pilar::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    height: 1px;
-    background: var(--linea);
-    transform-origin: left;
-  }
-  .pilar:last-child::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0;
-    height: 1px;
-    background: var(--linea);
-  }
-  .pilar__num {
-    padding-top: 0.2rem;
-    font-size: 0.78rem;
-    letter-spacing: 0.12em;
-    color: var(--verde);
-    font-variant-numeric: tabular-nums;
-  }
-  .pilar__titulo {
-    margin: 0 0 0.35rem;
-    font-family: var(--sans, inherit);
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--verde-hondo);
-  }
-  .pilar__texto {
-    font-size: 1.05rem;
-    line-height: 1.6;
+  .sobre__parrafo {
+    font-size: 1.08rem;
+    line-height: 1.7;
     color: var(--gris);
   }
-  .pilar__texto :global(strong) {
-    font-weight: 600;
-    color: var(--tinta);
+  /* Tres datos que se leen de un vistazo */
+  .sobre__datos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0.5rem 0 0;
+    border-top: 1px solid var(--linea);
   }
-  .sobre__cierre {
-    max-width: 34ch;
+  .sobre__dato {
+    padding: 1.1rem 1rem 0 0;
+  }
+  .sobre__dato + .sobre__dato {
+    padding-left: 1rem;
+    border-left: 1px solid var(--linea);
+  }
+  .sobre__dato dt {
     font-family: var(--serif);
-    font-size: clamp(1.2rem, 1.9vw, 1.5rem);
-    line-height: 1.35;
+    font-size: clamp(1.7rem, 2.4vw, 2.2rem);
+    line-height: 1;
     color: var(--verde-hondo);
+  }
+  .sobre__dato dd {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--gris);
+  }
+  .sobre__cta {
+    justify-self: start;
+    margin-top: 0.75rem;
+  }
+  /* Movimiento: cada foto a su ritmo (el retrato sube un poco más rápido) y el texto entra en cascada */
+  :global(html.mov) .sobre__ambiente {
+    transform: translateY(calc((var(--p, 0.5) - 0.5) * 2.5rem));
+  }
+  :global(html.mov) .sobre__retrato {
+    transform: translateY(calc((var(--p, 0.5) - 0.5) * -4.5rem));
+  }
+  :global(html.mov) .sobre__fotos > * {
+    transition: clip-path 1.4s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 1s ease;
+  }
+  :global(html.mov) .sobre__fotos > .sobre__retrato {
+    transition-delay: 0.35s;
+  }
+  :global(html.mov) .sobre__fotos:not(.visto) > .sobre__ambiente {
+    clip-path: inset(0 0 100% 0);
+  }
+  :global(html.mov) .sobre__fotos:not(.visto) > .sobre__retrato {
+    clip-path: inset(100% 0 0 0);
+  }
+  :global(html.mov) .sobre__texto > * {
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--k, 0) * 110ms);
+  }
+  :global(html.mov) .sobre__texto:not(.visto) > * {
+    opacity: 0;
+    transform: translateY(1.25rem);
   }
 
   /* Contacto */
@@ -965,11 +1022,27 @@ const negritas = (t: string) =>
     .sobre__rejilla {
       grid-template-columns: 1fr;
     }
+    .sobre__fotos {
+      width: min(100%, 26rem);
+      padding-bottom: 22%;
+    }
+    .sobre__datos {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .sobre__dato dt {
+      font-size: 1.45rem;
+    }
+    .sobre__dato {
+      padding-right: 0.6rem;
+    }
+    .sobre__dato + .sobre__dato {
+      padding-left: 0.75rem;
+    }
+    .sobre__dato dd {
+      font-size: 0.78rem;
+    }
     .puerta {
       min-height: 24rem;
-    }
-    .sobre__foto {
-      aspect-ratio: 4 / 3;
     }
   }
   /* ── Scrollytelling ─────────────────────────────────────────── */
@@ -1054,7 +1127,7 @@ const negritas = (t: string) =>
   }
   .destacadas__pista {
     display: flex;
-    gap: clamp(1.25rem, 2.5vw, 2.25rem);
+    gap: var(--hueco);
     margin: clamp(1.75rem, 3.5vw, 2.75rem) 0 0;
     padding-inline: max(var(--margen), calc((100% - var(--ancho)) / 2 + var(--margen)));
     list-style: none;
@@ -1062,9 +1135,17 @@ const negritas = (t: string) =>
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
+  .destacadas {
+    --tarjeta: min(clamp(17rem, 30vw, 28rem), calc((100svh - var(--cabecera) - 17rem) * 0.8));
+    --hueco: clamp(1.25rem, 2.5vw, 2.25rem);
+  }
   .destacadas__item {
-    flex: 0 0 min(clamp(17rem, 30vw, 28rem), calc((100svh - var(--cabecera) - 17rem) * 0.8));
+    flex: 0 0 var(--tarjeta);
     scroll-snap-align: start;
+  }
+  /* "Ver todas": mide el doble que una tarjeta y ocupa todo el alto (foto + textos) */
+  .destacadas__item--fin {
+    flex-basis: calc(var(--tarjeta) * 2 + var(--hueco));
   }
   .tarjeta__num {
     margin-right: 0.9rem;
@@ -1074,7 +1155,8 @@ const negritas = (t: string) =>
   .destacadas__fin {
     position: relative;
     display: block;
-    aspect-ratio: 4 / 5;
+    height: 100%;
+    min-height: calc(var(--tarjeta) * 1.25);
     overflow: hidden;
     background: var(--verde-hondo);
     color: var(--blanco);
@@ -1093,7 +1175,9 @@ const negritas = (t: string) =>
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgb(0 70 58 / 0.1) 20%, rgb(0 38 31 / 0.82));
+    background:
+      linear-gradient(180deg, rgb(0 70 58 / 0.05) 25%, rgb(0 38 31 / 0.85)),
+      linear-gradient(90deg, rgb(0 38 31 / 0.35), transparent 60%);
   }
   .destacadas__fin:hover img {
     transform: scale(1.12);
@@ -1103,8 +1187,9 @@ const negritas = (t: string) =>
     inset: auto 0 0;
     z-index: 1;
     display: grid;
-    gap: 0.6rem;
-    padding: clamp(1.25rem, 2.5vw, 2rem);
+    justify-items: start;
+    gap: 0.9rem;
+    padding: clamp(1.5rem, 3.5vw, 3rem);
   }
   .destacadas__fin-ante {
     font-size: 0.72rem;
@@ -1113,16 +1198,30 @@ const negritas = (t: string) =>
     opacity: 0.85;
   }
   .destacadas__fin-titulo {
+    max-width: 12ch;
     font-family: var(--serif);
-    font-size: clamp(1.6rem, 2.4vw, 2.15rem);
-    line-height: 1.1;
+    font-size: clamp(2.3rem, 4.4vw, 4.2rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+  }
+  .destacadas__fin-sub {
+    max-width: 38ch;
+    font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+    line-height: 1.55;
+    opacity: 0.88;
+  }
+  .destacadas__fin-accion {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: 0.4rem;
+    font-weight: 500;
   }
   .destacadas__fin-flecha {
     display: grid;
     place-items: center;
-    width: 3rem;
-    height: 3rem;
-    margin-top: 0.4rem;
+    width: 3.25rem;
+    height: 3.25rem;
     border: 1px solid rgb(255 255 255 / 0.6);
     border-radius: 50%;
     transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
@@ -1176,10 +1275,9 @@ const negritas = (t: string) =>
   }
   /* Detalles sutiles: el título se desliza poco, y cada foto se mueve dentro de su marco */
   :global(html.mov) .destacadas .cabeza-seccion > div {
-    transform: translateX(calc(var(--p, 0) * -2.5rem));
+    transform: translateX(calc(var(--p, 0) * -1 * min(2.5rem, var(--margen) * 0.6)));
   }
-  :global(html.mov) .destacadas .tarjeta__marco img,
-  :global(html.mov) .destacadas__fin img {
+  :global(html.mov) .destacadas .tarjeta__marco img {
     transform: translateX(calc((var(--p, 0) * 3 - var(--i, 0)) * -3%)) scale(1.16);
     transition: none;
   }
@@ -1188,21 +1286,28 @@ const negritas = (t: string) =>
     --fin: clamp(0, (var(--p, 0) - 0.8) * 5, 1);
   }
   :global(html.mov) .destacadas__item {
-    opacity: calc(min(1, 0.45 + (var(--p, 0) * 4 - var(--i, 0) + 1.6) * 0.5) - var(--fin) * 0.55);
-    transition: opacity 0.2s linear;
+    opacity: calc(min(1, 0.45 + (var(--p, 0) * 4 - var(--i, 0) + 1.6) * 0.5) - var(--fin) * 0.3);
   }
+  /* Llega con el tamaño de una tarjeta y se abre hasta el doble: la foto se aleja y el texto sube */
   :global(html.mov) .destacadas__item--fin {
     opacity: 1;
-    position: relative;
-    z-index: 1;
-    transform: scale(calc(1 + var(--fin) * 0.1));
-    transform-origin: 30% 50%;
   }
   :global(html.mov) .destacadas__fin {
-    box-shadow: 0 30px 60px -30px rgb(0 30 25 / calc(var(--fin) * 0.6));
+    --cierra: calc(1 - var(--fin));
+    clip-path: inset(calc(var(--cierra) * 6%) calc(var(--cierra) * var(--abre, 48%)) calc(var(--cierra) * 6%) 0);
+  }
+  :global(html.mov) .destacadas__fin img {
+    transform: scale(calc(1.28 - var(--fin) * 0.2));
+    transform-origin: 30% 50%;
+    transition: none;
   }
   :global(html.mov) .destacadas__fin-titulo {
-    transform: translateY(calc((1 - var(--fin)) * 0.75rem));
+    transform: translateY(calc(var(--cierra) * 1.25rem));
+  }
+  :global(html.mov) .destacadas__fin-sub,
+  :global(html.mov) .destacadas__fin-accion {
+    opacity: calc((var(--fin) - 0.45) * 2);
+    transform: translateY(calc(var(--cierra) * 1.5rem));
   }
   /* Al detenerse: la flecha se llena y late suave, invitando a entrar */
   :global(html.mov) .destacadas.llego .destacadas__fin-flecha {
@@ -1347,24 +1452,78 @@ const negritas = (t: string) =>
     height: 100%;
     object-fit: cover;
   }
+  /* Pie de foto como titular: completo, en dos o tres líneas equilibradas, sin cortar a media palabra */
   .polaroid__pie {
     display: block;
-    padding: 0.85rem 0.15rem 1.15rem;
-    overflow: hidden;
+    min-height: calc(2 * 1.22em + 2.1rem);
+    padding: 0.85rem 0.35rem 1.25rem;
     font-family: var(--serif);
     font-style: italic;
-    font-size: 0.98rem;
-    color: var(--gris);
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    font-size: clamp(0.86rem, 1vw, 1.05rem);
+    line-height: 1.22;
+    color: var(--verde-hondo);
+    text-align: center;
+    text-wrap: balance;
+    hyphens: none;
+  }
+  /* Vida en reposo: cada foto respira con su propio ritmo (muy sutil). Se detiene al pasar el mouse. */
+  :global(html.mov) .polaroid__marco {
+    animation: flota var(--t, 7s) ease-in-out var(--d, 0s) infinite alternate;
+  }
+  :global(html.mov) .polaroid__marco:hover,
+  :global(html.mov) .polaroid.arrastrando .polaroid__marco {
+    animation-play-state: paused;
+  }
+  .polaroid:nth-child(1) { --t: 6.5s; --d: -1s; --f: 1; }
+  .polaroid:nth-child(2) { --t: 8s; --d: -3s; --f: -1; }
+  .polaroid:nth-child(3) { --t: 7.2s; --d: -5s; --f: 1; }
+  .polaroid:nth-child(4) { --t: 9s; --d: -2s; --f: -1; }
+  .polaroid:nth-child(5) { --t: 7.6s; --d: -4s; --f: 1; }
+  .polaroid:nth-child(6) { --t: 8.4s; --d: -6s; --f: -1; }
+  @keyframes flota {
+    from { translate: 0 0; rotate: calc(var(--f, 1) * -0.8deg); }
+    to { translate: 0 -0.55rem; rotate: calc(var(--f, 1) * 0.8deg); }
+  }
+  /* Móvil: una fila que se desliza con el dedo; la siguiente foto asoma para invitar a moverla */
+  @media (max-width: 760px) {
+    .polaroids {
+      display: flex;
+      gap: 1.1rem;
+      margin: 1.5rem calc(var(--margen) * -1) 0;
+      padding: 1.75rem var(--margen) 3rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--margen);
+      scrollbar-width: none;
+    }
+    .polaroids::-webkit-scrollbar {
+      display: none;
+    }
+    .polaroid {
+      flex: 0 0 min(64vw, 17rem);
+      scroll-snap-align: center;
+    }
+    .polaroid__pie {
+      font-size: 0.95rem;
+    }
+    :global(html.mov) .polaroid {
+      transition: opacity 0.9s ease, translate 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+      transition-delay: calc(var(--k, 0) * 120ms);
+    }
+    :global(html.mov) .polaroids:not(.visto) .polaroid {
+      opacity: 0;
+      translate: 0 2.5rem;
+    }
   }
   .reels__aviso {
     font-size: 0.8rem;
     color: var(--gris);
   }
   @media (min-width: 761px) {
+    /* Toda la composición cabe en la pantalla: se ve completa, sin fotos cortadas */
     .reels__lienzo {
-      height: clamp(46rem, 64vw, 58rem);
+      height: min(clamp(40rem, 64vw, 56rem), calc(100svh - var(--cabecera) - 3rem));
+      min-height: 34rem;
     }
     .reels__centro {
       position: absolute;
@@ -1388,18 +1547,20 @@ const negritas = (t: string) =>
     .polaroid {
       position: absolute;
       left: var(--x);
-      top: var(--y);
-      width: var(--w);
+      top: var(--y, auto);
+      bottom: var(--b, auto);
+      width: min(var(--w), 25svh);
       margin: 0;
       pointer-events: auto;
       user-select: none;
     }
-    .polaroid:nth-child(1) { --x: 3%; --y: 6%; --w: 16vw; --r: -7deg; --v: 80; --g: 10deg; }
-    .polaroid:nth-child(2) { --x: 18%; --y: 52%; --w: 14vw; --r: 5deg; --v: -60; --g: -9deg; }
-    .polaroid:nth-child(3) { --x: 36%; --y: 0%; --w: 12.5vw; --r: -3deg; --v: 120; --g: 7deg; }
-    .polaroid:nth-child(4) { --x: 63%; --y: 4%; --w: 15vw; --r: 6deg; --v: -40; --g: -11deg; }
-    .polaroid:nth-child(5) { --x: 80%; --y: 33%; --w: 16vw; --r: -4deg; --v: 90; --g: 8deg; }
-    .polaroid:nth-child(6) { --x: 57%; --y: 63%; --w: 13.5vw; --r: 3deg; --v: -70; --g: -7deg; }
+    /* Tres a cada lado y el centro libre: las fotos enmarcan el título, nunca lo tapan */
+    .polaroid:nth-child(1) { --x: 3%; --y: 3%; --w: 14vw; --r: -6deg; --v: 50; --g: 9deg; }
+    .polaroid:nth-child(2) { --x: 20%; --y: 26%; --w: 12.5vw; --r: 5deg; --v: -40; --g: -8deg; }
+    .polaroid:nth-child(3) { --x: 6%; --y: auto; --b: 2%; --w: 13vw; --r: -2.5deg; --v: 60; --g: 7deg; }
+    .polaroid:nth-child(4) { --x: 81%; --y: 2%; --w: 13.5vw; --r: 6deg; --v: -35; --g: -10deg; }
+    .polaroid:nth-child(5) { --x: 66%; --y: 22%; --w: 12.5vw; --r: -4deg; --v: 55; --g: 8deg; }
+    .polaroid:nth-child(6) { --x: 80%; --y: auto; --b: 3%; --w: 13vw; --r: 3deg; --v: -45; --g: -7deg; }
     :global(html.arrastre) .polaroid {
       cursor: grab;
     }
@@ -1407,13 +1568,22 @@ const negritas = (t: string) =>
     :global(html.mov) .reels {
       --s: clamp(0, (var(--p, 0) - 0.16) * 3, 1);
     }
+    /* Cada polaroid sale de la pila con su propio retraso (--o) y gira un poco al desprenderse (--tw) */
     :global(html.mov) .polaroid {
+      --s: clamp(0, (var(--p, 0) - 0.1 - var(--o, 0)) * 3.6, 1);
       transform:
         translate(var(--dx, 0px), var(--dy, 0px))
         translate(calc(var(--cx, 0px) * (1 - var(--s))), calc(var(--cy, 0px) * (1 - var(--s))))
         translateY(calc((var(--p, 0.5) - 0.5) * var(--v) * 1px))
-        scale(calc(0.82 + var(--s) * 0.18));
+        rotate(calc((1 - var(--s)) * var(--tw, 6deg)))
+        scale(calc(0.8 + var(--s) * 0.2));
     }
+    .polaroid:nth-child(1) { --o: 0; --tw: -9deg; }
+    .polaroid:nth-child(2) { --o: 0.05; --tw: 7deg; }
+    .polaroid:nth-child(3) { --o: 0.02; --tw: -4deg; }
+    .polaroid:nth-child(4) { --o: 0.07; --tw: 10deg; }
+    .polaroid:nth-child(5) { --o: 0.035; --tw: -6deg; }
+    .polaroid:nth-child(6) { --o: 0.06; --tw: 5deg; }
     :global(html.mov) .reels__centro {
       opacity: calc((var(--s) - 0.35) * 1.8);
       scale: calc(0.94 + var(--s) * 0.06);
@@ -1436,38 +1606,6 @@ const negritas = (t: string) =>
     }
   }
 
-  /* Quiénes somos: las palabras se encienden al bajar */
-  .sobre__cta {
-    justify-self: start;
-    margin-top: 0.5rem;
-  }
-  /* Aparición: cada pieza entra en cascada; las líneas de los pilares se trazan de izquierda a derecha */
-  :global(html.mov) .sobre__texto > * {
-    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
-    transition-delay: calc(var(--k, 0) * 110ms);
-  }
-  :global(html.mov) .pilar {
-    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
-    transition-delay: calc(var(--k, 0) * 110ms);
-  }
-  :global(html.mov) .pilar::before {
-    transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
-    transition-delay: calc(var(--k, 0) * 110ms);
-  }
-  :global(html.mov) .sobre__texto:not(.visto) > :not(.pilares),
-  :global(html.mov) .sobre__texto:not(.visto) .pilar {
-    opacity: 0;
-    transform: translateY(1.25rem);
-  }
-  :global(html.mov) .sobre__texto:not(.visto) .pilar::before {
-    transform: scaleX(0);
-  }
-  :global(html.mov) .sobre__foto {
-    transition: clip-path 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  :global(html.mov) .sobre__foto:not(.visto) {
-    clip-path: inset(18% 0 0 0);
-  }
 
   @media (max-width: 760px) {
     .hero__mascara {
@@ -1479,8 +1617,14 @@ const negritas = (t: string) =>
     :global(html.mov) .hero {
       height: 200vh;
     }
-    .destacadas__item {
-      flex-basis: min(78vw, calc((100svh - var(--cabecera) - 15rem) * 0.8));
+    .destacadas {
+      --tarjeta: min(78vw, calc((100svh - var(--cabecera) - 15rem) * 0.8));
+    }
+    .destacadas__item--fin {
+      flex-basis: calc(100vw - 2 * var(--margen));
+    }
+    :global(html.mov) .destacadas__fin {
+      --abre: 20%;
     }
     :global(html.mov) .puertas__fijo {
       grid-template-columns: 1fr;

@@ -42,7 +42,7 @@ export async function reels(max = 6): Promise<Reel[]> {
       .map((m: any) => ({
         permalink: m.permalink,
         miniatura: m.thumbnail_url,
-        texto: String(m.caption ?? '').split('\n')[0].slice(0, 90),
+        texto: String(m.caption ?? '').split('\n')[0].slice(0, 220),
       }));
   } catch (e) {
     console.warn('[instagram] sin reels:', (e as Error).message);

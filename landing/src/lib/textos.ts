@@ -12,6 +12,13 @@ export interface Perfil {
   mensaje: string;
 }
 
+// Bloques de "Detrás de Izra Lane": subtítulo (h3, ayuda al SEO) + texto corto.
+// **palabras** = concepto clave, en negritas para que el ojo lo capte al escanear.
+export interface Pilar {
+  titulo: string;
+  texto: string;
+}
+
 const es = {
   meta: {
     titulo: 'Izra Lane · Bienes raíces en Playa del Carmen y el Caribe mexicano',
@@ -30,7 +37,7 @@ const es = {
     baja: 'Desliza',
   },
   banda: ['Bienes raíces de lujo en el Caribe mexicano', 'Entrega inmediata y preventas', 'Interior Design', 'Playa del Carmen · Tulum · Cancún · Mérida'],
-  destacadas: { titulo: 'Propiedades seleccionadas', todas: 'Ver todas', ejemplo: 'Ejemplo', consultar: 'Precio a consultar', desde: 'Desde', fin: 'Ver todas las propiedades', finAnte: 'Listado completo' },
+  destacadas: { antetitulo: 'Una muestra del listado', titulo: 'Propiedades destacadas', todas: 'Ver todas', ejemplo: 'Ejemplo', consultar: 'Precio a consultar', desde: 'Desde', fin: 'Ver todas las propiedades', finAnte: 'Listado completo' },
   puertas: {
     propiedades: { titulo: 'Propiedades', texto: 'Entrega inmediata, preventas y exclusivas.', cta: 'Explorar el listado' },
     interiorismo: { titulo: 'Interior Design', texto: 'Diseño, mobiliario y equipamiento para vivir o rentar.', cta: 'Ver proyectos' },
@@ -41,12 +48,22 @@ const es = {
     antetitulo: 'Quién soy',
     nombre: 'Detrás de Izra Lane',
     cargo: 'Asesoría inmobiliaria · Diseño de interiores',
-    texto: [
-      'Soy asesor de bienes raíces, con más de 10 años de experiencia, y diseñador de profesión. Combino criterio estético y análisis de plusvalía para elegir propiedades que destacan por su arquitectura, su distribución y su solidez como inversión inmobiliaria.',
-      'Te acompaño si buscas tu casa o una inversión en Playa del Carmen, Tulum, Cancún y Mérida, y te conecto con preventas, propiedades de lujo y entregas inmediatas seleccionadas en la Riviera Maya y Yucatán. Como parte de mi servicio integral de postventa, recibes de cortesía una propuesta completa de diseño de interiores; y junto con mi equipo y empresas aliadas, podemos llevar tu propiedad hasta la entrega llave en mano.',
-      'Una propiedad puede ser el inicio de una gran inversión o el origen de una nueva forma de vivir. Lo extraordinario está en lo que transformamos a partir de ella.',
-      'Hagamos de tu nueva propiedad, o de la que ya tienes, tu templo.',
-    ],
+    entrada: 'Una propiedad puede ser el inicio de una gran inversión o el origen de una nueva forma de vivir.',
+    pilares: [
+      {
+        titulo: 'Asesor inmobiliario y diseñador',
+        texto: 'Más de **10 años en bienes raíces** y diseñador de profesión. Elijo propiedades por su **arquitectura**, su **distribución** y su **plusvalía**.',
+      },
+      {
+        titulo: 'Playa del Carmen, Tulum, Cancún y Mérida',
+        texto: 'Te acompaño a encontrar tu **casa o tu inversión**: **preventas**, **entrega inmediata** y propiedades de lujo seleccionadas en la Riviera Maya y Yucatán.',
+      },
+      {
+        titulo: 'Diseño de interiores de cortesía',
+        texto: 'Como parte de la postventa recibes una **propuesta completa de interiorismo**. Con mi equipo y empresas aliadas, la llevamos hasta la **entrega llave en mano**.',
+      },
+    ] as Pilar[],
+    cierre: 'Lo extraordinario está en lo que transformamos a partir de ella. Hagamos de tu nueva propiedad, o de la que ya tienes, tu templo.',
     cta: 'Solicita una consulta personalizada',
     ctaMensaje: 'Hola, me gustaría solicitar una consulta personalizada con Izra Lane.',
   },
@@ -79,6 +96,18 @@ const es = {
         texto: 'Interiorismo y equipamiento para vivirla o rentarla.',
         mensaje: 'Hola, ya tengo una propiedad y me interesa el servicio de interiorismo.',
       },
+      {
+        id: 'vacaciones',
+        boton: 'Busco casa de vacaciones',
+        texto: 'Una segunda casa para tus temporadas en el Caribe, que puedas rentar mientras no estás.',
+        mensaje: 'Hola, busco una casa de vacaciones en el Caribe mexicano.',
+      },
+      {
+        id: 'retiro',
+        boton: 'Pienso en mi retiro',
+        texto: 'Zonas tranquilas, bien conectadas y con servicios cerca, para vivir a tu ritmo.',
+        mensaje: 'Hola, busco una propiedad para mi retiro en el Caribe mexicano.',
+      },
     ] as Perfil[],
   },
   pie: { lema: 'Bienes raíces e interiorismo en el Caribe mexicano.', derechos: 'Todos los derechos reservados.' },
@@ -104,7 +133,7 @@ const en: Textos = {
     baja: 'Scroll',
   },
   banda: ['Luxury real estate in the Mexican Caribbean', 'Move-in ready & pre-construction', 'Interior Design', 'Playa del Carmen · Tulum · Cancún · Mérida'],
-  destacadas: { titulo: 'Selected properties', todas: 'See all', ejemplo: 'Sample', consultar: 'Price on request', desde: 'From', fin: 'See every property', finAnte: 'Full listings' },
+  destacadas: { antetitulo: 'A glimpse of our listings', titulo: 'Featured properties', todas: 'See all', ejemplo: 'Sample', consultar: 'Price on request', desde: 'From', fin: 'See every property', finAnte: 'Full listings' },
   puertas: {
     propiedades: { titulo: 'Properties', texto: 'Move-in ready, pre-construction and exclusives.', cta: 'Browse listings' },
     interiorismo: { titulo: 'Interior Design', texto: 'Design, furniture and turnkey setup to live in or rent out.', cta: 'See projects' },
@@ -115,12 +144,22 @@ const en: Textos = {
     antetitulo: 'About me',
     nombre: 'Behind Izra Lane',
     cargo: 'Real estate advisory · Interior design',
-    texto: [
-      'I’m a real estate advisor with more than 10 years of experience, and a designer by training. I pair an eye for design with a close read on appreciation to choose properties that stand out for their architecture, their layout and their strength as an investment.',
-      'Whether you’re after a home or an investment in Playa del Carmen, Tulum, Cancún or Mérida, I’ll guide you and connect you with hand-picked pre-construction, luxury and move-in ready properties across the Riviera Maya and Yucatán. As part of my full after-sale service, you receive a complete interior design proposal at no cost; and together with my team and partner firms, we can take your property all the way to turnkey.',
-      'A property can be the start of a great investment or the beginning of a new way of living. What makes it extraordinary is what we create from it.',
-      'Let’s make your new home, or the one you already own, your sanctuary.',
+    entrada: 'A property can be the start of a great investment or the beginning of a new way of living.',
+    pilares: [
+      {
+        titulo: 'Real estate advisor and designer',
+        texto: '**10+ years in real estate** and a designer by training. I choose properties for their **architecture**, their **layout** and their **appreciation**.',
+      },
+      {
+        titulo: 'Playa del Carmen, Tulum, Cancún and Mérida',
+        texto: 'I’ll guide you to the right **home or investment**: **pre-construction**, **move-in ready** and hand-picked luxury properties across the Riviera Maya and Yucatán.',
+      },
+      {
+        titulo: 'Interior design, on us',
+        texto: 'After closing you receive a **complete interior design proposal** at no cost. With my team and partner firms, we take it all the way to **turnkey**.',
+      },
     ],
+    cierre: 'What makes it extraordinary is what we create from it. Let’s make your new home, or the one you already own, your sanctuary.',
     cta: 'Book a private consultation',
     ctaMensaje: 'Hi, I’d like to book a private consultation with Izra Lane.',
   },
@@ -152,6 +191,18 @@ const en: Textos = {
         boton: 'I already own a home',
         texto: 'Interior design and setup to live in or rent out.',
         mensaje: 'Hi, I already own a property and I’m interested in your interior design service.',
+      },
+      {
+        id: 'vacaciones',
+        boton: 'I want a vacation home',
+        texto: 'A second home for your time in the Caribbean, one you can rent out while you’re away.',
+        mensaje: 'Hi, I’m looking for a vacation home in the Mexican Caribbean.',
+      },
+      {
+        id: 'retiro',
+        boton: 'I’m planning to retire',
+        texto: 'Quiet, well-connected areas with everything close by, so you can live at your own pace.',
+        mensaje: 'Hi, I’m looking for a property to retire to in the Mexican Caribbean.',
       },
     ],
   },

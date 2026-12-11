@@ -28,7 +28,7 @@ Orden: portada con video → banda → propiedades seleccionadas → dos puertas
 
 - Cookies `il_perfil`, `il_idioma` e `il_campana` en `.izralane.com`: el listado puede leer qué eligió el visitante aquí.
 - Al salir al listado o a interidesign.com el enlace lleva `perfil`, `lang` y `utm_*` (interidesign.com es otro dominio y no ve la cookie).
-- Una campaña puede llegar con `?perfil=eeuu|vivir|invertir|propietario|extranjero` y `utm_campaign=...`.
+- Una campaña puede llegar con `?perfil=eeuu|vivir|invertir|propietario|vacaciones|retiro|extranjero` y `utm_campaign=...`.
 
 ## Instagram
 

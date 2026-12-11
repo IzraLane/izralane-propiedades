@@ -42,7 +42,7 @@ export function destacadas(lang: Idioma, max = 3): Destacada[] {
         foto: ruta(960),
         srcset: [480, 960].map((w) => `${ruta(w)} ${w}w`).join(', '),
         titulo: p[lang]?.titulo ?? p.es?.titulo ?? p.id,
-        lugar: [p.zona, p.desarrollo].filter(Boolean).join(', '),
+        lugar: p.zona ?? '',
         precio,
         desde: !!p.precio_desde,
         ejemplo: !!p.ejemplo,

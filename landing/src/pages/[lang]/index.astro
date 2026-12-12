@@ -6,6 +6,7 @@ import { textos, idiomas, type Idioma } from '../../lib/textos';
 import { destacadas } from '../../lib/destacadas';
 import { reels } from '../../lib/instagram';
 import { titular } from '../../lib/titular';
+import { ciudades } from '../../lib/ciudades';
 
 export function getStaticPaths() {
   return idiomas.map((lang) => ({ params: { lang } }));
@@ -14,6 +15,7 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Idioma;
 const tx = textos[lang];
 const listado = `${sitio.listings}/${lang}/`;
+const lista = ciudades(lang);
 const seleccion = destacadas(lang, 3);
 
 // Miniaturas de Instagram descargadas y optimizadas al construir.
@@ -80,21 +82,28 @@ const perfiles = tx.contacto.perfiles;
     </div>
   </div>
 
-  <!-- Detrás de Izra Lane: dos fotos en composición editorial + un párrafo + tres datos -->
+  <!-- Detrás de Izra Lane: el asesor y los bienes raíces. Cada ciudad lleva al listado ya filtrado;
+       en computadora, al pasar el mouse por una ciudad la foto grande cambia a una propiedad de esa ciudad. -->
   <section class="bloque sobre" data-mov="vista" aria-labelledby="t-sobre">
     <div class="contenedor sobre__rejilla">
       <div class="sobre__fotos" data-aparece>
-        {sitio.fotos.sobreAmbiente && (
-          <img
-            class="sobre__ambiente"
-            src={sitio.fotos.sobreAmbiente}
-            srcset={sitio.fotos.sobreAmbiente.includes('-1600.webp') ? [960, 1600].map((w) => `${sitio.fotos.sobreAmbiente!.replace('-1600.webp', `-${w}.webp`)} ${w}w`).join(', ') : undefined}
-            sizes="(max-width: 760px) 80vw, 34vw"
-            alt="" loading="lazy" decoding="async"
-          />
-        )}
+        <div class="sobre__ambiente">
+          {sitio.fotos.sobreAmbiente && (
+            <img
+              class="sobre__ambiente-foto activa"
+              data-foto=""
+              src={sitio.fotos.sobreAmbiente}
+              srcset={sitio.fotos.sobreAmbiente.includes('-1600.webp') ? [960, 1600].map((w) => `${sitio.fotos.sobreAmbiente!.replace('-1600.webp', `-${w}.webp`)} ${w}w`).join(', ') : undefined}
+              sizes="(max-width: 760px) 80vw, 34vw"
+              alt="" loading="lazy" decoding="async"
+            />
+          )}
+          {lista.filter((c) => c.foto).map((c) => (
+            <img class="sobre__ambiente-foto sobre__ambiente-foto--ciudad" data-foto={c.slug} src={c.foto!} srcset={c.srcset} sizes="34vw" alt="" loading="lazy" decoding="async" />
+          ))}
+        </div>
         {sitio.fotos.sobre ? (
-          <img class="sobre__retrato" src={sitio.fotos.sobre} alt={`Izra Lane · ${tx.sobre.cargo}`} loading="lazy" decoding="async" />
+          <img class="sobre__retrato" src={sitio.fotos.sobre} alt={`Izra Lane · ${tx.sobre.antetitulo}`} loading="lazy" decoding="async" />
         ) : (
           <div class="sobre__retrato foto-pendiente"><span>{tx.puertas.fotoPendiente}</span></div>
         )}
@@ -102,39 +111,27 @@ const perfiles = tx.contacto.perfiles;
       <div class="sobre__texto" data-aparece>
         <p class="antetitulo" style="--k:0">{tx.sobre.antetitulo}</p>
         <h2 id="t-sobre" class="sobre__titulo" style="--k:1">{tx.sobre.titulo}</h2>
-        <p class="sobre__cargo" style="--k:2">{tx.sobre.cargo}</p>
-        <p class="sobre__parrafo" style="--k:3">{tx.sobre.texto}</p>
-        <dl class="sobre__datos" style="--k:4">
-          {tx.sobre.datos.map((d) => (
-            <div class="sobre__dato">
-              <dt>{d.valor}</dt>
-              <dd>{d.texto}</dd>
-            </div>
+        <p class="sobre__parrafo" style="--k:2">{tx.sobre.texto}</p>
+        <ul class="ciudades" style="--k:3">
+          {lista.map((c) => (
+            <li>
+              <a
+                class="ciudad"
+                href={c.hay ? c.href : enlaceWhatsApp(tx.sobre.mensajeCiudad(c.nombre))}
+                data-ciudad={c.foto ? c.slug : ''}
+                data-salida={c.hay ? `listado-${c.slug}` : undefined}
+                data-wa={c.hay ? undefined : ''}
+                rel={c.hay ? undefined : 'noopener'}
+              >
+                {c.mini ? <img class="ciudad__mini" src={c.mini} alt="" width="480" height="320" loading="lazy" decoding="async" /> : <span class="ciudad__mini ciudad__mini--vacia" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 5.5h16v10H9l-5 4v-14Z" stroke-linejoin="round" /></svg></span>}
+                <span class="ciudad__nombre">{c.nombre}</span>
+                <span class="ciudad__accion">{c.hay ? tx.sobre.verCiudad : tx.sobre.consultarCiudad} <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
           ))}
-        </dl>
-        <a class="boton sobre__cta" style="--k:5" href={enlaceWhatsApp(tx.sobre.ctaMensaje)} rel="noopener" data-wa>{tx.sobre.cta}</a>
+        </ul>
+        <a class="boton sobre__cta" style="--k:4" href={enlaceWhatsApp(tx.sobre.ctaMensaje)} rel="noopener" data-wa>{tx.sobre.cta}</a>
       </div>
-    </div>
-  </section>
-
-  <!-- Dos puertas: listado e interiorismo (sitios aparte) -->
-  <section class="puertas" data-mov="fijo" aria-label={`${tx.nav.propiedades} · ${tx.nav.interiorismo}`}>
-    <div class="puertas__fijo">
-    {
-      [
-        { ...tx.puertas.propiedades, href: listado, foto: sitio.fotos.propiedades, salida: 'listado-puerta' },
-        { ...tx.puertas.interiorismo, href: sitio.interiorismo, foto: sitio.fotos.interiorismo, salida: 'interiorismo-puerta' },
-      ].map((p) => (
-        <a class="puerta" href={p.href} data-salida={p.salida}>
-          {p.foto ? <img class="puerta__foto" src={p.foto} alt="" loading="lazy" /> : <div class="puerta__foto foto-pendiente"><span>{tx.puertas.fotoPendiente}</span></div>}
-          <div class="puerta__texto">
-            <h2 class="puerta__titulo">{p.titulo}</h2>
-            <p>{p.texto}</p>
-            <span class="puerta__cta">{p.cta} →</span>
-          </div>
-        </a>
-      ))
-    }
     </div>
   </section>
 
@@ -230,6 +227,23 @@ const perfiles = tx.contacto.perfiles;
       </section>
     )
   }
+
+  <!-- Diseño de interiores: el plus, después de las propiedades. La foto se abre desde una franja al bajar. -->
+  <section class="interiores" data-mov="fijo" aria-labelledby="t-interiores">
+    <div class="interiores__fijo">
+      {sitio.fotos.interiorismo ? (
+        <img class="interiores__foto" src={sitio.fotos.interiorismo} alt="" loading="lazy" decoding="async" />
+      ) : (
+        <div class="interiores__foto foto-pendiente"><span>{tx.puertas.fotoPendiente}</span></div>
+      )}
+      <div class="contenedor interiores__texto">
+        <p class="antetitulo antetitulo--claro">{tx.interiores.antetitulo}</p>
+        <h2 id="t-interiores" class="interiores__titulo">{tx.interiores.titulo}</h2>
+        <p class="interiores__parrafo">{tx.interiores.texto}</p>
+        <a class="boton boton--blanco" href={sitio.interiorismo} data-salida="interiorismo">{tx.interiores.cta} →</a>
+      </div>
+    </div>
+  </section>
 
   <!-- Contacto con perfil: el mensaje de WhatsApp llega etiquetado y el perfil viaja al listado -->
   <section class="bloque contacto" data-mov="vista" aria-labelledby="t-contacto">
@@ -435,9 +449,12 @@ const perfiles = tx.contacto.perfiles;
   // Fotos dentro de secciones fijas (carrusel, puertas, polaroids): Safari en iPhone a veces no carga
   // una imagen "lazy" que entra a la pantalla por transform o clip-path. Cuando la sección se acerca
   // (1.5 pantallas antes), sus fotos pasan a carga normal; así siempre están listas al llegar.
-  const conFotosFijas = document.querySelectorAll<HTMLElement>('.destacadas, .puertas, .reels, .sobre');
+  const conFotosFijas = document.querySelectorAll<HTMLElement>('.destacadas, .interiores, .reels, .sobre');
   const cargar = (sec: Element) =>
-    sec.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => (img.loading = 'eager'));
+    sec.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => {
+      // Solo las que se muestran (p. ej. las fotos por ciudad no se cargan en celular, donde no hay mouse).
+      if (img.getClientRects().length) img.loading = 'eager';
+    });
   if ('IntersectionObserver' in window) {
     const cerca = new IntersectionObserver((lista) => lista.forEach((e) => {
       if (!e.isIntersecting) return;
@@ -448,6 +465,18 @@ const perfiles = tx.contacto.perfiles;
   } else {
     conFotosFijas.forEach(cargar);
   }
+
+  // Ciudades: con mouse, la foto grande cambia a una propiedad de la ciudad (fundido); al salir vuelve la de ambiente.
+  const fotosSobre = document.querySelectorAll<HTMLElement>('.sobre__ambiente-foto');
+  const mostrarCiudad = (slug: string) =>
+    fotosSobre.forEach((f) => f.classList.toggle('activa', f.dataset.foto === slug));
+  document.querySelectorAll<HTMLElement>('.ciudad').forEach((a) => {
+    const slug = a.dataset.ciudad ?? '';
+    a.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && mostrarCiudad(slug));
+    a.addEventListener('focus', () => mostrarCiudad(slug));
+    a.addEventListener('blur', () => mostrarCiudad(''));
+  });
+  document.querySelector('.ciudades')?.addEventListener('pointerleave', () => mostrarCiudad(''));
 
   // Aparición suave (una vez) de bloques marcados con data-aparece.
   const vistos = document.querySelectorAll<HTMLElement>('[data-aparece]');
@@ -729,56 +758,6 @@ const perfiles = tx.contacto.perfiles;
     font-variant-numeric: tabular-nums;
   }
 
-  /* Puertas */
-
-  .puerta {
-    position: relative;
-    display: grid;
-    align-items: end;
-    min-height: clamp(26rem, 60vw, 40rem);
-    overflow: hidden;
-    color: var(--blanco);
-    text-decoration: none;
-  }
-  .puerta__foto {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.8s ease;
-  }
-  .puerta__foto.foto-pendiente {
-    place-items: start end;
-  }
-  .puerta::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent 35%, rgb(0 30 25 / 0.7) 100%);
-  }
-  .puerta:hover .puerta__foto {
-    transform: scale(1.03);
-  }
-  .puerta__texto {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    gap: 0.6rem;
-    padding: clamp(1.5rem, 4vw, 3.5rem);
-  }
-  .puerta__titulo {
-    font-size: clamp(2.2rem, 4.2vw, 3.4rem);
-    color: var(--blanco);
-  }
-  .puerta__cta {
-    margin-top: 0.5rem;
-    font-weight: 500;
-  }
-  .puerta:focus-visible {
-    outline-color: var(--blanco);
-    outline-offset: -6px;
-  }
 
   /* Reels */
   .reel__play {
@@ -846,11 +825,31 @@ const perfiles = tx.contacto.perfiles;
     padding: 0 0 18% 0;
   }
   .sobre__ambiente {
-    display: block;
+    position: relative;
     width: 78%;
     aspect-ratio: 4 / 5;
-    object-fit: cover;
+    overflow: hidden;
     background: var(--piedra);
+  }
+  /* Foto de ambiente + una por ciudad, apiladas; la activa aparece con un fundido */
+  .sobre__ambiente-foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 0.7s ease, transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .sobre__ambiente-foto.activa {
+    opacity: 1;
+    transform: scale(1);
+  }
+  @media (hover: none), (max-width: 760px) {
+    .sobre__ambiente-foto--ciudad {
+      display: none;
+    }
   }
   .sobre__retrato {
     position: absolute;
@@ -872,47 +871,114 @@ const perfiles = tx.contacto.perfiles;
     gap: 1.5rem;
     max-width: 34rem;
   }
+  /* Ciudades: se escanean de un vistazo y cada una lleva al listado filtrado */
+  .ciudades {
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--linea);
+  }
+  .ciudades li {
+    border-bottom: 1px solid var(--linea);
+  }
+  .ciudad {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.05rem 0;
+    color: var(--verde-hondo);
+    text-decoration: none;
+    transition: opacity 0.35s ease;
+  }
+  .ciudad::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 1px;
+    background: var(--verde);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .ciudad__mini {
+    display: none;
+  }
+  .ciudad__nombre {
+    font-family: var(--serif);
+    font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+    line-height: 1.1;
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .ciudad__accion {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--gris);
+    transition: color 0.3s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @media (hover: hover) {
+    .ciudades:hover .ciudad:not(:hover) {
+      opacity: 0.4;
+    }
+    .ciudad:hover .ciudad__nombre {
+      transform: translateX(0.6rem);
+    }
+    .ciudad:hover .ciudad__accion {
+      color: var(--verde);
+      transform: translateX(-0.25rem);
+    }
+    .ciudad:hover::after {
+      transform: scaleX(1);
+    }
+  }
+  .ciudad:focus-visible {
+    outline: 2px solid var(--verde);
+    outline-offset: 4px;
+  }
+  /* Celular: sin mouse, cada ciudad lleva su miniatura */
+  @media (max-width: 760px) {
+    .ciudad {
+      grid-template-columns: 4.5rem 1fr;
+      grid-template-areas: 'mini nombre' 'mini accion';
+      align-items: center;
+      gap: 0.2rem 1rem;
+      padding: 0.8rem 0;
+    }
+    .ciudad__mini {
+      display: block;
+      grid-area: mini;
+      width: 4.5rem;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: var(--piedra);
+    }
+    .ciudad__mini--vacia {
+      display: grid;
+      place-items: center;
+      background: var(--verde);
+      color: var(--blanco);
+    }
+    .ciudad__nombre {
+      grid-area: nombre;
+      font-size: 1.4rem;
+    }
+    .ciudad__accion {
+      grid-area: accion;
+      font-size: 0.7rem;
+    }
+  }
   .sobre__titulo {
     font-size: clamp(2rem, 3.4vw, 3rem);
     line-height: 1.12;
     color: var(--verde-hondo);
     text-wrap: balance;
   }
-  .sobre__cargo {
-    font-size: 0.78rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--verde);
-  }
   .sobre__parrafo {
     font-size: 1.08rem;
     line-height: 1.7;
-    color: var(--gris);
-  }
-  /* Tres datos que se leen de un vistazo */
-  .sobre__datos {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin: 0.5rem 0 0;
-    border-top: 1px solid var(--linea);
-  }
-  .sobre__dato {
-    padding: 1.1rem 1rem 0 0;
-  }
-  .sobre__dato + .sobre__dato {
-    padding-left: 1rem;
-    border-left: 1px solid var(--linea);
-  }
-  .sobre__dato dt {
-    font-family: var(--serif);
-    font-size: clamp(1.7rem, 2.4vw, 2.2rem);
-    line-height: 1;
-    color: var(--verde-hondo);
-  }
-  .sobre__dato dd {
-    margin: 0.5rem 0 0;
-    font-size: 0.85rem;
-    line-height: 1.4;
     color: var(--gris);
   }
   .sobre__cta {
@@ -945,6 +1011,95 @@ const perfiles = tx.contacto.perfiles;
   :global(html.mov) .sobre__texto:not(.visto) > * {
     opacity: 0;
     transform: translateY(1.25rem);
+  }
+
+  /* Diseño de interiores: foto a pantalla completa con el texto encima */
+  .antetitulo--claro {
+    color: rgb(255 255 255 / 0.85);
+  }
+  .interiores__fijo {
+    position: relative;
+    display: grid;
+    align-items: end;
+    min-height: calc(100svh - var(--cabecera));
+    overflow: hidden;
+    color: var(--blanco);
+  }
+  .interiores__foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .interiores__fijo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(0deg, rgb(0 24 20 / 0.86) 0%, rgb(0 24 20 / 0.5) 38%, rgb(0 24 20 / 0) 72%),
+      linear-gradient(90deg, rgb(0 24 20 / 0.45) 0%, rgb(0 24 20 / 0) 65%);
+    pointer-events: none;
+  }
+  .interiores__texto {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+    padding-block: clamp(3rem, 9vh, 6.5rem);
+  }
+  .interiores__titulo {
+    max-width: 21ch;
+    font-size: clamp(2.2rem, 4.6vw, 4.2rem);
+    line-height: 1.05;
+    color: var(--blanco);
+    text-shadow: 0 2px 28px rgb(0 20 16 / 0.3);
+  }
+  .interiores__parrafo {
+    max-width: 46ch;
+    font-size: 1.08rem;
+    line-height: 1.65;
+    opacity: 0.92;
+  }
+  .interiores__texto .boton {
+    margin-top: 0.5rem;
+  }
+  /* Al bajar: la foto se abre desde una franja central hasta llenar la pantalla; luego entra el texto */
+  :global(html.mov) .interiores {
+    height: 240vh;
+    --c: max(0, 1 - var(--p, 0) * 1.7);
+  }
+  :global(html.mov) .interiores__fijo {
+    position: sticky;
+    top: var(--cabecera);
+    height: calc(100svh - var(--cabecera));
+  }
+  :global(html.mov) .interiores__foto {
+    clip-path: inset(calc(var(--c) * 12%) calc(var(--c) * 37%) calc(var(--c) * 12%) calc(var(--c) * 37%));
+    transform: scale(calc(1 + var(--c) * 0.3));
+  }
+  /* El velo crece igual que la foto y aparece al final, cuando ya va a entrar el texto */
+  :global(html.mov) .interiores__fijo::after {
+    clip-path: inset(calc(var(--c) * 12%) calc(var(--c) * 37%) calc(var(--c) * 12%) calc(var(--c) * 37%));
+    transform: scale(calc(1 + var(--c) * 0.3));
+    opacity: calc(1 - var(--c) * 3);
+  }
+  :global(html.mov) .interiores__texto > * {
+    opacity: calc((var(--p, 0) - 0.6 - var(--k, 0) * 0.035) * 5);
+    transform: translateY(calc(max(0, 0.82 - var(--p, 0)) * 3.5rem));
+  }
+  :global(html.mov) .interiores__texto > :nth-child(2) { --k: 1; }
+  :global(html.mov) .interiores__texto > :nth-child(3) { --k: 2; }
+  :global(html.mov) .interiores__texto > :nth-child(4) { --k: 3; }
+  @media (max-width: 760px) {
+    :global(html.mov) .interiores__foto,
+    :global(html.mov) .interiores__fijo::after {
+      clip-path: inset(calc(var(--c) * 14%) calc(var(--c) * 26%) calc(var(--c) * 14%) calc(var(--c) * 26%));
+    }
+    .interiores__fijo::after {
+      background: linear-gradient(0deg, rgb(0 24 20 / 0.9) 0%, rgb(0 24 20 / 0.66) 45%, rgb(0 24 20 / 0.25) 70%, rgb(0 24 20 / 0) 85%);
+    }
   }
 
   /* Contacto */
@@ -1018,31 +1173,12 @@ const perfiles = tx.contacto.perfiles;
     .hero__fijo {
       min-height: 82svh;
     }
-    .puertas__fijo,
     .sobre__rejilla {
       grid-template-columns: 1fr;
     }
     .sobre__fotos {
       width: min(100%, 26rem);
       padding-bottom: 22%;
-    }
-    .sobre__datos {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .sobre__dato dt {
-      font-size: 1.45rem;
-    }
-    .sobre__dato {
-      padding-right: 0.6rem;
-    }
-    .sobre__dato + .sobre__dato {
-      padding-left: 0.75rem;
-    }
-    .sobre__dato dd {
-      font-size: 0.78rem;
-    }
-    .puerta {
-      min-height: 24rem;
     }
   }
   /* ── Scrollytelling ─────────────────────────────────────────── */
@@ -1335,42 +1471,6 @@ const perfiles = tx.contacto.perfiles;
     color: var(--blanco);
   }
 
-  /* Puertas: al bajar, las dos fotos se abren desde el centro hasta llenar la pantalla */
-  .puertas__fijo {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  :global(html.mov) .puertas {
-    --c: max(0, 1 - var(--p, 0) * 1.6);
-    height: 230vh;
-    background: var(--papel);
-  }
-  :global(html.mov) .puertas__fijo {
-    position: sticky;
-    top: var(--cabecera);
-    height: calc(100svh - var(--cabecera));
-  }
-  :global(html.mov) .puerta {
-    min-height: 0;
-    transition: none;
-  }
-  :global(html.mov) .puerta:first-child {
-    clip-path: inset(calc(var(--c) * 22%) calc(var(--c) * 4%) calc(var(--c) * 22%) calc(var(--c) * 34%));
-  }
-  :global(html.mov) .puerta:last-child {
-    clip-path: inset(calc(var(--c) * 22%) calc(var(--c) * 34%) calc(var(--c) * 22%) calc(var(--c) * 4%));
-  }
-  /* Sin transición: la foto sigue al scroll al instante (antes una iba "atrasada" respecto a la otra) */
-  :global(html.mov) .puerta__foto {
-    object-position: center;
-    transform: scale(calc(1 + var(--c) * 0.25));
-    transition: none;
-  }
-  /* El texto entra solo cuando la puerta ya está completa, para que nunca se corte */
-  :global(html.mov) .puerta__texto {
-    opacity: calc((var(--p, 0) - 0.64) * 4);
-    transform: translateY(calc(var(--c) * 2rem));
-  }
 
   /* Instagram: polaroids alrededor del título; en computadora se pueden arrastrar */
   .reels {
@@ -1625,16 +1725,6 @@ const perfiles = tx.contacto.perfiles;
     }
     :global(html.mov) .destacadas__fin {
       --abre: 20%;
-    }
-    :global(html.mov) .puertas__fijo {
-      grid-template-columns: 1fr;
-      grid-template-rows: 1fr 1fr;
-    }
-    :global(html.mov) .puerta:first-child {
-      clip-path: inset(calc(var(--c) * 30%) calc(var(--c) * 14%) calc(var(--c) * 4%) calc(var(--c) * 14%));
-    }
-    :global(html.mov) .puerta:last-child {
-      clip-path: inset(calc(var(--c) * 4%) calc(var(--c) * 14%) calc(var(--c) * 30%) calc(var(--c) * 14%));
     }
   }
 

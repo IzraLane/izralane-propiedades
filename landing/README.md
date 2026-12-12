@@ -22,7 +22,7 @@ landing/
 Landing y listado son sitios independientes con menús distintos; los une el sistema de atrás.
 La landing presenta la marca y solo tiene **tres salidas**: WhatsApp, el listado (listings.izralane.com) e interiorismo (interidesign.com).
 
-Orden: portada con video (se abre sola si nadie baja en ~4 s) → banda → Detrás de Izra Lane (dos fotos + un párrafo + tres datos) → dos puertas con foto (Propiedades / Interior Design) → propiedades destacadas (carrusel arrastrable; la tarjeta final "Ver todas" mide el doble) → reels de Instagram en polaroids (se ven en un visor dentro de la página) → "¿Qué te trae al Caribe?" + WhatsApp.
+Orden: portada con video (se abre sola si nadie baja en ~4 s) → banda → Detrás de Izra Lane (solo bienes raíces: dos fotos, un párrafo y las ciudades; cada ciudad abre el listado filtrado y, con mouse, cambia la foto a una propiedad de esa ciudad; las ciudades y sus fotos se ajustan en config.ts → ciudades) → propiedades destacadas (carrusel arrastrable; la tarjeta final "Ver todas" mide el doble) → reels de Instagram en polaroids → Diseño de interiores (la foto se abre desde una franja al bajar; frase del templo y propuesta de cortesía; lleva a interidesign.com) → "¿Qué te trae al Caribe?" + WhatsApp.
 
 ## Lo que conecta los sitios
 

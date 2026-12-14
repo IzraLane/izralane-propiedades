@@ -3,6 +3,7 @@
 export const sitio = {
   dominio: 'https://listings.izralane.com',
   sitioPrincipal: 'https://izralane.com',
+  sitioInteri: 'https://interidesign.com',
   marca: 'Izra Lane',
   asesor: 'Israel Ramírez',
 

@@ -17,20 +17,141 @@ const tx = t[lang];
       <span class="marca__nombre">Izra Lane</span>
     </a>
     <nav class="cabecera__nav" aria-label={lang === 'es' ? 'Principal' : 'Main'}>
-      <a class="cabecera__enlace cabecera__enlace--ocultable" href={sitio.sitioPrincipal}>{tx.sobre}</a>
-      <a class="cabecera__enlace" href={enlaceWhatsApp(tx.mensajeGeneral)} rel="noopener">{tx.whatsapp}</a>
       <a
-        class="cabecera__enlace cabecera__idioma"
+        class="cabecera__idioma"
         href={rutaOtroIdioma}
         hreflang={otroIdioma(lang)}
         lang={otroIdioma(lang)}
-        data-idioma={otroIdioma(lang)}>{tx.cambiarIdioma}</a
+        aria-label={tx.cambiarIdioma}
+        data-idioma={otroIdioma(lang)}>{otroIdioma(lang).toUpperCase()}</a
       >
+      <button type="button" class="cabecera__corazon" data-fav-abrir aria-haspopup="dialog" aria-label={tx.favAbrir(0)} data-etiqueta={JSON.stringify([tx.favAbrir(0), tx.favAbrir(1).replace('1', '{n}')])}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" /></svg>
+        <span class="cabecera__cuenta cifras" data-fav-cuenta hidden>0</span>
+      </button>
+      <a class="cabecera__wa" href={enlaceWhatsApp(tx.mensajeGeneral)} rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" /><path d="M9 8.6c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.5 2.4.2.1.3.1.5 0l.6-.7c.1-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5v.4c0 .4-.2.8-.5 1-.6.4-1.4.5-2.1.3-2.6-.8-4.6-2.8-5.4-5.4-.2-.7-.1-1.4.3-2z" /></svg>
+        <span>{tx.whatsapp}</span>
+      </a>
     </nav>
   </div>
 </header>
 
+<dialog class="fav-panel" data-fav-panel aria-labelledby="fav-titulo" data-lang={lang}>
+  <div class="fav-panel__cuerpo">
+    <div class="fav-panel__cabeza">
+      <h2 id="fav-titulo">{tx.favTitulo}</h2>
+      <button type="button" class="fav-panel__cerrar" data-fav-cerrar aria-label={tx.favCerrar}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <p class="fav-panel__vacio" data-fav-vacio>{tx.favVacio}</p>
+    <ul class="fav-panel__lista" data-fav-lista></ul>
+    <div class="fav-panel__pie" data-fav-pie hidden>
+      <a class="boton boton--ancho" data-fav-enviar rel="noopener" data-numero={sitio.whatsapp} data-plantilla={tx.mensajeFavoritos(['{refs}'])} href="#">
+        {tx.enviarFavoritos}
+      </a>
+      <p class="fav-panel__nota">{tx.favNota}</p>
+    </div>
+  </div>
+</dialog>
+<template data-fav-item>
+  <li class="fav-item">
+    <a class="fav-item__enlace"><img alt="" loading="lazy" /><span class="fav-item__texto"><span class="fav-item__lugar"></span><span class="fav-item__titulo"></span><span class="fav-item__precio cifras"></span></span></a>
+    <button type="button" class="fav-item__quitar" aria-label={tx.favQuitar}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+  </li>
+</template>
+
 <script>
+  // Corazón del encabezado: cuenta los favoritos y abre el panel lateral con ellos.
+  const CLAVE = 'il-favoritos';
+  const leer = (): string[] => {
+    try {
+      return JSON.parse(localStorage.getItem(CLAVE) ?? '[]');
+    } catch (e) {
+      return [];
+    }
+  };
+  const boton = document.querySelector<HTMLButtonElement>('[data-fav-abrir]')!;
+  const cuenta = document.querySelector<HTMLElement>('[data-fav-cuenta]')!;
+  const panel = document.querySelector<HTMLDialogElement>('[data-fav-panel]')!;
+  const lista = panel.querySelector<HTMLElement>('[data-fav-lista]')!;
+  const vacio = panel.querySelector<HTMLElement>('[data-fav-vacio]')!;
+  const pie = panel.querySelector<HTMLElement>('[data-fav-pie]')!;
+  const enviar = panel.querySelector<HTMLAnchorElement>('[data-fav-enviar]')!;
+  const plantilla = document.querySelector<HTMLTemplateElement>('[data-fav-item]')!;
+  const lang = panel.dataset.lang as 'es' | 'en';
+  const [etqVacia, etqConN] = JSON.parse(boton.dataset.etiqueta!);
+  let previa = -1;
+
+  function contar(refs = leer()) {
+    cuenta.textContent = String(refs.length);
+    cuenta.hidden = refs.length === 0;
+    boton.classList.toggle('cabecera__corazon--lleno', refs.length > 0);
+    boton.setAttribute('aria-label', refs.length ? etqConN.replace('{n}', refs.length) : etqVacia);
+    if (previa >= 0 && refs.length > previa) {
+      boton.classList.remove('cabecera__corazon--late');
+      void boton.offsetWidth;
+      boton.classList.add('cabecera__corazon--late');
+    }
+    previa = refs.length;
+  }
+
+  type Item = { ref: string; lugar: string; titulo: { es: string; en: string }; precio_texto: { es: string; en: string }; url: { es: string; en: string }; foto_portada: string };
+  let inventario: Promise<Item[]> | null = null;
+  const cargar = () =>
+    (inventario ??= fetch('/api/propiedades.json')
+      .then((r) => r.json())
+      .then((j) => j.propiedades as Item[])
+      .catch(() => []));
+
+  async function pintarPanel() {
+    const refs = leer();
+    vacio.hidden = refs.length > 0;
+    pie.hidden = refs.length === 0;
+    enviar.href = `https://wa.me/${enviar.dataset.numero}?text=${encodeURIComponent(enviar.dataset.plantilla!.replace('{refs}', refs.join(', ')))}`;
+    const datos = await cargar();
+    lista.replaceChildren(
+      ...refs
+        .map((r) => datos.find((d) => d.ref === r))
+        .filter((d): d is Item => !!d)
+        .map((d) => {
+          const li = plantilla.content.firstElementChild!.cloneNode(true) as HTMLElement;
+          const a = li.querySelector('a')!;
+          a.href = new URL(d.url[lang]).pathname;
+          const img = li.querySelector('img')!;
+          img.src = new URL(d.foto_portada).pathname.replace('-1600.', '-480.');
+          li.querySelector('.fav-item__lugar')!.textContent = d.lugar;
+          li.querySelector('.fav-item__titulo')!.textContent = d.titulo[lang];
+          li.querySelector('.fav-item__precio')!.textContent = d.precio_texto[lang];
+          const quitar = li.querySelector<HTMLButtonElement>('.fav-item__quitar')!;
+          quitar.addEventListener('click', () => {
+            const nueva = leer().filter((x) => x !== d.ref);
+            try {
+              localStorage.setItem(CLAVE, JSON.stringify(nueva));
+            } catch (e) {}
+            document.dispatchEvent(new CustomEvent('favoritos', { detail: nueva }));
+          });
+          return li;
+        }),
+    );
+  }
+
+  boton.addEventListener('click', () => {
+    pintarPanel();
+    panel.showModal();
+  });
+  panel.querySelector('[data-fav-cerrar]')!.addEventListener('click', () => panel.close());
+  panel.addEventListener('click', (e) => {
+    if (e.target === panel) panel.close();
+  });
+  document.addEventListener('favoritos', (e) => {
+    contar((e as CustomEvent<string[]>).detail);
+    if (panel.open) pintarPanel();
+  });
+  contar();
+  window.addEventListener('pageshow', () => contar());
+
   document.querySelectorAll<HTMLAnchorElement>('[data-idioma]').forEach((a) => {
     a.addEventListener('click', () => {
       try {
@@ -69,28 +190,260 @@ const tx = t[lang];
   }
   .cabecera__nav {
     display: flex;
-    gap: clamp(1rem, 3vw, 2.25rem);
+    align-items: center;
+    gap: clamp(0.6rem, 2vw, 1.25rem);
     font-size: 0.9375rem;
   }
-  .cabecera__enlace {
+  .cabecera__idioma {
+    padding: 0.4rem 0.2rem;
+    color: var(--verde);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
     text-decoration: none;
-    color: var(--tinta);
-    padding-block: 0.5rem;
     border-bottom: 1px solid transparent;
   }
-  .cabecera__enlace:hover {
+  .cabecera__idioma:hover {
     border-bottom-color: currentColor;
   }
-  .cabecera__idioma {
+  .cabecera__corazon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0;
+    border: 1px solid var(--linea);
+    border-radius: 50%;
+    background: var(--blanco);
+    color: var(--tinta);
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .cabecera__corazon:hover {
+    border-color: var(--verde);
     color: var(--verde);
   }
-  @media (max-width: 640px) {
-    .cabecera__enlace--ocultable {
-      display: none;
+  .cabecera__corazon svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+  .cabecera__corazon--lleno {
+    color: var(--verde);
+    border-color: var(--verde);
+  }
+  .cabecera__corazon--lleno svg {
+    fill: currentColor;
+  }
+  .cabecera__cuenta {
+    position: absolute;
+    top: -0.3rem;
+    right: -0.35rem;
+    min-width: 1.2rem;
+    height: 1.2rem;
+    padding: 0 0.3rem;
+    border-radius: 999px;
+    background: var(--verde);
+    color: var(--blanco);
+    font-size: 0.6875rem;
+    line-height: 1.2rem;
+    text-align: center;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cabecera__corazon--late {
+      animation: corazon-late 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
     }
+    @keyframes corazon-late {
+      30% {
+        transform: scale(1.22);
+      }
+      60% {
+        transform: scale(0.94);
+      }
+    }
+  }
+  .cabecera__wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 2.6rem;
+    padding: 0 1.1rem;
+    background: var(--verde);
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+  }
+  .cabecera__wa:hover {
+    background: var(--verde-hondo);
+  }
+  .cabecera__wa svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+  }
+  @media (max-width: 640px) {
     .marca__nombre {
       font-size: 1.1rem;
       letter-spacing: 0.2em;
     }
+    .cabecera__wa {
+      width: 2.6rem;
+      padding: 0;
+      justify-content: center;
+      border-radius: 50%;
+    }
+    .cabecera__wa span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+  }
+
+  /* Panel lateral de favoritos */
+  .fav-panel {
+    margin: 0 0 0 auto;
+    width: min(26rem, 100vw);
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: 0;
+    border: 0;
+    background: var(--papel);
+    color: var(--tinta);
+  }
+  .fav-panel::backdrop {
+    background: rgb(23 33 30 / 0.4);
+    backdrop-filter: blur(2px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .fav-panel[open] {
+      animation: panel-entra 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    @keyframes panel-entra {
+      from {
+        transform: translateX(100%);
+      }
+    }
+  }
+  .fav-panel__cuerpo {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.5rem;
+  }
+  .fav-panel__cabeza {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--linea);
+  }
+  .fav-panel__cabeza h2 {
+    font-size: 1.6rem;
+    font-weight: 300;
+  }
+  .fav-panel__cerrar,
+  .fav-item__quitar {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--gris);
+    cursor: pointer;
+  }
+  .fav-panel__cerrar svg,
+  .fav-item__quitar svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    fill: none;
+  }
+  .fav-panel__cerrar:hover,
+  .fav-item__quitar:hover {
+    color: var(--tinta);
+  }
+  .fav-panel__vacio {
+    margin-top: 1.5rem;
+    color: var(--gris);
+    line-height: 1.6;
+  }
+  .fav-panel__lista {
+    flex: 1;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0.5rem 0;
+    list-style: none;
+  }
+  .fav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--linea);
+  }
+  .fav-item__enlace {
+    flex: 1;
+    display: flex;
+    gap: 0.9rem;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  .fav-item__enlace img {
+    flex: none;
+    width: 5.5rem;
+    height: 4.25rem;
+    object-fit: cover;
+  }
+  .fav-item__texto {
+    display: grid;
+    align-content: center;
+    min-width: 0;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+  .fav-item__lugar {
+    color: var(--gris);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .fav-item__titulo {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .fav-item__enlace:hover .fav-item__titulo {
+    text-decoration: underline;
+  }
+  .fav-item__precio {
+    margin-top: 0.15rem;
+    color: var(--verde);
+    font-weight: 500;
+  }
+  .fav-panel__pie {
+    padding-top: 1rem;
+    border-top: 1px solid var(--linea);
+  }
+  .fav-panel__nota {
+    margin-top: 0.6rem;
+    color: var(--gris);
+    font-size: 0.8125rem;
+    text-align: center;
   }
 </style>

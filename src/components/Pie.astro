@@ -12,6 +12,18 @@ const anio = new Date().getFullYear();
 ---
 
 <footer class="pie">
+  <div class="contenedor pie__salidas">
+    <a class="pie__salida" href={sitio.sitioPrincipal} target="_blank" rel="noopener">
+      <span class="pie__etiqueta">Izra Lane</span>
+      <span class="pie__texto">{tx.pieIzraTexto}</span>
+      <span class="pie__ir">{tx.pieIzraEnlace} <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="pie__salida pie__salida--interi" href={sitio.sitioInteri} target="_blank" rel="noopener">
+      <span class="pie__etiqueta">{tx.pieInteriTitulo}</span>
+      <span class="pie__texto">{tx.pieInteriTexto}</span>
+      <span class="pie__ir">{tx.pieInteriEnlace} <span aria-hidden="true">→</span></span>
+    </a>
+  </div>
   <div class="contenedor pie__rejilla">
     <div>
       <p class="pie__marca">Izra Lane</p>
@@ -20,7 +32,6 @@ const anio = new Date().getFullYear();
     <ul class="pie__contacto">
       <li><a href={enlaceWhatsApp(tx.mensajeGeneral)} rel="noopener">WhatsApp {sitio.telefonoVisible}</a></li>
       <li><a href={`mailto:${sitio.correo}`}>{sitio.correo}</a></li>
-      <li><a href={sitio.sitioPrincipal}>izralane.com</a></li>
     </ul>
   </div>
   <div class="contenedor">
@@ -34,6 +45,55 @@ const anio = new Date().getFullYear();
     background: var(--verde);
     color: #dfe9e6;
     padding-block: clamp(3rem, 6vw, 4.5rem) 1.5rem;
+  }
+  .pie__salidas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1px;
+    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+    background: rgb(255 255 255 / 0.16);
+    border: 1px solid rgb(255 255 255 / 0.16);
+  }
+  .pie__salida {
+    display: grid;
+    gap: 0.6rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--verde);
+    color: #dfe9e6;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+  }
+  .pie__salida:hover {
+    background: var(--verde-hondo);
+  }
+  .pie__etiqueta {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 300;
+    color: var(--blanco);
+  }
+  .pie__salida:first-child .pie__etiqueta {
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-size: 1.15rem;
+  }
+  .pie__texto {
+    max-width: 36ch;
+    line-height: 1.55;
+  }
+  .pie__ir {
+    margin-top: 0.4rem;
+    font-size: 0.8125rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--blanco);
+  }
+  .pie__ir span {
+    display: inline-block;
+    transition: transform 0.3s ease;
+  }
+  .pie__salida:hover .pie__ir span {
+    transform: translateX(0.35rem);
   }
   .pie__rejilla {
     display: flex;

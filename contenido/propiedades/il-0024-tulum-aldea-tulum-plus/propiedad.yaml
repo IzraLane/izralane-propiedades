@@ -2,14 +2,15 @@
 # Fuentes: aldeatulumplus.com (modelos, equipamiento, galería); presentación PDF del desarrollador (modelo Kanan 71.39 m², amenidades);
 # disponibilidad.aliadosurbanhomes.tech/aldea-tulum-plus ("Disponibilidad ATP 24/11/2026": fase 1 vendida; precio por nivel).
 # Fotos: galería del mediakit (fotos reales del conjunto y del departamento muestra). Se descartaron los cuadros de video y logotipos.
-# BORRADOR hasta confirmar con Israel: si la fase 2 es entrega inmediata o preventa (y fecha), mantenimiento, apartado y créditos aceptados.
+# Israel (14 dic 2026): quedan unidades y aceptan Infonavit; el cuarto nivel ya está vendido.
+# POR CONFIRMAR: mantenimiento, apartado, si aceptan crédito bancario.
 ref: IL-0024
-estado: borrador
+estado: disponible
 estilo: esencial
 destacada: false
 
 operacion: venta
-etapa: entrega-inmediata  # POR CONFIRMAR
+etapa: entrega-inmediata
 
 tipo: departamento
 zona: Tulum
@@ -23,6 +24,9 @@ recamaras: 2
 banos: 1
 m2_construccion: 71.39
 estacionamientos: 1
+
+infonavit: true
+financiamiento: [infonavit]
 
 amenidades: [alberca, gimnasio, asadores, juegos-infantiles, zona-zen, pet-friendly, acceso-controlado, seguridad, estacionamiento]
 
@@ -44,11 +48,12 @@ es:
 
     Incluyen cajón de estacionamiento, cerradura inteligente con código y tanque de gas estacionario. Hay versión totalmente amueblada y otra con casa inteligente controlada por voz.
 
-    El precio depende del nivel: planta baja $1,710,000, segundo nivel $1,650,000 y tercer nivel $1,549,000.
+    El precio depende del nivel: planta baja $1,710,000, segundo nivel $1,650,000 y tercer nivel $1,549,000. El cuarto nivel ya está vendido. Acepta crédito Infonavit.
 
     En la privada: dos albercas con bar y zona wifi, gimnasio, dos canchas, cuatro palapas con asadores, zona zen, área infantil, parque para mascotas y ciclovía.
   destacados:
     - Desde $1,549,000 por un departamento de 2 recámaras
+    - Acepta crédito Infonavit
     - Dos albercas, gimnasio y cuatro palapas con asadores
     - Planta baja con patio y terraza propios
     - Cerradura inteligente y cajón de estacionamiento
@@ -70,11 +75,12 @@ en:
 
     Each includes a parking space, a smart lock with access code and a stationary gas tank. A fully furnished version and a voice-controlled smart-home version are also available.
 
-    Price depends on the floor: ground floor MX$1,710,000, second floor MX$1,650,000 and third floor MX$1,549,000.
+    Price depends on the floor: ground floor MX$1,710,000, second floor MX$1,650,000 and third floor MX$1,549,000. The fourth floor is sold out. Infonavit mortgages are accepted.
 
     In the community: two pools with bar and wifi areas, a gym, two courts, four grill palapas, a zen garden, kids' area, dog park and bike path.
   destacados:
     - 2-bedroom homes from MX$1,549,000
+    - Infonavit mortgages accepted
     - Two pools, a gym and four grill palapas
     - Ground-floor homes with a private patio and terrace
     - Smart lock and assigned parking

@@ -1,0 +1,94 @@
+# IL-0021 · Departamento en renta a largo plazo en Ukana, residencial El Cielo, Playa del Carmen.
+# Fuente: Israel (14 dic 2026): precio, condiciones y fotos tomadas en el departamento.
+# Datos del condominio (El Cielo, alberca, rooftop, gimnasio): fotos de Israel y fichas públicas de Ukana.
+# Fotos retocadas: sin persona en la sala, sin etiquetas en TV, microondas y cómoda.
+# POR CONFIRMAR con Israel: baños, m² y estacionamiento de la unidad; si acepta mascotas;
+# si la cuota del condominio incluye agua. Negociación: se trata aparte (no va en la ficha).
+ref: IL-0021
+estado: disponible
+estilo: esencial
+destacada: true
+
+operacion: renta
+etapa: entrega-inmediata
+
+tipo: departamento
+zona: Playa del Carmen
+desarrollo: "Ukana · El Cielo"
+
+precio: 19800
+moneda: MXN
+
+recamaras: 2
+
+amenidades: [amueblado, cocina-equipada, aire-acondicionado, balcon, vista-a-la-selva, internet-incluido, alberca, rooftop, jacuzzi, gimnasio, terraza, acceso-controlado]
+
+fotos: ["01", "02", "03", "04", "05", "06", "10", "11", "07", "08", "09", "12", "13", "14", "15"]
+publicada: 2026-12-14
+
+mapa: "https://maps.app.goo.gl/ShhHXUgSWVBVq7b2A"
+
+renta:
+  plazo: largo
+  contrato_meses: 12
+  meses_adelantados: 1
+  deposito_meses: 1
+  amueblado: true
+  disponible: { es: "Inmediata", en: "Now" }
+  incluye:
+    - { es: "Cuota de mantenimiento del condominio", en: "Condo HOA fee" }
+    - { es: "Internet básico; si quieres más velocidad o TV, solo pagas la diferencia", en: "Basic internet; for faster speed or TV you only pay the difference" }
+  propietario:
+    - { es: "Predial y cuotas extraordinarias del condominio", en: "Property tax and any special HOA assessments" }
+    - { es: "Desgaste normal y fallas de electrodomésticos", en: "Normal wear and tear and appliance repairs" }
+  inquilino:
+    - { es: "Luz", en: "Electricity" }
+    - { es: "Agua, si la cuota del condominio no la incluye", en: "Water, if not covered by the HOA fee" }
+    - { es: "Limpieza de minisplits cada 6 meses", en: "A/C cleaning every 6 months" }
+    - { es: "Daños por mal uso", en: "Damage from misuse" }
+
+es:
+  titulo: Departamento amueblado de 2 recámaras en renta en El Cielo, Playa del Carmen
+  resumen: Departamento amueblado con vista a la selva en Ukana, dentro del residencial El Cielo. Renta a un año con mantenimiento e internet incluidos.
+  descripcion: |
+    Ukana es un condominio boutique dentro de El Cielo, el residencial con acceso controlado de la zona norte de Playa del Carmen, rodeado de hoteles y campos de golf.
+
+    El departamento se entrega amueblado y equipado: sala y comedor de madera y fibras naturales, cocina con cubierta de granito y parrilla de inducción, aire acondicionado y balcón con barandal de cristal hacia la selva.
+
+    Tiene dos recámaras con cama king size y ventanales de piso a techo; la principal, con baño propio y regadera de cancel de cristal.
+
+    En el condominio: alberca en planta baja, rooftop con segunda alberca, jacuzzi y terraza con pérgola, y gimnasio con vista.
+  destacados:
+    - Amueblado y equipado, listo para mudarte
+    - Mantenimiento e internet básico incluidos en la renta
+    - Vista a la selva desde la sala y las recámaras
+    - Rooftop con alberca, jacuzzi y terraza
+    - Residencial El Cielo, con acceso controlado
+  ubicacion: |
+    El Cielo está en la zona norte de Playa del Carmen, a unos 8 km del centro y la Quinta Avenida, con campos de golf a menos de un kilómetro y las playas de la zona hotelera a unos minutos. El aeropuerto de Cancún queda a unos 50 km.
+  letra_chica:
+    - Renta a largo plazo con contrato de 12 meses. Al firmar se paga el primer mes de renta y un mes de depósito en garantía.
+    - Precio en pesos mexicanos, vigente al 14 de diciembre de 2026 y sujeto a cambio sin previo aviso.
+
+en:
+  titulo: Furnished 2-bedroom condo for rent in El Cielo, Playa del Carmen
+  resumen: A furnished condo with jungle views at Ukana, inside the gated El Cielo community. One-year lease with HOA and internet included.
+  descripcion: |
+    Ukana is a boutique condo building inside El Cielo, a gated residential community on the north side of Playa del Carmen, surrounded by resorts and golf courses.
+
+    The condo comes fully furnished and equipped: wood and natural-fiber living and dining furniture, a kitchen with granite counters and an induction cooktop, air conditioning, and a glass-rail balcony facing the jungle.
+
+    Both bedrooms have king beds and floor-to-ceiling windows; the primary has its own bathroom with a glass-enclosed shower.
+
+    Building amenities: a ground-floor pool, a rooftop with a second pool, hot tub and pergola terrace, and a gym with a view.
+  destacados:
+    - Fully furnished and equipped, ready to move in
+    - HOA fee and basic internet included in the rent
+    - Jungle views from the living room and bedrooms
+    - Rooftop with pool, hot tub and terrace
+    - Gated El Cielo community
+  ubicacion: |
+    El Cielo sits on the north side of Playa del Carmen, about 8 km (5 miles) from downtown and Fifth Avenue, with golf courses less than a kilometer away and the resort-area beaches a few minutes out. Cancún International Airport is about 50 km (30 miles) away.
+  letra_chica:
+    - Long-term rental with a 12-month lease. First month's rent and a one-month security deposit are due at signing.
+    - Price in Mexican pesos, valid as of December 14, 2026 and subject to change without notice.

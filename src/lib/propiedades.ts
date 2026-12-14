@@ -92,9 +92,10 @@ export function datosCortos(p: Propiedad, lang: Idioma): string[] {
 /** Sello sobre la foto. Solo uno, el más importante. */
 export function sello(p: Propiedad, lang: Idioma): string | null {
   const s = t[lang].sello;
-  if (p.data.estado === 'vendida') return s.vendida;
+  if (p.data.estado === 'vendida') return p.data.operacion === 'renta' ? s.rentada : s.vendida;
   if (p.data.estado === 'apartada') return s.apartada;
   if (p.data.ejemplo) return s.ejemplo;
+  if (p.data.operacion === 'renta') return s.renta;
   if (p.data.etapa === 'preventa') return s.preventa;
   return null;
 }
@@ -207,4 +208,13 @@ export function opcionesBusqueda(p: Propiedad): [number | null, number | null][]
   if (unidades.length) return unidades.map((u) => [u.recamaras ?? d.recamaras ?? null, aMXN(u.precio ?? d.precio)]);
   const rec = d.tipo === 'terreno' ? null : (d.recamaras_hasta ?? d.recamaras ?? null);
   return [[rec, precioMXN(p)]];
+}
+
+/** Renta: lo que se paga al firmar (meses adelantados + depósito). null si no es renta o no hay precio. */
+export function pagoInicialRenta(p: Propiedad): { total: number; adelantados: number; deposito: number } | null {
+  const d = p.data;
+  if (d.operacion !== 'renta' || d.precio == null) return null;
+  const adelantados = d.renta?.meses_adelantados ?? 1;
+  const deposito = d.renta?.deposito_meses ?? 1;
+  return { total: d.precio * (adelantados + deposito), adelantados, deposito };
 }

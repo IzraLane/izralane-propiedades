@@ -88,6 +88,21 @@ const propiedades = defineCollection({
         esquemas: z.array(z.object({ aplica: local, entrega: local.optional(), plan: local })).default([]),
       })
       .optional(),
+    // Solo en renta: condiciones del contrato y quién paga qué. Cada lista sale en la ficha solo si trae datos.
+    renta: z
+      .object({
+        plazo: z.enum(['largo', 'vacacional']).default('largo'),
+        contrato_meses: z.number().int().positive().optional(),
+        meses_adelantados: z.number().min(0).default(1), // meses de renta que se pagan al firmar
+        deposito_meses: z.number().min(0).default(1), // meses de depósito en garantía
+        amueblado: z.boolean().optional(),
+        mascotas: z.boolean().optional(),
+        disponible: local.optional(), // "Inmediata", "A partir de enero"
+        incluye: z.array(local).default([]), // incluido en la renta
+        propietario: z.array(local).default([]), // corre por cuenta del propietario
+        inquilino: z.array(local).default([]), // corre por cuenta del inquilino
+      })
+      .optional(),
     unidades: z.array(unidad).default([]),
     unidades_al: z.coerce.date().optional(), // fecha de la lista de precios
     publicada: z.coerce.date(),

@@ -9,7 +9,8 @@ interface Props {
   titulo: string;
   lang: Idioma;
   /** mosaico: foto grande + dos chicas y "ver todas". editorial: todas las fotos a sangre, alternando una ancha y dos verticales. */
-  modo?: 'mosaico' | 'editorial';
+  /** rejilla: fotos verticales en tres columnas; muestra 9 y la novena abre el visor con el resto. */
+  modo?: 'mosaico' | 'editorial' | 'rejilla';
 }
 const { id, fotos, titulo, lang, modo = 'mosaico' } = Astro.props;
 const tx = t[lang];
@@ -22,10 +23,11 @@ const total = fotos.length;
       fotos.map((f, i) => (
         <li class="galeria__item">
           <button type="button" class="galeria__abrir" data-indice={i} aria-label={`${titulo}, ${tx.fotoDe(i + 1, total)}`}>
+            {modo === 'rejilla' && i === 8 && total > 9 && <span class="galeria__mas cifras">+{total - 9}</span>}
             <img
               src={fotoUrl(id, f, i === 0 ? 1600 : 960)}
               srcset={srcset(id, f)}
-              sizes={i === 0 || modo === 'editorial' ? '(max-width: 900px) 100vw, 66vw' : '(max-width: 900px) 100vw, 33vw'}
+              sizes={modo === 'rejilla' ? '(max-width: 900px) 50vw, 300px' : i === 0 || modo === 'editorial' ? '(max-width: 900px) 100vw, 66vw' : '(max-width: 900px) 100vw, 33vw'}
               alt=""
               loading={i === 0 && modo === 'mosaico' ? 'eager' : 'lazy'}
               fetchpriority={i === 0 && modo === 'mosaico' ? 'high' : 'auto'}
@@ -143,14 +145,19 @@ const total = fotos.length;
     gap: 0.5rem;
     height: clamp(22rem, 58vh, 40rem);
     grid-template-columns: 2fr 1fr;
-    grid-template-rows: 1fr 1fr;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .galeria__item {
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
   }
   .galeria__lista--1 {
     grid-template-columns: 1fr;
     grid-template-rows: 1fr;
   }
   .galeria__lista--2 {
-    grid-template-rows: 1fr;
+    grid-template-rows: minmax(0, 1fr);
   }
   .galeria__item:first-child {
     grid-row: 1 / -1;
@@ -167,10 +174,20 @@ const total = fotos.length;
     background: var(--piedra);
     cursor: zoom-in;
   }
+  .galeria__abrir {
+    position: relative;
+    overflow: hidden;
+  }
   .galeria__abrir img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s ease;
+  }
+  @media (hover: hover) {
+    .galeria__abrir:hover img {
+      transform: scale(1.035);
+    }
   }
   .galeria__todas {
     position: absolute;
@@ -264,6 +281,58 @@ const total = fotos.length;
     }
     .galeria--editorial .galeria__contador {
       display: none;
+    }
+  }
+
+  /* Rejilla: tres columnas de fotos verticales; desde la novena, el resto va en el visor */
+  .galeria--rejilla .galeria__lista {
+    display: grid;
+    height: auto;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: none;
+    gap: 0.5rem;
+  }
+  .galeria--rejilla .galeria__item,
+  .galeria--rejilla .galeria__item:first-child,
+  .galeria--rejilla .galeria__item:nth-child(n + 4) {
+    display: block;
+    grid-row: auto;
+    aspect-ratio: 4 / 5;
+  }
+  .galeria--rejilla .galeria__item:nth-child(n + 10) {
+    display: none;
+  }
+  .galeria__mas {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    background: rgb(0 53 44 / 0.62);
+    color: var(--blanco);
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 300;
+  }
+  .galeria--rejilla .galeria__contador {
+    display: none;
+  }
+  @media (max-width: 900px) {
+    .galeria--rejilla .galeria__lista {
+      display: grid;
+      overflow: visible;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.35rem;
+    }
+    .galeria--rejilla .galeria__item:nth-child(n) {
+      flex: none;
+    }
+    .galeria--rejilla .galeria__item:nth-child(n + 10) {
+      display: none;
+    }
+    .galeria--rejilla .galeria__item:nth-child(9) {
+      grid-column: 1 / -1;
+      aspect-ratio: 16 / 9;
     }
   }
 

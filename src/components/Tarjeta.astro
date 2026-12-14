@@ -27,6 +27,8 @@ const d = p.data;
 const titulo = d[lang].titulo;
 const marca = sello(p, lang);
 const portada = d.fotos[0];
+const segunda = d.fotos[1];
+const tx = t[lang];
 const conUnidades = unidadesDisponibles(p).length > 0;
 ---
 
@@ -44,6 +46,7 @@ const conUnidades = unidadesDisponibles(p).length > 0;
   data-con-unidades={conUnidades ? '1' : ''}
   data-fecha={d.publicada.getTime()}
   data-estado={d.estado}
+  data-destacada={d.destacada ? '1' : undefined}
 >
   <a class="tarjeta__enlace" href={urlPropiedad(lang, p.id)}>
     <div class="tarjeta__foto">
@@ -56,7 +59,23 @@ const conUnidades = unidadesDisponibles(p).length > 0;
         fetchpriority={prioridad ? 'high' : 'auto'}
         decoding="async"
       />
-      {marca && <span class:list={['sello', `sello--${d.estado}`]}>{marca}</span>}
+      {segunda && (
+        <img
+          class="tarjeta__segunda"
+          src={fotoUrl(p.id, segunda, 960)}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          aria-hidden="true"
+        />
+      )}
+      {marca && <span class:list={['sello', `sello--${d.estado}`, d.operacion === 'renta' && d.estado === 'disponible' && 'sello--renta']}>{marca}</span>}
+      {d.fotos.length > 2 && (
+        <span class="tarjeta__cuenta cifras" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="12" height="12"><rect x="1.5" y="3" width="13" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.2" /><circle cx="8" cy="8" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
+          {d.fotos.length}
+        </span>
+      )}
       {d.infonavit && <span class="sello sello--infonavit">{t[lang].infonavit}</span>}
     </div>
     <div class="tarjeta__texto">
@@ -66,6 +85,7 @@ const conUnidades = unidadesDisponibles(p).length > 0;
         {datosCortos(p, lang).map((dato) => <span>{dato}</span>)}
       </p>
       <p class="tarjeta__precio cifras" data-precio-texto>{precioTexto(p, lang)}</p>
+      <span class="tarjeta__ver" aria-hidden="true">{tx.verPropiedad} <span>→</span></span>
       <p class="tarjeta__encajan" data-encajan hidden></p>
     </div>
   </a>
@@ -93,6 +113,87 @@ const conUnidades = unidadesDisponibles(p).length > 0;
   .tarjeta {
     position: relative;
   }
+  /* Entrada al bajar: cada tarjeta sube y aparece cuando llega a la pantalla */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .tarjeta {
+        animation: tarjeta-entra linear both;
+      }
+      article.tarjeta {
+        animation-timeline: view();
+        animation-range: entry 0% entry 35%;
+      }
+      @keyframes tarjeta-entra {
+        from {
+          opacity: 0;
+          transform: translateY(2.5rem);
+        }
+      }
+    }
+  }
+  /* Destacada: si va primera en la rejilla, ocupa dos columnas (portada editorial del listado) */
+  @media (min-width: 1100px) {
+    :global(.rejilla) > .tarjeta[data-destacada]:first-of-type {
+      grid-column: span 2;
+    }
+    :global(.rejilla) > .tarjeta[data-destacada]:first-of-type .tarjeta__foto {
+      aspect-ratio: 16 / 9.4;
+    }
+    :global(.rejilla) > .tarjeta[data-destacada]:first-of-type .tarjeta__titulo {
+      font-size: 2rem;
+      max-width: 24ch;
+    }
+  }
+  .tarjeta__segunda {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 0.7s ease, transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @media (hover: hover) {
+    .tarjeta__enlace:hover .tarjeta__segunda {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  .tarjeta__cuenta {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.5rem;
+    background: rgb(23 33 30 / 0.55);
+    backdrop-filter: blur(6px);
+    color: var(--blanco);
+    font-size: 0.75rem;
+  }
+  .tarjeta__ver {
+    display: inline-flex;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--tinta);
+    opacity: 0.55;
+    transition: opacity 0.3s ease;
+  }
+  .tarjeta__ver span {
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .tarjeta__enlace:hover .tarjeta__ver {
+    opacity: 1;
+  }
+  .tarjeta__enlace:hover .tarjeta__ver span {
+    transform: translateX(0.35rem);
+  }
+
   .tarjeta :global(.tarjeta__favorito) {
     position: absolute;
     top: 0.75rem;
@@ -115,13 +216,13 @@ const conUnidades = unidadesDisponibles(p).length > 0;
     background: var(--piedra);
     overflow: hidden;
   }
-  .tarjeta__foto img {
+  .tarjeta__foto > img:first-child {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transform-origin: 60% 45%;
   }
-  .tarjeta__foto--viva img {
+  .tarjeta__foto--viva > img:first-child {
     animation: acercamiento-tarjeta 18s cubic-bezier(0.25, 0.1, 0.25, 1) both;
   }
   @keyframes acercamiento-tarjeta {
@@ -137,6 +238,7 @@ const conUnidades = unidadesDisponibles(p).length > 0;
     opacity: 0.85;
   }
   .sello {
+    z-index: 1;
     position: absolute;
     top: 0.875rem;
     left: 0.875rem;
@@ -150,6 +252,10 @@ const conUnidades = unidadesDisponibles(p).length > 0;
   .sello--infonavit {
     top: auto;
     bottom: 0.875rem;
+    background: var(--verde);
+    color: var(--blanco);
+  }
+  .sello.sello--renta {
     background: var(--verde);
     color: var(--blanco);
   }

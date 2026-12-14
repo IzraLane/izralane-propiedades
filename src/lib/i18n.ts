@@ -58,6 +58,11 @@ export const amenidades: Record<string, { es: string; en: string }> = {
   'administracion-de-rentas': { es: 'Administración de rentas', en: 'Rental management' },
   'paneles-solares': { es: 'Paneles solares', en: 'Solar panels' },
   bodega: { es: 'Bodega', en: 'Storage room' },
+  jacuzzi: { es: 'Jacuzzi', en: 'Hot tub' },
+  balcon: { es: 'Balcón', en: 'Balcony' },
+  'aire-acondicionado': { es: 'Aire acondicionado', en: 'Air conditioning' },
+  'vista-a-la-selva': { es: 'Vista a la selva', en: 'Jungle view' },
+  'internet-incluido': { es: 'Internet incluido', en: 'Internet included' },
 };
 
 // Vista de cada unidad en la tabla de disponibilidad.
@@ -91,12 +96,29 @@ export const presupuestos: Record<Idioma, { valor: number; moneda: 'MXN' | 'USD'
   ],
 };
 
+// Topes del filtro cuando se busca en renta: renta mensual.
+export const presupuestosRenta: Record<Idioma, { valor: number; moneda: 'MXN' | 'USD'; texto: string }[]> = {
+  es: [
+    { valor: 15_000, moneda: 'MXN', texto: 'de hasta $15,000 al mes' },
+    { valor: 20_000, moneda: 'MXN', texto: 'de hasta $20,000 al mes' },
+    { valor: 30_000, moneda: 'MXN', texto: 'de hasta $30,000 al mes' },
+    { valor: 50_000, moneda: 'MXN', texto: 'de hasta $50,000 al mes' },
+  ],
+  en: [
+    { valor: 1_000, moneda: 'USD', texto: 'up to $1,000/mo' },
+    { valor: 1_500, moneda: 'USD', texto: 'up to $1,500/mo' },
+    { valor: 2_000, moneda: 'USD', texto: 'up to $2,000/mo' },
+    { valor: 3_000, moneda: 'USD', texto: 'up to $3,000/mo' },
+  ],
+};
+
 export const t = {
   es: {
     tituloListing: 'Propiedades en la Riviera Maya y Yucatán',
     portadaEtiqueta: 'Selección Izra Lane',
     portadaTitulo: 'Propiedades seleccionadas en el Caribe mexicano',
-    portadaSub: (zonas: string) => `Preventa y entrega inmediata en ${zonas}.`,
+    portadaSub: (zonas: string, renta = false) =>
+      renta ? `Preventa, entrega inmediata y rentas en ${zonas}.` : `Preventa y entrega inmediata en ${zonas}.`,
     portadaVer: 'Ver propiedades',
     portadaY: 'y',
     portadaZonas: (n: number) => (n === 1 ? '1 zona' : `${n} zonas`),
@@ -136,7 +158,6 @@ export const t = {
     m2Terreno: (n: number) => `${n.toLocaleString('es-MX')} m² de terreno`,
     precioConsultar: 'Precio a consultar',
     desde: 'Desde',
-    sello: { preventa: 'Preventa', apartada: 'Apartada', vendida: 'Vendida', ejemplo: 'Ejemplo' },
     renta: 'al mes',
     propiedades: 'Propiedades',
     amenidades: 'Amenidades',
@@ -293,12 +314,48 @@ ${o.url}`,
     mensajeAmueblada: (ref: string) => `Hola Izra Lane, quiero cotizar el interiorismo para la propiedad ${ref}.`,
     verMapa: 'Ver en Google Maps',
     referencia: 'Referencia',
+    // Renta
+    sello: { preventa: 'Preventa', apartada: 'Apartada', vendida: 'Vendida', rentada: 'Rentada', ejemplo: 'Ejemplo', renta: 'En renta' },
+    paraComprarRentar: 'para comprar o rentar',
+    paraComprar: 'para comprar',
+    paraRentar: 'en renta',
+    etiquetaOperacion: 'Comprar o rentar',
+    mRenta: 'Condiciones de renta',
+    rRenta: 'Renta mensual',
+    rContrato: 'Contrato',
+    rContratoMeses: (n: number) => (n === 12 ? '1 año' : n % 12 === 0 ? `${n / 12} años` : `${n} meses`),
+    rAlFirmar: 'Para mudarte',
+    rAlFirmarDetalle: (a: number, dep: number) =>
+      `${a === 1 ? 'Primer mes' : `${a} meses`} de renta + ${dep === 1 ? '1 mes' : `${dep} meses`} de depósito`,
+    rDisponible: 'Disponible',
+    rAmueblado: 'Amueblado',
+    rAmuebladoSi: 'Sí, listo para vivir',
+    rMascotas: 'Mascotas',
+    rSi: 'Sí',
+    rNo: 'No',
+    rIncluye: 'Incluido en la renta',
+    rPropietario: 'Por cuenta del propietario',
+    rInquilino: 'Por cuenta del inquilino',
+    rNota: 'Condiciones sujetas a contrato. Te enviamos el borrador antes de firmar.',
+    cDisponibilidad: 'Disponibilidad',
+    estadoRentada: 'Esta propiedad ya se rentó. Escríbenos y te mostramos opciones parecidas.',
+    mensajeRenta: (ref: string, titulo: string, url: string) =>
+      `Hola Izra Lane, me interesa rentar ${ref} (${titulo}). ¿Sigue disponible? ${url}`,
+    agendaVisitaTitulo: 'Agenda una visita',
+    // Listado
+    verPropiedad: 'Ver propiedad',
+    vistasTitulo: 'Vistas recientemente',
+    vistasLimpiar: 'Borrar',
+    fotosN: (n: number) => `${n} fotos`,
+    vacioCerca: 'También podrían interesarte',
+
   },
   en: {
     tituloListing: 'Homes and land in the Riviera Maya and Yucatán',
     portadaEtiqueta: 'Curated by Izra Lane',
     portadaTitulo: 'Selected homes in the Mexican Caribbean',
-    portadaSub: (zonas: string) => `Pre-construction and move-in ready homes in ${zonas}.`,
+    portadaSub: (zonas: string, renta = false) =>
+      renta ? `Pre-construction, move-in ready and rental homes in ${zonas}.` : `Pre-construction and move-in ready homes in ${zonas}.`,
     portadaVer: 'View properties',
     portadaY: 'and',
     portadaZonas: (n: number) => (n === 1 ? '1 area' : `${n} areas`),
@@ -338,7 +395,6 @@ ${o.url}`,
     m2Terreno: (n: number) => `${n.toLocaleString('en-US')} m² lot`,
     precioConsultar: 'Price on request',
     desde: 'From',
-    sello: { preventa: 'Pre-construction', apartada: 'Under contract', vendida: 'Sold', ejemplo: 'Sample' },
     renta: 'per month',
     propiedades: 'Properties',
     amenidades: 'Amenities',
@@ -493,6 +549,39 @@ ${o.url}`,
     mensajeAmueblada: (ref: string) => `Hi Izra Lane, I'd like a quote for interior design for property ${ref}.`,
     verMapa: 'View on Google Maps',
     referencia: 'Reference',
+    sello: { preventa: 'Pre-construction', apartada: 'Under contract', vendida: 'Sold', rentada: 'Leased', ejemplo: 'Sample', renta: 'For rent' },
+    paraComprarRentar: 'to buy or rent',
+    paraComprar: 'to buy',
+    paraRentar: 'to rent',
+    etiquetaOperacion: 'Buy or rent',
+    mRenta: 'Lease terms',
+    rRenta: 'Monthly rent',
+    rContrato: 'Lease',
+    rContratoMeses: (n: number) => (n === 12 ? '1 year' : n % 12 === 0 ? `${n / 12} years` : `${n} months`),
+    rAlFirmar: 'To move in',
+    rAlFirmarDetalle: (a: number, dep: number) =>
+      `${a === 1 ? 'First month' : `${a} months`} of rent + ${dep === 1 ? '1 month' : `${dep} months`} security deposit`,
+    rDisponible: 'Available',
+    rAmueblado: 'Furnished',
+    rAmuebladoSi: 'Yes, move-in ready',
+    rMascotas: 'Pets',
+    rSi: 'Yes',
+    rNo: 'No',
+    rIncluye: 'Included in the rent',
+    rPropietario: 'Covered by the owner',
+    rInquilino: 'Paid by the tenant',
+    rNota: "Terms are subject to the lease agreement. We'll send you the draft before you sign.",
+    cDisponibilidad: 'Availability',
+    estadoRentada: "This home has been leased. Message us and we'll show you similar options.",
+    mensajeRenta: (ref: string, titulo: string, url: string) =>
+      `Hi Izra Lane, I'd like to rent ${ref} (${titulo}). Is it still available? ${url}`,
+    agendaVisitaTitulo: 'Book a viewing',
+    verPropiedad: 'View property',
+    vistasTitulo: 'Recently viewed',
+    vistasLimpiar: 'Clear',
+    fotosN: (n: number) => `${n} photos`,
+    vacioCerca: 'You may also like',
+
   },
 };
 

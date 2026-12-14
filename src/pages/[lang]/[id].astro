@@ -36,6 +36,7 @@ import {
   precioPorM2,
   rangoTexto,
   estiloDe,
+  pagoInicialRenta,
 } from '../../lib/propiedades';
 
 export async function getStaticPaths() {
@@ -55,7 +56,10 @@ const d = p.data;
 const textos = d[lang];
 const estilo = estiloDe(p);
 const urlEsta = urlAbsoluta(urlPropiedad(lang, p.id));
-const whatsapp = enlaceWhatsApp(tx.mensajeWhatsApp(d.ref, textos.titulo, urlEsta));
+const esRenta = d.operacion === 'renta';
+const whatsapp = enlaceWhatsApp((esRenta ? tx.mensajeRenta : tx.mensajeWhatsApp)(d.ref, textos.titulo, urlEsta));
+const renta = d.renta;
+const inicial = pagoInicialRenta(p);
 const num = (n: number) => n.toLocaleString(locale[lang], { maximumFractionDigits: 2 });
 const esTerreno = d.tipo === 'terreno';
 const esVivienda = !['terreno', 'local'].includes(d.tipo);
@@ -85,7 +89,9 @@ const cifras: { etiqueta: string; valor: string; nota?: string }[] = [
     : []),
   ...(d.m2_terreno ? [{ etiqueta: tx.cTerreno, valor: `${num(d.m2_terreno)} m²` }] : []),
   ...(pm2 ? [{ etiqueta: tx.cPrecioM2, valor: `${pm2.desde ? `${tx.desde} ` : ''}${dinero(pm2.cifra, d.moneda, lang)}` }] : []),
-  { etiqueta: tx.cEntrega, valor: d.etapa === 'preventa' ? (entrega || tx.dPreventa) : tx.dInmediata },
+  esRenta
+    ? { etiqueta: tx.cDisponibilidad, valor: textoLocal(renta?.disponible, lang) || tx.dInmediata }
+    : { etiqueta: tx.cEntrega, valor: d.etapa === 'preventa' ? (entrega || tx.dPreventa) : tx.dInmediata },
   ...(disponibles.length ? [{ etiqueta: tx.cUnidades, valor: String(disponibles.length) }] : []),
   ...(d.estacionamientos != null ? [{ etiqueta: tx.cEstacionamientos, valor: String(d.estacionamientos) }] : []),
 ];
@@ -104,16 +110,19 @@ const hayUbicacion = !!(ubicacionTexto || d.distancias.length || d.mapa);
 const pagos = d.pagos;
 const hayPagos = !!(pagos && (pagos.esquemas.length || pagos.apartado || pagos.mantenimiento_m2));
 
+const hayRenta = esRenta && !!(inicial || renta);
+const fotosEnCuerpo = estilo !== 'esencial' || d.fotos.length >= 10;
 const modulos = [
   { id: 'esencial', titulo: tx.mEsencial, hay: true },
+  { id: 'renta', titulo: tx.mRenta, hay: hayRenta },
   { id: 'ubicacion', titulo: tx.mUbicacion, hay: hayUbicacion },
   { id: 'propiedad', titulo: tx.mPropiedad, hay: true },
-  { id: 'fotos', titulo: tx.mFotos, hay: estilo !== 'esencial' },
+  { id: 'fotos', titulo: tx.mFotos, hay: fotosEnCuerpo },
   { id: 'recorrido', titulo: tx.mRecorrido, hay: !!d.recorrido_3d },
   { id: 'unidades', titulo: tx.mUnidades, hay: disponibles.length > 0 },
   { id: 'amenidades', titulo: tx.mAmenidades, hay: d.amenidades.length > 0 },
   { id: 'pagos', titulo: tx.mPagos, hay: hayPagos },
-  { id: 'agenda', titulo: tx.agendaTitulo, hay: true },
+  { id: 'agenda', titulo: esRenta ? tx.agendaVisitaTitulo : tx.agendaTitulo, hay: true },
 ].filter((m) => m.hay);
 
 // ---------- Relacionadas ----------
@@ -156,7 +165,7 @@ const jsonLd = {
 if (d.zona === 'Mérida') jsonLd.address.addressRegion = 'Yucatán';
 
 const esBorrador = d.estado === 'borrador';
-const avisoEstado = d.estado === 'apartada' ? tx.estadoApartada : d.estado === 'vendida' ? tx.estadoVendida : null;
+const avisoEstado = d.estado === 'apartada' ? tx.estadoApartada : d.estado === 'vendida' ? (esRenta ? tx.estadoRentada : tx.estadoVendida) : null;
 const portada = d.fotos[0];
 ---
 
@@ -181,7 +190,7 @@ const portada = d.fotos[0];
     )
   }
 
-  <article class:list={['ficha', `ficha--${estilo}`]} data-estilo={estilo}>
+  <article class:list={['ficha', `ficha--${estilo}`]} data-estilo={estilo} data-ref-vista={esBorrador ? undefined : d.ref}>
     {/* ---------- Portada ---------- */}
     {
       estilo === 'esencial' ? (
@@ -257,7 +266,8 @@ const portada = d.fotos[0];
     <div class="barra" data-barra>
       <div class="contenedor barra__fila">
         <div class="barra__datos">
-          <span class:list={['estado', `estado--${d.estado}`]}>{tx.estado[d.estado]}</span>
+          <span class:list={['estado', `estado--${d.estado}`]}>{esRenta && d.estado === 'vendida' ? tx.sello.rentada : tx.estado[d.estado]}</span>
+          {esRenta && <span class="estado estado--suave">{tx.sello.renta}</span>}
           {d.etapa === 'preventa' && d.estado !== 'vendida' && <span class="estado estado--suave">{tx.dPreventa}</span>}
           {d.infonavit && <span class="estado estado--suave">{tx.infonavit}</span>}
           <p class="barra__precio cifras">{precio}</p>
@@ -324,6 +334,62 @@ const portada = d.fotos[0];
         </section>
 
         {
+          hayRenta && (
+            <section class="modulo renta" id="renta" aria-labelledby="t-renta">
+              <h2 id="t-renta" class="modulo__titulo">{tx.mRenta}</h2>
+              <div class="renta__cifras cifras">
+                {d.precio != null && (
+                  <div class="renta__cifra renta__cifra--fuerte">
+                    <p class="renta__etiqueta">{tx.rRenta}</p>
+                    <p class="renta__valor">{dinero(d.precio, d.moneda, lang)}</p>
+                  </div>
+                )}
+                {renta?.contrato_meses && (
+                  <div class="renta__cifra">
+                    <p class="renta__etiqueta">{tx.rContrato}</p>
+                    <p class="renta__valor">{tx.rContratoMeses(renta.contrato_meses)}</p>
+                  </div>
+                )}
+                {inicial && (
+                  <div class="renta__cifra">
+                    <p class="renta__etiqueta">{tx.rAlFirmar}</p>
+                    <p class="renta__valor">{dinero(inicial.total, d.moneda, lang)}</p>
+                    <p class="renta__nota">{tx.rAlFirmarDetalle(inicial.adelantados, inicial.deposito)}</p>
+                  </div>
+                )}
+              </div>
+              {(renta?.amueblado != null || renta?.mascotas != null) && (
+                <ul class="renta__chips">
+                  {renta?.amueblado && <li>{tx.rAmueblado}: {tx.rAmuebladoSi}</li>}
+                  {renta?.mascotas != null && <li>{tx.rMascotas}: {renta.mascotas ? tx.rSi : tx.rNo}</li>}
+                </ul>
+              )}
+              {renta && (renta.incluye.length > 0 || renta.propietario.length > 0 || renta.inquilino.length > 0) && (
+                <div class="renta__quien">
+                  {[
+                    { clave: 'incluye', titulo: tx.rIncluye, lista: renta.incluye },
+                    { clave: 'propietario', titulo: tx.rPropietario, lista: renta.propietario },
+                    { clave: 'inquilino', titulo: tx.rInquilino, lista: renta.inquilino },
+                  ]
+                    .filter((g) => g.lista.length)
+                    .map((g) => (
+                      <div class:list={['renta__grupo', `renta__grupo--${g.clave}`]}>
+                        <h3>{g.titulo}</h3>
+                        <ul>
+                          {g.lista.map((x) => (
+                            <li>{textoLocal(x, lang)}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                </div>
+              )}
+              <p class="renta__pie">{tx.rNota}</p>
+            </section>
+          )
+        }
+
+        {
           hayUbicacion && (
             <section class="modulo" id="ubicacion" aria-labelledby="t-ubicacion">
               <h2 id="t-ubicacion" class="modulo__titulo">{tx.mUbicacion}</h2>
@@ -372,12 +438,12 @@ const portada = d.fotos[0];
         </section>
 
         {
-          estilo !== 'esencial' && (
+          fotosEnCuerpo && (
             <section class="modulo" id="fotos" aria-labelledby="t-fotos">
               <h2 id="t-fotos" class="modulo__titulo">
                 {tx.mFotos} <span class="modulo__cuenta cifras">{d.fotos.length}</span>
               </h2>
-              <Galeria id={p.id} fotos={d.fotos} titulo={textos.titulo} lang={lang} modo={estilo === 'firma' ? 'editorial' : 'mosaico'} />
+              <Galeria id={p.id} fotos={d.fotos} titulo={textos.titulo} lang={lang} modo={estilo === 'firma' ? 'editorial' : estilo === 'esencial' ? 'rejilla' : 'mosaico'} />
             </section>
           )
         }
@@ -463,7 +529,7 @@ const portada = d.fotos[0];
         }
 
         {
-          esVivienda && (
+          esVivienda && !esRenta && (
             <aside class="amueblada" aria-labelledby="t-amueblada">
               <div>
                 <h2 id="t-amueblada">{tx.amuebladaTitulo}</h2>
@@ -484,7 +550,7 @@ const portada = d.fotos[0];
           <div class="agenda" id="agenda">
             <p class="agenda__precio cifras">{precio}</p>
             {otraMoneda && <p class="agenda__nota">{otraMoneda}</p>}
-            <h2 class="agenda__titulo">{tx.agendaTitulo}</h2>
+            <h2 class="agenda__titulo">{esRenta ? tx.agendaVisitaTitulo : tx.agendaTitulo}</h2>
             <p class="agenda__texto">{tx.agendaTexto}</p>
             <AgendaCita codigo={d.ref} titulo={textos.titulo} url={urlEsta} lang={lang} />
             <p class="agenda__ref">{tx.notaReferencia(d.ref)}</p>
@@ -554,6 +620,16 @@ const portada = d.fotos[0];
 </Base>
 
 <script>
+  // Vistas recientemente: el listado las muestra arriba (solo en este navegador, sin datos personales).
+  try {
+    const art = document.querySelector<HTMLElement>('[data-ref-vista]');
+    if (art) {
+      const ref = art.dataset.refVista!;
+      const previas: string[] = JSON.parse(localStorage.getItem('il-vistas') ?? '[]');
+      localStorage.setItem('il-vistas', JSON.stringify([ref, ...previas.filter((r) => r !== ref)].slice(0, 8)));
+    }
+  } catch (e) {}
+
   const yt = (id: string, extra: string) =>
     `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&modestbranding=1&${extra}`;
 
@@ -988,6 +1064,148 @@ const portada = d.fotos[0];
     gap: clamp(2.5rem, 6vw, 6rem);
     padding-top: clamp(2.5rem, 5vw, 4rem);
   }
+  /* ---------- Condiciones de renta ---------- */
+  .renta__cifras {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    border-top: 1px solid var(--linea);
+    border-bottom: 1px solid var(--linea);
+  }
+  .renta__cifra {
+    padding: 1.4rem 1.25rem 1.4rem 0;
+  }
+  .renta__cifra + .renta__cifra {
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--linea);
+  }
+  .renta__etiqueta {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+  .renta__valor {
+    margin-top: 0.4rem;
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+    line-height: 1.15;
+  }
+  .renta__cifra--fuerte .renta__valor {
+    color: var(--verde);
+  }
+  .renta__nota {
+    margin-top: 0.35rem;
+    font-size: 0.8125rem;
+    color: var(--gris);
+    line-height: 1.45;
+  }
+  .renta__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+  }
+  .renta__chips li {
+    padding: 0.35rem 0.8rem;
+    background: var(--verde-claro);
+    color: var(--verde);
+  }
+  .renta__quien {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+  .renta__grupo {
+    padding: 1.25rem 1.25rem 1.1rem;
+    background: var(--blanco);
+    border: 1px solid var(--linea);
+    border-top: 2px solid var(--verde);
+  }
+  .renta__grupo--propietario {
+    border-top-color: #8a9a94;
+  }
+  .renta__grupo--inquilino {
+    border-top-color: var(--tinta);
+  }
+  .renta__grupo h3 {
+    font-family: var(--sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .renta__grupo ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .renta__grupo li {
+    position: relative;
+    padding-left: 1.1rem;
+  }
+  .renta__grupo li + li {
+    margin-top: 0.55rem;
+  }
+  .renta__grupo li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 0.4rem;
+    height: 1px;
+    background: currentColor;
+  }
+  @media (max-width: 640px) {
+    .renta__cifras {
+      grid-template-columns: 1fr 1fr;
+    }
+    .renta__cifra--fuerte {
+      grid-column: 1 / -1;
+    }
+    .renta__cifra + .renta__cifra {
+      border-left: 0;
+      padding-left: 0;
+      border-top: 1px solid var(--linea);
+    }
+    .renta__cifra:last-child:nth-child(3) {
+      padding-left: 1rem;
+      border-left: 1px solid var(--linea);
+    }
+  }
+  .renta__pie {
+    margin-top: 1rem;
+    font-size: 0.8125rem;
+    color: var(--gris);
+  }
+
+  /* Los módulos entran con un fundido corto al llegar a ellos */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .modulo,
+      .amueblada {
+        animation: modulo-entra linear both;
+      }
+      .cuerpo__modulos > .modulo,
+      .cuerpo__modulos > .amueblada {
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+      }
+      @keyframes modulo-entra {
+        from {
+          opacity: 0;
+          transform: translateY(2rem);
+        }
+      }
+    }
+  }
+
   .modulo {
     scroll-margin-top: calc(var(--cabecera) + 8.5rem);
   }

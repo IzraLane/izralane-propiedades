@@ -73,8 +73,14 @@ const ciclo = fotos.length * 7; // segundos por vuelta completa
 
     <div class="portada__texto contenedor">
       <p class="portada__etiqueta">{tx.portadaEtiqueta}</p>
-      <h1 id="titulo-portada" class="portada__titulo">{tx.portadaTitulo}</h1>
-      {zonasTexto && <p class="portada__sub">{tx.portadaSub(zonasTexto)}</p>}
+      <h1 id="titulo-portada" class="portada__titulo">
+        {tx.portadaTitulo.split(' ').map((w, i) => (
+          <>
+            <span class="portada__palabra" style={`--w:${i}`}>{w}</span>{' '}
+          </>
+        ))}
+      </h1>
+      {zonasTexto && <p class="portada__sub">{tx.portadaSub(zonasTexto, lista.some((p) => p.data.operacion === 'renta'))}</p>}
       <a class="portada__ver" href="#buscador">{tx.portadaVer}<span aria-hidden="true">↓</span></a>
     </div>
 
@@ -228,6 +234,33 @@ const ciclo = fotos.length * 7; // segundos por vuelta completa
 
   /* ——— Movimiento: solo si la persona no pidió reducirlo ——— */
   @media (prefers-reduced-motion: no-preference) {
+    /* Al abrir: el titular sube palabra por palabra; etiqueta, subtítulo y botón llegan después */
+    .portada__palabra {
+      display: inline-block;
+      animation: palabra-sube 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-delay: calc(0.15s + var(--w) * 0.09s);
+    }
+    .portada__etiqueta,
+    .portada__sub,
+    .portada__ver {
+      animation: palabra-sube 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .portada__etiqueta {
+      animation-delay: 0.05s;
+    }
+    .portada__sub {
+      animation-delay: 0.7s;
+    }
+    .portada__ver {
+      animation-delay: 0.85s;
+    }
+    @keyframes palabra-sube {
+      from {
+        opacity: 0;
+        transform: translateY(0.6em);
+        filter: blur(6px);
+      }
+    }
     /* Fundido lento entre fotos, con un acercamiento casi imperceptible */
     .portada__foto,
     .portada__pies li {

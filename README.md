@@ -44,7 +44,7 @@ Para carpetas de desarrolladores compartidas "cualquiera con el enlace":
 
 **Borrador:** `estado: borrador` genera la ficha en su URL con un aviso arriba, sin índice de Google y fuera del listado, el sitemap y el JSON. Para publicarla, cambiar a `disponible`.
 
-`estilo:` (`firma`, `completa`, `esencial`) fija el estilo de la ficha. Si no viene, se elige solo (ver abajo).
+`estilo:` (`firma`, `completa`, `esencial`) fija el estilo de la ficha. En `esencial` con 10 fotos o más, el cuerpo lleva una rejilla de fotos (9 a la vista, el resto en el visor). Si no viene, se elige solo (ver abajo).
 
 ## Cambiar o dar de baja
 
@@ -71,6 +71,7 @@ Para carpetas de desarrolladores compartidas "cualquiera con el enlace":
 | `mapa` | enlace de Google Maps |
 | `distancias` | `[{ lugar: { es, en }, tiempo: "10 min" }]` |
 | `pagos` | `apartado`, `mantenimiento_m2` y `esquemas: [{ aplica, entrega, plan }]` |
+| `renta` | solo en renta: `contrato_meses`, `meses_adelantados`, `deposito_meses` (calcula "Para mudarte"), `amueblado`, `mascotas`, `disponible`, y listas `incluye` / `propietario` / `inquilino` (quién paga qué). La negociación y precios mínimos NO van aquí. |
 | `unidades` + `unidades_al` | lista de precios: `unidad`, `torre`, `recamaras`, `m2_interior`, `m2_exterior`, `m2_jardin`, `m2_total`, `precio`, `vista` (`golf`, `posterior`, `mar`…), `estado` |
 | `es` / `en` | `titulo`, `resumen`, `descripcion` (párrafos cortos), `destacados` (frases cortas), `ubicacion`, `letra_chica` |
 | `destacada` | `true` la pone primero |

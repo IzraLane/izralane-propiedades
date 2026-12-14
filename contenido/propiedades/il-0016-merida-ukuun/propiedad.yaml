@@ -23,6 +23,9 @@ precio_desde: true
 
 m2_terreno: 235.8
 
+# Formas de pago según la fuente del desarrollador (ver pagos y letra chica).
+financiamiento: [plazos, contado]
+
 amenidades: [alberca, gimnasio, padel, pet-friendly, estacionamiento]
 
 fotos: ["02", "03", "16", "04", "05", "06", "07", "08", "14", "11", "10"]

@@ -14,6 +14,7 @@ import {
   lugar,
   sello,
   zonaSlug,
+  formasPago,
 } from '../lib/propiedades';
 
 interface Props {
@@ -27,8 +28,15 @@ const d = p.data;
 const titulo = d[lang].titulo;
 const marca = sello(p, lang);
 const portada = d.fotos[0];
-const segunda = d.fotos[1];
 const tx = t[lang];
+const url = urlPropiedad(lang, p.id);
+const MAX_CARRUSEL = 6;
+const enCarrusel = d.fotos.slice(0, MAX_CARRUSEL);
+const restantes = d.fotos.length - enCarrusel.length;
+const tamanos = '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 420px';
+const pagos = formasPago(p);
+// En la tarjeta, "Contado" solo si es la única forma; lo demás aporta más.
+const pagosVisibles = pagos.length > 1 ? pagos.filter((f) => f !== 'contado').slice(0, 3) : pagos;
 const conUnidades = unidadesDisponibles(p).length > 0;
 ---
 
@@ -40,6 +48,7 @@ const conUnidades = unidadesDisponibles(p).length > 0;
   data-etapa={d.etapa}
   data-operacion={d.operacion}
   data-infonavit={d.infonavit ? '1' : ''}
+  data-pagos={pagos.join(' ')}
   data-ref={d.ref}
   data-recamaras={d.recamaras ?? ''}
   data-opciones={JSON.stringify(opcionesBusqueda(p))}
@@ -48,36 +57,53 @@ const conUnidades = unidadesDisponibles(p).length > 0;
   data-estado={d.estado}
   data-destacada={d.destacada ? '1' : undefined}
 >
-  <a class="tarjeta__enlace" href={urlPropiedad(lang, p.id)}>
-    <div class="tarjeta__foto">
-      <img
-        src={fotoUrl(p.id, portada, 960)}
-        srcset={srcset(p.id, portada)}
-        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 420px"
-        alt={titulo}
-        loading={prioridad ? 'eager' : 'lazy'}
-        fetchpriority={prioridad ? 'high' : 'auto'}
-        decoding="async"
-      />
-      {segunda && (
-        <img
-          class="tarjeta__segunda"
-          src={fotoUrl(p.id, segunda, 960)}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          aria-hidden="true"
-        />
-      )}
-      {marca && <span class:list={['sello', `sello--${d.estado}`, d.operacion === 'renta' && d.estado === 'disponible' && 'sello--renta']}>{marca}</span>}
-      {d.fotos.length > 2 && (
-        <span class="tarjeta__cuenta cifras" aria-hidden="true">
-          <svg viewBox="0 0 16 16" width="12" height="12"><rect x="1.5" y="3" width="13" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.2" /><circle cx="8" cy="8" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
-          {d.fotos.length}
-        </span>
-      )}
-      {d.infonavit && <span class="sello sello--infonavit">{t[lang].infonavit}</span>}
+  {/* Carrusel: se desliza con el dedo o con las flechas, sin entrar a la ficha. Cada foto lleva a la ficha. */}
+  <div class="tarjeta__foto" data-carrusel data-total={d.fotos.length}>
+    <div class="carrusel__pista" data-pista>
+      {
+        enCarrusel.map((f, i) => (
+          <a class="carrusel__foto" href={url} data-enlace tabindex={i === 0 ? undefined : -1} aria-hidden={i === 0 ? undefined : 'true'}>
+            <img
+              src={fotoUrl(p.id, f, 960)}
+              srcset={srcset(p.id, f)}
+              sizes={tamanos}
+              alt={i === 0 ? titulo : ''}
+              loading={prioridad && i === 0 ? 'eager' : 'lazy'}
+              fetchpriority={prioridad && i === 0 ? 'high' : 'auto'}
+              decoding="async"
+            />
+          </a>
+        ))
+      }
+      {
+        restantes > 0 && (
+          <a class="carrusel__foto carrusel__mas" href={url} data-enlace tabindex="-1" aria-hidden="true">
+            <img src={fotoUrl(p.id, d.fotos[enCarrusel.length], 480)} alt="" loading="lazy" decoding="async" />
+            <span class="carrusel__mas-texto">
+              <span class="carrusel__mas-n cifras">+{restantes}</span>
+              {tx.verTodasFotos(d.fotos.length)} →
+            </span>
+          </a>
+        )
+      }
     </div>
+    {
+      d.fotos.length > 1 && (
+        <>
+          <button type="button" class="carrusel__flecha carrusel__flecha--ant" data-carrusel-paso="-1" aria-label={tx.fotoAnterior} disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg>
+          </button>
+          <button type="button" class="carrusel__flecha carrusel__flecha--sig" data-carrusel-paso="1" aria-label={tx.fotoSiguiente}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg>
+          </button>
+          <span class="tarjeta__cuenta cifras" aria-hidden="true"><span data-carrusel-actual>1</span> / {d.fotos.length}</span>
+          <span class="carrusel__barra" aria-hidden="true"><span data-carrusel-avance style={`width:${100 / Math.min(d.fotos.length, enCarrusel.length + (restantes > 0 ? 1 : 0))}%`}></span></span>
+        </>
+      )
+    }
+    {marca && <span class:list={['sello', `sello--${d.estado}`, d.operacion === 'renta' && d.estado === 'disponible' && 'sello--renta']}>{marca}</span>}
+  </div>
+  <a class="tarjeta__enlace" href={url} data-enlace>
     <div class="tarjeta__texto">
       <p class="tarjeta__lugar">{lugar(p)}</p>
       <h2 class="tarjeta__titulo">{titulo}</h2>
@@ -85,6 +111,14 @@ const conUnidades = unidadesDisponibles(p).length > 0;
         {datosCortos(p, lang).map((dato) => <span>{dato}</span>)}
       </p>
       <p class="tarjeta__precio cifras" data-precio-texto>{precioTexto(p, lang)}</p>
+      {
+        pagosVisibles.length > 0 && (
+          <p class="tarjeta__pago">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5" /><path d="M3 10h18M7 14.5h4" /></svg>
+            {pagosVisibles.map((f) => tx.pagos[f]).join(' · ')}
+          </p>
+        )
+      }
       <span class="tarjeta__ver" aria-hidden="true">{tx.verPropiedad} <span>→</span></span>
       <p class="tarjeta__encajan" data-encajan hidden></p>
     </div>
@@ -107,6 +141,39 @@ const conUnidades = unidadesDisponibles(p).length > 0;
     );
     tarjetasFoto.forEach((f) => obs.observe(f));
   }
+
+  // Carrusel de cada tarjeta. Delegado en el documento: también sirve para tarjetas copiadas (sugerencias).
+  const actualizar = (pista: HTMLElement) => {
+    const c = pista.closest<HTMLElement>('[data-carrusel]');
+    if (!c) return;
+    const slides = pista.children.length;
+    const i = Math.round(pista.scrollLeft / Math.max(1, pista.clientWidth));
+    const total = Number(c.dataset.total);
+    const actual = c.querySelector<HTMLElement>('[data-carrusel-actual]');
+    if (actual) actual.textContent = String(Math.min(i + 1, total));
+    const avance = c.querySelector<HTMLElement>('[data-carrusel-avance]');
+    if (avance) avance.style.transform = `translateX(${i * 100}%)`;
+    const ant = c.querySelector<HTMLButtonElement>('[data-carrusel-paso="-1"]');
+    const sig = c.querySelector<HTMLButtonElement>('[data-carrusel-paso="1"]');
+    if (ant) ant.disabled = i <= 0;
+    if (sig) sig.disabled = i >= slides - 1;
+    c.classList.toggle('carrusel--movido', i > 0);
+  };
+  document.addEventListener(
+    'scroll',
+    (e) => {
+      const t = e.target as HTMLElement;
+      if (t instanceof HTMLElement && t.matches('[data-pista]')) actualizar(t);
+    },
+    { capture: true, passive: true },
+  );
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-carrusel-paso]');
+    if (!b) return;
+    e.preventDefault();
+    const pista = b.closest('[data-carrusel]')!.querySelector<HTMLElement>('[data-pista]')!;
+    pista.scrollBy({ left: Number(b.dataset.carruselPaso) * pista.clientWidth, behavior: 'smooth' });
+  });
 </script>
 
 <style>
@@ -144,26 +211,11 @@ const conUnidades = unidadesDisponibles(p).length > 0;
       max-width: 24ch;
     }
   }
-  .tarjeta__segunda {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
-    transform: scale(1.04);
-    transition: opacity 0.7s ease, transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  @media (hover: hover) {
-    .tarjeta__enlace:hover .tarjeta__segunda {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
   .tarjeta__cuenta {
+    z-index: 2;
     position: absolute;
     right: 0.75rem;
-    bottom: 0.75rem;
+    bottom: 0.9rem;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
@@ -172,6 +224,23 @@ const conUnidades = unidadesDisponibles(p).length > 0;
     backdrop-filter: blur(6px);
     color: var(--blanco);
     font-size: 0.75rem;
+  }
+  .tarjeta__pago {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.4rem;
+    font-size: 0.8125rem;
+    color: var(--gris);
+  }
+  .tarjeta__pago svg {
+    flex: none;
+    width: 0.95rem;
+    height: 0.95rem;
+    fill: none;
+    stroke: var(--verde);
+    stroke-width: 1.5;
+    stroke-linecap: round;
   }
   .tarjeta__ver {
     display: inline-flex;
@@ -216,14 +285,134 @@ const conUnidades = unidadesDisponibles(p).length > 0;
     background: var(--piedra);
     overflow: hidden;
   }
-  .tarjeta__foto > img:first-child {
+  /* ---------- Carrusel ---------- */
+  .carrusel__pista {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .carrusel__pista::-webkit-scrollbar {
+    display: none;
+  }
+  .carrusel__foto {
+    position: relative;
+    flex: 0 0 100%;
+    height: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    overflow: hidden;
+  }
+  .carrusel__foto img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transform-origin: 60% 45%;
   }
-  .tarjeta__foto--viva > img:first-child {
+  .tarjeta__foto--viva:not(.carrusel--movido) .carrusel__foto:first-child img {
     animation: acercamiento-tarjeta 18s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+  }
+  .carrusel__mas img {
+    filter: blur(6px) brightness(0.55);
+    transform: scale(1.1);
+  }
+  .carrusel__mas-texto {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    gap: 0.35rem;
+    color: var(--blanco);
+    font-size: 0.8125rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .carrusel__mas-n {
+    font-family: var(--serif);
+    font-size: 2.6rem;
+    font-weight: 300;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1;
+  }
+  .carrusel__flecha {
+    z-index: 2;
+    position: absolute;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    margin-top: -1.2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.92);
+    color: var(--tinta);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .carrusel__flecha svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .carrusel__flecha--ant {
+    left: 0.75rem;
+  }
+  .carrusel__flecha--sig {
+    right: 0.75rem;
+  }
+  .carrusel__flecha:hover {
+    transform: scale(1.08);
+  }
+  .carrusel__flecha:disabled {
+    visibility: hidden;
+  }
+  .carrusel__flecha:focus-visible {
+    opacity: 1;
+  }
+  @media (hover: hover) {
+    .tarjeta__foto:hover .carrusel__flecha {
+      opacity: 1;
+    }
+  }
+  /* Barra de avance: dice cuántas fotos hay y dónde vas */
+  .carrusel__barra {
+    z-index: 2;
+    position: absolute;
+    left: 0.875rem;
+    right: 4.5rem;
+    bottom: 1.25rem;
+    height: 2px;
+    background: rgb(255 255 255 / 0.35);
+    overflow: hidden;
+  }
+  .carrusel__barra span {
+    display: block;
+    height: 100%;
+    background: var(--blanco);
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @media (hover: hover) {
+    .carrusel__barra {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .tarjeta__foto:hover .carrusel__barra,
+    .carrusel--movido .carrusel__barra {
+      opacity: 1;
+    }
   }
   @keyframes acercamiento-tarjeta {
     from {
@@ -248,12 +437,6 @@ const conUnidades = unidadesDisponibles(p).length > 0;
     font-size: 0.8125rem;
     font-weight: 500;
     line-height: 1.3;
-  }
-  .sello--infonavit {
-    top: auto;
-    bottom: 0.875rem;
-    background: var(--verde);
-    color: var(--blanco);
   }
   .sello.sello--renta {
     background: var(--verde);

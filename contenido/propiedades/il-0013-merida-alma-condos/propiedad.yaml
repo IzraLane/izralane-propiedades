@@ -26,6 +26,9 @@ banos: 1.5
 m2_construccion: 52
 estacionamientos: 1
 
+# Formas de pago según la fuente del desarrollador (ver pagos y letra chica).
+financiamiento: [bancario, contado]
+
 amenidades: [rooftop, alberca, gimnasio, cowork, lounge-bar, estacionamiento]
 
 fotos: ["09", "11", "01", "14", "13", "19", "07", "12", "10", "17", "08", "06", "04"]

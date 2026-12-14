@@ -29,6 +29,9 @@ m2_construccion: 54.17
 m2_construccion_hasta: 280.41
 estacionamientos: 1
 
+# Formas de pago según la fuente del desarrollador (ver pagos y letra chica).
+financiamiento: [plazos, contado]
+
 amenidades: [frente-al-mar, vista-al-mar, alberca, gimnasio, yoga, kids-club, lounge-bar, fogatero, minigolf, asadores, elevador, estacionamiento]
 
 fotos: ["06", "05", "09", "14", "01", "02", "08", "12", "10", "11", "13", "07", "03", "04"]

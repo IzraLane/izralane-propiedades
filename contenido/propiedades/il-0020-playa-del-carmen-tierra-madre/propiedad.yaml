@@ -24,6 +24,9 @@ precio_desde: true
 
 m2_terreno: 180
 
+# Formas de pago según la fuente del desarrollador (ver pagos y letra chica).
+financiamiento: [plazos, contado]
+
 amenidades: [casa-club, alberca, gimnasio, spa, yoga, tenis, padel, minigolf, juegos-infantiles, kids-club, asadores, fogatero, pet-friendly, acceso-controlado]
 
 fotos: ["05", "01", "02", "03", "09", "08", "07", "06", "04", "12", "11", "14", "16", "15", "18"]

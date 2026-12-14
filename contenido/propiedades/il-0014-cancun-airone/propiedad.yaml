@@ -25,6 +25,9 @@ precio_desde: true
 
 m2_terreno: 220
 
+# Formas de pago según la fuente del desarrollador (ver pagos y letra chica).
+financiamiento: [plazos, contado]
+
 amenidades: []
 
 fotos: ["01", "02", "03", "04", "05", "06"]

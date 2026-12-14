@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { propiedadesPublicas, urlPropiedad, urlAbsoluta, fotoUrl, precioTexto, lugar, estiloDe, unidadesDisponibles, youtubeId } from '../../lib/propiedades';
+import { propiedadesPublicas, urlPropiedad, urlAbsoluta, fotoUrl, precioTexto, lugar, estiloDe, unidadesDisponibles, youtubeId, formasPago } from '../../lib/propiedades';
 
 // Inventario en JSON para automatizaciones (n8n, WhatsApp, publicación en redes).
 // Sin propiedades de ejemplo ni ocultas. Se regenera en cada publicación.
@@ -29,6 +29,7 @@ export const GET: APIRoute = async () => {
       recamaras_hasta: d.recamaras_hasta ?? null,
       m2_construccion_hasta: d.m2_construccion_hasta ?? null,
       infonavit: d.infonavit,
+      formas_pago: formasPago(p),
       estilo: estiloDe(p),
       unidades_disponibles: unidadesDisponibles(p).length,
       video: youtubeId(d.video),

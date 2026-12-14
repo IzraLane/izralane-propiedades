@@ -72,6 +72,8 @@ const propiedades = defineCollection({
 
     // Acepta crédito Infonavit (distintivo y filtro). No se listan viviendas de interés social.
     infonavit: z.boolean().default(false),
+    // Formas de pago confirmadas con la fuente (no suponer). plazos = pagos o mensualidades directas con el desarrollador.
+    financiamiento: z.array(z.enum(['contado', 'plazos', 'bancario', 'infonavit', 'fovissste', 'cofinavit'])).default([]),
 
     amenidades: z.array(z.string()).default([]),
     fotos: z.array(z.string()).min(1, 'Cada propiedad necesita al menos una foto'),

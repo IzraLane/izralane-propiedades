@@ -218,3 +218,12 @@ export function pagoInicialRenta(p: Propiedad): { total: number; adelantados: nu
   const deposito = d.renta?.deposito_meses ?? 1;
   return { total: d.precio * (adelantados + deposito), adelantados, deposito };
 }
+
+export type FormaPago = 'contado' | 'plazos' | 'bancario' | 'infonavit' | 'fovissste' | 'cofinavit';
+const ordenPago: FormaPago[] = ['plazos', 'bancario', 'infonavit', 'fovissste', 'cofinavit', 'contado'];
+/** Formas de pago de la ficha (incluye `infonavit: true` de fichas anteriores), en orden de interés. */
+export function formasPago(p: Propiedad): FormaPago[] {
+  const set = new Set<FormaPago>(p.data.financiamiento as FormaPago[]);
+  if (p.data.infonavit) set.add('infonavit');
+  return ordenPago.filter((f) => set.has(f));
+}

@@ -25,6 +25,9 @@ m2_construccion: 48.33
 m2_construccion_hasta: 96.61
 
 infonavit: true
+# Formas de pago según la fuente del desarrollador (ver pagos y letra chica).
+financiamiento: [infonavit, fovissste, cofinavit, bancario, contado]
+
 amenidades: [alberca, juegos-infantiles, seguridad, acceso-controlado]
 
 fotos: ["01", "02", "03", "04"]

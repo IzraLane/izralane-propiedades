@@ -38,6 +38,7 @@ import {
   rangoTexto,
   estiloDe,
   pagoInicialRenta,
+  formasPago,
 } from '../../lib/propiedades';
 
 export async function getStaticPaths() {
@@ -93,6 +94,7 @@ const cifras: { etiqueta: string; valor: string; nota?: string }[] = [
   esRenta
     ? { etiqueta: tx.cDisponibilidad, valor: textoLocal(renta?.disponible, lang) || tx.dInmediata }
     : { etiqueta: tx.cEntrega, valor: d.etapa === 'preventa' ? (entrega || tx.dPreventa) : tx.dInmediata },
+  ...(formasPago(p).length ? [{ etiqueta: tx.cFormasPago, valor: formasPago(p).map((f) => tx.pagos[f]).join(' · ') }] : []),
   ...(disponibles.length ? [{ etiqueta: tx.cUnidades, valor: String(disponibles.length) }] : []),
   ...(d.estacionamientos != null ? [{ etiqueta: tx.cEstacionamientos, valor: String(d.estacionamientos) }] : []),
 ];
@@ -270,7 +272,6 @@ const portada = d.fotos[0];
           <span class:list={['estado', `estado--${d.estado}`]}>{esRenta && d.estado === 'vendida' ? tx.sello.rentada : tx.estado[d.estado]}</span>
           {esRenta && <span class="estado estado--suave">{tx.sello.renta}</span>}
           {d.etapa === 'preventa' && d.estado !== 'vendida' && <span class="estado estado--suave">{tx.dPreventa}</span>}
-          {d.infonavit && <span class="estado estado--suave">{tx.infonavit}</span>}
           <p class="barra__precio cifras">{precio}</p>
           {barraDatos.length > 0 && (
             <p class="barra__cifras cifras">
@@ -331,7 +332,6 @@ const portada = d.fotos[0];
               ))
             }
           </dl>
-          {d.infonavit && <p class="sello-infonavit">{tx.infonavit}</p>}
         </section>
 
         {

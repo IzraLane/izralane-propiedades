@@ -12,6 +12,7 @@ import Favoritos from '../../components/Favoritos.astro';
 import BotonFavorito from '../../components/BotonFavorito.astro';
 import AgendaCita from '../../components/AgendaCita.astro';
 import { sitio } from '../../config';
+import { icono } from '../../lib/iconos';
 import { t, idiomas, locale, otroIdioma, type Idioma } from '../../lib/i18n';
 import {
   propiedadesPublicas,
@@ -423,9 +424,20 @@ const portada = d.fotos[0];
         <section class="modulo" id="propiedad" aria-labelledby="t-propiedad">
           <h2 id="t-propiedad" class="modulo__titulo">{tx.mPropiedad}</h2>
           <p class="entrada">{textos.resumen}</p>
-          <div class="texto">
-            {parrafos(textos.descripcion).map((par) => <p>{par}</p>)}
-          </div>
+          {(() => {
+            const pars = parrafos(textos.descripcion);
+            const corto = pars.length > 2;
+            return (
+              <div class:list={['texto', { 'texto--plegable': corto }]} data-plegable={corto ? '' : undefined}>
+                {pars.map((par, i) => <p class:list={{ 'texto__extra': corto && i >= 2 }}>{par}</p>)}
+                {corto && (
+                  <button type="button" class="texto__mas" data-leer-mas={tx.leerMas} data-leer-menos={tx.leerMenos} aria-expanded="false" hidden>
+                    {tx.leerMas}
+                  </button>
+                )}
+              </div>
+            );
+          })()}
           {
             textos.destacados.length > 0 && (
               <ul class="destacados">
@@ -476,9 +488,19 @@ const portada = d.fotos[0];
             <section class="modulo" id="amenidades" aria-labelledby="t-amenidades">
               <h2 id="t-amenidades" class="modulo__titulo">{tx.mAmenidades}</h2>
               <ul class="etiquetas">
-                {d.amenidades.map((a) => (
-                  <li>{nombreAmenidad(a, lang)}</li>
-                ))}
+                {d.amenidades.map((a) => {
+                  const svg = icono(a);
+                  return (
+                    <li>
+                      {svg ? (
+                        <svg class="etiquetas__icono" viewBox="0 0 24 24" aria-hidden="true" set:html={svg} />
+                      ) : (
+                        <span class="etiquetas__punto" aria-hidden="true" />
+                      )}
+                      {nombreAmenidad(a, lang)}
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           )
@@ -629,6 +651,18 @@ const portada = d.fotos[0];
       localStorage.setItem('il-vistas', JSON.stringify([ref, ...previas.filter((r) => r !== ref)].slice(0, 8)));
     }
   } catch (e) {}
+
+  // "Leer más" en descripciones largas
+  document.querySelectorAll<HTMLElement>('[data-plegable]').forEach((t) => {
+    const b = t.querySelector<HTMLButtonElement>('.texto__mas')!;
+    t.classList.add('texto--cerrada');
+    b.hidden = false;
+    b.addEventListener('click', () => {
+      const cerrada = t.classList.toggle('texto--cerrada');
+      b.textContent = cerrada ? b.dataset.leerMas! : b.dataset.leerMenos!;
+      b.setAttribute('aria-expanded', String(!cerrada));
+    });
+  });
 
   const yt = (id: string, extra: string) =>
     `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&modestbranding=1&${extra}`;
@@ -1315,10 +1349,11 @@ const portada = d.fotos[0];
   }
   .texto {
     display: grid;
-    gap: 1rem;
-    max-width: 40rem;
+    gap: 1.1rem;
+    max-width: 38rem;
     margin-top: 1.25rem;
-    color: #2c3633;
+    color: #26302d;
+    line-height: 1.72;
   }
   .destacados {
     display: grid;
@@ -1345,20 +1380,61 @@ const portada = d.fotos[0];
     background: var(--verde);
   }
 
+  /* Amenidades: rejilla de iconos, se escanea de un vistazo */
   .etiquetas {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.5rem), 1fr));
     gap: 0.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
   .etiquetas li {
-    padding: 0.45rem 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.75rem 0.9rem;
     border: 1px solid var(--linea);
-    border-radius: 999px;
     background: var(--blanco);
     font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+  .etiquetas__icono {
+    flex: none;
+    width: 1.35rem;
+    height: 1.35rem;
+    fill: none;
+    stroke: var(--verde);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .etiquetas__punto {
+    flex: none;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-inline: 0.475rem;
+    border-radius: 50%;
+    background: var(--verde);
+  }
+  /* Descripción larga: dos párrafos y "Leer más" (sin JavaScript se ve completa) */
+  .texto--plegable.texto--cerrada .texto__extra {
+    display: none;
+  }
+  .texto--plegable.texto--cerrada p:nth-child(2) {
+    -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent);
+    mask-image: linear-gradient(180deg, #000 40%, transparent);
+  }
+  .texto__mas {
+    justify-self: start;
+    padding: 0 0 0.2rem;
+    border: 0;
+    border-bottom: 1px solid var(--verde);
+    background: none;
+    color: var(--verde);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
   }
 
   .recorrido {
@@ -1473,14 +1549,6 @@ const portada = d.fotos[0];
     max-width: 30rem;
     color: rgb(255 255 255 / 0.82);
     font-size: 0.975rem;
-  }
-  .boton--claro-inverso {
-    background: var(--blanco);
-    border-color: var(--blanco);
-    color: var(--verde);
-  }
-  .boton--claro-inverso:hover {
-    background: var(--verde-claro);
   }
 
   /* Términos y condiciones: al final del lateral, en letra pequeña */

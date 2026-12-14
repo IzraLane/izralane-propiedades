@@ -27,6 +27,10 @@ fotos: ["01", "02", "03", "04", "05", "06", "10", "11", "07", "08", "09", "12", 
 publicada: 2026-12-14
 
 mapa: "https://maps.app.goo.gl/ShhHXUgSWVBVq7b2A"
+distancias:
+  - { lugar: { es: "Campos de golf", en: "Golf courses" }, tiempo: { es: "menos de 1 km", en: "under 1 km" } }
+  - { lugar: { es: "Centro y Quinta Avenida", en: "Downtown and Fifth Avenue" }, tiempo: "8 km" }
+  - { lugar: { es: "Aeropuerto de Cancún", en: "Cancún Airport" }, tiempo: "50 km" }
 
 renta:
   plazo: largo
@@ -51,7 +55,7 @@ es:
   titulo: Departamento amueblado de 2 recámaras en renta en El Cielo, Playa del Carmen
   resumen: Departamento amueblado con vista a la selva en Ukana, dentro del residencial El Cielo. Renta a un año con mantenimiento e internet incluidos.
   descripcion: |
-    Ukana es un condominio boutique dentro de El Cielo, el residencial con acceso controlado de la zona norte de Playa del Carmen, rodeado de hoteles y campos de golf.
+    Ukana es un condominio boutique de pocos departamentos dentro del residencial El Cielo.
 
     El departamento se entrega amueblado y equipado: sala y comedor de madera y fibras naturales, cocina con cubierta de granito y parrilla de inducción, aire acondicionado y balcón con barandal de cristal hacia la selva.
 
@@ -65,7 +69,7 @@ es:
     - Rooftop con alberca, jacuzzi y terraza
     - Residencial El Cielo, con acceso controlado
   ubicacion: |
-    El Cielo está en la zona norte de Playa del Carmen, a unos 8 km del centro y la Quinta Avenida, con campos de golf a menos de un kilómetro y las playas de la zona hotelera a unos minutos. El aeropuerto de Cancún queda a unos 50 km.
+    El Cielo es un residencial con acceso controlado en la zona norte de Playa del Carmen, entre hoteles y campos de golf.
   letra_chica:
     - Renta a largo plazo con contrato de 12 meses. Al firmar se paga el primer mes de renta y un mes de depósito en garantía.
     - Precio en pesos mexicanos, vigente al 14 de diciembre de 2026 y sujeto a cambio sin previo aviso.
@@ -74,7 +78,7 @@ en:
   titulo: Furnished 2-bedroom condo for rent in El Cielo, Playa del Carmen
   resumen: A furnished condo with jungle views at Ukana, inside the gated El Cielo community. One-year lease with HOA and internet included.
   descripcion: |
-    Ukana is a boutique condo building inside El Cielo, a gated residential community on the north side of Playa del Carmen, surrounded by resorts and golf courses.
+    Ukana is a small boutique condo building inside the El Cielo community.
 
     The condo comes fully furnished and equipped: wood and natural-fiber living and dining furniture, a kitchen with granite counters and an induction cooktop, air conditioning, and a glass-rail balcony facing the jungle.
 
@@ -88,7 +92,7 @@ en:
     - Rooftop with pool, hot tub and terrace
     - Gated El Cielo community
   ubicacion: |
-    El Cielo sits on the north side of Playa del Carmen, about 8 km (5 miles) from downtown and Fifth Avenue, with golf courses less than a kilometer away and the resort-area beaches a few minutes out. Cancún International Airport is about 50 km (30 miles) away.
+    El Cielo is a gated residential community on the north side of Playa del Carmen, set among resorts and golf courses.
   letra_chica:
     - Long-term rental with a 12-month lease. First month's rent and a one-month security deposit are due at signing.
     - Price in Mexican pesos, valid as of December 14, 2026 and subject to change without notice.

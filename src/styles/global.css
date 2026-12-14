@@ -7,7 +7,7 @@
   --verde-hondo: #00352c;
   --verde-claro: #e3ece9;
   --tinta: #17211e;
-  --gris: #5b6662;
+  --gris: #4e5955;
   --linea: #e2dfd8;
   --piedra: #eceae4;
   --papel: #fafaf7;
@@ -38,7 +38,7 @@ body {
   color: var(--tinta);
   font-family: var(--sans);
   font-size: 1.0625rem;
-  line-height: 1.6;
+  line-height: 1.65;
   font-feature-settings: 'cv11', 'ss01';
   -webkit-font-smoothing: antialiased;
 }
@@ -130,6 +130,16 @@ input {
 }
 
 .boton--claro:hover {
+  background: var(--verde-claro);
+}
+
+.boton--claro-inverso {
+  background: var(--blanco);
+  border-color: var(--blanco);
+  color: var(--verde);
+}
+
+.boton--claro-inverso:hover {
   background: var(--verde-claro);
 }
 

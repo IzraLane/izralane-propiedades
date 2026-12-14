@@ -32,6 +32,12 @@ const topesRenta = presupuestosRenta[lang].map((b) => ({
 const hayRenta = lista.some((p) => p.data.operacion === 'renta');
 const hayVenta = lista.some((p) => p.data.operacion === 'venta');
 
+const zonasConteo = zonasPresentes.map(([slug, nombre]) => ({
+  slug,
+  nombre,
+  n: lista.filter((p) => zonaSlug(p.data.zona) === slug).length,
+}));
+
 const conteo = { uno: tx.conteo(1), varios: tx.conteo(2).replace('2', '{n}') };
 const textosEncajan = { ...tx.encajan, desdeMayus: tx.desde, locale: locale[lang] };
 const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
@@ -54,12 +60,15 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
       <h1 id="titulo-listing" class="solo-lector">{tx.tituloListing}</h1>
     )}
 
+    <p class="frase__invita" data-invita>
+      <span class="frase__punto" aria-hidden="true"></span>{tx.fraseInvita}
+    </p>
     <form class="frase" role="search" data-filtros data-conteo={JSON.stringify(conteo)} onsubmit="return false">
       {/* Los espacios van explícitos: Astro compacta el espacio entre etiquetas */}
       {tx.busco}{' '}
       <span class="frase__grupo">
         <label class="solo-lector" for="f-tipo">{tx.etiquetaTipo}</label>
-        <select id="f-tipo" name="tipo" class="frase__campo">
+        <select id="f-tipo" name="tipo" class="frase__campo" style="--n:0">
           <option value="">{tx.cualquierTipo}</option>
           {tiposPresentes.map((tipo) => <option value={tipo}>{nombreTipo(tipo, lang, 2)}</option>)}
         </select>
@@ -68,7 +77,7 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
         <>
           <span class="frase__grupo">
             <label class="solo-lector" for="f-operacion">{tx.etiquetaOperacion}</label>
-            <select id="f-operacion" name="operacion" class="frase__campo">
+            <select id="f-operacion" name="operacion" class="frase__campo" style="--n:1">
               <option value="">{tx.paraComprarRentar}</option>
               <option value="venta">{tx.paraComprar}</option>
               <option value="renta">{tx.paraRentar}</option>
@@ -79,20 +88,31 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
       {tx.en}{' '}
       <span class="frase__grupo">
         <label class="solo-lector" for="f-zona">{tx.etiquetaZona}</label>
-        <select id="f-zona" name="zona" class="frase__campo">
+        <select id="f-zona" name="zona" class="frase__campo" style="--n:2">
           <option value="">{tx.cualquierZona}</option>
           {zonasPresentes.map(([slug, nombre]) => <option value={slug}>{nombre}</option>)}
         </select>,
       </span>{' '}
       <span class="frase__grupo">
         <label class="solo-lector" for="f-max">{tx.etiquetaPresupuesto}</label>
-        <select id="f-max" name="max" class="frase__campo">
+        <select id="f-max" name="max" class="frase__campo" style="--n:3">
           <option value="">{tx.cualquierPresupuesto}</option>
           {topes.map((b) => <option value={b.mxn} data-para="venta">{b.texto}</option>)}
           {topesRenta.map((b) => <option value={b.mxn} data-para="renta" hidden disabled>{b.texto}</option>)}
         </select>.
       </span>
     </form>
+
+    {zonasConteo.length > 1 && (
+      <div class="zonas-rapidas" role="group" aria-label={tx.zonasRapidas}>
+        <span class="zonas-rapidas__etiqueta">{tx.zonasRapidas}</span>
+        {zonasConteo.map((z) => (
+          <button type="button" class="zona-chip" data-zona-rapida={z.slug} aria-pressed="false">
+            {z.nombre} <span class="zona-chip__n cifras">{z.n}</span>
+          </button>
+        ))}
+      </div>
+    )}
 
     <div class="afinar" data-afinar>
       <fieldset class="segmentos">
@@ -144,6 +164,21 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
   <section class="contenedor" aria-label={tx.propiedades}>
     <div class="rejilla" data-rejilla data-encajan={JSON.stringify(textosEncajan)}>
       {lista.map((p, i) => <Tarjeta p={p} lang={lang} prioridad={i < 3} />)}
+      <aside class="pausa" data-pausa aria-labelledby="t-pausa">
+        <div class="pausa__texto">
+          <p class="pausa__etiqueta">{tx.pausaEtiqueta}</p>
+          <h2 id="t-pausa" class="pausa__titulo">{tx.pausaTitulo}</h2>
+          <ul class="pausa__puntos">
+            {tx.pausaPuntos.map((x) => <li>{x}</li>)}
+          </ul>
+        </div>
+        <div class="pausa__accion">
+          <p class="pausa__frase" data-pausa-frase></p>
+          <a class="boton boton--claro-inverso" href={enlaceWhatsApp(tx.mensajeGeneral)} rel="noopener" data-pausa-enlace data-plantilla={tx.mensajeBusqueda('{frase}')}>
+            {tx.pausaBoton}
+          </a>
+        </div>
+      </aside>
     </div>
 
     <p class="enviar-favoritos" data-enviar-favoritos hidden>
@@ -358,7 +393,52 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
     )}`;
     delaFrase.forEach(ajustarAncho);
     escribirURL();
+    // Chips de zona: reflejan la zona elegida en la frase
+    chipsZona.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.zonaRapida === f.zona)));
+    // La pausa va después de la sexta tarjeta visible (o al final) y lleva la búsqueda actual
+    const visiblesEl = tarjetas.filter((el) => !el.hidden).sort((a, b) => Array.from(rejilla.children).indexOf(a) - Array.from(rejilla.children).indexOf(b));
+    pausa.hidden = visibles === 0;
+    const ancla = visiblesEl[Math.min(5, visiblesEl.length - 1)];
+    if (ancla) ancla.after(pausa);
+    const fraseTexto = textoFrase();
+    pausaFrase.textContent = `«${fraseTexto}»`;
+    pausaEnlace.href = `https://wa.me/${enlaceEnviar.dataset.numero}?text=${encodeURIComponent(pausaEnlace.dataset.plantilla!.replace('{frase}', fraseTexto))}`;
   }
+
+  const chipsZona = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-zona-rapida]'));
+  chipsZona.forEach((b) =>
+    b.addEventListener('click', () => {
+      campos.zona.value = campos.zona.value === b.dataset.zonaRapida ? '' : b.dataset.zonaRapida!;
+      campos.zona.dispatchEvent(new Event('change'));
+    }),
+  );
+  const pausa = document.querySelector<HTMLElement>('[data-pausa]')!;
+  pausa.style.viewTransitionName = 'pausa';
+  const pausaFrase = pausa.querySelector<HTMLElement>('[data-pausa-frase]')!;
+  const pausaEnlace = pausa.querySelector<HTMLAnchorElement>('[data-pausa-enlace]')!;
+  // La frase del buscador en texto plano: "Busco un departamento en renta en Playa del Carmen, sin tope de precio."
+  function textoFrase() {
+    const partes: string[] = [];
+    form.childNodes.forEach((n) => {
+      if (n.nodeType === Node.TEXT_NODE) partes.push(n.textContent ?? '');
+      else if (n instanceof HTMLElement && n.classList.contains('frase__grupo')) {
+        n.childNodes.forEach((m) => {
+          if (m instanceof HTMLSelectElement) partes.push(m.options[m.selectedIndex]?.text ?? '');
+          else if (m.nodeType === Node.TEXT_NODE) partes.push(m.textContent ?? '');
+        });
+      }
+    });
+    return partes.join('').replace(/\s+/g, ' ').replace(/\s+([,.])/g, '$1').trim();
+  }
+  // La invitación a tocar la frase se va en cuanto la persona la usa
+  const invita = document.querySelector<HTMLElement>('[data-invita]')!;
+  const marcarTocada = () => {
+    form.classList.add('frase--tocada');
+    invita.classList.add('frase__invita--fuera');
+  };
+  form.addEventListener('focusin', marcarTocada, { once: true });
+  form.addEventListener('pointerdown', marcarTocada, { once: true });
+  if (location.search) marcarTocada();
 
   // Sin resultados: tres propiedades cercanas a lo que pidió (misma operación y zona primero).
   const cerca = document.querySelector<HTMLElement>('[data-cerca]')!;
@@ -492,16 +572,22 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
   .frase__grupo {
     white-space: nowrap;
   }
+  /* Las palabras en verde se pueden cambiar: subrayado que se dibuja al entrar,
+     un brillo que las recorre de vez en cuando y la flecha que asoma. Se calma al primer toque. */
   .frase__campo {
     appearance: none;
     -webkit-appearance: none;
     field-sizing: content;
     border: 0;
-    border-bottom: 1px solid currentColor;
     border-radius: 0;
-    background: transparent
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2300463a' stroke-width='1.4'/%3E%3C/svg%3E")
-      no-repeat right 0.05em center / 0.32em auto;
+    background-color: transparent;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2300463a' stroke-width='1.4'/%3E%3C/svg%3E"),
+      linear-gradient(currentColor, currentColor),
+      linear-gradient(100deg, transparent 0%, rgb(0 70 58 / 0.1) 50%, transparent 100%);
+    background-repeat: no-repeat;
+    background-position: right 0.05em center, 0 100%, -120% 0;
+    background-size: 0.32em auto, 100% 1px, 50% 100%;
     color: var(--verde);
     font: inherit;
     letter-spacing: inherit;
@@ -509,10 +595,206 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
     margin: 0;
     cursor: pointer;
     max-width: 100%;
+    transition: background-size 0.3s ease, color 0.2s ease;
   }
-  .frase__campo:hover {
-    border-bottom-width: 2px;
+  .frase__campo:hover,
+  .frase__campo:focus-visible {
+    background-size: 0.32em auto, 100% 2px, 50% 100%;
+    color: var(--verde-hondo);
   }
+  @media (prefers-reduced-motion: no-preference) {
+    .frase__campo {
+      animation:
+        campo-subraya 1s cubic-bezier(0.2, 0.7, 0.2, 1) both,
+        campo-brillo 7s ease-in-out infinite;
+      animation-delay: calc(0.4s + var(--n, 0) * 0.18s), calc(2.2s + var(--n, 0) * 0.35s);
+    }
+    .frase--tocada .frase__campo {
+      animation: none;
+    }
+    @keyframes campo-subraya {
+      from {
+        background-size: 0.32em auto, 0% 1px, 50% 100%;
+      }
+    }
+    @keyframes campo-brillo {
+      0%,
+      62% {
+        background-position: right 0.05em center, 0 100%, -120% 0;
+      }
+      70% {
+        background-position: right 0.05em top 58%, 0 100%, 30% 0;
+      }
+      78% {
+        background-position: right 0.05em center, 0 100%, 220% 0;
+      }
+      100% {
+        background-position: right 0.05em center, 0 100%, 220% 0;
+      }
+    }
+  }
+
+  .frase__invita {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.1rem;
+    color: var(--verde);
+    font-size: 0.8125rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .frase__invita--fuera {
+    opacity: 0.35;
+  }
+  .frase__punto {
+    position: relative;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--verde);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .frase__punto::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--verde);
+      animation: punto-late 2.4s ease-out infinite;
+    }
+    .frase__invita--fuera .frase__punto::after {
+      animation: none;
+    }
+    @keyframes punto-late {
+      from {
+        transform: scale(1);
+        opacity: 0.55;
+      }
+      to {
+        transform: scale(3.2);
+        opacity: 0;
+      }
+    }
+  }
+
+  /* Accesos rápidos por zona */
+  .zonas-rapidas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  }
+  .zonas-rapidas__etiqueta {
+    margin-right: 0.5rem;
+    color: var(--gris);
+    font-size: 0.875rem;
+  }
+  .zona-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.6rem 0.45rem 0.95rem;
+    border: 1px solid var(--linea);
+    border-radius: 999px;
+    background: var(--blanco);
+    font-size: 0.9375rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.25s ease;
+  }
+  .zona-chip:hover {
+    border-color: var(--verde);
+    transform: translateY(-1px);
+  }
+  .zona-chip__n {
+    min-width: 1.5rem;
+    padding: 0.05rem 0.4rem;
+    border-radius: 999px;
+    background: var(--piedra);
+    font-size: 0.8125rem;
+    text-align: center;
+  }
+  .zona-chip[aria-pressed='true'] {
+    border-color: var(--verde);
+    background: var(--verde);
+    color: var(--blanco);
+  }
+  .zona-chip[aria-pressed='true'] .zona-chip__n {
+    background: rgb(255 255 255 / 0.18);
+  }
+
+  /* Pausa a media rejilla: invita a mandar la búsqueda tal como quedó */
+  .pausa {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 2rem clamp(2rem, 5vw, 4rem);
+    padding: clamp(2rem, 5vw, 3.5rem);
+    background: var(--verde);
+    color: var(--blanco);
+  }
+  .pausa[hidden] {
+    display: none;
+  }
+  .pausa__etiqueta {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+  .pausa__titulo {
+    margin-top: 0.6rem;
+    font-size: clamp(1.75rem, 3.4vw, 2.6rem);
+    font-weight: 300;
+  }
+  .pausa__puntos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9375rem;
+    color: rgb(255 255 255 / 0.85);
+  }
+  .pausa__puntos li::before {
+    content: '✓';
+    margin-right: 0.45rem;
+    color: #9fd3c3;
+  }
+  .pausa__frase {
+    margin-bottom: 1.1rem;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-style: italic;
+    line-height: 1.45;
+    color: rgb(255 255 255 / 0.9);
+  }
+  @media (max-width: 760px) {
+    .pausa {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .zonas-rapidas {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin-inline: calc(var(--margen) * -1);
+      padding-inline: var(--margen);
+      scrollbar-width: none;
+    }
+    .zonas-rapidas::-webkit-scrollbar {
+      display: none;
+    }
+    .zona-chip,
+    .zonas-rapidas__etiqueta {
+      flex: none;
+    }
+  }
+
   .frase__campo option {
     font-family: var(--sans);
     font-size: 1rem;

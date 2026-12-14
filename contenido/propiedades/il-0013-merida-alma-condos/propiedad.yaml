@@ -15,6 +15,7 @@ etapa: entrega-inmediata
 
 tipo: departamento
 zona: Mérida
+coordenadas: { lat: 21.0745278, lng: -89.6208889 }
 desarrollo: "Alma Condos"
 
 precio: 2195000

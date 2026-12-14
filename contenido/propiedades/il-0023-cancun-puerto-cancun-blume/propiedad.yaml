@@ -15,6 +15,7 @@ etapa: entrega-inmediata
 
 tipo: departamento
 zona: Cancún
+coordenadas: { lat: 21.1475, lng: -86.8008, aproximada: true } # centro de la zona
 desarrollo: "Blume Boutique Condos · Puerto Cancún"
 
 precio: 19255996

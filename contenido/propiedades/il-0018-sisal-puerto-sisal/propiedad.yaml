@@ -18,6 +18,7 @@ entrega: { es: "Finales de 2029", en: "Late 2029" }
 
 tipo: terreno
 zona: Sisal
+coordenadas: { lat: 21.0548561, lng: -89.9313902 }
 desarrollo: "Puerto Sisal"
 
 precio: 400175

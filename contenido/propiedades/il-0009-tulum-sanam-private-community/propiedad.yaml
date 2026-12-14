@@ -13,6 +13,8 @@ etapa: entrega-inmediata
 
 tipo: departamento
 zona: Tulum
+coordenadas: { lat: 20.2114, lng: -87.4654, aproximada: true } # centro de la zona
+promocion: { es: "Precios de promoción del desarrollador", en: "Developer promotional pricing" }
 desarrollo: "Sanam Private Community"
 
 precio: 2925000

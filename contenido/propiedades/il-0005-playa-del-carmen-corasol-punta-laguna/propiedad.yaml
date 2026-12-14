@@ -13,6 +13,7 @@ entrega:
 
 tipo: departamento
 zona: Playa del Carmen
+coordenadas: { lat: 20.6296, lng: -87.0739, aproximada: true } # centro de la zona
 desarrollo: "Corasol · Punta Laguna"
 
 precio: 6940000

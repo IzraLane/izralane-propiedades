@@ -14,6 +14,7 @@ etapa: entrega-inmediata
 
 tipo: departamento
 zona: Tulum
+coordenadas: { lat: 20.2114, lng: -87.4654, aproximada: true } # centro de la zona
 desarrollo: "Aldea Tulum Plus"
 
 precio: 1549000

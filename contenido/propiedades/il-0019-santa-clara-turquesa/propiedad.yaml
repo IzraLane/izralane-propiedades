@@ -17,6 +17,7 @@ entrega: { es: "Diciembre 2027", en: "December 2027" }
 
 tipo: terreno
 zona: Costa de Yucatán
+coordenadas: { lat: 21.288007, lng: -89.013012 }
 desarrollo: "Turquesa"
 
 precio: 283968

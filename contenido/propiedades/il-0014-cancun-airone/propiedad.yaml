@@ -17,6 +17,7 @@ entrega: { es: "Diciembre 2030", en: "December 2030" }
 
 tipo: terreno
 zona: Cancún
+coordenadas: { lat: 20.978966, lng: -87.017848 }
 desarrollo: "Airone"
 
 precio: 148060

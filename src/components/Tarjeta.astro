@@ -27,6 +27,7 @@ const { p, lang, prioridad = false } = Astro.props;
 const d = p.data;
 const titulo = d[lang].titulo;
 const marca = sello(p, lang);
+const promo = d.promocion && d.estado === 'disponible' ? d.promocion[lang] : undefined;
 const portada = d.fotos[0];
 const tx = t[lang];
 const url = urlPropiedad(lang, p.id);
@@ -56,6 +57,11 @@ const conUnidades = unidadesDisponibles(p).length > 0;
   data-fecha={d.publicada.getTime()}
   data-estado={d.estado}
   data-destacada={d.destacada ? '1' : undefined}
+  data-lat={d.coordenadas?.lat}
+  data-lng={d.coordenadas?.lng}
+  data-aprox={d.coordenadas?.aproximada ? '1' : undefined}
+  data-promo={promo ? '1' : undefined}
+  data-promo-vence={d.promocion?.vence ? d.promocion.vence.toISOString().slice(0, 10) : undefined}
 >
   {/* Carrusel: se desliza con el dedo o con las flechas, sin entrar a la ficha. Cada foto lleva a la ficha. */}
   <div class="tarjeta__foto" data-carrusel data-total={d.fotos.length}>
@@ -105,12 +111,13 @@ const conUnidades = unidadesDisponibles(p).length > 0;
   </div>
   <a class="tarjeta__enlace" href={url} data-enlace>
     <div class="tarjeta__texto">
-      <p class="tarjeta__lugar">{lugar(p)}</p>
+      <p class="tarjeta__lugar">{lugar(p)}<span class="tarjeta__distancia cifras" data-distancia hidden></span></p>
       <h2 class="tarjeta__titulo">{titulo}</h2>
       <p class="tarjeta__datos">
         {datosCortos(p, lang).map((dato) => <span>{dato}</span>)}
       </p>
       <p class="tarjeta__precio cifras" data-precio-texto>{precioTexto(p, lang)}</p>
+      {promo && <p class="tarjeta__promo" data-promo-linea><span>{tx.promoEtiqueta}</span> {promo}</p>}
       {
         pagosVisibles.length > 0 && (
           <p class="tarjeta__pago">
@@ -446,6 +453,22 @@ const conUnidades = unidadesDisponibles(p).length > 0;
   .sello--apartada {
     background: var(--tinta);
     color: var(--blanco);
+  }
+  .tarjeta__distancia::before {
+    content: ' · ';
+  }
+  .tarjeta__promo {
+    margin-top: 0.35rem;
+    font-size: 0.875rem;
+    color: var(--verde);
+  }
+  .tarjeta__promo span {
+    margin-right: 0.35rem;
+    padding: 0.1rem 0.45rem;
+    border: 1px solid currentColor;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
   .tarjeta__texto {
     padding-top: 1.1rem;

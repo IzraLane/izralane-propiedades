@@ -17,6 +17,7 @@ entrega: { es: "Diciembre 2029", en: "December 2029" }
 
 tipo: departamento
 zona: Costa de Yucatán
+coordenadas: { lat: 21.370535, lng: -89.043021 }
 desarrollo: "Valentina Ocean Living"
 
 precio: 2950000

@@ -69,6 +69,8 @@ Para carpetas de desarrolladores compartidas "cualquiera con el enlace":
 | `video` | enlace o ID de YouTube; sale en la portada |
 | `recorrido_3d` | enlace de Matterport, Kuula, etc. |
 | `mapa` | enlace de Google Maps |
+| `coordenadas` | `{ lat, lng }` para ordenar por cercanía. Con `aproximada: true` (centro de la zona) el listado no muestra kilómetros de cerca |
+| `promocion` | `{ es, en, vence }` solo si el desarrollador la confirmó. Con `vence` deja de mostrarse sola al pasar la fecha |
 | `distancias` | `[{ lugar: { es, en }, tiempo: "10 min" }]` |
 | `pagos` | `apartado`, `mantenimiento_m2` y `esquemas: [{ aplica, entrega, plan }]` |
 | `renta` | solo en renta: `contrato_meses`, `meses_adelantados`, `deposito_meses` (calcula "Para mudarte"), `amueblado`, `mascotas`, `disponible`, y listas `incluye` / `propietario` / `inquilino` (quién paga qué). La negociación y precios mínimos NO van aquí. |

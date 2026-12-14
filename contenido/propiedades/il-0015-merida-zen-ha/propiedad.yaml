@@ -17,6 +17,7 @@ entrega: { es: "Diciembre 2030", en: "December 2030" }
 
 tipo: terreno
 zona: Mérida
+coordenadas: { lat: 21.0553228, lng: -89.464949 }
 desarrollo: "Zen-Há"
 
 precio: 696028

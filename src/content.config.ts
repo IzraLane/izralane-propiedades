@@ -82,6 +82,10 @@ const propiedades = defineCollection({
     video: z.string().optional(), // enlace o ID de YouTube; sale en la portada
     recorrido_3d: z.string().url().optional(), // enlace de Matterport, Kuula, etc.
     mapa: z.string().url().optional(), // enlace de Google Maps
+    // Para ordenar por cercanía. aproximada = centro de la zona, no el punto exacto del desarrollo.
+    coordenadas: z.object({ lat: z.number(), lng: z.number(), aproximada: z.boolean().default(false) }).optional(),
+    // Promoción o descuento confirmado con la fuente. Con "vence" deja de mostrarse sola al pasar la fecha.
+    promocion: z.object({ es: z.string(), en: z.string(), vence: z.coerce.date().optional() }).optional(),
     distancias: z.array(z.object({ lugar: local, tiempo: local })).default([]),
     pagos: z
       .object({

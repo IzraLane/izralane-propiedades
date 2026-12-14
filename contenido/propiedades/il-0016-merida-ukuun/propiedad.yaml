@@ -15,6 +15,7 @@ etapa: preventa
 
 tipo: terreno
 zona: Mérida
+coordenadas: { lat: 21.017063, lng: -89.821188 }
 desarrollo: "Ukuun"
 
 precio: 530550

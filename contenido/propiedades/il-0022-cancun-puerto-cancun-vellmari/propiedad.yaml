@@ -16,6 +16,7 @@ entrega: { es: "Torre Norte, diciembre 2026 · Torre Sur, junio 2027", en: "Nort
 
 tipo: departamento
 zona: Cancún
+coordenadas: { lat: 21.1475, lng: -86.8008, aproximada: true } # centro de la zona
 desarrollo: "Vellmari Grand Living · Puerto Cancún"
 
 precio: 15289155

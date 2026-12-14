@@ -31,6 +31,15 @@ const topesRenta = presupuestosRenta[lang].map((b) => ({
 }));
 const hayRenta = lista.some((p) => p.data.operacion === 'renta');
 const hayVenta = lista.some((p) => p.data.operacion === 'venta');
+const hayPromo = lista.some((p) => p.data.promocion && p.data.estado === 'disponible');
+const textosCerca = {
+  buscando: tx.cercaBuscando,
+  error: tx.cercaError,
+  sinPermiso: tx.cercaSinPermiso,
+  desde: tx.cercaDesde('{lugar}'),
+  tuUbicacion: tx.cercaTuUbicacion,
+  buscar: tx.cercaBuscar,
+};
 
 const zonasConteo = zonasPresentes.map(([slug, nombre]) => ({
   slug,
@@ -152,8 +161,37 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
           <option value="">{tx.ordenRecientes}</option>
           <option value="menor">{tx.ordenMenor}</option>
           <option value="mayor">{tx.ordenMayor}</option>
+          <option value="cerca">{tx.ordenCerca}</option>
         </select>
       </label>
+
+      {hayPromo && (
+        <div class="afinar__casillas">
+          <label class="casilla casilla--promo"><input type="checkbox" name="promo" value="1" /><span>{tx.promoFiltro}</span></label>
+        </div>
+      )}
+
+      <div class="prox" data-prox hidden data-idioma={lang} data-textos={JSON.stringify(textosCerca)}>
+        <div class="prox__pregunta" data-prox-pregunta>
+          <p class="prox__titulo">{tx.cercaTitulo}</p>
+          <div class="prox__acciones">
+            <button type="button" class="prox__ubicacion" data-prox-ubicacion>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3" /><circle cx="12" cy="12" r="7" /></svg>
+              {tx.cercaUbicacion}
+            </button>
+            <form class="prox__cp" data-prox-cp>
+              <label class="solo-lector" for="f-cp">{tx.cercaCP}</label>
+              <input id="f-cp" name="cp" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" placeholder={`${tx.cercaCP} · ${tx.cercaCPEjemplo}`} required />
+              <button type="submit">{tx.cercaBuscar}</button>
+            </form>
+          </div>
+          <p class="prox__aviso" data-prox-aviso hidden></p>
+        </div>
+        <p class="prox__listo" data-prox-listo hidden>
+          <span data-prox-desde></span>
+          <button type="button" data-prox-cambiar>{tx.cercaCambiar}</button>
+        </p>
+      </div>
 
       <div class="afinar__casillas">
         <input type="checkbox" name="favoritos" value="1" hidden />
@@ -259,6 +297,100 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
   const casillasPago = Array.from(afinar.querySelectorAll<HTMLInputElement>('input[name="pago"]'));
   const pagosElegidos = () => casillasPago.filter((c) => c.checked).map((c) => c.value);
   const casillaFavoritos = afinar.querySelector<HTMLInputElement>('input[name="favoritos"]')!;
+  const casillaPromo = afinar.querySelector<HTMLInputElement>('input[name="promo"]');
+
+  // Promociones con fecha de vencimiento: al pasar la fecha dejan de mostrarse aunque el sitio no se haya vuelto a publicar.
+  const hoy = new Date().toISOString().slice(0, 10);
+  tarjetas.forEach((el) => {
+    if (el.dataset.promoVence && el.dataset.promoVence < hoy) {
+      delete el.dataset.promo;
+      el.querySelector('[data-promo-linea]')?.remove();
+    }
+  });
+
+  // Cercanía: el punto de partida (ubicación o código postal) se queda solo en este navegador, nunca en la URL.
+  const prox = afinar.querySelector<HTMLElement>('[data-prox]')!;
+  const tc = JSON.parse(prox.dataset.textos!) as Record<string, string>;
+  const millas = prox.dataset.idioma === 'en';
+  const avisoCerca = prox.querySelector<HTMLElement>('[data-prox-aviso]')!;
+  const preguntaCerca = prox.querySelector<HTMLElement>('[data-prox-pregunta]')!;
+  const listoCerca = prox.querySelector<HTMLElement>('[data-prox-listo]')!;
+  const formCP = prox.querySelector<HTMLFormElement>('[data-prox-cp]')!;
+  type Origen = { lat: number; lng: number; etiqueta: string };
+  let origen: Origen | null = null;
+  try {
+    origen = JSON.parse(sessionStorage.getItem('il-origen') ?? 'null');
+  } catch {}
+  const guardarOrigen = (o: Origen) => {
+    origen = o;
+    try {
+      sessionStorage.setItem('il-origen', JSON.stringify(o));
+    } catch {}
+  };
+  const km = (la1: number, lo1: number, la2: number, lo2: number) => {
+    const r = Math.PI / 180;
+    const a = Math.sin(((la2 - la1) * r) / 2) ** 2 + Math.cos(la1 * r) * Math.cos(la2 * r) * Math.sin(((lo2 - lo1) * r) / 2) ** 2;
+    return 12742 * Math.asin(Math.sqrt(a));
+  };
+  const distancia = (el: HTMLElement) =>
+    origen && el.dataset.lat ? km(origen.lat, origen.lng, Number(el.dataset.lat), Number(el.dataset.lng)) : Infinity;
+  const textoDistancia = (d: number) => {
+    const v = millas ? d * 0.621 : d;
+    const n = v < 10 ? Math.max(1, Math.round(v)) : Math.round(v / 5) * 5;
+    return `≈ ${new Intl.NumberFormat(millas ? 'en-US' : 'es-MX').format(n)} ${millas ? 'mi' : 'km'}`;
+  };
+  function pintarCerca() {
+    const activo = campos.orden.value === 'cerca';
+    prox.hidden = !activo;
+    preguntaCerca.hidden = !!origen;
+    listoCerca.hidden = !origen;
+    if (origen) prox.querySelector('[data-prox-desde]')!.textContent = tc.desde.replace('{lugar}', origen.etiqueta);
+    tarjetas.forEach((el) => {
+      const s = el.querySelector<HTMLElement>('[data-distancia]')!;
+      const d = distancia(el);
+      // Coordenadas aproximadas (centro de la zona): de cerca no damos una cifra que parezca exacta.
+      s.hidden = !(activo && d < Infinity && !(el.dataset.aprox && d < 15));
+      if (!s.hidden) s.textContent = textoDistancia(d);
+    });
+  }
+  const avisar = (t: string) => {
+    avisoCerca.textContent = t;
+    avisoCerca.hidden = !t;
+  };
+  prox.querySelector('[data-prox-ubicacion]')!.addEventListener('click', () => {
+    if (!navigator.geolocation) return avisar(tc.sinPermiso);
+    avisar(tc.buscando);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        avisar('');
+        guardarOrigen({ lat: pos.coords.latitude, lng: pos.coords.longitude, etiqueta: tc.tuUbicacion });
+        aplicar();
+      },
+      () => avisar(tc.sinPermiso),
+      { timeout: 10000, maximumAge: 600000 },
+    );
+  });
+  formCP.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const cp = (formCP.elements.namedItem('cp') as HTMLInputElement).value.trim();
+    if (!/^\d{5}$/.test(cp)) return avisar(tc.error);
+    avisar(tc.buscando);
+    try {
+      const r = await fetch(`https://nominatim.openstreetmap.org/search?postalcode=${cp}&country=mx&format=jsonv2&limit=1`);
+      const [lugar] = (await r.json()) as { lat: string; lon: string }[];
+      if (!lugar) return avisar(tc.error);
+      avisar('');
+      guardarOrigen({ lat: Number(lugar.lat), lng: Number(lugar.lon), etiqueta: `CP ${cp}` });
+      aplicar();
+    } catch {
+      avisar(tc.error);
+    }
+  });
+  prox.querySelector('[data-prox-cambiar]')!.addEventListener('click', () => {
+    preguntaCerca.hidden = false;
+    listoCerca.hidden = true;
+    prox.querySelector<HTMLElement>('[data-prox-ubicacion]')!.focus();
+  });
   const enviar = document.querySelector<HTMLElement>('[data-enviar-favoritos]')!;
   const enlaceEnviar = enviar.querySelector<HTMLAnchorElement>('a')!;
   const favoritos = (): string[] => {
@@ -302,6 +434,7 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
     if (q.get('infonavit') === '1') pq.push('infonavit');
     casillasPago.forEach((c) => (c.checked = pq.includes(c.value)));
     casillaFavoritos.checked = q.get('favoritos') === '1';
+    if (casillaPromo) casillaPromo.checked = q.get('promo') === '1';
   }
 
   function escribirURL() {
@@ -311,6 +444,7 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
     if (operacion()) q.set('operacion', operacion());
     if (pagosElegidos().length) q.set('pago', pagosElegidos().join(','));
     if (casillaFavoritos.checked) q.set('favoritos', '1');
+    if (casillaPromo?.checked) q.set('promo', '1');
     const cadena = q.toString();
     history.replaceState(null, '', cadena ? `?${cadena}` : location.pathname);
     limpiar.hidden = cadena === '';
@@ -335,6 +469,7 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
       operacion: operacion(),
       pagos: pagosElegidos(),
       favoritos: casillaFavoritos.checked ? favoritos() : null,
+      promo: !!casillaPromo?.checked,
     };
     let visibles = 0;
     const porUnidad = f.max != null || f.rec != null;
@@ -359,6 +494,7 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
         (f.max == null || d.operacion === (f.operacion === 'renta' ? 'renta' : 'venta')) &&
         (!f.pagos.length || f.pagos.some((x) => (d.pagos ?? '').split(' ').includes(x))) &&
         (!f.favoritos || f.favoritos.includes(d.ref!)) &&
+        (!f.promo || d.promo === '1') &&
         encajan.length > 0;
       el.hidden = !pasa;
       if (pasa) visibles++;
@@ -391,9 +527,11 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
     const sumaCreditos = f.pagos.includes('infonavit') && f.pagos.includes('bancario');
     const conCofinavit = (el: Tarjeta) => (sumaCreditos && (el.dataset.pagos ?? '').split(' ').includes('cofinavit') ? 0 : 1);
     const ordenadas = [...tarjetas].sort((a, b) => {
-      if (!orden) return conCofinavit(a) - conCofinavit(b) || Number(a.dataset.orden) - Number(b.dataset.orden);
+      if (!orden || (orden === 'cerca' && !origen))
+        return conCofinavit(a) - conCofinavit(b) || Number(a.dataset.orden) - Number(b.dataset.orden);
       const pv = peso(a) - peso(b);
       if (pv) return pv;
+      if (orden === 'cerca') return distancia(a) - distancia(b) || Number(a.dataset.orden) - Number(b.dataset.orden);
       const pa = a.dataset.precioBusqueda ? Number(a.dataset.precioBusqueda) : Infinity;
       const pb = b.dataset.precioBusqueda ? Number(b.dataset.precioBusqueda) : Infinity;
       if (pa === pb) return 0;
@@ -414,6 +552,7 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
       enlaceEnviar.dataset.plantilla!.replace('{refs}', guardadas.join(', ')),
     )}`;
     delaFrase.forEach(ajustarAncho);
+    pintarCerca();
     escribirURL();
     // Chips de zona: reflejan la zona elegida en la frase
     chipsZona.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.zonaRapida === f.zona)));
@@ -533,7 +672,7 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
 
   leerURL();
   selOperacion?.addEventListener('change', ajustarPresupuestos);
-  [...Object.values(campos), ...radiosEtapa, ...(selOperacion ? [selOperacion] : []), ...casillasPago, casillaFavoritos].forEach((c) =>
+  [...Object.values(campos), ...radiosEtapa, ...(selOperacion ? [selOperacion] : []), ...casillasPago, casillaFavoritos, ...(casillaPromo ? [casillaPromo] : [])].forEach((c) =>
     c.addEventListener('change', aplicar),
   );
   document.addEventListener('favoritos', () => casillaFavoritos.checked && aplicar());
@@ -543,6 +682,7 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
     if (selOperacion) selOperacion.value = '';
     ajustarPresupuestos();
     casillaFavoritos.checked = false;
+    if (casillaPromo) casillaPromo.checked = false;
     casillasPago.forEach((c) => (c.checked = false));
     aplicar();
   });
@@ -552,6 +692,92 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
 </script>
 
 <style>
+  .prox {
+    grid-column: 1 / -1;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--linea, #e3e6e4);
+    background: #f7f8f7;
+  }
+  .prox__titulo {
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  .prox__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.7rem;
+  }
+  .prox__ubicacion,
+  .prox__cp button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.6rem;
+    padding: 0 1rem;
+    border: 1px solid var(--verde);
+    background: var(--verde);
+    color: var(--blanco);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .prox__ubicacion svg {
+    width: 1.05rem;
+    height: 1.05rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+  .prox__cp {
+    display: flex;
+  }
+  .prox__cp input {
+    width: 13.5rem;
+    min-height: 2.6rem;
+    padding: 0 0.8rem;
+    border: 1px solid var(--verde);
+    border-right: 0;
+    background: var(--blanco);
+    font: inherit;
+    font-size: 0.9rem;
+  }
+  .prox__cp button {
+    background: var(--blanco);
+    color: var(--verde);
+  }
+  .prox__aviso {
+    margin-top: 0.6rem;
+    font-size: 0.875rem;
+    color: var(--gris);
+  }
+  .prox__listo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem;
+    font-size: 0.925rem;
+  }
+  .prox__listo button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--verde);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  @media (max-width: 560px) {
+    .prox__cp,
+    .prox__ubicacion {
+      width: 100%;
+    }
+    .prox__cp input {
+      flex: 1;
+      width: auto;
+    }
+  }
   .buscador {
     scroll-margin-top: var(--cabecera);
     padding-top: clamp(3rem, 9vw, 7rem);

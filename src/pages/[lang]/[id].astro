@@ -68,6 +68,8 @@ const esVivienda = !['terreno', 'local'].includes(d.tipo);
 
 // ---------- Cifras ----------
 const precio = precioTexto(p, lang);
+const promoFicha =
+  d.promocion && d.estado === 'disponible' && (!d.promocion.vence || d.promocion.vence >= new Date()) ? d.promocion[lang] : undefined;
 const precioCifra = d.precio != null ? dinero(d.precio, d.moneda, lang) + (d.operacion === 'renta' ? ` ${tx.alMes}` : '') : precio;
 const otraMoneda = equivalencia(p, lang);
 const entrega = textoLocal(d.entrega, lang);
@@ -101,8 +103,8 @@ const cifras: { etiqueta: string; valor: string; nota?: string }[] = [
 
 // Datos cortos de la barra (estilo Kirman): recámaras · baños · m²
 const barraDatos = [
-  recamaras && `${recamaras} ${lang === 'es' ? 'rec.' : 'bd'}`,
-  d.banos != null && `${num(d.banos)} ${lang === 'es' ? 'baños' : 'ba'}`,
+  recamaras && (/^\d/.test(recamaras) ? `${recamaras} ${lang === 'es' ? (recamaras === '1' ? 'recámara' : 'recámaras') : 'bd'}` : recamaras),
+  d.banos != null && `${num(d.banos)} ${lang === 'es' ? (d.banos === 1 ? 'baño' : 'baños') : 'ba'}`,
   superficie ? `${superficie} m²` : d.m2_terreno ? `${num(d.m2_terreno)} m²` : null,
 ].filter(Boolean) as string[];
 
@@ -208,6 +210,7 @@ const portada = d.fotos[0];
             </div>
             <div class="cabeza-esencial__precio">
               <p class="cifras">{precio}</p>
+              {promoFicha && <p class="cabeza-esencial__promo">{promoFicha}</p>}
               {barraDatos.length > 0 && <p class="cabeza-esencial__datos cifras">{barraDatos.join(' · ')}</p>}
             </div>
           </div>
@@ -272,6 +275,7 @@ const portada = d.fotos[0];
           <span class:list={['estado', `estado--${d.estado}`]}>{esRenta && d.estado === 'vendida' ? tx.sello.rentada : tx.estado[d.estado]}</span>
           {esRenta && <span class="estado estado--suave">{tx.sello.renta}</span>}
           {d.etapa === 'preventa' && d.estado !== 'vendida' && <span class="estado estado--suave">{tx.dPreventa}</span>}
+          {promoFicha && <span class="estado estado--promo">{promoFicha}</span>}
           <p class="barra__precio cifras">{precio}</p>
           {barraDatos.length > 0 && (
             <p class="barra__cifras cifras">
@@ -963,6 +967,17 @@ const portada = d.fotos[0];
   }
   .cabeza-esencial__fila .titulo-esencial {
     margin-bottom: 0;
+  }
+  .estado--promo,
+  .cabeza-esencial__promo {
+    color: var(--verde);
+  }
+  .estado--promo {
+    border-color: var(--verde);
+  }
+  .cabeza-esencial__promo {
+    margin-top: 0.3rem;
+    font-size: 0.9rem;
   }
   .cabeza-esencial__precio {
     flex: none;

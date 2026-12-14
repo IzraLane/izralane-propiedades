@@ -1,0 +1,87 @@
+# IL-0024 · Aldea Tulum Plus, Tulum (Urban Homes). Convenio de comercialización con Urban Homes confirmado por Israel (14 dic 2026).
+# Fuentes: aldeatulumplus.com (modelos, equipamiento, galería); presentación PDF del desarrollador (modelo Kanan 71.39 m², amenidades);
+# disponibilidad.aliadosurbanhomes.tech/aldea-tulum-plus ("Disponibilidad ATP 24/11/2026": fase 1 vendida; precio por nivel).
+# Fotos: galería del mediakit (fotos reales del conjunto y del departamento muestra). Se descartaron los cuadros de video y logotipos.
+# BORRADOR hasta confirmar con Israel: si la fase 2 es entrega inmediata o preventa (y fecha), mantenimiento, apartado y créditos aceptados.
+ref: IL-0024
+estado: borrador
+estilo: esencial
+destacada: false
+
+operacion: venta
+etapa: entrega-inmediata  # POR CONFIRMAR
+
+tipo: departamento
+zona: Tulum
+desarrollo: "Aldea Tulum Plus"
+
+precio: 1549000
+moneda: MXN
+precio_desde: true
+
+recamaras: 2
+banos: 1
+m2_construccion: 71.39
+estacionamientos: 1
+
+amenidades: [alberca, gimnasio, asadores, juegos-infantiles, zona-zen, pet-friendly, acceso-controlado, seguridad, estacionamiento]
+
+fotos: []
+publicada: 2026-12-14
+
+distancias:
+  - { lugar: { es: "Centro de Tulum", en: "Downtown Tulum" }, tiempo: "10 min" }
+  - { lugar: { es: "Tren Maya", en: "Maya Train" }, tiempo: "15 min" }
+  - { lugar: { es: "Aeropuerto de Tulum", en: "Tulum Airport" }, tiempo: "25 min" }
+
+es:
+  titulo: Departamento de 2 recámaras en privada con dos albercas en Tulum
+  resumen: Aldea Tulum Plus, privada de Urban Homes en Tulum con dos albercas, gimnasio, palapas con asadores y seguridad las 24 horas. Departamentos de 2 recámaras y 71 m², desde $1,549,000.
+  descripcion: |
+    Aldea Tulum Plus es una privada residencial de Urban Homes rodeada de selva, a 10 minutos del centro de Tulum. La primera fase ya está vendida y habitada.
+
+    Todos los departamentos son del modelo Kanan: 71.39 m², 2 recámaras con clóset, baño completo con regadera tipo lluvia, sala-comedor, cocina integral con barra de cuarzo, área de lavado y balcón. En planta baja tienen patio y terraza propios.
+
+    Incluyen cajón de estacionamiento, cerradura inteligente con código y tanque de gas estacionario. Hay versión totalmente amueblada y otra con casa inteligente controlada por voz.
+
+    El precio depende del nivel: planta baja $1,710,000, segundo nivel $1,650,000 y tercer nivel $1,549,000.
+
+    En la privada: dos albercas con bar y zona wifi, gimnasio, dos canchas, cuatro palapas con asadores, zona zen, área infantil, parque para mascotas y ciclovía.
+  destacados:
+    - Desde $1,549,000 por un departamento de 2 recámaras
+    - Dos albercas, gimnasio y cuatro palapas con asadores
+    - Planta baja con patio y terraza propios
+    - Cerradura inteligente y cajón de estacionamiento
+    - Pet friendly, con parque para mascotas
+  ubicacion: |
+    La privada está en Tulum, cerca de la avenida Cobá, a unos 10 minutos del centro, 15 del Tren Maya y 25 del aeropuerto internacional de Tulum, en auto.
+  letra_chica:
+    - Precios por nivel de la disponibilidad del 24 de noviembre de 2026, en pesos mexicanos. Sujetos a cambio y a disponibilidad sin previo aviso.
+    - Tiempos en auto calculados por el desarrollador.
+    - El mobiliario solo se incluye en la versión amueblada.
+
+en:
+  titulo: 2-bedroom condo in a gated community with two pools in Tulum
+  resumen: Aldea Tulum Plus, a gated Urban Homes community in Tulum with two pools, a gym, grill palapas and 24/7 security. 2-bedroom, 71 m² condos from MX$1,549,000.
+  descripcion: |
+    Aldea Tulum Plus is a gated residential community by Urban Homes, surrounded by jungle and 10 minutes from downtown Tulum. Phase one is sold out and already lived in.
+
+    Every condo is the Kanan model: 71.39 m² (768 sq ft), 2 bedrooms with closets, a full bathroom with rain shower, living and dining area, a fitted kitchen with a quartz breakfast bar, laundry area and balcony. Ground-floor homes have their own patio and terrace.
+
+    Each includes a parking space, a smart lock with access code and a stationary gas tank. A fully furnished version and a voice-controlled smart-home version are also available.
+
+    Price depends on the floor: ground floor MX$1,710,000, second floor MX$1,650,000 and third floor MX$1,549,000.
+
+    In the community: two pools with bar and wifi areas, a gym, two courts, four grill palapas, a zen garden, kids' area, dog park and bike path.
+  destacados:
+    - 2-bedroom homes from MX$1,549,000
+    - Two pools, a gym and four grill palapas
+    - Ground-floor homes with a private patio and terrace
+    - Smart lock and assigned parking
+    - Pet friendly, with a dog park
+  ubicacion: |
+    The community is in Tulum, near Avenida Cobá, about 10 minutes from downtown, 15 from the Maya Train and 25 from Tulum International Airport by car.
+  letra_chica:
+    - Per-floor prices from the November 24, 2026 availability list, in Mexican pesos. Subject to change and availability without notice.
+    - Drive times are the developer's estimates.
+    - Furniture is included only in the furnished version.

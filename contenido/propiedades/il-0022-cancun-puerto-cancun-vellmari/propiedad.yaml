@@ -1,0 +1,148 @@
+# IL-0022 · Vellmari Grand Living, Puerto Cancún (Urban Homes y Cadu Inmobiliaria; arquitectura A+A Ancona + Ancona).
+# Convenio de comercialización con Urban Homes confirmado por Israel (14 dic 2026).
+# Fuentes: vellmari.com.mx; blumeboutiquecondos.com/vellmari-lavela-en-puertocancun (entregas);
+# Drive de brokers "VELLMARI GRAND LIVING" → 2. Inventario: "Inventario Vellmari Diciembre 2026" (precios y estado por unidad).
+# Fotos: renders y departamento muestra de 2 y 3 recámaras (Drive → 6. Galería). Se recortó la caseta con el logotipo en la fachada
+# y se descartaron los renders con el logo en la cascada. Faltan las tomas aéreas (pesan más de 10 MB; pedir versión ligera).
+# POR CONFIRMAR: baños por modelo, mantenimiento, apartado y esquemas de pago; vista de cada unidad.
+ref: IL-0022
+estado: disponible
+estilo: completa
+destacada: false
+
+operacion: venta
+etapa: preventa
+entrega: { es: "Torre Norte, diciembre 2026 · Torre Sur, junio 2027", en: "North Tower, December 2026 · South Tower, June 2027" }
+
+tipo: departamento
+zona: Cancún
+desarrollo: "Vellmari Grand Living · Puerto Cancún"
+
+precio: 15289155
+moneda: MXN
+precio_desde: true
+
+recamaras: 2
+recamaras_hasta: 4
+m2_construccion: 169
+m2_construccion_hasta: 506
+
+amenidades: [alberca, gimnasio, spa, kids-club, lounge-bar, cowork, padel, pickleball, fogatero, asadores, juegos-infantiles, elevador, acceso-controlado, seguridad]
+
+fotos: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14"]
+publicada: 2026-12-14
+
+distancias:
+  - { lugar: { es: "Plaza Puerto Cancún", en: "Puerto Cancún mall" }, tiempo: { es: "menos de 500 m", en: "under 500 m" } }
+
+unidades_al: 2026-12-05
+unidades:
+  - { unidad: "PH01", torre: "Norte", recamaras: 4, m2_total: 445, precio: 56500000 }
+  - { unidad: "16E", torre: "Norte", recamaras: 4, m2_total: 324, precio: 38551200 }
+  - { unidad: "16F", torre: "Norte", recamaras: 3, m2_total: 324, precio: 37650000 }
+  - { unidad: "14F", torre: "Norte", recamaras: 3, m2_total: 324, precio: 36649072 }
+  - { unidad: "12F", torre: "Norte", recamaras: 3, m2_total: 336, precio: 37274122 }
+  - { unidad: "10C", torre: "Norte", recamaras: 2, m2_total: 172, precio: 17361106 }
+  - { unidad: "10G", torre: "Norte", recamaras: 2, m2_total: 172, precio: 17361106 }
+  - { unidad: "9C", torre: "Norte", recamaras: 2, m2_total: 172, precio: 17166038 }
+  - { unidad: "9G", torre: "Norte", recamaras: 2, m2_total: 172, precio: 17166038 }
+  - { unidad: "8G", torre: "Norte", recamaras: 2, m2_total: 172, precio: 16970969 }
+  - { unidad: "8H", torre: "Norte", recamaras: 3, m2_total: 250, precio: 25870489 }
+  - { unidad: "7C", torre: "Norte", recamaras: 2, m2_total: 172, precio: 16775900 }
+  - { unidad: "7G", torre: "Norte", recamaras: 2, m2_total: 172, precio: 16775900 }
+  - { unidad: "7H", torre: "Norte", recamaras: 3, m2_total: 250, precio: 25579809 }
+  - { unidad: "6C", torre: "Norte", recamaras: 2, m2_total: 169, precio: 16580832 }
+  - { unidad: "6G", torre: "Norte", recamaras: 2, m2_total: 172, precio: 16580832 }
+  - { unidad: "6H", torre: "Norte", recamaras: 3, m2_total: 250, precio: 25289129 }
+  - { unidad: "5H", torre: "Norte", recamaras: 3, m2_total: 250, precio: 24998450 }
+  - { unidad: "4A", torre: "Norte", recamaras: 3, m2_total: 250, precio: 24673221 }
+  - { unidad: "4C", torre: "Norte", recamaras: 2, m2_total: 172, estado: apartada }
+  - { unidad: "4G", torre: "Norte", recamaras: 2, m2_total: 172, precio: 16093160 }
+  - { unidad: "4H", torre: "Norte", recamaras: 3, m2_total: 250, precio: 24707770 }
+  - { unidad: "3A", torre: "Norte", recamaras: 3, m2_total: 262, precio: 24840566 }
+  - { unidad: "3C", torre: "Norte", recamaras: 2, m2_total: 172, precio: 15898092 }
+  - { unidad: "3G", torre: "Norte", recamaras: 2, m2_total: 172, precio: 15898092 }
+  - { unidad: "3H", torre: "Norte", recamaras: 3, m2_total: 366, precio: 31955506 }
+  - { unidad: "2A", torre: "Norte", recamaras: 3, m2_total: 262, precio: 24394328 }
+  - { unidad: "2C", torre: "Norte", recamaras: 2, m2_total: 172, precio: 15606395 }
+  - { unidad: "2G", torre: "Norte", recamaras: 2, m2_total: 172, precio: 15614553 }
+  - { unidad: "1A", torre: "Norte", recamaras: 3, m2_total: 338, precio: 28732597 }
+  - { unidad: "1C", torre: "Norte", recamaras: 2, m2_total: 183, precio: 16363670 }
+  - { unidad: "1G", torre: "Norte", recamaras: 2, m2_total: 183, precio: 16362775 }
+  - { unidad: "15D", torre: "Sur", recamaras: 3, m2_total: 303, precio: 34570277 }
+  - { unidad: "14D", torre: "Sur", recamaras: 3, m2_total: 303, precio: 33990000 }
+  - { unidad: "13D", torre: "Sur", recamaras: 3, m2_total: 303, precio: 33489956 }
+  - { unidad: "12F", torre: "Sur", recamaras: 3, m2_total: 311, precio: 34382800 }
+  - { unidad: "10C", torre: "Sur", recamaras: 2, m2_total: 169, precio: 17012210 }
+  - { unidad: "10D", torre: "Sur", recamaras: 3, m2_total: 303, precio: 32120000 }
+  - { unidad: "9C", torre: "Sur", recamaras: 2, m2_total: 172, precio: 16820065 }
+  - { unidad: "9D", torre: "Sur", recamaras: 3, m2_total: 303, precio: 31636932 }
+  - { unidad: "8A", torre: "Sur", recamaras: 3, m2_total: 248, precio: 25576952 }
+  - { unidad: "8C", torre: "Sur", recamaras: 2, m2_total: 169, precio: 16628928 }
+  - { unidad: "8D", torre: "Sur", recamaras: 3, m2_total: 303, precio: 31285410 }
+  - { unidad: "7C", torre: "Sur", recamaras: 2, m2_total: 169, precio: 16437791 }
+  - { unidad: "7D", torre: "Sur", recamaras: 3, m2_total: 303, precio: 30933889 }
+  - { unidad: "6A", torre: "Sur", recamaras: 3, m2_total: 248, precio: 25002189 }
+  - { unidad: "6C", torre: "Sur", recamaras: 2, m2_total: 169, precio: 16055516 }
+  - { unidad: "6D", torre: "Sur", recamaras: 3, m2_total: 303, precio: 30775001 }
+  - { unidad: "5A", torre: "Sur", recamaras: 3, m2_total: 248, precio: 24714808 }
+  - { unidad: "5C", torre: "Sur", recamaras: 2, m2_total: 169, precio: 16246654 }
+  - { unidad: "5D", torre: "Sur", recamaras: 3, m2_total: 303, precio: 30582367 }
+  - { unidad: "4A", torre: "Sur", recamaras: 3, m2_total: 248, precio: 24427426 }
+  - { unidad: "4C", torre: "Sur", recamaras: 2, m2_total: 169, precio: 15766941 }
+  - { unidad: "4D", torre: "Sur", recamaras: 3, m2_total: 303, precio: 30493317 }
+  - { unidad: "3A", torre: "Sur", recamaras: 3, m2_total: 366, precio: 31951144 }
+  - { unidad: "3C", torre: "Sur", recamaras: 2, m2_total: 169, precio: 15577674 }
+  - { unidad: "3D", torre: "Sur", recamaras: 3, m2_total: 309, precio: 29954230 }
+  - { unidad: "2C", torre: "Sur", recamaras: 2, m2_total: 169, precio: 15289155 }
+  - { unidad: "2D", torre: "Sur", recamaras: 3, m2_total: 309, precio: 29463744 }
+  - { unidad: "1C", torre: "Sur", recamaras: 2, m2_total: 201, estado: apartada }
+  - { unidad: "1D", torre: "Sur", recamaras: 3, m2_total: 506, precio: 40166550 }
+
+es:
+  titulo: Residencias de 2 a 4 recámaras frente a la marina de Puerto Cancún
+  resumen: Vellmari Grand Living, dos torres con 95 residencias y 3 penthouses dentro de la marina de Puerto Cancún, con muelle privado y más de 20 amenidades. Preventa con entrega desde diciembre de 2026.
+  descripcion: |
+    Vellmari son dos torres residenciales dentro de la marina de Puerto Cancún, la zona residencial más cotizada de Cancún. La arquitectura es del despacho A+A (Ancona + Ancona) y el desarrollo lo firman Urban Homes y Cadu Inmobiliaria.
+
+    Hay residencias de 2 recámaras desde 169 m², de 3 recámaras entre 248 y 506 m², de 4 recámaras desde 324 m² y un penthouse de 445 m². Todas miran a la marina o a la ciudad desde balcones amplios.
+
+    Los acabados incluyen pisos de mármol, cocina con isla y cubierta de cuarzo, electrodomésticos de acero inoxidable y baños con mármol de piso a techo.
+
+    En el conjunto: muelle privado sobre la marina, dos albercas con camastros, spa, gimnasio, kids club, lounge bar, business center, canchas de pádel y pickleball, fogatero y terraza con asadores.
+  destacados:
+    - Dentro de la marina de Puerto Cancún, con muelle privado
+    - Torre Norte con entrega en diciembre de 2026
+    - Residencias de 169 a 506 m²
+    - Spa, kids club, pádel y dos albercas
+    - Plaza Puerto Cancún a menos de 500 metros
+  ubicacion: |
+    Puerto Cancún está entre el centro de la ciudad y la zona hotelera, con marina, campo de golf, centro comercial y club de playa. Vellmari se ubica dentro de la marina, frente a los canales.
+  letra_chica:
+    - Precios de lista del inventario de diciembre de 2026, en pesos mexicanos. Sujetos a cambio y a disponibilidad sin previo aviso.
+    - Fechas de entrega estimadas por el desarrollador.
+    - Imágenes de ambientación y del departamento muestra; el mobiliario no está incluido.
+
+en:
+  titulo: 2 to 4-bedroom residences on the Puerto Cancún marina
+  resumen: Vellmari Grand Living, two towers with 95 residences and 3 penthouses inside the Puerto Cancún marina, with a private dock and 20+ amenities. Pre-construction, with first deliveries in December 2026.
+  descripcion: |
+    Vellmari is a pair of residential towers inside the Puerto Cancún marina, Cancún's most sought-after residential address. The architecture is by A+A (Ancona + Ancona), and the developers are Urban Homes and Cadu Inmobiliaria.
+
+    Residences range from 2-bedroom homes from 169 m² (1,819 sq ft) to 3-bedroom homes of 248 to 506 m², 4-bedroom homes from 324 m² and a 445 m² penthouse. Every home looks out to the marina or the city from a generous balcony.
+
+    Finishes include marble floors, a kitchen with a quartz island, stainless-steel appliances and floor-to-ceiling marble bathrooms.
+
+    On site: a private dock on the marina, two pools with sun decks, a spa, gym, kids' club, lounge bar, business center, padel and pickleball courts, a fire pit and a grill terrace.
+  destacados:
+    - Inside the Puerto Cancún marina, with a private dock
+    - North Tower delivery in December 2026
+    - Residences from 169 to 506 m²
+    - Spa, kids' club, padel and two pools
+    - Puerto Cancún mall under 500 m away
+  ubicacion: |
+    Puerto Cancún sits between downtown and the Hotel Zone, with a marina, golf course, shopping mall and beach club. Vellmari is inside the marina, right on the canals.
+  letra_chica:
+    - List prices from the December 2026 inventory, in Mexican pesos. Subject to change and availability without notice.
+    - Delivery dates are the developer's estimates.
+    - Renderings and model-unit photos are for illustration; furniture is not included.

@@ -136,13 +136,14 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
       </label>
 
       {pagosPresentes.length > 0 && (
-        <label class="afinar__campo">
-          <span class="afinar__etiqueta">{tx.formaPago}</span>
-          <select name="pago">
-            <option value="">{tx.formaPagoCualquiera}</option>
-            {pagosPresentes.map((f) => <option value={f}>{tx.pagos[f]}</option>)}
-          </select>
-        </label>
+        <fieldset class="pagos-filtro">
+          <legend class="afinar__etiqueta">{tx.formaPago} <span class="pagos-filtro__nota">· {tx.formaPagoVarias}</span></legend>
+          <div class="afinar__casillas">
+            {pagosPresentes.map((f) => (
+              <label class="casilla"><input type="checkbox" name="pago" value={f} /><span>{tx.pagos[f]}</span></label>
+            ))}
+          </div>
+        </fieldset>
       )}
 
       <label class="afinar__campo">
@@ -236,7 +237,6 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
     max: form.elements.namedItem('max') as HTMLSelectElement,
     rec: afinar.querySelector<HTMLSelectElement>('select[name="rec"]')!,
     orden: afinar.querySelector<HTMLSelectElement>('select[name="orden"]')!,
-    ...(afinar.querySelector('select[name="pago"]') ? { pago: afinar.querySelector<HTMLSelectElement>('select[name="pago"]')! } : {}),
   };
   const radiosEtapa = Array.from(afinar.querySelectorAll<HTMLInputElement>('input[name="etapa"]'));
   const etapa = () => radiosEtapa.find((r) => r.checked)?.value ?? '';
@@ -255,6 +255,9 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
     }
     if (!sigueValido) campos.max.value = '';
   }
+  // Formas de pago: se pueden marcar varias; pasa la propiedad que acepte cualquiera de ellas.
+  const casillasPago = Array.from(afinar.querySelectorAll<HTMLInputElement>('input[name="pago"]'));
+  const pagosElegidos = () => casillasPago.filter((c) => c.checked).map((c) => c.value);
   const casillaFavoritos = afinar.querySelector<HTMLInputElement>('input[name="favoritos"]')!;
   const enviar = document.querySelector<HTMLElement>('[data-enviar-favoritos]')!;
   const enlaceEnviar = enviar.querySelector<HTMLAnchorElement>('a')!;
@@ -294,9 +297,10 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
     ajustarPresupuestos();
     const m = q.get('max');
     if (m && Array.from(campos.max.options).some((x) => x.value === m && !x.disabled)) campos.max.value = m;
-    // Enlaces viejos con ?infonavit=1 siguen funcionando
-    const sp = (campos as Record<string, HTMLSelectElement>).pago;
-    if (q.get('infonavit') === '1' && sp && Array.from(sp.options).some((o) => o.value === 'infonavit')) sp.value = 'infonavit';
+    // ?pago=infonavit,bancario; los enlaces viejos con ?infonavit=1 siguen funcionando
+    const pq = (q.get('pago') ?? '').split(',').filter(Boolean);
+    if (q.get('infonavit') === '1') pq.push('infonavit');
+    casillasPago.forEach((c) => (c.checked = pq.includes(c.value)));
     casillaFavoritos.checked = q.get('favoritos') === '1';
   }
 
@@ -305,6 +309,7 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
     for (const [clave, sel] of Object.entries(campos)) if (sel.value) q.set(clave, sel.value);
     if (etapa()) q.set('etapa', etapa());
     if (operacion()) q.set('operacion', operacion());
+    if (pagosElegidos().length) q.set('pago', pagosElegidos().join(','));
     if (casillaFavoritos.checked) q.set('favoritos', '1');
     const cadena = q.toString();
     history.replaceState(null, '', cadena ? `?${cadena}` : location.pathname);
@@ -328,7 +333,7 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
       rec: campos.rec.value ? Number(campos.rec.value) : null,
       etapa: etapa(),
       operacion: operacion(),
-      pago: (campos as Record<string, HTMLSelectElement>).pago?.value ?? '',
+      pagos: pagosElegidos(),
       favoritos: casillaFavoritos.checked ? favoritos() : null,
     };
     let visibles = 0;
@@ -352,7 +357,7 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
         (!f.operacion || d.operacion === f.operacion) &&
         // Un tope de presupuesto solo compara la misma escala: total (venta) o mensual (renta).
         (f.max == null || d.operacion === (f.operacion === 'renta' ? 'renta' : 'venta')) &&
-        (!f.pago || (d.pagos ?? '').split(' ').includes(f.pago)) &&
+        (!f.pagos.length || f.pagos.some((x) => (d.pagos ?? '').split(' ').includes(x))) &&
         (!f.favoritos || f.favoritos.includes(d.ref!)) &&
         encajan.length > 0;
       el.hidden = !pasa;
@@ -382,8 +387,11 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
 
     const orden = campos.orden.value;
     const peso = (el: Tarjeta) => (el.dataset.estado === 'vendida' ? 1 : 0);
+    // Si busca Infonavit y crédito bancario a la vez, primero las que aceptan Cofinavit (suma ambos créditos).
+    const sumaCreditos = f.pagos.includes('infonavit') && f.pagos.includes('bancario');
+    const conCofinavit = (el: Tarjeta) => (sumaCreditos && (el.dataset.pagos ?? '').split(' ').includes('cofinavit') ? 0 : 1);
     const ordenadas = [...tarjetas].sort((a, b) => {
-      if (!orden) return Number(a.dataset.orden) - Number(b.dataset.orden);
+      if (!orden) return conCofinavit(a) - conCofinavit(b) || Number(a.dataset.orden) - Number(b.dataset.orden);
       const pv = peso(a) - peso(b);
       if (pv) return pv;
       const pa = a.dataset.precioBusqueda ? Number(a.dataset.precioBusqueda) : Infinity;
@@ -525,7 +533,7 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
 
   leerURL();
   selOperacion?.addEventListener('change', ajustarPresupuestos);
-  [...Object.values(campos), ...radiosEtapa, ...(selOperacion ? [selOperacion] : []), casillaFavoritos].forEach((c) =>
+  [...Object.values(campos), ...radiosEtapa, ...(selOperacion ? [selOperacion] : []), ...casillasPago, casillaFavoritos].forEach((c) =>
     c.addEventListener('change', aplicar),
   );
   document.addEventListener('favoritos', () => casillaFavoritos.checked && aplicar());
@@ -535,6 +543,7 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
     if (selOperacion) selOperacion.value = '';
     ajustarPresupuestos();
     casillaFavoritos.checked = false;
+    casillasPago.forEach((c) => (c.checked = false));
     aplicar();
   });
   document.fonts?.ready.then(() => delaFrase.forEach(ajustarAncho));
@@ -929,6 +938,16 @@ const portadaOg = lista[0] ? fotoOg(lista[0].id) : undefined;
   .casilla input:focus-visible + span {
     outline: 2px solid var(--verde);
     outline-offset: 2px;
+  }
+  .pagos-filtro {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  .pagos-filtro__nota {
+    color: var(--gris);
+    opacity: 0.8;
   }
   .enviar-favoritos {
     margin-top: 2.5rem;

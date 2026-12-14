@@ -1,0 +1,77 @@
+# IL-0023 · Blume Boutique Condos, Puerto Cancún (Urban Homes). Entrega inmediata.
+# Convenio de comercialización con Urban Homes confirmado por Israel (14 dic 2026).
+# Fuentes: blumeboutiquecondos.com (the-blume-layout: 113 unidades, 20 niveles, amenidades);
+# Drive de brokers "BLUME BOUTIQUE CONDOS" → 5. Inventario: "Lista de precios Blume actualizada 19 de noviembre 2026".
+# A esa fecha solo quedan 1C (217.25 m²) y 1F (268.30 m²); todo lo demás, vendido.
+# Fotos: alberca, amenidades y la residencia 1C (Drive → 3. Galería). Se recortó el logotipo del muro en el lobby del spa.
+# POR CONFIRMAR: recámaras y baños de 1C y 1F, mantenimiento, cajones de estacionamiento.
+ref: IL-0023
+estado: disponible
+estilo: completa
+destacada: false
+
+operacion: venta
+etapa: entrega-inmediata
+
+tipo: departamento
+zona: Cancún
+desarrollo: "Blume Boutique Condos · Puerto Cancún"
+
+precio: 19255996
+moneda: MXN
+precio_desde: true
+
+m2_construccion: 217.25
+m2_construccion_hasta: 268.3
+
+amenidades: [alberca, spa, gimnasio, kids-club, lounge-bar, cowork, padel, elevador, acceso-controlado, seguridad]
+
+fotos: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"]
+publicada: 2026-12-14
+
+unidades_al: 2026-11-19
+unidades:
+  - { unidad: "1C", m2_total: 217.25, precio: 19255996 }
+  - { unidad: "1F", m2_total: 268.3, precio: 23780823 }
+
+es:
+  titulo: Últimas dos residencias en Blume, frente a la marina de Puerto Cancún
+  resumen: Blume Boutique Condos, torre de 20 niveles y 113 residencias en la marina de Puerto Cancún, ya construida. Quedan dos residencias en el primer nivel, de 217 y 268 m², con entrega inmediata.
+  descripcion: |
+    Blume es una torre residencial de 20 niveles dentro de Puerto Cancún, terminada y habitada. De sus 113 residencias quedan dos, ambas en el primer nivel: la 1C, de 217.25 m², y la 1F, de 268.30 m².
+
+    Las residencias tienen pisos de piedra, cocina con cubierta de piedra y electrodomésticos de acero inoxidable, y aire acondicionado por ductos. La 1C tiene terraza hacia la marina.
+
+    En el edificio: alberca infinity junto al muelle, alberca semiolímpica, spa, gimnasio, kids club, lounge bar con vista a los yates, business center, cancha de pádel y fútbol 5, y seguridad las 24 horas.
+  destacados:
+    - Entrega inmediata, edificio terminado
+    - Solo quedan 2 residencias
+    - La 1C, con terraza hacia la marina
+    - Alberca infinity junto al muelle
+    - Spa, kids club y lounge bar
+  ubicacion: |
+    Puerto Cancún está entre el centro de la ciudad y la zona hotelera, con marina, campo de golf, centro comercial y club de playa. Blume está sobre la marina, frente a los canales.
+  letra_chica:
+    - Precios de la lista del 19 de noviembre de 2026, en pesos mexicanos. Sujetos a cambio y a disponibilidad sin previo aviso.
+    - Las fotos interiores son de la residencia 1C; el mobiliario no está incluido.
+
+en:
+  titulo: Last two residences at Blume, on the Puerto Cancún marina
+  resumen: Blume Boutique Condos, a completed 20-story tower with 113 residences on the Puerto Cancún marina. Two ground-level residences remain, 217 and 268 m², ready to move in.
+  descripcion: |
+    Blume is a 20-story residential tower in Puerto Cancún, completed and lived in. Of its 113 residences, two remain, both on the first floor: 1C, at 217.25 m² (2,338 sq ft), and 1F, at 268.30 m² (2,888 sq ft).
+
+    Residences feature stone floors, a kitchen with stone counters, stainless-steel appliances and ducted air conditioning. Residence 1C has a terrace facing the marina.
+
+    In the building: an infinity pool by the dock, a semi-Olympic pool, spa, gym, kids' club, a lounge bar overlooking the yachts, a business center, padel and five-a-side soccer courts, and 24/7 security.
+  destacados:
+    - Move-in ready, completed building
+    - Only 2 residences left
+    - Residence 1C has a terrace facing the marina
+    - Infinity pool by the dock
+    - Spa, kids' club and lounge bar
+  ubicacion: |
+    Puerto Cancún sits between downtown and the Hotel Zone, with a marina, golf course, shopping mall and beach club. Blume stands on the marina, right on the canals.
+  letra_chica:
+    - Prices from the November 19, 2026 price list, in Mexican pesos. Subject to change and availability without notice.
+    - Interior photos show residence 1C; furniture is not included.

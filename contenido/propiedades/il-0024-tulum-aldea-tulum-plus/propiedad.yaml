@@ -20,6 +20,9 @@ desarrollo: "Aldea Tulum Plus"
 precio: 1549000
 moneda: MXN
 precio_desde: true
+# Precio anterior: lista previa del desarrollador que Israel recibió (tercer nivel $1,750,000). Elegido por Israel el 15 dic 2026.
+precio_anterior: 1750000
+promocion: { es: "Precio de promoción del desarrollador", en: "Developer promotional pricing" }
 
 recamaras: 2
 banos: 1
@@ -49,7 +52,7 @@ es:
 
     Incluyen cajón de estacionamiento, cerradura inteligente con código y tanque de gas estacionario. Hay versión totalmente amueblada y otra con casa inteligente controlada por voz.
 
-    El precio depende del nivel: planta baja $1,710,000, segundo nivel $1,650,000 y tercer nivel $1,549,000. El cuarto nivel ya está vendido. Acepta crédito Infonavit.
+    Hay precio de promoción por nivel: planta baja $1,710,000 (antes $2,150,000), segundo nivel $1,650,000 (antes $1,850,000) y tercer nivel $1,549,000 (antes $1,750,000). El cuarto nivel ya está vendido. Acepta crédito Infonavit.
 
     En la privada: dos albercas con bar y zona wifi, gimnasio, dos canchas, cuatro palapas con asadores, zona zen, área infantil, parque para mascotas y ciclovía.
   destacados:
@@ -76,7 +79,7 @@ en:
 
     Each includes a parking space, a smart lock with access code and a stationary gas tank. A fully furnished version and a voice-controlled smart-home version are also available.
 
-    Price depends on the floor: ground floor MX$1,710,000, second floor MX$1,650,000 and third floor MX$1,549,000. The fourth floor is sold out. Infonavit mortgages are accepted.
+    Promotional pricing by floor: ground floor MX$1,710,000 (was MX$2,150,000), second floor MX$1,650,000 (was MX$1,850,000) and third floor MX$1,549,000 (was MX$1,750,000). The fourth floor is sold out. Infonavit mortgages are accepted.
 
     In the community: two pools with bar and wifi areas, a gym, two courts, four grill palapas, a zen garden, kids' area, dog park and bike path.
   destacados:

@@ -59,6 +59,8 @@ const propiedades = defineCollection({
     precio: z.number().positive().nullable().optional(),
     moneda: z.enum(['MXN', 'USD']).default('MXN'),
     precio_desde: z.boolean().default(false),
+    // Precio anterior real (lista previa del desarrollador) para mostrarlo tachado junto a una promoción. Nunca inventado.
+    precio_anterior: z.number().positive().optional(),
 
     recamaras: z.number().int().min(0).optional(),
     banos: z.number().min(0).optional(),

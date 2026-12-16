@@ -5,7 +5,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { sitio } from '../config';
-import { t, type Idioma } from '../lib/i18n';
+import { t, tipos, type Idioma } from '../lib/i18n';
 import {
   type Propiedad,
   fotoUrl,
@@ -48,7 +48,28 @@ const precios = lista
   .filter((p) => p.data.operacion === 'venta' && p.data.estado === 'disponible')
   .map(precioMXN)
   .filter((n): n is number => n != null);
-const desde = precios.length ? Math.min(...precios) : null;
+// Cifras de entrada: "Departamentos desde…", "Terrenos desde…", "En renta desde…/mes". Cada una abre el listado filtrado.
+const disponibles = lista.filter((p) => p.data.estado === 'disponible');
+const minimo = (ps: typeof lista) => {
+  const v = ps.map(precioMXN).filter((n): n is number => n != null);
+  return v.length ? Math.min(...v) : null;
+};
+const tiposVenta = [...new Set(disponibles.filter((p) => p.data.operacion === 'venta').map((p) => p.data.tipo))]
+  .map((tipo) => {
+    const ps = disponibles.filter((p) => p.data.operacion === 'venta' && p.data.tipo === tipo);
+    return { tipo, n: ps.length, desde: minimo(ps) };
+  })
+  .filter((x) => x.desde != null)
+  .sort((a, b) => b.n - a.n)
+  .slice(0, 3);
+const rentaDesde = minimo(disponibles.filter((p) => p.data.operacion === 'renta'));
+const cifras = [
+  ...tiposVenta.map((x) => ({
+    texto: `${tipos[x.tipo]?.[lang][1] ?? x.tipo} ${tx.desde.toLowerCase()} ${dinero(x.desde!, 'MXN', lang)}`,
+    href: `?tipo=${x.tipo}#buscador`,
+  })),
+  ...(rentaDesde ? [{ texto: tx.portadaRentaDesde(dinero(rentaDesde, 'MXN', lang)), href: '?operacion=renta#buscar' }] : []),
+];
 const ciclo = fotos.length * 7; // segundos por vuelta completa
 ---
 
@@ -96,9 +117,7 @@ const ciclo = fotos.length * 7; // segundos por vuelta completa
   </div>
 
   <p class="portada__cifras contenedor">
-    <span>{tx.conteo(lista.length)}</span>
-    <span>{tx.portadaZonas(zonas.length)}</span>
-    {desde && <span>{tx.desde} {dinero(desde, 'MXN', lang)}</span>}
+    {cifras.map((c) => <a href={c.href} data-cifra>{c.texto}</a>)}
   </p>
 </section>
 
@@ -220,6 +239,16 @@ const ciclo = fotos.length * 7; // segundos por vuelta completa
     font-size: 0.8125rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
+  }
+  .portada__cifras a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.25s ease, border-color 0.25s ease;
+  }
+  .portada__cifras a:hover {
+    color: var(--verde);
+    border-bottom-color: currentColor;
   }
 
   @media (max-width: 640px) {

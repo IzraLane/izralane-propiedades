@@ -70,6 +70,8 @@ const esVivienda = !['terreno', 'local'].includes(d.tipo);
 const precio = precioTexto(p, lang);
 // Título para Google: el nombre del proyecto primero (es lo que la gente busca) y la zona solo si el título no la dice.
 const tituloSeo = [d.desarrollo, textos.titulo.includes(d.zona) ? textos.titulo : `${textos.titulo}, ${d.zona}`].filter(Boolean).join(' · ');
+const antesFicha =
+  d.promocion && d.estado === 'disponible' && d.precio_anterior && d.precio && d.precio_anterior > d.precio ? dinero(d.precio_anterior, d.moneda, lang) : undefined;
 const promoFicha =
   d.promocion && d.estado === 'disponible' && (!d.promocion.vence || d.promocion.vence >= new Date()) ? d.promocion[lang] : undefined;
 const precioCifra = d.precio != null ? dinero(d.precio, d.moneda, lang) + (d.operacion === 'renta' ? ` ${tx.alMes}` : '') : precio;
@@ -211,7 +213,7 @@ const portada = d.fotos[0];
               <h1 class="titulo-esencial">{textos.titulo}</h1>
             </div>
             <div class="cabeza-esencial__precio">
-              <p class="cifras">{precio}</p>
+              <p class="cifras">{precio}{antesFicha && <s class="precio-antes">{antesFicha}</s>}</p>
               {promoFicha && <p class="cabeza-esencial__promo">{promoFicha}</p>}
               {barraDatos.length > 0 && <p class="cabeza-esencial__datos cifras">{barraDatos.join(' · ')}</p>}
             </div>
@@ -278,7 +280,7 @@ const portada = d.fotos[0];
           {esRenta && <span class="estado estado--suave">{tx.sello.renta}</span>}
           {d.etapa === 'preventa' && d.estado !== 'vendida' && <span class="estado estado--suave">{tx.dPreventa}</span>}
           {promoFicha && <span class="estado estado--promo">{promoFicha}</span>}
-          <p class="barra__precio cifras">{precio}</p>
+          <p class="barra__precio cifras">{precio}{antesFicha && <s class="precio-antes">{antesFicha}</s>}</p>
           {barraDatos.length > 0 && (
             <p class="barra__cifras cifras">
               {barraDatos.map((x) => (
@@ -969,6 +971,12 @@ const portada = d.fotos[0];
   }
   .cabeza-esencial__fila .titulo-esencial {
     margin-bottom: 0;
+  }
+  .precio-antes {
+    margin-left: 0.6rem;
+    font-size: 0.8em;
+    font-weight: 400;
+    color: var(--gris);
   }
   .estado--promo,
   .cabeza-esencial__promo {

@@ -15,6 +15,7 @@ import {
   sello,
   zonaSlug,
   formasPago,
+  dinero,
 } from '../lib/propiedades';
 
 interface Props {
@@ -28,6 +29,7 @@ const d = p.data;
 const titulo = d[lang].titulo;
 const marca = sello(p, lang);
 const promo = d.promocion && d.estado === 'disponible' ? d.promocion[lang] : undefined;
+const antes = promo && d.precio_anterior && d.precio && d.precio_anterior > d.precio ? dinero(d.precio_anterior, d.moneda, lang) : undefined;
 const portada = d.fotos[0];
 const tx = t[lang];
 const url = urlPropiedad(lang, p.id);
@@ -117,7 +119,7 @@ const conUnidades = unidadesDisponibles(p).length > 0;
         {datosCortos(p, lang).map((dato) => <span>{dato}</span>)}
       </p>
       <p class="tarjeta__precio cifras" data-precio-texto>{precioTexto(p, lang)}</p>
-      {promo && <p class="tarjeta__promo" data-promo-linea><span>{tx.promoEtiqueta}</span> {promo}</p>}
+      {promo && <p class="tarjeta__promo" data-promo-linea><span>{tx.promoEtiqueta}</span> {antes ? <>{tx.antes} <s class="cifras">{antes}</s></> : promo}</p>}
       {
         pagosVisibles.length > 0 && (
           <p class="tarjeta__pago">

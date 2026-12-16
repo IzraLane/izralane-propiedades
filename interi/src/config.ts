@@ -56,6 +56,15 @@ export const sitio = {
 
   // Proyectos reales, solo con fotos reales. Si está vacío, la sección no aparece.
   proyectos: [] as Proyecto[],
+  // Obras seleccionadas de la portada: solo fotos reales. Sin ficha: el book completo se pide por WhatsApp.
+  obras: [
+    { foto: null, tipo: null, ciudad: null },
+    { foto: null, tipo: null, ciudad: null },
+    { foto: null, tipo: null, ciudad: null },
+    { foto: null, tipo: null, ciudad: null },
+  ] as { foto: string | null; tipo: Texto | null; ciudad: string | null }[],
+  // Testimonios reales, con permiso del cliente. Se muestran solo si hay al menos uno.
+  testimonios: [] as { texto: Texto; nombre: string; proyecto: Texto }[],
 };
 
 export const enlaceWhatsApp = (mensaje: string) =>

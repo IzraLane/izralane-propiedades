@@ -31,7 +31,7 @@ const promo = d.promocion && d.estado === 'disponible' ? d.promocion[lang] : und
 const portada = d.fotos[0];
 const tx = t[lang];
 const url = urlPropiedad(lang, p.id);
-const MAX_CARRUSEL = 6;
+const MAX_CARRUSEL = 4;
 const enCarrusel = d.fotos.slice(0, MAX_CARRUSEL);
 const restantes = d.fotos.length - enCarrusel.length;
 const tamanos = '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 420px';

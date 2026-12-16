@@ -13,80 +13,100 @@ const anio = new Date().getFullYear();
 
 <footer class="pie">
   <div class="contenedor pie__salidas">
-    <a class="pie__salida" href={sitio.sitioPrincipal} target="_blank" rel="noopener">
-      <span class="pie__etiqueta">Izra Lane</span>
+    <a class="pie__salida pie__salida--izra" href={sitio.sitioPrincipal} target="_blank" rel="noopener">
+      <span class="pie__etiqueta">{tx.pieIzraEtiqueta}</span>
+      <span class="pie__titulo">{tx.pieIzraTitulo}</span>
       <span class="pie__texto">{tx.pieIzraTexto}</span>
       <span class="pie__ir">{tx.pieIzraEnlace} <span aria-hidden="true">→</span></span>
     </a>
     <a class="pie__salida pie__salida--interi" href={sitio.sitioInteri} target="_blank" rel="noopener">
-      <span class="pie__etiqueta">{tx.pieInteriTitulo}</span>
+      <span class="pie__etiqueta">{tx.pieInteriEtiqueta}</span>
+      <span class="pie__titulo">{tx.pieInteriTitulo}</span>
       <span class="pie__texto">{tx.pieInteriTexto}</span>
       <span class="pie__ir">{tx.pieInteriEnlace} <span aria-hidden="true">→</span></span>
     </a>
   </div>
-  <div class="contenedor pie__rejilla">
-    <div>
-      <p class="pie__marca">Izra Lane</p>
-      <p class="pie__lema">{tx.pie}</p>
+  <div class="pie__banda">
+    <div class="contenedor pie__rejilla">
+      <div>
+        <p class="pie__marca">Izra Lane</p>
+        <p class="pie__lema">{tx.pie}</p>
+      </div>
+      <ul class="pie__contacto">
+        <li><a href={enlaceWhatsApp(tx.mensajeGeneral)} rel="noopener">WhatsApp {sitio.telefonoVisible}</a></li>
+        <li><a href={`mailto:${sitio.correo}`}>{sitio.correo}</a></li>
+      </ul>
     </div>
-    <ul class="pie__contacto">
-      <li><a href={enlaceWhatsApp(tx.mensajeGeneral)} rel="noopener">WhatsApp {sitio.telefonoVisible}</a></li>
-      <li><a href={`mailto:${sitio.correo}`}>{sitio.correo}</a></li>
-    </ul>
-  </div>
-  <div class="contenedor">
-    <p class="pie__legal">© {anio} {sitio.marca}. {tx.derechos}</p>
+    <div class="contenedor">
+      <p class="pie__legal">© {anio} {sitio.marca}. {tx.derechos}</p>
+    </div>
   </div>
 </footer>
 
 <style>
   .pie {
     margin-top: clamp(4rem, 10vw, 8rem);
-    background: var(--verde);
-    color: #dfe9e6;
-    padding-block: clamp(3rem, 6vw, 4.5rem) 1.5rem;
   }
+  /* Dos salidas que no se mezclan: quién está detrás (Izra Lane) y el estudio de diseño aliado (INTERI). */
   .pie__salidas {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-    gap: 1px;
-    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
-    background: rgb(255 255 255 / 0.16);
-    border: 1px solid rgb(255 255 255 / 0.16);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: clamp(1rem, 2.5vw, 1.75rem);
+    margin-bottom: clamp(3rem, 7vw, 5rem);
   }
   .pie__salida {
     display: grid;
-    gap: 0.6rem;
-    padding: clamp(1.5rem, 3vw, 2.25rem);
-    background: var(--verde);
-    color: #dfe9e6;
+    align-content: start;
+    gap: 0.7rem;
+    padding: clamp(1.75rem, 4vw, 2.75rem);
     text-decoration: none;
-    transition: background-color 0.3s ease;
+    color: var(--tinta);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
   }
   .pie__salida:hover {
-    background: var(--verde-hondo);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px -22px rgb(0 0 0 / 0.35);
+  }
+  .pie__salida--izra {
+    background: var(--blanco);
+    border: 1px solid rgb(0 70 58 / 0.18);
+    border-top: 3px solid var(--verde);
+  }
+  .pie__salida--interi {
+    background: #ece5da;
+    border-top: 3px solid #b9a98f;
   }
   .pie__etiqueta {
-    font-family: var(--serif);
-    font-size: 1.35rem;
-    font-weight: 300;
-    color: var(--blanco);
-  }
-  .pie__salida:first-child .pie__etiqueta {
-    letter-spacing: 0.24em;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    font-size: 1.15rem;
+    color: var(--verde);
+  }
+  .pie__salida--interi .pie__etiqueta {
+    color: #7a6a52;
+  }
+  .pie__titulo {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+    font-weight: 300;
+    line-height: 1.2;
   }
   .pie__texto {
-    max-width: 36ch;
-    line-height: 1.55;
+    max-width: 40ch;
+    line-height: 1.6;
+    color: var(--gris);
   }
   .pie__ir {
-    margin-top: 0.4rem;
+    margin-top: 0.5rem;
     font-size: 0.8125rem;
+    font-weight: 500;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--blanco);
+    color: var(--verde);
+  }
+  .pie__salida--interi .pie__ir {
+    color: var(--tinta);
   }
   .pie__ir span {
     display: inline-block;
@@ -95,22 +115,28 @@ const anio = new Date().getFullYear();
   .pie__salida:hover .pie__ir span {
     transform: translateX(0.35rem);
   }
+  .pie__banda {
+    background: var(--verde);
+    color: #dfe9e6;
+    padding-block: clamp(2.5rem, 5vw, 3.5rem) 1.5rem;
+  }
   .pie__rejilla {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 2.5rem;
+    align-items: end;
+    gap: 2rem;
   }
   .pie__marca {
     font-family: var(--serif);
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     letter-spacing: 0.24em;
     text-transform: uppercase;
     color: var(--blanco);
   }
   .pie__lema {
-    margin-top: 0.75rem;
-    max-width: 30ch;
+    margin-top: 0.6rem;
+    max-width: 32ch;
   }
   .pie__contacto {
     list-style: none;
@@ -128,13 +154,20 @@ const anio = new Date().getFullYear();
     border-bottom-color: var(--blanco);
   }
   .pie__legal {
-    margin-top: 3rem;
+    margin-top: 2.25rem;
     padding-top: 1.25rem;
     border-top: 1px solid rgb(255 255 255 / 0.18);
     font-size: 0.8125rem;
     color: rgb(255 255 255 / 0.72);
   }
-  .pie :focus-visible {
+  .pie__banda :focus-visible {
     outline-color: var(--blanco);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pie__salida,
+    .pie__salida:hover {
+      transition: none;
+      transform: none;
+    }
   }
 </style>

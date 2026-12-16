@@ -51,14 +51,13 @@ const tx = t[lang];
       <a class="boton boton--ancho" data-fav-enviar rel="noopener" data-numero={sitio.whatsapp} data-plantilla={tx.mensajeFavoritos(['{refs}'])} href="#">
         {tx.enviarFavoritos}
       </a>
-      <p class="fav-panel__nota">{tx.favNota}</p>
     </div>
   </div>
 </dialog>
 <template data-fav-item>
   <li class="fav-item">
     <a class="fav-item__enlace"><img alt="" loading="lazy" /><span class="fav-item__texto"><span class="fav-item__lugar"></span><span class="fav-item__titulo"></span><span class="fav-item__precio cifras"></span></span></a>
-    <button type="button" class="fav-item__quitar" aria-label={tx.favQuitar}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+    <button type="button" class="fav-item__quitar" aria-label={tx.favQuitar}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.9 12.5h9.2l.9-12.5M10.25 10.5v5.5M13.75 10.5v5.5" /></svg></button>
   </li>
 </template>
 

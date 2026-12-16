@@ -7,6 +7,7 @@ import marca from '../interi-wordmark.svg?raw';
 import { sitio, enlaceWhatsApp } from '../config';
 import { textos, otroIdioma, type Idioma } from '../lib/textos';
 import { paginas, rutaPagina } from '../lib/paginas';
+import Rodar from '../components/Rodar.astro';
 
 interface Props {
   lang: Idioma;
@@ -16,7 +17,7 @@ interface Props {
   imagen?: string | null; // nombre de foto para redes
   jsonLd?: object;
   sobreFoto?: boolean; // la página abre con foto a pantalla completa: cabecera clara al inicio
-  intro?: boolean; // telón de entrada (solo portada, una vez por sesión)
+  intro?: boolean; // portada: la marca grande viaja a la cabecera al bajar
 }
 const { lang, titulo, descripcion, ruta = '', imagen, jsonLd, sobreFoto = false, intro = false } = Astro.props;
 const tx = textos[lang];
@@ -41,17 +42,16 @@ const ld = jsonLd ?? {
 const anclas = [
   ['estudio', tx.nav.estudio],
   ['servicios', tx.nav.servicios],
-  ['proyectos', tx.nav.proyectos],
   ['proceso', tx.nav.proceso],
+  ['proyectos', tx.nav.proyectos],
   ['zonas', tx.nav.zonas],
-  ['ediciones', tx.nav.ediciones],
   ['contacto', tx.nav.contacto],
 ].filter(([id]) => id !== 'ediciones' || sitio.ediciones.some((e) => e.foto));
 const wa = enlaceWhatsApp(tx.cta.mensaje);
 ---
 
 <!doctype html>
-<html lang={lang} class="sin-js">
+<html lang={lang} class="sin-js carga">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -78,15 +78,14 @@ const wa = enlaceWhatsApp(tx.cta.mensaje);
     <a class="saltar" href="#contenido">{tx.nav.saltar}</a>
 
     <header class:list={['top', { claro: sobreFoto }]}>
-      <button class="top__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu>
-        <span class="hamb" aria-hidden="true"><i></i><i></i></span><span class="top__txt" data-abrir>{tx.nav.menu}</span><span class="top__txt" data-cerrar hidden>{tx.nav.cerrar}</span>
+      <button class="top__menu top__p" type="button" aria-expanded="false" aria-controls="menu" data-menu>
+        <span class="hamb" aria-hidden="true"><i></i><i></i></span><span class="top__txt" data-abrir><Rodar texto={tx.nav.menu} /></span><span class="top__txt" data-cerrar hidden>{tx.nav.cerrar}</span>
       </button>
-      <a class="logo" href={`/${lang}/`} aria-label={tx.nav.inicio} set:html={marca} />
+      <a class="logo" href={`/${lang}/`} aria-label={tx.nav.inicio} data-logo><span class="logo__in" set:html={marca} /></a>
       <div class="top__der">
-        <a class="idioma" href={`/${otro}/${rutaDe(otro)}`} hreflang={otro} lang={otro} data-idioma={otro} aria-label={tx.nav.idiomaLargo}>{tx.nav.idioma}</a>
-        <a class="top__cta" href={wa} rel="noopener">{tx.cta.corto}</a>
+        <a class="idioma top__p" href={`/${otro}/${rutaDe(otro)}`} hreflang={otro} lang={otro} data-idioma={otro} aria-label={tx.nav.idiomaLargo}><Rodar texto={tx.nav.idioma} /></a>
+        <a class="top__cta pildora pildora--crema" href={wa} rel="noopener"><Rodar texto={tx.cta.corto} /><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 9 1M3 1h6v6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
       </div>
-      <span class="avance" aria-hidden="true"></span>
     </header>
 
     <div class="menu" id="menu" hidden>
@@ -120,24 +119,24 @@ const wa = enlaceWhatsApp(tx.cta.mensaje);
       <span class="flota__punto" aria-hidden="true"></span>{tx.cta.corto}
     </a>
 
-    <footer class="pie" data-tono="noche">
+    <footer class="pie" data-tono="barro">
       <div class="pie__cols">
         <div>
-          <p class="mini">{tx.pie.servicios}</p>
-          {servicios.map((p) => <a href={rutaPagina(p, lang)}>{p.t[lang].nav}</a>)}
+          <p class="chip"><b>1</b><span>{tx.inicio.pie.servicios}</span></p>
+          {servicios.map((p) => <a href={rutaPagina(p, lang)}><Rodar texto={p.t[lang].nav} /></a>)}
         </div>
         <div>
-          <p class="mini">{tx.pie.ciudades}</p>
+          <p class="chip"><b>2</b><span>{tx.inicio.pie.ciudades}</span></p>
           {ciudades.map((p) => <a href={rutaPagina(p, lang)}>{p.t[lang].miga}</a>)}
         </div>
-        <div>
-          <p class="mini">{tx.nav.contacto}</p>
-          <a href={wa} rel="noopener">WhatsApp · {sitio.telefonoVisible}</a>
+        <div class="pie__der">
+          <p class="chip"><b>3</b><span>{tx.inicio.pie.contacto}</span></p>
+          <a href={wa} rel="noopener"><Rodar texto={`WhatsApp · ${sitio.telefonoVisible}`} /></a>
           <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>
           <span>{tx.contacto.zonasTexto}</span>
         </div>
       </div>
-      <div class="pie__marca rv" aria-hidden="true" set:html={marca} />
+      <div class="pie__marca" aria-hidden="true"><div class="pie__cinta" data-cinta>{[0, 1, 2, 3].map(() => <span set:html={marca} />)}</div></div>
       <div class="pie__base">
         <span>© {new Date().getFullYear()} {tx.pie.estudio}</span>
         <a href={`${sitio.izralane}/${lang}/`} class="pie__izra">{tx.pie.hermano}</a>
@@ -177,33 +176,38 @@ const wa = enlaceWhatsApp(tx.cta.mensaje);
   .saltar { position: absolute; left: 1rem; top: -4rem; z-index: 100; padding: 0.75rem 1rem; background: var(--noche); color: var(--crema); }
   .saltar:focus { top: 1rem; }
 
-  /* Telón de entrada */
-  /* Cabecera: logo al centro, menú a la izquierda, idioma y cotizar a la derecha.
-     Clara sobre la foto de portada; se esconde al bajar y vuelve al subir. */
+  /* Cabecera sin barra: cada control trae su propia píldora translúcida (legible sobre foto o color).
+     El logo es la marca grande de la portada que viaja hasta aquí al bajar (movimiento.ts). */
   .top {
     position: fixed; inset: 0 0 auto 0; z-index: 40; height: var(--cab); padding: 0 var(--m);
     display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; color: var(--ink);
-    background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    transition: transform 0.7s var(--telon), background-color 0.6s, color 0.6s;
+    transition: transform 0.7s var(--telon), color 0.6s; pointer-events: none;
   }
-  .top.claro { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; color: #f7f2ea; }
+  .top > * { pointer-events: auto; }
+  .top.claro { color: #f7f2ea; }
   :global(.top.oculto) { transform: translateY(-100%); }
-  :global(body.menu-abierto) .top { color: var(--crema); background: transparent; backdrop-filter: none; transform: none; }
-  .top__menu { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; justify-self: start; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
-  .hamb { position: relative; width: 22px; height: 8px; }
+  :global(body.menu-abierto) .top { color: var(--crema); transform: none; }
+  .top__p {
+    display: inline-flex; align-items: center; gap: 12px; min-height: 36px; padding: 0 14px; border-radius: 3px; font-size: 15px;
+    background: color-mix(in srgb, var(--bg) 55%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    transition: background-color 0.6s;
+  }
+  .top.claro .top__p { background: rgb(20 17 14 / 0.28); }
+  :global(body.menu-abierto) .top__p { background: rgb(243 234 217 / 0.08); }
+  .top__menu { justify-self: start; }
+  .hamb { position: relative; width: 18px; height: 7px; }
   .hamb i { position: absolute; left: 0; right: 0; height: 1px; background: currentColor; transition: transform 0.6s var(--telon), top 0.6s var(--telon); }
   .hamb i:first-child { top: 0; }
-  .hamb i:last-child { top: 7px; }
-  [aria-expanded='true'] .hamb i:first-child { top: 4px; transform: rotate(45deg); }
-  [aria-expanded='true'] .hamb i:last-child { top: 4px; transform: rotate(-45deg); }
-  .logo { display: block; transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
-  :global(body.en-apertura) .logo { opacity: 0; transform: translateY(-6px); pointer-events: none; }
-  .logo :global(svg) { width: clamp(84px, 8vw, 112px); height: auto; display: block; }
-  .top__der { justify-self: end; display: flex; align-items: center; gap: 22px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
-  .top__der a { min-height: 44px; display: inline-flex; align-items: center; }
-  .top__cta { border-bottom: 1px solid currentColor; min-height: 0 !important; padding-bottom: 2px; }
-  .avance { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; opacity: 0.5; transform: scaleX(var(--avance, 0)); transform-origin: left; }
-  .top.claro .avance { opacity: 0; }
+  .hamb i:last-child { top: 6px; }
+  [aria-expanded='true'] .hamb i:first-child { top: 3px; transform: rotate(45deg); }
+  [aria-expanded='true'] .hamb i:last-child { top: 3px; transform: rotate(-45deg); }
+  .logo { display: block; transform-origin: 0 0; }
+  .logo :global(svg) { width: clamp(92px, 8.5vw, 124px); height: auto; display: block; }
+  .logo__in { display: block; }
+  :global(html.carga) .logo__in { animation: subir 1.6s var(--ease) 0.15s both; }
+  @keyframes subir { from { clip-path: inset(0 0 100% 0); transform: translateY(18%); } to { clip-path: inset(0 0 0 0); transform: none; } }
+  .top__der { justify-self: end; display: flex; align-items: center; gap: 6px; }
+  .top__cta { min-height: 36px; padding: 0 14px; font-size: 15px; }
 
   /* Menú a pantalla completa */
   .menu {
@@ -226,45 +230,48 @@ const wa = enlaceWhatsApp(tx.cta.mensaje);
   .menu__pie a:hover { color: var(--crema); }
   .menu__pie .mini { margin: 0 0 6px; color: #8d857a; }
 
-  /* Botón fijo de WhatsApp (celular) */
-  /* Botón flotante: chico y pegado a la orilla derecha, fuera del centro donde corre el pulgar.
-     Se esconde mientras bajas (no estorba ni se toca por accidente) y vuelve al subir o al detenerte. */
+  /* Botón flotante en celular: chico y pegado a la orilla derecha, fuera de donde corre el pulgar.
+     Se esconde mientras bajas y vuelve al subir o al detenerte. */
   .flota {
     position: fixed; z-index: 30; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); display: none; align-items: center; gap: 9px;
-    padding: 0 16px; min-height: 44px; border-radius: 999px; background: var(--tinta); color: var(--crema); font-size: 13px; white-space: nowrap;
-    box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.5); transform: translateY(calc(100% + 30px)); transition: transform 0.6s var(--telon);
+    padding: 0 16px; min-height: 44px; border-radius: 3px; background: var(--crema); color: var(--tinta); font-size: 14px; white-space: nowrap;
+    box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.45); transform: translateY(calc(100% + 30px)); transition: transform 0.6s var(--telon);
   }
   :global(body.con-flota) .flota { transform: none; }
-  .flota__largo { display: none; }
-  .flota__punto { width: 7px; height: 7px; border-radius: 50%; background: #5fbf86; box-shadow: 0 0 0 0 rgb(95 191 134 / 0.6); animation: latido 2.4s infinite; }
-  @keyframes latido { 70% { box-shadow: 0 0 0 9px rgb(95 191 134 / 0); } 100% { box-shadow: 0 0 0 0 rgb(95 191 134 / 0); } }
+  .flota__punto { width: 7px; height: 7px; border-radius: 50%; background: #3f9d6c; box-shadow: 0 0 0 0 rgb(63 157 108 / 0.6); animation: latido 2.4s infinite; }
+  @keyframes latido { 70% { box-shadow: 0 0 0 9px rgb(63 157 108 / 0); } 100% { box-shadow: 0 0 0 0 rgb(63 157 108 / 0); } }
 
-  /* Pie */
-  .pie { background: var(--noche); color: var(--crema); padding: var(--bloque) var(--m) 28px; font-size: 14px; }
-  .pie__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 5vw; }
+  /* Pie color barro con la marca corriendo de lado a lado */
+  .pie { color: var(--crema); padding: clamp(110px, 14vw, 220px) var(--m) 24px; font-size: clamp(17px, 1.4vw, 21px); overflow: hidden; }
+  .pie__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 5vw; }
   .pie__cols div { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
-  .pie__cols a, .pie__cols span { color: #b9b0a3; transition: color 0.3s; }
-  .pie__cols a:hover { color: var(--crema); }
-  .pie .mini { margin: 0 0 8px; color: #7f776c; }
-  .pie__marca { margin: clamp(56px, 10vw, 140px) 0 24px; color: var(--crema); }
-  .pie__marca :global(svg) { width: 100%; height: auto; display: block; }
-  .pie__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 20px; border-top: 1px solid rgb(236 229 218 / 0.14); font-size: 12px; color: #8d857a; }
+  .pie__cols .pie__der { align-items: flex-end; text-align: right; }
+  .pie .chip { margin: 0 0 14px; }
+  .pie .chip > * { background: rgb(243 234 217 / 0.12); }
+  .pie__cols span { color: rgb(243 234 217 / 0.7); }
+  .pie__marca { margin: clamp(64px, 9vw, 140px) calc(var(--m) * -1) clamp(28px, 4vw, 56px); color: var(--crema); }
+  .pie__cinta { display: flex; width: max-content; }
+  .pie__cinta span { display: flex; align-items: center; gap: 9vw; padding-right: 9vw; }
+  .pie__cinta span::after { content: ''; width: 2.2vw; height: 2.2vw; border-radius: 50%; background: currentColor; opacity: 0.5; }
+  .pie__cinta :global(svg) { width: 78vw; height: auto; display: block; }
+  .pie__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 12px; color: rgb(243 234 217 / 0.65); }
   .pie__izra { display: inline-flex; align-items: center; gap: 8px; }
-  .pie__izra::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #2f7a68; }
+  .pie__izra::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--crema); }
 
   @media (max-width: 760px) {
-    :root { --cab: 58px; }
+    :root { --cab: 60px; }
     .top__cta { display: none !important; }
     .top__txt { display: none; }
-    .top__menu { min-width: 44px; }
-    .hamb { width: 26px; }
+    .top__menu { min-width: 44px; min-height: 40px; justify-content: center; padding: 0; }
+    .idioma { min-height: 40px; }
     .menu { justify-content: flex-start; }
     .menu__t { font-size: clamp(36px, 11vw, 52px); }
     .menu__pie { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .menu__pie div:last-child { grid-column: 1 / -1; }
     .flota { display: inline-flex; }
-    .pie { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+    .pie { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
     .pie__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .pie__cols div:last-child { grid-column: 1 / -1; }
+    .pie__cols .pie__der { grid-column: 1 / -1; align-items: flex-start; text-align: left; }
+    .pie__cinta :global(svg) { width: 120vw; }
   }
 </style>

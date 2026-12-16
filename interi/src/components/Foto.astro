@@ -10,8 +10,9 @@ interface Props {
   sizes?: string;
   prioridad?: boolean;
   clase?: string;
+  ansiosa?: boolean; // carga sin esperar (fotos que entran con animación dentro de escenas fijas)
 }
-const { foto, movil, alt = '', lang, sizes = '100vw', prioridad = false, clase = '' } = Astro.props;
+const { foto, movil, alt = '', lang, sizes = '100vw', prioridad = false, clase = '', ansiosa = false } = Astro.props;
 const set = (n: string) => [800, 1600, 2400].map((w) => `/img/${n}-${w}.webp ${w}w`).join(', ');
 ---
 
@@ -25,7 +26,7 @@ const set = (n: string) => [800, 1600, 2400].map((w) => `/img/${n}-${w}.webp ${w
           srcset={set(foto)}
           sizes={sizes}
           alt={alt}
-          loading={prioridad ? 'eager' : 'lazy'}
+          loading={prioridad || ansiosa ? 'eager' : 'lazy'}
           fetchpriority={prioridad ? 'high' : 'auto'}
           decoding="async"
         />

@@ -18,8 +18,9 @@ interface Props {
   jsonLd?: object;
   sobreFoto?: boolean; // la página abre con foto a pantalla completa: cabecera clara al inicio
   intro?: boolean; // portada: la marca grande viaja a la cabecera al bajar
+  apertura?: boolean; // portada híbrida: abre en negro con INTERIOR → INTERI; el logo aparece cuando termina
 }
-const { lang, titulo, descripcion, ruta = '', imagen, jsonLd, sobreFoto = false, intro = false } = Astro.props;
+const { lang, titulo, descripcion, ruta = '', imagen, jsonLd, sobreFoto = false, intro = false, apertura = false } = Astro.props;
 const tx = textos[lang];
 const otro = otroIdioma(lang);
 const rutaDe = (l: Idioma) => (typeof ruta === 'string' ? ruta : ruta[l]);
@@ -74,7 +75,7 @@ const wa = enlaceWhatsApp(tx.cta.mensaje);
     {og && <meta name="twitter:card" content="summary_large_image" />}
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   </head>
-  <body data-sobre-foto={sobreFoto ? '' : undefined}>
+  <body data-sobre-foto={sobreFoto ? '' : undefined} class:list={[{ 'con-apertura en-apertura': apertura }]}>
     <a class="saltar" href="#contenido">{tx.nav.saltar}</a>
 
     <header class:list={['top', { claro: sobreFoto }]}>
@@ -205,6 +206,13 @@ const wa = enlaceWhatsApp(tx.cta.mensaje);
   .logo :global(svg) { width: clamp(92px, 8.5vw, 124px); height: auto; display: block; }
   .logo__in { display: block; }
   :global(html.carga) .logo__in { animation: subir 1.6s var(--ease) 0.15s both; }
+  /* Portada híbrida: el logo espera a que INTERIOR → INTERI termine y toma su lugar; menú y botón entran con la foto. */
+  :global(body.con-apertura) .logo__in { animation: none; }
+  :global(body.con-apertura:not(.marca-lista)) .logo { opacity: 0; }
+  :global(html.sin-js body.con-apertura) .logo { opacity: 1; }
+  .top__menu, .top__der { transition: opacity 0.6s var(--ease); }
+  :global(body.en-apertura) .top__menu, :global(body.en-apertura) .top__der { opacity: 0; pointer-events: none; }
+  :global(html.sin-js body.en-apertura) .top__menu, :global(html.sin-js body.en-apertura) .top__der { opacity: 1; pointer-events: auto; }
   @keyframes subir { from { clip-path: inset(0 0 100% 0); transform: translateY(18%); } to { clip-path: inset(0 0 0 0); transform: none; } }
   .top__der { justify-self: end; display: flex; align-items: center; gap: 6px; }
   .top__cta { min-height: 36px; padding: 0 14px; font-size: 15px; }

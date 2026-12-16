@@ -57,7 +57,7 @@ export function iniciarMovimiento() {
     { rootMargin: '0px 0px -10% 0px' },
   );
   document.querySelectorAll('.rv, [data-split], .cortina, .traza, .etiqueta, .capitulo').forEach((el) => io.observe(el));
-  document.querySelectorAll<HTMLElement>('.mascara').forEach((el) => { if (!el.closest('[data-pasos]')) io.observe(el); });
+  document.querySelectorAll<HTMLElement>('.mascara').forEach((el) => { if (!el.closest('[data-pasos], [data-apertura]')) io.observe(el); });
   setTimeout(() => raiz.classList.remove('carga'), 3200);
 
   // Filas que se encienden al cruzar el centro de la pantalla (servicios en celular)
@@ -84,7 +84,9 @@ export function iniciarMovimiento() {
       top.classList.toggle('claro', sobreFoto && y < finApertura);
       if (Math.abs(y - yAnt) > 6) {
         bajando = y > yAnt;
-        top.classList.toggle('oculto', bajando && y > H * 0.6);
+        // Con apertura, la cabecera no se esconde hasta que la marca llegó a su lugar.
+        const umbral = apertura ? apertura.offsetTop + apertura.offsetHeight - H + H * 0.6 : H * 0.6;
+        top.classList.toggle('oculto', bajando && y > umbral);
         yAnt = y;
       }
     }
@@ -138,11 +140,62 @@ export function iniciarMovimiento() {
   let base = { x: 0, y: 0, w: 1 }, meta = { x: 0, y: 0, w: 1 };
   function medirMarca() {
     if (!logo || !hueco || !top) return;
-    base = { x: top.offsetLeft + logo.offsetLeft, y: top.offsetTop + logo.offsetTop, w: logo.offsetWidth || 1 };
+    // Ancho y x sin redondeo (offsetWidth redondea y el cambio INTERIOR → logo se notaría); y por offsets porque la cabecera puede estar escondida.
+    const prev = logo.style.transform;
+    logo.style.transform = '';
+    const lr = logo.getBoundingClientRect();
+    logo.style.transform = prev;
+    base = { x: lr.left, y: top.offsetTop + logo.offsetTop, w: lr.width || 1 };
     const r = hueco.getBoundingClientRect();
     meta = { x: r.left, y: r.top + scrollY, w: r.width };
   }
+  // Portada híbrida (data-apertura): INTERIOR → INTERI en negro; al terminar, el logo toma el lugar exacto de INTERI (.hero__ancla).
+  // Al bajar: la foto se abre como puerta (--a), la marca baja al hueco a todo el ancho y entra la portada (--b);
+  // al soltar la escena fija, la marca viaja a la cabecera (--hp), como en la C.
+  const ancla = document.querySelector<HTMLElement>('[data-ancla]');
+  const mascarasHero = hero ? [...hero.querySelectorAll<HTMLElement>('.mascara')] : [];
+  const cuerpo = document.body;
+  if (apertura) {
+    const lista = () => cuerpo.classList.add('marca-lista');
+    if (reducir) lista();
+    else {
+      setTimeout(lista, 2350);
+      addEventListener('scroll', lista, { once: true, passive: true });
+    }
+  }
+  const salida = (t: number) => 1 - Math.pow(1 - t, 3);
+  function marcaApertura() {
+    if (!logo || !hueco || !hero || !ancla) return;
+    const H = innerHeight;
+    const r = hero.getBoundingClientRect();
+    const largo = Math.max(1, hero.offsetHeight - H);
+    const P = reducir ? 1 : clamp(-r.top / largo);
+    const a = suave(clamp(P / 0.5));
+    const b = clamp((P - 0.32) / 0.34);
+    const hp = clamp((-r.top - largo) / (H * 0.6)); // con movimiento reducido la portada queda quieta y solo se desvanece al salir
+    hero.style.setProperty('--a', a.toFixed(4));
+    hero.style.setProperty('--b', b.toFixed(4));
+    hero.style.setProperty('--hp', hp.toFixed(3));
+    hero.classList.toggle('con-portada', b > 0.01 && hp < 0.45);
+    cuerpo.classList.toggle('en-apertura', a < 0.4);
+    mascarasHero.forEach((m) => m.classList.toggle('in', b > 0.2));
+    if (heroFoto && !reducir) heroFoto.style.translate = hp > 0 && hp < 1 ? `0 ${(hp * H * 0.21).toFixed(1)}px` : '';
+    if (hp >= 1 || reducir) { logo.style.transform = ''; return; }
+    const rh = hueco.getBoundingClientRect();
+    let x: number, y: number, w: number;
+    if (hp <= 0) {
+      const ra = ancla.getBoundingClientRect();
+      const t = suave(clamp((P - 0.06) / 0.5));
+      x = lerp(ra.left, rh.left, t); y = lerp(ra.top, rh.top, t); w = lerp(ra.width, rh.width, t);
+    } else {
+      const e = salida(hp);
+      x = lerp(rh.left, base.x, e); y = lerp(rh.top, base.y, e); w = lerp(rh.width, base.w, e);
+    }
+    logo.style.transform = `translate(${(x - base.x).toFixed(2)}px, ${(y - base.y).toFixed(2)}px) scale(${(w / base.w).toFixed(4)})`;
+  }
+
   function marca() {
+    if (apertura) return marcaApertura();
     if (!logo || !hueco) return;
     const H = innerHeight;
     const p = reducir ? 1 : clamp(scrollY / (H * 0.6));

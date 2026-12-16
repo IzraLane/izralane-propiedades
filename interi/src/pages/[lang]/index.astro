@@ -1,12 +1,14 @@
 ---
-// Portada de INTERI · variante C "Casa". Referencia de movimiento: casamomo.at. Primero celular.
-// Capítulos (el fondo cambia de color en cada uno):
-// portada (la marca grande viaja a la cabecera) → manifiesto que se enciende palabra por palabra
-// → foto que se abre desde una ventana → servicios en filas grandes → a distancia (tres pasos fijos)
+// Portada de INTERI · híbrida: apertura de la variante B + todo lo demás de la variante C "Casa".
+// Referencia de movimiento: casamomo.at. Primero celular. Capítulos (el fondo cambia de color en cada uno):
+// apertura negra INTERIOR → INTERI; al bajar la foto se abre como puerta y la marca baja a su lugar en la portada
+// → la marca viaja a la cabecera → manifiesto que se enciende palabra por palabra
+// → foto que se abre desde una ventana → servicios en filas grandes → a distancia (pasos fijos)
 // → materiales en cinta → book privado → ciudades que se deslizan → cierre → pie.
 import Base from '../../layouts/Base.astro';
 import Foto from '../../components/Foto.astro';
 import Rodar from '../../components/Rodar.astro';
+import interior from '../../interior-intro.svg?raw';
 import { sitio, enlaceWhatsApp } from '../../config';
 import { textos, idiomas, type Idioma } from '../../lib/textos';
 import { pagina, rutaPagina } from '../../lib/paginas';
@@ -35,13 +37,25 @@ const fotoDePaso = pasos.map((p) => (fAnt = p.foto ? fotosPaso.indexOf(p.foto) :
 const dos = (n: number) => String(n).padStart(2, '0');
 ---
 
-<Base lang={lang} intro>
-  <!-- Portada: foto a sangre, la marca INTERI ocupa todo el ancho abajo y viaja a la cabecera al bajar -->
-  <section class="hero" id="inicio" data-tono="noche" data-hero>
-    <div class="hero__foto" data-hero-foto>
-      <Foto foto={f.portada} movil={f.portadaMovil} lang={lang} prioridad alt="" />
+<Base lang={lang} intro apertura>
+  <!-- Apertura (de la B): pantalla negra con INTERIOR → INTERI. Al bajar, la foto se abre desde el centro como una puerta,
+       la marca baja hasta su lugar a todo el ancho y aparece la portada de la C; al seguir bajando, la marca viaja a la cabecera. -->
+  <section class="hero" id="inicio" data-tono="noche" data-hero data-apertura>
+   <div class="hero__pin">
+    <div class="hero__ventana" aria-hidden="true">
+      <div class="hero__foto" data-hero-foto>
+        <Foto foto={f.portada} movil={f.portadaMovil} lang={lang} prioridad alt="" />
+      </div>
+      <div class="hero__velo"></div>
     </div>
-    <div class="hero__velo" aria-hidden="true"></div>
+    <div class="hero__marca" aria-hidden="true">
+      <span class="hero__interior" set:html={interior} />
+      <span class="hero__ancla" data-ancla></span>
+      <span class="hero__desc">
+        {tx.hero.linea.split('').map((c) => (c === ' ' ? <i></i> : <span>{c}</span>))}
+      </span>
+    </div>
+    <div class="hero__entra" aria-hidden="true"><span>{tx.hero.desliza}</span><i></i></div>
     <div class="hero__texto">
       <h1 class="hero__h1"><span class="mascara"><span>{ti.h1}</span></span></h1>
       <p class="hero__gancho">
@@ -58,6 +72,7 @@ const dos = (n: number) => String(n).padStart(2, '0');
       <span>{tx.contacto.zonasTexto}</span>
     </div>
     <div class="hero__hueco" data-hueco aria-hidden="true"></div>
+   </div>
   </section>
 
   <!-- Manifiesto: se enciende palabra por palabra al bajar; entre palabras entran fotos en cápsula -->
@@ -218,19 +233,49 @@ const dos = (n: number) => String(n).padStart(2, '0');
 
 <style>
   /* Portada */
-  .hero { position: relative; height: 100svh; min-height: 560px; color: var(--crema); overflow: hidden; isolation: isolate; }
-  .hero__foto { position: absolute; inset: 0; z-index: -2; transform-origin: 50% 60%; }
+  /* Portada con apertura. JS pone --a (la puerta se abre), --b (entra la portada) y --hp (la marca viaja a la cabecera). */
+  .hero { position: relative; height: 260svh; color: var(--crema); background: var(--noche); }
+  .hero__pin { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; isolation: isolate; }
+  :global(html.sin-js) .hero { height: auto; --a: 1; --b: 1; }
+  @media (prefers-reduced-motion: reduce) { .hero { height: auto; } }
+  .hero__ventana { position: absolute; inset: 0; z-index: -2; clip-path: inset(calc(50% - var(--a, 0) * 50%) calc(8vw - var(--a, 0) * 8vw)); }
+  .hero__foto { position: absolute; inset: 0; transform-origin: 50% 60%; transform: scale(calc(1.22 - var(--a, 0) * 0.22)); }
   .hero__foto :global(.foto) { width: 100%; height: 100%; background: var(--noche); }
-  :global(html.carga) .hero__foto :global(img) { animation: acercar 2.6s var(--ease) both; }
-  @keyframes acercar { from { transform: scale(1.14); filter: brightness(0.6); } to { transform: none; filter: none; } }
-  .hero__velo { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(10 8 6 / 0.55) 0%, rgb(10 8 6 / 0.1) 32%, rgb(10 8 6 / 0.15) 55%, rgb(10 8 6 / 0.7) 100%); opacity: calc(1 + var(--hp, 0) * 0.4); }
+  .hero__velo { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(10 8 6 / 0.55) 0%, rgb(10 8 6 / 0.1) 32%, rgb(10 8 6 / 0.15) 55%, rgb(10 8 6 / 0.7) 100%); opacity: calc(0.5 + var(--a, 0) * 0.5 + var(--hp, 0) * 0.4); }
+
+  /* INTERIOR → INTERI (de la B). Al terminar, el logo de la cabecera toma su lugar exacto (.hero__ancla) y desde ahí viaja. */
+  .hero__marca { position: absolute; left: 50%; top: 50%; width: min(78vw, 640px); translate: -50% -50%; display: grid; gap: 22px; }
+  .hero__interior { display: block; width: 100%; clip-path: inset(0 100% 0 0); animation: marca-entra 1s var(--telon) 0.2s forwards; }
+  .hero__interior :global(svg) { width: 100%; height: auto; display: block; overflow: visible; animation: marca-centra 0.9s var(--telon) 1.4s forwards; }
+  .hero__interior :global(.or) { animation: marca-or 0.7s var(--telon) 1.3s forwards; }
+  :global(body.marca-lista) .hero__interior { visibility: hidden; }
+  .hero__ancla { position: absolute; left: 14.8%; top: 0; width: calc(100% * 2687 / 3815); aspect-ratio: 2687 / 492; }
+  .hero__desc {
+    display: flex; justify-content: space-between; align-items: baseline; width: 70.4%; justify-self: center;
+    font-size: clamp(10px, 1vw, 13px); text-transform: uppercase; color: #c9c0b3; line-height: 1;
+    animation: marca-desc 0.8s var(--ease) 1.9s backwards; opacity: calc(1 - var(--a, 0) * 3);
+  }
+  .hero__desc i { width: 0.5em; }
+  @keyframes marca-entra { to { clip-path: inset(0 0 0 0); } }
+  @keyframes marca-or { to { opacity: 0; transform: translateX(6%); } }
+  @keyframes marca-centra { to { transform: translateX(14.8%); } }
+  @keyframes marca-desc { from { opacity: 0; transform: translateY(8px); } }
+  .hero__entra {
+    position: absolute; left: 50%; bottom: calc(30px + env(safe-area-inset-bottom)); translate: -50% 0; display: grid; justify-items: center; gap: 12px;
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: #a1988c; opacity: calc(1 - var(--a, 0) * 4);
+    animation: aparece 1s ease 2.4s backwards;
+  }
+  .hero__entra i { position: relative; width: 1px; height: 40px; overflow: hidden; background: rgb(243 234 217 / 0.2); }
+  .hero__entra i::after { content: ''; position: absolute; inset: 0; background: currentColor; animation: gota 2.2s var(--telon) infinite; }
+  :global(html.sin-js) .hero__marca, :global(html.sin-js) .hero__entra { display: none; }
   .hero__texto { position: absolute; left: var(--m); right: var(--m); top: calc(var(--cab) + 4vh); display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
   .hero__h1 { margin: 0; max-width: 34ch; font-size: 13px; font-weight: 400; letter-spacing: 0.04em; color: rgb(243 234 217 / 0.82); }
   .hero__gancho { margin: 0; font-family: var(--serif); font-size: clamp(40px, 11vw, 64px); line-height: 0.98; letter-spacing: -0.01em; }
   .hero__accion { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 6px; }
   .hero__sub { font-size: 13px; color: rgb(243 234 217 / 0.78); }
-  .hero__texto, .hero__pie { opacity: calc(1 - var(--hp, 0) * 2.4); }
-  .hero__accion, .hero__h1 { animation: aparece 1.2s var(--ease) 1s both; }
+  .hero__texto, .hero__pie { opacity: calc(var(--b, 0) * (1 - var(--hp, 0) * 2.4)); visibility: hidden; }
+  .hero:global(.con-portada) .hero__texto, .hero:global(.con-portada) .hero__pie, :global(html.sin-js) .hero__texto, :global(html.sin-js) .hero__pie { visibility: visible; }
+  .hero__accion, .hero__h1 { transform: translateY(calc((1 - var(--b, 0)) * 14px)); }
   @keyframes aparece { from { opacity: 0; transform: translateY(14px); } }
   .hero__pie { position: absolute; left: var(--m); right: var(--m); bottom: calc(var(--m) + var(--hueco-h, 18vw) + 14px); display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: rgb(243 234 217 / 0.82); }
   .hero__pie > span:last-child { display: none; }

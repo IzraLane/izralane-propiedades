@@ -270,8 +270,8 @@ const wa = enlaceWhatsApp(tx.cta.mensaje);
     .menu__pie div:last-child { grid-column: 1 / -1; }
     .flota { display: inline-flex; }
     .pie { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
-    .pie__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .pie__cols .pie__der { grid-column: 1 / -1; align-items: flex-start; text-align: left; }
+    .pie__cols { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .pie__cols .pie__der { align-items: flex-start; text-align: left; }
     .pie__cinta :global(svg) { width: 120vw; }
   }
 </style>

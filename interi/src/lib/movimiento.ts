@@ -157,8 +157,8 @@ export function iniciarMovimiento() {
   const iluminas = [...document.querySelectorAll<HTMLElement>('[data-ilumina]')].map((s) => ({ s, piezas: [...s.querySelectorAll<HTMLElement>('.pal, .capsula')] }));
   const abres = [...document.querySelectorAll<HTMLElement>('[data-abre]')];
   const pasos = [...document.querySelectorAll<HTMLElement>('[data-pasos]')].map((s) => ({
-    s, items: [...s.querySelectorAll<HTMLElement>('li[data-i]')], fotos: [...s.querySelectorAll<HTMLElement>('.dist__foto')],
-    cuenta: s.querySelector<HTMLElement>('.dist__cuenta span'), barra: s.querySelector<HTMLElement>('.dist__barra'), ult: -2,
+    s, items: [...s.querySelectorAll<HTMLElement>('.dist__pasos li[data-i]')], fotos: [...s.querySelectorAll<HTMLElement>('.dist__foto')],
+    cuenta: s.querySelector<HTMLElement>('.dist__cuenta span'), indice: [...s.querySelectorAll<HTMLElement>('.dist__indice li')], barra: s.querySelector<HTMLElement>('.dist__barra'), ult: -2,
   }));
   const derivas = [...document.querySelectorAll<HTMLElement>('[data-deriva]')];
   const giros = [...document.querySelectorAll<HTMLElement>('[data-girar]')];
@@ -184,7 +184,7 @@ export function iniciarMovimiento() {
       const p = reducir ? 1 : clamp(-r.top / Math.max(1, r.height - H) / 0.82);
       const e = suave(p);
       s.style.setProperty('--e', e.toFixed(4));
-      s.classList.toggle('clara', e > 0.4);
+      s.classList.toggle('clara', e > 0.6);
       if (r.top <= 0 && r.bottom >= 80 && e > 0.6) claro = true;
     }
     if (top && !sobreFoto && !document.body.classList.contains('menu-abierto')) top.classList.toggle('claro', claro);
@@ -196,9 +196,12 @@ export function iniciarMovimiento() {
       const n = reducir ? t.items.length - 1 : r.top > H * 0.45 ? -1 : Math.min(t.items.length - 1, Math.floor(p * t.items.length * 1.001));
       if (n !== t.ult) {
         t.ult = n;
-        t.items.forEach((it, i) => { it.classList.toggle('act', i === n || (reducir && true)); it.classList.toggle('pas', !reducir && i < n); });
-        t.fotos.forEach((f, i) => f.classList.toggle('act', i <= Math.max(0, n)));
-        if (t.cuenta) t.cuenta.textContent = String(Math.max(0, n) + 1);
+        t.items.forEach((it, i) => { it.classList.toggle('act', i === n || reducir); it.classList.toggle('pas', !reducir && i < n); });
+        t.indice.forEach((it, i) => it.classList.toggle('act', i === Math.max(0, n)));
+        // Cada paso apunta a una foto (data-f); un paso sin foto propia conserva la anterior.
+        const f = +(t.items[Math.max(0, n)]?.dataset.f ?? 0);
+        t.fotos.forEach((el, i) => el.classList.toggle('act', i <= f));
+        if (t.cuenta) t.cuenta.textContent = String(Math.max(0, n) + 1).padStart(2, '0');
       }
     }
     if (!reducir) {

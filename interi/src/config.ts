@@ -74,7 +74,6 @@ export const sitio = {
       fotos: [
         { foto: 'obra-ceiba-01-sala', forma: 3 / 2, alt: { es: 'Render de la sala', en: 'Living room render' } },
         { foto: 'obra-ceiba-02-recamara', forma: 4 / 5, alt: { es: 'Render de la recámara', en: 'Bedroom render' } },
-        { foto: 'obra-ceiba-03-sala-terraza', forma: 3 / 2, alt: { es: 'Render de la sala con terraza', en: 'Living room and terrace render' } },
         { foto: 'obra-ceiba-04-comedor', forma: 3 / 2, alt: { es: 'Render del comedor', en: 'Dining room render' } },
       ],
     },
@@ -89,9 +88,8 @@ export const sitio = {
     {
       nombre: 'Humana', ciudad: 'Tulum',
       fotos: [
-        { foto: 'obra-humana-01-amenidades', forma: 3 / 2, alt: { es: 'Vista de las amenidades y la alberca al atardecer', en: 'Amenities and pool at dusk' } },
-        { foto: 'obra-humana-03-recamara-madera', forma: 3 / 2, alt: { es: 'Recámara con muro de madera y lámparas de ratán', en: 'Bedroom with wood wall and rattan pendants' } },
         { foto: 'obra-humana-02-sala', forma: 3 / 2, alt: { es: 'Sala con sofá verde olivo y mesas de madera', en: 'Living room with olive sofa and wood tables' } },
+        { foto: 'obra-humana-03-recamara-madera', forma: 3 / 2, alt: { es: 'Recámara con muro de madera y lámparas de ratán', en: 'Bedroom with wood wall and rattan pendants' } },
         { foto: 'obra-humana-04-recamara-principal', forma: 3 / 2, alt: { es: 'Recámara principal con lámparas tejidas', en: 'Main bedroom with woven pendants' } },
       ],
     },
@@ -99,6 +97,7 @@ export const sitio = {
       nombre: 'Aflora', ciudad: 'Tulum',
       fotos: [
         { foto: 'obra-aflora-01-sala-cocina', forma: 4 / 5, alt: { es: 'Sala y cocina con gabinetes de madera y sillones de cuerda', en: 'Living room and kitchen with wood cabinetry and rope armchairs' } },
+        { foto: 'obra-aflora-03-sala', forma: 4 / 5, alt: { es: 'Sala con sofá de lino, cojines tejidos y mesa de henequén', en: 'Living room with linen sofa, woven cushions and henequen table' } },
         { foto: 'obra-aflora-02-bano', forma: 4 / 5, alt: { es: 'Baño con espejo de arco iluminado', en: 'Bathroom with backlit arched mirror' } },
       ],
     },

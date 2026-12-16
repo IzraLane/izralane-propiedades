@@ -56,7 +56,7 @@ export const sitio = {
 
   // Proyectos reales, solo con fotos reales. Si está vacío, la sección no aparece.
   proyectos: [] as Proyecto[],
-  // Obras seleccionadas de la portada. Fotos reales retocadas solo en luz, color y nivel (nada inventado).
+  // Obras seleccionadas de la portada. Fotos reales retocadas en luz, color y nivel; obra-aflora-04 es una versión ambientada aprobada por Israel.
   // Cada obra: 2 fotos grandes + carrusel corto; el proyecto completo se pide por WhatsApp.
   // enObra: true = proyecto en construcción; se muestra con su etiqueta y sus imágenes son renders.
   // Orden de ciudades: siempre Playa del Carmen, Tulum, Cancún.
@@ -88,7 +88,7 @@ export const sitio = {
     {
       nombre: 'Humana', ciudad: 'Tulum',
       fotos: [
-        { foto: 'obra-humana-02-sala', forma: 3 / 2, alt: { es: 'Sala con sofá verde olivo y mesas de madera', en: 'Living room with olive sofa and wood tables' } },
+        { foto: 'obra-humana-05-bano', forma: 4 / 5, alt: { es: 'Baño con lavabo de piedra y mueble de madera', en: 'Bathroom with stone basin and wood vanity' } },
         { foto: 'obra-humana-03-recamara-madera', forma: 3 / 2, alt: { es: 'Recámara con muro de madera y lámparas de ratán', en: 'Bedroom with wood wall and rattan pendants' } },
         { foto: 'obra-humana-04-recamara-principal', forma: 3 / 2, alt: { es: 'Recámara principal con lámparas tejidas', en: 'Main bedroom with woven pendants' } },
       ],
@@ -96,8 +96,8 @@ export const sitio = {
     {
       nombre: 'Aflora', ciudad: 'Tulum',
       fotos: [
+        { foto: 'obra-aflora-04-sala', forma: 4 / 5, alt: { es: 'Sala con sofá de lino, cojines tejidos y mesa de henequén', en: 'Living room with linen sofa, woven cushions and henequen table' } },
         { foto: 'obra-aflora-01-sala-cocina', forma: 4 / 5, alt: { es: 'Sala y cocina con gabinetes de madera y sillones de cuerda', en: 'Living room and kitchen with wood cabinetry and rope armchairs' } },
-        { foto: 'obra-aflora-03-sala', forma: 4 / 5, alt: { es: 'Sala con sofá de lino, cojines tejidos y mesa de henequén', en: 'Living room with linen sofa, woven cushions and henequen table' } },
         { foto: 'obra-aflora-02-bano', forma: 4 / 5, alt: { es: 'Baño con espejo de arco iluminado', en: 'Bathroom with backlit arched mirror' } },
       ],
     },

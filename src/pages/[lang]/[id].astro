@@ -68,6 +68,8 @@ const esVivienda = !['terreno', 'local'].includes(d.tipo);
 
 // ---------- Cifras ----------
 const precio = precioTexto(p, lang);
+// Título para Google: el nombre del proyecto primero (es lo que la gente busca) y la zona solo si el título no la dice.
+const tituloSeo = [d.desarrollo, textos.titulo.includes(d.zona) ? textos.titulo : `${textos.titulo}, ${d.zona}`].filter(Boolean).join(' · ');
 const promoFicha =
   d.promocion && d.estado === 'disponible' && (!d.promocion.vence || d.promocion.vence >= new Date()) ? d.promocion[lang] : undefined;
 const precioCifra = d.precio != null ? dinero(d.precio, d.moneda, lang) + (d.operacion === 'renta' ? ` ${tx.alMes}` : '') : precio;
@@ -176,7 +178,7 @@ const portada = d.fotos[0];
 
 <Base
   lang={lang}
-  titulo={`${textos.titulo}, ${d.zona}`}
+  titulo={tituloSeo}
   descripcion={textos.resumen}
   rutaOtroIdioma={urlPropiedad(otroIdioma(lang), p.id)}
   alternas={{ es: urlPropiedad('es', p.id), en: urlPropiedad('en', p.id) }}

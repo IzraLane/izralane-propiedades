@@ -24,7 +24,7 @@ type Contenido = {
 export type Pagina = {
   id: string;
   grupo: 'servicio' | 'ciudad';
-  ciudad?: 'Tulum' | 'Playa del Carmen' | 'Cancún';
+  ciudad?: 'Playa del Carmen' | 'Tulum' | 'Cancún';
   slug: Record<Idioma, string>;
   foto: string;
   fotoMovil?: string;
@@ -40,16 +40,16 @@ export const paginas: Pagina[] = [
     slug: { es: 'amueblado-de-departamentos', en: 'condo-furniture-packages' },
     foto: 'sala',
     fotoMovil: 'terraza',
-    relacionadas: ['amueblado-tulum', 'amueblado-playa', 'amueblado-cancun', 'muebles'],
+    relacionadas: ['amueblado-playa', 'amueblado-tulum', 'amueblado-cancun', 'muebles'],
     t: {
       es: {
         nav: 'Paquetes de amueblado',
-        titulo: 'Paquetes de amueblado de departamentos en Tulum y Playa del Carmen | INTERI',
-        descripcion: 'Amueblado de departamentos para Airbnb en Tulum, Playa del Carmen y Cancún: paquetes por tipo de unidad con diseño, muebles, instalación y fotos.',
+        titulo: 'Paquetes de amueblado de departamentos en Playa del Carmen y Tulum | INTERI',
+        descripcion: 'Amueblado de departamentos para Airbnb en Playa del Carmen, Tulum y Cancún: paquetes por tipo de unidad con diseño, muebles, instalación y fotos.',
         miga: 'Paquetes de amueblado',
         h1: 'Tu departamento amueblado,',
         cursiva: 'listo para rentar.',
-        bajada: 'Paquetes de amueblado por tipo de unidad para departamentos en Tulum, Playa del Carmen y Cancún: diseño, muebles, blancos, cocina equipada, instalación y fotos. Un solo responsable, aunque vivas fuera de México.',
+        bajada: 'Paquetes de amueblado por tipo de unidad para departamentos en Playa del Carmen, Tulum y Cancún: diseño, muebles, blancos, cocina equipada, instalación y fotos. Un solo responsable, aunque vivas fuera de México.',
         bloques: [
           { titulo: 'Dos paquetes, precio por tipo de unidad', texto: 'El paquete Renta es para rentar pronto: muebles de uso rudo para el clima, blancos, cocina equipada, decoración básica, instalación y fotos. El paquete Firma suma diseño propio, dos o tres piezas a medida, iluminación y arte, para el departamento que tiene que destacar en Airbnb o donde vas a vivir. Los dos tienen precio fijo para estudio, 1, 2 y 3 recámaras.' },
           { titulo: 'Por qué no un paquete de catálogo', texto: 'Se entregan muchos departamentos parecidos y todos compiten por los mismos huéspedes. El que se ve mejor en fotos es el que se renta. Por eso cada paquete parte de un diseño para tu unidad y lleva piezas fabricadas aquí, no el mismo set que tiene el departamento de al lado.' },
@@ -67,12 +67,12 @@ export const paginas: Pagina[] = [
       },
       en: {
         nav: 'Furniture packages',
-        titulo: 'Condo Furniture Packages in Tulum & Playa del Carmen | INTERI',
-        descripcion: 'Turnkey condo furniture packages in Tulum, Playa del Carmen and Cancun, priced by unit type: design, furniture, installation and listing photos. Airbnb-ready.',
+        titulo: 'Condo Furniture Packages in Playa del Carmen & Tulum | INTERI',
+        descripcion: 'Turnkey condo furniture packages in Playa del Carmen, Tulum and Cancun, priced by unit type: design, furniture, installation and listing photos. Airbnb-ready.',
         miga: 'Furniture packages',
         h1: 'Your condo, fully furnished',
         cursiva: 'and ready to rent.',
-        bajada: 'Furniture packages priced by unit type for condos in Tulum, Playa del Carmen and Cancun: design, furniture, linens, a stocked kitchen, installation and photos. One point of contact, even if you live abroad.',
+        bajada: 'Furniture packages priced by unit type for condos in Playa del Carmen, Tulum and Cancun: design, furniture, linens, a stocked kitchen, installation and photos. One point of contact, even if you live abroad.',
         bloques: [
           { titulo: 'Two packages, priced by unit type', texto: 'The Rental package gets you renting fast: hard-wearing furniture built for the climate, linens, a stocked kitchen, essential décor, installation and photos. The Signature package adds our own design, two or three custom pieces, lighting and art — for the condo that has to stand out on Airbnb, or the one you’ll live in. Both come at a fixed price for studios, one, two and three bedrooms.' },
           { titulo: 'Why not an off-the-shelf package', texto: 'A lot of similar condos are being delivered, all chasing the same guests. The one that photographs best is the one that books. So every package starts from a design for your unit and includes pieces made locally — not the same set the condo next door has.' },
@@ -101,11 +101,11 @@ export const paginas: Pagina[] = [
       es: {
         nav: 'Desarrollos',
         titulo: 'Interiorismo para desarrollos y departamento muestra en Riviera Maya | INTERI',
-        descripcion: 'Interiorismo para desarrolladoras en Tulum, Playa del Carmen y Cancún: departamento muestra, áreas comunes y paquetes de muebles con precio por unidad.',
+        descripcion: 'Interiorismo para desarrolladoras en Playa del Carmen, Tulum y Cancún: departamento muestra, áreas comunes y paquetes de muebles con precio por unidad.',
         miga: 'Desarrollos',
         h1: 'Interiorismo para',
         cursiva: 'desarrollos.',
-        bajada: 'Departamento muestra, áreas comunes y paquetes de muebles con precio por unidad para desarrolladoras en Tulum, Playa del Carmen, Cancún y el resto de la Riviera Maya.',
+        bajada: 'Departamento muestra, áreas comunes y paquetes de muebles con precio por unidad para desarrolladoras en Playa del Carmen, Tulum, Cancún y el resto de la Riviera Maya.',
         bloques: [
           { titulo: 'Un departamento muestra que vende', texto: 'El departamento muestra es la herramienta de venta más fuerte de un desarrollo. Lo diseñamos para el comprador que quieres atraer, inversionista o para vivir, y lo entregamos fabricado, instalado y listo para recorrer y fotografiar.' },
           { titulo: 'Paquetes de muebles para tus compradores', texto: 'Diseñamos un catálogo de paquetes por tipo de unidad que tu equipo ofrece en la venta o en la entrega. Tu comprador recibe su departamento amueblado y tú sumas un argumento de cierre, con precio por unidad según el volumen.' },
@@ -123,11 +123,11 @@ export const paginas: Pagina[] = [
       en: {
         nav: 'Developments',
         titulo: 'Interior Design for Developers & Model Units in the Riviera Maya | INTERI',
-        descripcion: 'Interior design for developers in Tulum, Playa del Carmen and Cancun: model units, amenities FF&E and furniture packages priced per unit for your buyers.',
+        descripcion: 'Interior design for developers in Playa del Carmen, Tulum and Cancun: model units, amenities FF&E and furniture packages priced per unit for your buyers.',
         miga: 'Developments',
         h1: 'Interior design for',
         cursiva: 'developers.',
-        bajada: 'Model units, amenity spaces and per-unit furniture packages for developers in Tulum, Playa del Carmen, Cancun and across the Riviera Maya.',
+        bajada: 'Model units, amenity spaces and per-unit furniture packages for developers in Playa del Carmen, Tulum, Cancun and across the Riviera Maya.',
         bloques: [
           { titulo: 'A model unit that sells', texto: 'The model unit is a development’s strongest sales tool. We design it for the buyer you want to attract — investor or end user — and hand it over built, installed and ready for tours and photography.' },
           { titulo: 'Furniture packages for your buyers', texto: 'We design a catalog of packages by unit type for your sales team to offer at signing or at handover. Your buyer gets a furnished condo, you get one more reason to close, priced per unit according to volume.' },
@@ -175,12 +175,12 @@ export const paginas: Pagina[] = [
       },
       en: {
         nav: 'Custom furniture',
-        titulo: 'Custom Furniture in Tulum & Playa del Carmen | INTERI',
-        descripcion: 'Custom furniture and fine carpentry in Tulum, Playa del Carmen and Cancun: beds, tables, shelving and one-off pieces in tropical hardwoods, stone and metal.',
+        titulo: 'Custom Furniture in Playa del Carmen & Tulum | INTERI',
+        descripcion: 'Custom furniture and fine carpentry in Playa del Carmen, Tulum and Cancun: beds, tables, shelving and one-off pieces in tropical hardwoods, stone and metal.',
         miga: 'Custom furniture',
         h1: 'Custom furniture,',
         cursiva: 'made here.',
-        bajada: 'Beds, tables, shelving, benches, vanities and one-off pieces made to measure for your space, in tropical hardwoods, stone and metal — in Tulum, Playa del Carmen and Cancun.',
+        bajada: 'Beds, tables, shelving, benches, vanities and one-off pieces made to measure for your space, in tropical hardwoods, stone and metal — in Playa del Carmen, Tulum and Cancun.',
         bloques: [
           { titulo: 'Designed for your space', texto: 'We start from the real dimensions of the room and how you’ll use it. Before anything is built you get drawings and a material proposal, so you know exactly what you’re getting.' },
           { titulo: 'Fine carpentry, local craft', texto: 'We build with Riviera Maya carpentry, upholstery, stone and metal workshops. Every piece has a fixed quote and a delivery date in writing.' },
@@ -206,12 +206,12 @@ export const paginas: Pagina[] = [
     t: {
       es: {
         nav: 'Mobiliario de diseño',
-        titulo: 'Muebles de diseño y muebles para exterior en Tulum y Playa del Carmen | INTERI',
-        descripcion: 'Muebles de diseño, muebles para exterior, iluminación y textiles en Tulum, Playa del Carmen y Cancún, seleccionados para el clima y entregados e instalados.',
+        titulo: 'Muebles de diseño y muebles para exterior en Playa del Carmen y Tulum | INTERI',
+        descripcion: 'Muebles de diseño, muebles para exterior, iluminación y textiles en Playa del Carmen, Tulum y Cancún, seleccionados para el clima y entregados e instalados.',
         miga: 'Mobiliario de diseño',
         h1: 'Mobiliario',
         cursiva: 'de diseño.',
-        bajada: 'Muebles de interior y exterior, iluminación, textiles y accesorios seleccionados o importados, entregados e instalados en Tulum, Playa del Carmen y Cancún.',
+        bajada: 'Muebles de interior y exterior, iluminación, textiles y accesorios seleccionados o importados, entregados e instalados en Playa del Carmen, Tulum y Cancún.',
         bloques: [
           { titulo: 'Selección, no catálogo', texto: 'Elegimos cada pieza por cómo se ve, cómo se siente y cuánto aguanta. Combinamos mobiliario importado con piezas hechas a mano en México, para que el espacio no parezca sacado de una tienda.' },
           { titulo: 'Exterior que sí aguanta', texto: 'Terrazas, roof gardens y albercas necesitan muebles para sol, lluvia y salitre: aluminio, teca, fibras sintéticas y telas para exterior. Te decimos qué dura y qué no antes de comprar.' },
@@ -222,18 +222,18 @@ export const paginas: Pagina[] = [
         preguntas: [
           { p: '¿Puedo comprar solo algunas piezas?', r: 'Sí. Puedes pedir piezas sueltas o encargarnos la selección completa de un espacio.' },
           { p: '¿Qué muebles de exterior aguantan junto al mar?', r: 'El aluminio con pintura electrostática, la teca, las fibras sintéticas y las telas acrílicas para exterior funcionan bien. El hierro sin tratar y la madera sin sellar se deterioran rápido.' },
-          { p: '¿Los instalan?', r: 'Sí. Entregamos, armamos e instalamos en Tulum, Playa del Carmen y Cancún.' },
+          { p: '¿Los instalan?', r: 'Sí. Entregamos, armamos e instalamos en Playa del Carmen, Tulum y Cancún.' },
         ],
         mensaje: 'Hola, busco muebles de diseño para mi espacio.',
       },
       en: {
         nav: 'Designer furniture',
-        titulo: 'Designer & Outdoor Furniture in Tulum and Playa del Carmen | INTERI',
-        descripcion: 'Designer furniture, outdoor furniture, lighting and textiles in Tulum, Playa del Carmen and Cancun, chosen for the climate, delivered and installed.',
+        titulo: 'Designer & Outdoor Furniture in Playa del Carmen and Tulum | INTERI',
+        descripcion: 'Designer furniture, outdoor furniture, lighting and textiles in Playa del Carmen, Tulum and Cancun, chosen for the climate, delivered and installed.',
         miga: 'Designer furniture',
         h1: 'Designer',
         cursiva: 'furniture.',
-        bajada: 'Indoor and outdoor furniture, lighting, textiles and objects, curated or imported, delivered and installed in Tulum, Playa del Carmen and Cancun.',
+        bajada: 'Indoor and outdoor furniture, lighting, textiles and objects, curated or imported, delivered and installed in Playa del Carmen, Tulum and Cancun.',
         bloques: [
           { titulo: 'Curated, not catalogued', texto: 'We choose every piece for how it looks, how it feels and how long it lasts. We mix imported furniture with pieces handmade in Mexico, so the space never looks like a showroom.' },
           { titulo: 'Outdoor furniture that lasts', texto: 'Terraces, rooftops and pool decks need furniture for sun, rain and salt air: aluminum, teak, synthetic weaves and outdoor fabrics. We tell you what holds up and what doesn’t before you buy.' },
@@ -244,7 +244,7 @@ export const paginas: Pagina[] = [
         preguntas: [
           { p: 'Can I buy just a few pieces?', r: 'Yes. Order individual pieces or have us source an entire space.' },
           { p: 'Which outdoor furniture holds up by the ocean?', r: 'Powder-coated aluminum, teak, synthetic weaves and outdoor acrylic fabrics all do well. Untreated iron and unsealed wood deteriorate fast.' },
-          { p: 'Do you install?', r: 'Yes. We deliver, assemble and install in Tulum, Playa del Carmen and Cancun.' },
+          { p: 'Do you install?', r: 'Yes. We deliver, assemble and install in Playa del Carmen, Tulum and Cancun.' },
         ],
         mensaje: 'Hi, I’m looking for designer furniture for my space.',
       },
@@ -312,12 +312,12 @@ export const paginas: Pagina[] = [
     t: {
       es: {
         nav: 'Remodelación',
-        titulo: 'Remodelación de departamentos en Tulum y Playa del Carmen | INTERI',
-        descripcion: 'Remodelación de departamentos, casas y rentas vacacionales en Tulum, Playa del Carmen y Cancún, con dirección de obra y especialistas en cada oficio.',
+        titulo: 'Remodelación de departamentos en Playa del Carmen y Tulum | INTERI',
+        descripcion: 'Remodelación de departamentos, casas y rentas vacacionales en Playa del Carmen, Tulum y Cancún, con dirección de obra y especialistas en cada oficio.',
         miga: 'Remodelación',
         h1: 'Remodelación,',
         cursiva: 'de la obra a la entrega.',
-        bajada: 'Remodelación de departamentos, casas y rentas vacacionales en Tulum, Playa del Carmen y Cancún, con dirección de obra y especialistas en cada oficio.',
+        bajada: 'Remodelación de departamentos, casas y rentas vacacionales en Playa del Carmen, Tulum y Cancún, con dirección de obra y especialistas en cada oficio.',
         bloques: [
           { titulo: 'Un solo responsable', texto: 'Coordinamos a los especialistas de cada oficio —albañilería, instalaciones, carpintería, piedra, herrería y pintura— y respondemos por el resultado. Tú hablas con una sola persona.' },
           { titulo: 'Remodelar para rentar mejor', texto: 'Un departamento que se ve cansado en fotos pierde reservas. Priorizamos lo que más cambia la percepción —cocina, baños, iluminación y mobiliario— y lo que más sufre con el clima.' },
@@ -334,12 +334,12 @@ export const paginas: Pagina[] = [
       },
       en: {
         nav: 'Renovation',
-        titulo: 'Condo Renovation & Remodeling in Tulum and Playa del Carmen | INTERI',
-        descripcion: 'Condo, home and vacation rental renovation in Tulum, Playa del Carmen and Cancun, with project management and trusted specialists for every trade.',
+        titulo: 'Condo Renovation & Remodeling in Playa del Carmen and Tulum | INTERI',
+        descripcion: 'Condo, home and vacation rental renovation in Playa del Carmen, Tulum and Cancun, with project management and trusted specialists for every trade.',
         miga: 'Renovation',
         h1: 'Renovation,',
         cursiva: 'from build to handover.',
-        bajada: 'Renovation of condos, homes and vacation rentals in Tulum, Playa del Carmen and Cancun, with full project management and specialists for every trade.',
+        bajada: 'Renovation of condos, homes and vacation rentals in Playa del Carmen, Tulum and Cancun, with full project management and specialists for every trade.',
         bloques: [
           { titulo: 'One point of accountability', texto: 'We coordinate every trade — masonry, plumbing and electrical, carpentry, stone, metalwork and paint — and answer for the result. You deal with one person.' },
           { titulo: 'Renovate to rent better', texto: 'A condo that looks tired in photos loses bookings. We prioritize what changes perception most — kitchen, bathrooms, lighting and furniture — and what the climate hits hardest.' },
@@ -358,60 +358,6 @@ export const paginas: Pagina[] = [
   },
 
   // ─────────────────── Diseño de interiores por ciudad ───────────────────
-  {
-    id: 'interiores-tulum',
-    grupo: 'ciudad',
-    ciudad: 'Tulum',
-    slug: { es: 'diseno-de-interiores-tulum', en: 'interior-designer-tulum' },
-    foto: 'terraza',
-    relacionadas: ['amueblado-tulum', 'muebles', 'mobiliario'],
-    t: {
-      es: {
-        nav: 'Tulum',
-        titulo: 'Diseño de interiores en Tulum · Interiorista | INTERI',
-        descripcion: 'Interiorista en Tulum para departamentos, casas y villas: concepto, muebles a medida, amueblado e instalación, también para dueños que viven fuera.',
-        miga: 'Diseño de interiores en Tulum',
-        h1: 'Diseño de interiores',
-        cursiva: 'en Tulum.',
-        bajada: 'Interiorismo para departamentos, casas y villas en Tulum: concepto, muebles a medida, amueblado e instalación, con dirección de diseño de Izra Lane.',
-        bloques: [
-          { titulo: 'Tulum, sin el cliché', texto: 'Tulum tiene un estilo muy reconocible y, por lo mismo, muchos interiores se ven iguales. Partimos de la arquitectura de tu casa o departamento, de su luz y de cómo la vas a usar, y usamos los materiales locales con medida.' },
-          { titulo: 'Selva, humedad y sol', texto: 'En Aldea Zamá, La Veleta, Región 15 o cerca de la playa, la humedad es alta todo el año. Elegimos maderas, telas y acabados que respiran y se pueden mantener, y diseñamos pensando en ventilación y sombra.' },
-          { titulo: 'Para vivir o para rentar', texto: 'Si es para renta, diseñamos para las fotos, para el huésped y para una limpieza rápida. Si es para vivir, para tu rutina. A veces es las dos cosas, y eso también se diseña.' },
-        ],
-        incluyeTitulo: 'Qué hacemos en Tulum',
-        incluye: ['Concepto y paleta de materiales', 'Distribución y planos', 'Muebles a medida', 'Mobiliario e iluminación', 'Amueblado completo', 'Instalación y entrega'],
-        preguntas: [
-          { p: '¿Atienden a dueños que no viven en Tulum?', r: 'Sí. Muchos dueños en Tulum viven fuera. Trabajamos por videollamada, con fotos de avance cada semana y entrega lista para vivir o rentar.' },
-          { p: '¿Hacen solo el diseño o también la ejecución?', r: 'Las dos cosas. Diseñamos, fabricamos e instalamos, para que no tengas que coordinar a varios proveedores.' },
-          { p: '¿Qué estilo hacen?', r: 'No tenemos fórmula. Nos gustan los materiales naturales, la luz filtrada y las piezas hechas a mano, pero cada proyecto parte del espacio y de quien lo va a usar.' },
-        ],
-        mensaje: 'Hola, busco interiorista para un proyecto en Tulum.',
-      },
-      en: {
-        nav: 'Tulum',
-        titulo: 'Interior Designer in Tulum | INTERI',
-        descripcion: 'Interior designer in Tulum for condos, homes and villas: concept, custom furniture, furnishing and installation — including for owners who live abroad.',
-        miga: 'Interior design in Tulum',
-        h1: 'Interior design',
-        cursiva: 'in Tulum.',
-        bajada: 'Interior design for condos, homes and villas in Tulum: concept, custom furniture, furnishing and installation, with design direction by Izra Lane.',
-        bloques: [
-          { titulo: 'Tulum, minus the cliché', texto: 'Tulum has an instantly recognizable look — which is exactly why so many interiors end up identical. We start from your home’s architecture, its light and how you’ll live in it, and use local materials with restraint.' },
-          { titulo: 'Jungle, humidity and sun', texto: 'In Aldea Zamá, La Veleta, Region 15 or near the beach, humidity is high year-round. We choose woods, fabrics and finishes that breathe and can be maintained, and design around airflow and shade.' },
-          { titulo: 'To live in or to rent', texto: 'For a rental, we design for the photos, the guest and a fast turnover clean. For a home, around your routine. Sometimes it’s both — and that can be designed too.' },
-        ],
-        incluyeTitulo: 'What we do in Tulum',
-        incluye: ['Concept and material palette', 'Layout and drawings', 'Custom furniture', 'Furniture and lighting selection', 'Full furnishing', 'Installation and handover'],
-        preguntas: [
-          { p: 'Do you work with owners who don’t live in Tulum?', r: 'Yes. Many Tulum owners live abroad. We work over video call, send progress photos every week and hand over ready to live in or rent.' },
-          { p: 'Do you only design, or build too?', r: 'Both. We design, build and install, so you don’t have to juggle several suppliers.' },
-          { p: 'What’s your style?', r: 'We don’t have a formula. We love natural materials, filtered light and handmade pieces, but every project starts from the space and the people who’ll use it.' },
-        ],
-        mensaje: 'Hi, I’m looking for an interior designer for a project in Tulum.',
-      },
-    },
-  },
   {
     id: 'interiores-playa',
     grupo: 'ciudad',
@@ -467,6 +413,60 @@ export const paginas: Pagina[] = [
     },
   },
   {
+    id: 'interiores-tulum',
+    grupo: 'ciudad',
+    ciudad: 'Tulum',
+    slug: { es: 'diseno-de-interiores-tulum', en: 'interior-designer-tulum' },
+    foto: 'terraza',
+    relacionadas: ['amueblado-tulum', 'muebles', 'mobiliario'],
+    t: {
+      es: {
+        nav: 'Tulum',
+        titulo: 'Diseño de interiores en Tulum · Interiorista | INTERI',
+        descripcion: 'Interiorista en Tulum para departamentos, casas y villas: concepto, muebles a medida, amueblado e instalación, también para dueños que viven fuera.',
+        miga: 'Diseño de interiores en Tulum',
+        h1: 'Diseño de interiores',
+        cursiva: 'en Tulum.',
+        bajada: 'Interiorismo para departamentos, casas y villas en Tulum: concepto, muebles a medida, amueblado e instalación, con dirección de diseño de Izra Lane.',
+        bloques: [
+          { titulo: 'Tulum, sin el cliché', texto: 'Tulum tiene un estilo muy reconocible y, por lo mismo, muchos interiores se ven iguales. Partimos de la arquitectura de tu casa o departamento, de su luz y de cómo la vas a usar, y usamos los materiales locales con medida.' },
+          { titulo: 'Selva, humedad y sol', texto: 'En Aldea Zamá, La Veleta, Región 15 o cerca de la playa, la humedad es alta todo el año. Elegimos maderas, telas y acabados que respiran y se pueden mantener, y diseñamos pensando en ventilación y sombra.' },
+          { titulo: 'Para vivir o para rentar', texto: 'Si es para renta, diseñamos para las fotos, para el huésped y para una limpieza rápida. Si es para vivir, para tu rutina. A veces es las dos cosas, y eso también se diseña.' },
+        ],
+        incluyeTitulo: 'Qué hacemos en Tulum',
+        incluye: ['Concepto y paleta de materiales', 'Distribución y planos', 'Muebles a medida', 'Mobiliario e iluminación', 'Amueblado completo', 'Instalación y entrega'],
+        preguntas: [
+          { p: '¿Atienden a dueños que no viven en Tulum?', r: 'Sí. Muchos dueños en Tulum viven fuera. Trabajamos por videollamada, con fotos de avance cada semana y entrega lista para vivir o rentar.' },
+          { p: '¿Hacen solo el diseño o también la ejecución?', r: 'Las dos cosas. Diseñamos, fabricamos e instalamos, para que no tengas que coordinar a varios proveedores.' },
+          { p: '¿Qué estilo hacen?', r: 'No tenemos fórmula. Nos gustan los materiales naturales, la luz filtrada y las piezas hechas a mano, pero cada proyecto parte del espacio y de quien lo va a usar.' },
+        ],
+        mensaje: 'Hola, busco interiorista para un proyecto en Tulum.',
+      },
+      en: {
+        nav: 'Tulum',
+        titulo: 'Interior Designer in Tulum | INTERI',
+        descripcion: 'Interior designer in Tulum for condos, homes and villas: concept, custom furniture, furnishing and installation — including for owners who live abroad.',
+        miga: 'Interior design in Tulum',
+        h1: 'Interior design',
+        cursiva: 'in Tulum.',
+        bajada: 'Interior design for condos, homes and villas in Tulum: concept, custom furniture, furnishing and installation, with design direction by Izra Lane.',
+        bloques: [
+          { titulo: 'Tulum, minus the cliché', texto: 'Tulum has an instantly recognizable look — which is exactly why so many interiors end up identical. We start from your home’s architecture, its light and how you’ll live in it, and use local materials with restraint.' },
+          { titulo: 'Jungle, humidity and sun', texto: 'In Aldea Zamá, La Veleta, Region 15 or near the beach, humidity is high year-round. We choose woods, fabrics and finishes that breathe and can be maintained, and design around airflow and shade.' },
+          { titulo: 'To live in or to rent', texto: 'For a rental, we design for the photos, the guest and a fast turnover clean. For a home, around your routine. Sometimes it’s both — and that can be designed too.' },
+        ],
+        incluyeTitulo: 'What we do in Tulum',
+        incluye: ['Concept and material palette', 'Layout and drawings', 'Custom furniture', 'Furniture and lighting selection', 'Full furnishing', 'Installation and handover'],
+        preguntas: [
+          { p: 'Do you work with owners who don’t live in Tulum?', r: 'Yes. Many Tulum owners live abroad. We work over video call, send progress photos every week and hand over ready to live in or rent.' },
+          { p: 'Do you only design, or build too?', r: 'Both. We design, build and install, so you don’t have to juggle several suppliers.' },
+          { p: 'What’s your style?', r: 'We don’t have a formula. We love natural materials, filtered light and handmade pieces, but every project starts from the space and the people who’ll use it.' },
+        ],
+        mensaje: 'Hi, I’m looking for an interior designer for a project in Tulum.',
+      },
+    },
+  },
+  {
     id: 'interiores-cancun',
     grupo: 'ciudad',
     ciudad: 'Cancún',
@@ -492,7 +492,7 @@ export const paginas: Pagina[] = [
         incluye: ['Interiorismo residencial', 'Cocinas integrales y closets', 'Muebles a medida', 'Amueblado de departamentos', 'Áreas comunes de desarrollos', 'Instalación y entrega'],
         preguntas: [
           { p: '¿Trabajan también en Puerto Morelos?', r: 'Sí. Cubrimos Cancún, Puerto Morelos, Playa del Carmen y Tulum.' },
-          { p: '¿Pueden amueblar un departamento para renta en Cancún?', r: 'Sí, con los mismos paquetes por tipo de unidad que usamos en Tulum y Playa del Carmen.' },
+          { p: '¿Pueden amueblar un departamento para renta en Cancún?', r: 'Sí, con los mismos paquetes por tipo de unidad que usamos en Playa del Carmen y Tulum.' },
           { p: '¿El diseño se puede hacer a distancia?', r: 'Sí. Propuesta por videollamada, fotos de avance cada semana y visitas en sitio para medir, supervisar e instalar.' },
         ],
         mensaje: 'Hola, busco interiorista para un proyecto en Cancún.',
@@ -514,7 +514,7 @@ export const paginas: Pagina[] = [
         incluye: ['Residential interiors', 'Kitchens and closets', 'Custom furniture', 'Condo furnishing', 'Development amenities', 'Installation and handover'],
         preguntas: [
           { p: 'Do you also work in Puerto Morelos?', r: 'Yes. We cover Cancun, Puerto Morelos, Playa del Carmen and Tulum.' },
-          { p: 'Can you furnish a rental condo in Cancun?', r: 'Yes, with the same unit-type packages we use in Tulum and Playa del Carmen.' },
+          { p: 'Can you furnish a rental condo in Cancun?', r: 'Yes, with the same unit-type packages we use in Playa del Carmen and Tulum.' },
           { p: 'Can the design be done remotely?', r: 'Yes. Proposal over video call, weekly progress photos, and site visits to measure, supervise and install.' },
         ],
         mensaje: 'Hi, I’m looking for an interior designer for a project in Cancun.',
@@ -523,60 +523,6 @@ export const paginas: Pagina[] = [
   },
 
   // ─────────────────── Amueblado de departamentos por ciudad ───────────────────
-  {
-    id: 'amueblado-tulum',
-    grupo: 'ciudad',
-    ciudad: 'Tulum',
-    slug: { es: 'amueblado-de-departamentos-tulum', en: 'furniture-package-tulum' },
-    foto: 'sala-2',
-    relacionadas: ['paquetes', 'interiores-tulum', 'mobiliario'],
-    t: {
-      es: {
-        nav: 'Amueblado en Tulum',
-        titulo: 'Amueblado de departamentos en Tulum para Airbnb | INTERI',
-        descripcion: 'Paquetes para amueblar tu departamento en Tulum y rentarlo en Airbnb: diseño, muebles para el clima, cocina equipada, instalación y fotos. También a distancia.',
-        miga: 'Amueblado de departamentos en Tulum',
-        h1: 'Amueblado de departamentos',
-        cursiva: 'en Tulum.',
-        bajada: 'Paquetes de amueblado para departamentos en Tulum, listos para Airbnb: diseño, muebles para el clima, blancos, cocina equipada, instalación y fotos.',
-        bloques: [
-          { titulo: 'Destacar en un mercado lleno', texto: 'En Tulum cada vez más departamentos compiten por los mismos huéspedes: según Revista Mercado, el inventario en venta pasó de 3,243 viviendas en 2019 a 6,340 en 2023. En ese mercado se renta el departamento que mejor se ve en fotos.' },
-          { titulo: 'Amueblado a distancia', texto: 'Si compraste en preventa y vives fuera, no necesitas viajar. Apruebas la propuesta por videollamada, recibes fotos de avance cada semana y te entregamos el departamento listo para recibir huéspedes.' },
-          { titulo: 'Hecho para la selva', texto: 'La humedad de Tulum es alta todo el año. Usamos muebles de uso rudo, telas que se lavan y secan rápido y acabados que se pueden mantener entre temporadas.' },
-        ],
-        incluyeTitulo: 'Qué incluye el paquete',
-        incluye: ['Diseño para tu unidad', 'Muebles de interior y terraza', 'Blancos y textiles', 'Cocina equipada', 'Iluminación y decoración', 'Instalación y limpieza final', 'Fotos para tu anuncio'],
-        preguntas: [
-          { p: '¿Cuánto cuesta amueblar un departamento en Tulum?', r: 'Depende de las recámaras, del paquete (Renta o Firma) y de las piezas a medida. Tras una videollamada de 20 minutos te mandamos la propuesta con precio en 48 horas.' },
-          { p: '¿Se coordinan con mi administrador de renta?', r: 'Sí. Coordinamos acceso, entrega e inventario con tu administrador para que el departamento pase directo a operar.' },
-          { p: '¿Incluye fotos para Airbnb?', r: 'Sí, el paquete Renta incluye fotos del departamento terminado para tu anuncio.' },
-        ],
-        mensaje: 'Hola, quiero amueblar mi departamento en Tulum para renta.',
-      },
-      en: {
-        nav: 'Furnishing in Tulum',
-        titulo: 'Furniture Packages & Airbnb Furnishing in Tulum | INTERI',
-        descripcion: 'Furniture packages to get your Tulum condo Airbnb-ready: design, climate-proof furniture, stocked kitchen, installation and photos. Managed for remote owners.',
-        miga: 'Furniture packages in Tulum',
-        h1: 'Furniture packages',
-        cursiva: 'in Tulum.',
-        bajada: 'Furniture packages for Tulum condos, Airbnb-ready: design, climate-proof furniture, linens, a stocked kitchen, installation and photos.',
-        bloques: [
-          { titulo: 'Standing out in a crowded market', texto: 'More and more Tulum condos are chasing the same guests: according to Revista Mercado, homes for sale went from 3,243 in 2019 to 6,340 in 2023. In that market, the condo that books is the one that photographs best.' },
-          { titulo: 'Furnished while you’re away', texto: 'Bought pre-construction and live abroad? No need to fly down. You approve the proposal on a video call, get progress photos every week, and we hand over a condo ready for guests.' },
-          { titulo: 'Made for the jungle', texto: 'Tulum is humid year-round. We use hard-wearing furniture, fabrics that wash and dry fast, and finishes that can be kept up between seasons.' },
-        ],
-        incluyeTitulo: 'What the package includes',
-        incluye: ['Design for your unit', 'Indoor and terrace furniture', 'Linens and textiles', 'Fully stocked kitchen', 'Lighting and décor', 'Installation and final clean', 'Photos for your listing'],
-        preguntas: [
-          { p: 'How much does it cost to furnish a condo in Tulum?', r: 'It depends on the bedrooms, the package (Rental or Signature) and any custom pieces. After a 20-minute video call you get a priced proposal within 48 hours.' },
-          { p: 'Will you work with my rental manager?', r: 'Yes. We coordinate access, handover and inventory with your manager so the condo goes straight into operation.' },
-          { p: 'Are Airbnb photos included?', r: 'Yes, the Rental package includes photos of the finished condo for your listing.' },
-        ],
-        mensaje: 'Hi, I’d like to furnish my Tulum condo for rental.',
-      },
-    },
-  },
   {
     id: 'amueblado-playa',
     grupo: 'ciudad',
@@ -628,6 +574,60 @@ export const paginas: Pagina[] = [
           { p: 'Does it work if I’m going to live there?', r: 'Yes. The Signature package is made for a condo with character, whether you rent it or live in it.' },
         ],
         mensaje: 'Hi, I’d like to furnish my condo in Playa del Carmen.',
+      },
+    },
+  },
+  {
+    id: 'amueblado-tulum',
+    grupo: 'ciudad',
+    ciudad: 'Tulum',
+    slug: { es: 'amueblado-de-departamentos-tulum', en: 'furniture-package-tulum' },
+    foto: 'sala-2',
+    relacionadas: ['paquetes', 'interiores-tulum', 'mobiliario'],
+    t: {
+      es: {
+        nav: 'Amueblado en Tulum',
+        titulo: 'Amueblado de departamentos en Tulum para Airbnb | INTERI',
+        descripcion: 'Paquetes para amueblar tu departamento en Tulum y rentarlo en Airbnb: diseño, muebles para el clima, cocina equipada, instalación y fotos. También a distancia.',
+        miga: 'Amueblado de departamentos en Tulum',
+        h1: 'Amueblado de departamentos',
+        cursiva: 'en Tulum.',
+        bajada: 'Paquetes de amueblado para departamentos en Tulum, listos para Airbnb: diseño, muebles para el clima, blancos, cocina equipada, instalación y fotos.',
+        bloques: [
+          { titulo: 'Destacar en un mercado lleno', texto: 'En Tulum cada vez más departamentos compiten por los mismos huéspedes: según Revista Mercado, el inventario en venta pasó de 3,243 viviendas en 2019 a 6,340 en 2023. En ese mercado se renta el departamento que mejor se ve en fotos.' },
+          { titulo: 'Amueblado a distancia', texto: 'Si compraste en preventa y vives fuera, no necesitas viajar. Apruebas la propuesta por videollamada, recibes fotos de avance cada semana y te entregamos el departamento listo para recibir huéspedes.' },
+          { titulo: 'Hecho para la selva', texto: 'La humedad de Tulum es alta todo el año. Usamos muebles de uso rudo, telas que se lavan y secan rápido y acabados que se pueden mantener entre temporadas.' },
+        ],
+        incluyeTitulo: 'Qué incluye el paquete',
+        incluye: ['Diseño para tu unidad', 'Muebles de interior y terraza', 'Blancos y textiles', 'Cocina equipada', 'Iluminación y decoración', 'Instalación y limpieza final', 'Fotos para tu anuncio'],
+        preguntas: [
+          { p: '¿Cuánto cuesta amueblar un departamento en Tulum?', r: 'Depende de las recámaras, del paquete (Renta o Firma) y de las piezas a medida. Tras una videollamada de 20 minutos te mandamos la propuesta con precio en 48 horas.' },
+          { p: '¿Se coordinan con mi administrador de renta?', r: 'Sí. Coordinamos acceso, entrega e inventario con tu administrador para que el departamento pase directo a operar.' },
+          { p: '¿Incluye fotos para Airbnb?', r: 'Sí, el paquete Renta incluye fotos del departamento terminado para tu anuncio.' },
+        ],
+        mensaje: 'Hola, quiero amueblar mi departamento en Tulum para renta.',
+      },
+      en: {
+        nav: 'Furnishing in Tulum',
+        titulo: 'Furniture Packages & Airbnb Furnishing in Tulum | INTERI',
+        descripcion: 'Furniture packages to get your Tulum condo Airbnb-ready: design, climate-proof furniture, stocked kitchen, installation and photos. Managed for remote owners.',
+        miga: 'Furniture packages in Tulum',
+        h1: 'Furniture packages',
+        cursiva: 'in Tulum.',
+        bajada: 'Furniture packages for Tulum condos, Airbnb-ready: design, climate-proof furniture, linens, a stocked kitchen, installation and photos.',
+        bloques: [
+          { titulo: 'Standing out in a crowded market', texto: 'More and more Tulum condos are chasing the same guests: according to Revista Mercado, homes for sale went from 3,243 in 2019 to 6,340 in 2023. In that market, the condo that books is the one that photographs best.' },
+          { titulo: 'Furnished while you’re away', texto: 'Bought pre-construction and live abroad? No need to fly down. You approve the proposal on a video call, get progress photos every week, and we hand over a condo ready for guests.' },
+          { titulo: 'Made for the jungle', texto: 'Tulum is humid year-round. We use hard-wearing furniture, fabrics that wash and dry fast, and finishes that can be kept up between seasons.' },
+        ],
+        incluyeTitulo: 'What the package includes',
+        incluye: ['Design for your unit', 'Indoor and terrace furniture', 'Linens and textiles', 'Fully stocked kitchen', 'Lighting and décor', 'Installation and final clean', 'Photos for your listing'],
+        preguntas: [
+          { p: 'How much does it cost to furnish a condo in Tulum?', r: 'It depends on the bedrooms, the package (Rental or Signature) and any custom pieces. After a 20-minute video call you get a priced proposal within 48 hours.' },
+          { p: 'Will you work with my rental manager?', r: 'Yes. We coordinate access, handover and inventory with your manager so the condo goes straight into operation.' },
+          { p: 'Are Airbnb photos included?', r: 'Yes, the Rental package includes photos of the finished condo for your listing.' },
+        ],
+        mensaje: 'Hi, I’d like to furnish my Tulum condo for rental.',
       },
     },
   },

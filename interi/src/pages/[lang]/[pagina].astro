@@ -24,7 +24,7 @@ const partir = (t: string) => {
   const m = t.match(/^(.+?\.)\s+(.*)$/s);
   return m ? [m[1], m[2]] : [t, ''];
 };
-const zonas = p.ciudad ? [p.ciudad] : ['Tulum', 'Playa del Carmen', 'Cancún'];
+const zonas = p.ciudad ? [p.ciudad] : ['Playa del Carmen', 'Tulum', 'Cancún'];
 
 const ld = {
   '@context': 'https://schema.org',

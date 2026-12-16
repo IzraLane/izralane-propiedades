@@ -8,64 +8,12 @@ const es = {
   meta: {
     titulo: 'INTERI · Diseño de interiores y muebles a medida en Playa del Carmen y Tulum',
     descripcion:
-      'Estudio de diseño de interiores y muebles a medida en Tulum, Playa del Carmen y Cancún: mobiliario de diseño, amueblado de departamentos, rentas vacacionales y desarrollos.',
+      'Estudio de diseño de interiores y muebles a medida en Playa del Carmen, Tulum y Cancún: mobiliario de diseño, amueblado de departamentos, rentas vacacionales y desarrollos.',
   },
   nav: { proyectos: 'Proyectos', estudio: 'Estudio', servicios: 'Servicios', proceso: 'Proceso', zonas: 'Zonas', ediciones: 'Ediciones', contacto: 'Contacto', idioma: 'EN', idiomaLargo: 'English', saltar: 'Saltar al contenido', inicio: 'INTERI, inicio', menu: 'Menú', cerrar: 'Cerrar', cotizar: 'Cotizar', cotizarLargo: 'Cotizar por WhatsApp', escribenos: 'Escríbenos' },
   pendiente: 'Imagen pendiente',
-  inicio: {
-    h1: 'Interiorismo y muebles a medida en Tulum, Playa del Carmen y Cancún',
-    gancho: ['Diseñamos, fabricamos', 'e instalamos.'],
-    lugar: 'Riviera Maya',
-    desliza: 'Desliza',
-    manifiesto: [
-      { w: 'La' }, { w: 'piedra', foto: 'det-piedra' }, { w: 'guarda' }, { w: 'el' }, { w: 'fresco,' },
-      { w: 'la' }, { w: 'madera', foto: 'det-madera' }, { w: 'mejora' }, { w: 'con' }, { w: 'los' }, { w: 'años' },
-      { w: 'y' }, { w: 'cada' }, { w: 'pieza', foto: 'det-jarron' }, { w: 'llega' }, { w: 'a' }, { w: 'su' }, { w: 'lugar' },
-      { w: 'antes', it: true }, { w: 'que', it: true }, { w: 'tú.', it: true },
-    ] as { w: string; foto?: string; it?: boolean }[],
-    abre: { a: 'Hecho aquí,', b: 'para aquí.', pills: ['Tzalam', 'Chukum', 'Lino'] },
-    servicios: {
-      chip: 'Servicios',
-      titulo: 'Lo que hacemos',
-      filas: [
-        { pagina: 'interiores-playa', t: 'Interiorismo', d: 'Concepto, paleta y cada pieza', foto: 'sala' },
-        { pagina: 'muebles', t: 'Muebles a medida', d: 'Tzalam, parota y piedra', foto: 'det-madera' },
-        { pagina: 'mobiliario', t: 'Mobiliario de diseño', d: 'Seleccionado o importado', foto: 'det-lampara' },
-        { pagina: 'paquetes', t: 'Amueblado llave en mano', d: 'Listo para vivir o rentar', foto: 'terraza' },
-        { pagina: 'cocinas', t: 'Cocinas y closets', d: 'A la medida exacta', foto: 'det-plano' },
-        { pagina: 'desarrollos', t: 'Desarrollos', d: 'Departamento muestra y lotes', foto: 'portada' },
-        { pagina: 'renovacion', t: 'Remodelación', d: 'Obra dirigida de inicio a fin', foto: 'estudio' },
-      ],
-    },
-    distancia: {
-      chip: 'Aunque estés lejos',
-      pasos: [
-        { t: 'Te lo presentamos por videollamada.', d: 'Concepto, piezas y presupuesto.', foto: 'estudio' },
-        { t: 'Lo ves avanzar cada semana.', d: 'Fotos del taller y de la obra.', foto: 'paleta' },
-        { t: 'Llegas y ya está.', d: 'Muebles, blancos, cocina y decoración.', foto: 'terraza' },
-      ],
-    },
-    materiales: {
-      linea: 'Elegidos para vivir junto al mar.',
-      lista: [
-        { t: 'Tzalam', foto: 'det-madera' }, { t: 'Travertino', foto: 'det-piedra' }, { t: 'Lino', foto: 'det-lino' },
-        { t: 'Barro', foto: 'det-jarron' }, { t: 'Henequén', foto: 'det-lampara' }, { t: 'Latón', foto: 'det-plano' }, { t: 'Palma', foto: 'det-palapa' },
-      ],
-    },
-    book: {
-      chip: 'Book privado',
-      titulo: ['El book completo', 'no se publica.'],
-      texto: 'Lo compartimos en una videollamada: planos, materiales y fotos de cada obra.',
-      boton: 'Pide el book',
-      sello: 'Book privado · INTERI · Riviera Maya · ',
-      obras: 'Obras seleccionadas',
-    },
-    zonas: { chip: 'Ciudades' },
-    cierre: { titulo: ['Hablemos de', 'tu espacio.'] },
-    pie: { menu: 'Estudio', servicios: 'Servicios', ciudades: 'Ciudades', contacto: 'Contacto' },
-  },
   hero: {
-    bajada: 'Diseño de interiores, muebles a medida y amueblado de departamentos en Tulum, Playa del Carmen y Cancún.',
+    bajada: 'Diseño de interiores, muebles a medida y amueblado de departamentos en Playa del Carmen, Tulum y Cancún.',
     linea: 'Interior Design Studio',
     lugar: 'Riviera Maya · México',
     gancho: 'Diseñamos, fabricamos e instalamos.',
@@ -120,7 +68,7 @@ const es = {
   },
   testimonios: { etiqueta: 'Clientes', titulo: 'En palabras de', cursiva: 'nuestros clientes.' },
   terraza: 'Terraza',
-  proyectos: { titulo: 'Proyectos', zonas: 'Tulum · Playa del Carmen' },
+  proyectos: { titulo: 'Proyectos', zonas: 'Playa del Carmen · Tulum' },
   estudio: {
     etiqueta: 'Lo que hacemos',
     titulo: 'Diseño que',
@@ -143,7 +91,7 @@ const es = {
     ],
     red: {
       titulo: 'Amueblado completo, aunque estés lejos.',
-      texto: 'Amueblamos departamentos, casas y desarrollos en Tulum, Playa del Carmen y Cancún, también para propietarios que viven fuera de México.',
+      texto: 'Amueblamos departamentos, casas y desarrollos en Playa del Carmen, Tulum y Cancún, también para propietarios que viven fuera de México.',
       firma: 'Dirección de diseño de Izra Lane, con talleres de la Riviera Maya.',
       puntos: [
         { t: 'Propuesta por videollamada', d: 'Te presentamos concepto, piezas y presupuesto sin que tengas que viajar.' },
@@ -168,7 +116,7 @@ const es = {
     whatsapp: 'WhatsApp',
     correo: 'Correo',
     zonas: 'Zonas',
-    zonasTexto: 'Tulum · Playa del Carmen · Cancún',
+    zonasTexto: 'Playa del Carmen · Tulum · Cancún',
     mensaje: 'Hola, quiero cotizar un proyecto de interiorismo con INTERI.',
   },
   ficha: {
@@ -195,7 +143,7 @@ const es = {
     cta: 'Cuéntanos de tu',
     ctaCursiva: 'proyecto.',
   },
-  pie: { estudio: 'INTERI Interior Design Studio · Tulum · Playa del Carmen · Cancún', hermano: 'Estudio hermano de Izra Lane', servicios: 'Servicios', ciudades: 'Ciudades' },
+  pie: { estudio: 'INTERI Interior Design Studio · Playa del Carmen · Tulum · Cancún', hermano: 'Estudio hermano de Izra Lane', servicios: 'Servicios', ciudades: 'Ciudades' },
   error: { titulo: 'Esta página no existe.', volver: 'Volver al inicio' },
 };
 
@@ -205,64 +153,12 @@ const en: Textos = {
   meta: {
     titulo: 'INTERI · Interior Design & Custom Furniture in Playa del Carmen and Tulum',
     descripcion:
-      'Interior design and custom furniture studio in Tulum, Playa del Carmen and Cancún: designer furniture, condo and vacation rental furnishing, and developments.',
+      'Interior design and custom furniture studio in Playa del Carmen, Tulum and Cancún: designer furniture, condo and vacation rental furnishing, and developments.',
   },
   nav: { proyectos: 'Projects', estudio: 'Studio', servicios: 'Services', proceso: 'Process', zonas: 'Locations', ediciones: 'Editions', contacto: 'Contact', idioma: 'ES', idiomaLargo: 'Español', saltar: 'Skip to content', inicio: 'INTERI, home', menu: 'Menu', cerrar: 'Close', cotizar: 'Get a quote', cotizarLargo: 'Get a quote on WhatsApp', escribenos: 'Write to us' },
   pendiente: 'Image pending',
-  inicio: {
-    h1: 'Interior design and custom furniture in Tulum, Playa del Carmen and Cancun',
-    gancho: ['You’re miles away.', 'We’re on site.'],
-    lugar: 'Riviera Maya',
-    desliza: 'Scroll',
-    manifiesto: [
-      { w: 'Stone' , foto: 'det-piedra' }, { w: 'that' }, { w: 'keeps' }, { w: 'the' }, { w: 'heat' }, { w: 'out.' },
-      { w: 'Wood', foto: 'det-madera' }, { w: 'that' }, { w: 'ages' }, { w: 'well.' },
-      { w: 'And' }, { w: 'every' }, { w: 'piece', foto: 'det-jarron' }, { w: 'in' }, { w: 'place' },
-      { w: 'before', it: true }, { w: 'you', it: true }, { w: 'land.', it: true },
-    ],
-    abre: { a: 'Made here,', b: 'for here.', pills: ['Tzalam', 'Chukum', 'Linen'] },
-    servicios: {
-      chip: 'Services',
-      titulo: 'What we do',
-      filas: [
-        { pagina: 'interiores-playa', t: 'Interior design', d: 'Concept, palette, every piece', foto: 'sala' },
-        { pagina: 'muebles', t: 'Custom furniture', d: 'Tzalam, parota and stone', foto: 'det-madera' },
-        { pagina: 'mobiliario', t: 'Designer furniture', d: 'Curated or imported', foto: 'det-lampara' },
-        { pagina: 'paquetes', t: 'Turnkey furnishing', d: 'Ready to live in or rent', foto: 'terraza' },
-        { pagina: 'cocinas', t: 'Kitchens & closets', d: 'Built to measure', foto: 'det-plano' },
-        { pagina: 'desarrollos', t: 'Developments', d: 'Model units and packages', foto: 'portada' },
-        { pagina: 'renovacion', t: 'Renovation', d: 'A fully managed build', foto: 'estudio' },
-      ],
-    },
-    distancia: {
-      chip: 'From anywhere',
-      pasos: [
-        { t: 'We walk you through it on a call.', d: 'Concept, pieces and budget.', foto: 'estudio' },
-        { t: 'You watch it come together, weekly.', d: 'Photos from the workshop and the site.', foto: 'paleta' },
-        { t: 'You land. It’s done.', d: 'Furniture, linens, kitchen and styling.', foto: 'terraza' },
-      ],
-    },
-    materiales: {
-      linea: 'Chosen to live by the sea.',
-      lista: [
-        { t: 'Tzalam', foto: 'det-madera' }, { t: 'Travertine', foto: 'det-piedra' }, { t: 'Linen', foto: 'det-lino' },
-        { t: 'Clay', foto: 'det-jarron' }, { t: 'Henequen', foto: 'det-lampara' }, { t: 'Brass', foto: 'det-plano' }, { t: 'Palm thatch', foto: 'det-palapa' },
-      ],
-    },
-    book: {
-      chip: 'Private book',
-      titulo: ['Our full book', 'isn’t public.'],
-      texto: 'We share it on a private call: plans, materials and photos of every project.',
-      boton: 'Request the book',
-      sello: 'Private book · INTERI · Riviera Maya · ',
-      obras: 'Selected projects',
-    },
-    zonas: { chip: 'Locations' },
-    cierre: { titulo: ['Tell us about', 'your place.'] },
-    pie: { menu: 'Studio', servicios: 'Services', ciudades: 'Locations', contacto: 'Contact' },
-  },
   hero: {
-    bajada: 'Interior design, custom furniture and condo furniture packages in Tulum, Playa del Carmen and Cancun.',
+    bajada: 'Interior design, custom furniture and condo furniture packages in Playa del Carmen, Tulum and Cancun.',
     linea: 'Interior Design Studio',
     lugar: 'Riviera Maya · Mexico',
     gancho: 'You’re miles away. We’re on site.',
@@ -317,7 +213,7 @@ const en: Textos = {
   },
   testimonios: { etiqueta: 'Clients', titulo: 'In our', cursiva: 'clients’ words.' },
   terraza: 'Terrace',
-  proyectos: { titulo: 'Projects', zonas: 'Tulum · Playa del Carmen' },
+  proyectos: { titulo: 'Projects', zonas: 'Playa del Carmen · Tulum' },
   estudio: {
     etiqueta: 'What we do',
     titulo: 'Design that',
@@ -340,7 +236,7 @@ const en: Textos = {
     ],
     red: {
       titulo: 'Fully furnished, even from abroad.',
-      texto: 'We furnish condos, homes and developments in Tulum, Playa del Carmen and Cancun, including for owners who live abroad.',
+      texto: 'We furnish condos, homes and developments in Playa del Carmen, Tulum and Cancun, including for owners who live abroad.',
       firma: 'Design direction by Izra Lane, built by Riviera Maya workshops.',
       puntos: [
         { t: 'Proposal over video call', d: 'Concept, pieces and budget presented without you having to fly in.' },
@@ -365,7 +261,7 @@ const en: Textos = {
     whatsapp: 'WhatsApp',
     correo: 'Email',
     zonas: 'Areas',
-    zonasTexto: 'Tulum · Playa del Carmen · Cancún',
+    zonasTexto: 'Playa del Carmen · Tulum · Cancún',
     mensaje: 'Hi, I’d like a quote for an interior design project with INTERI.',
   },
   ficha: {
@@ -392,7 +288,7 @@ const en: Textos = {
     cta: 'Tell us about your',
     ctaCursiva: 'project.',
   },
-  pie: { estudio: 'INTERI Interior Design Studio · Tulum · Playa del Carmen · Cancún', hermano: 'A sister studio of Izra Lane', servicios: 'Services', ciudades: 'Locations' },
+  pie: { estudio: 'INTERI Interior Design Studio · Playa del Carmen · Tulum · Cancún', hermano: 'A sister studio of Izra Lane', servicios: 'Services', ciudades: 'Locations' },
   error: { titulo: 'This page doesn’t exist.', volver: 'Back home' },
 };
 

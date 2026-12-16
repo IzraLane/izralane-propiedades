@@ -4,16 +4,11 @@
 // - títulos que suben palabra por palabra [data-split], fotos que se descubren .cortina, aparición .rv
 // - listas que se activan al pasar por el centro [data-lista] con su pila de fotos
 // - barra de avance, cambio de tono de fondo, parallax suave [data-vel] y foto que sigue al cursor en Zonas
-// Variante C (portada): la marca grande viaja a la cabecera [data-hueco], manifiesto que se enciende [data-ilumina],
-// foto que se abre [data-abre], tres pasos fijos [data-pasos], filas que se encienden al centro en celular [data-centro],
-// líneas que se deslizan [data-deriva], sello que gira [data-girar] y títulos con máscara (.mascara).
 // Si el usuario pidió reducir movimiento, todo queda visible y quieto.
 import Lenis from 'lenis';
 
 const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
-const suave = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 // Parte un título en palabras envueltas para que suban una por una. El texto sigue en el HTML (SEO).
 function partir(el: HTMLElement) {
@@ -57,18 +52,6 @@ export function iniciarMovimiento() {
     { rootMargin: '0px 0px -10% 0px' },
   );
   document.querySelectorAll('.rv, [data-split], .cortina, .traza, .etiqueta, .capitulo').forEach((el) => io.observe(el));
-  document.querySelectorAll<HTMLElement>('.mascara').forEach((el) => { if (!el.closest('[data-pasos]')) io.observe(el); });
-  setTimeout(() => raiz.classList.remove('carga'), 3200);
-
-  // Filas que se encienden al cruzar el centro de la pantalla (servicios en celular)
-  document.querySelectorAll<HTMLElement>('[data-centro]').forEach((lista) => {
-    const filas = [...lista.children] as HTMLElement[];
-    const o = new IntersectionObserver(
-      (es) => es.forEach((e) => e.target.classList.toggle('act', e.isIntersecting && innerWidth <= 760)),
-      { rootMargin: '-49.5% 0px -49.5% 0px' },
-    );
-    filas.forEach((f) => o.observe(f));
-  });
 
   // Cabecera: clara sobre la foto de portada, se esconde al bajar y vuelve al subir.
   const top = document.querySelector<HTMLElement>('.top');
@@ -80,6 +63,7 @@ export function iniciarMovimiento() {
   function cabecera() {
     const y = scrollY, H = innerHeight;
     const finApertura = apertura ? apertura.offsetTop + apertura.offsetHeight - H * 1.05 : H * 0.92 - 64;
+    document.body.classList.toggle('en-apertura', !!apertura && y < H * 0.5);
     if (top && !document.body.classList.contains('menu-abierto')) {
       top.classList.toggle('claro', sobreFoto && y < finApertura);
       if (Math.abs(y - yAnt) > 6) {
@@ -130,106 +114,7 @@ export function iniciarMovimiento() {
   }));
   const pistas = escenas.filter((s) => s.dataset.escena === 'horiz');
 
-  // Portada: la marca grande (hueco al pie de la foto) viaja hasta el logo de la cabecera.
-  const logo = document.querySelector<HTMLElement>('[data-logo]');
-  const hueco = document.querySelector<HTMLElement>('[data-hueco]');
-  const heroFoto = document.querySelector<HTMLElement>('[data-hero-foto]');
-  const hero = document.querySelector<HTMLElement>('[data-hero]');
-  let base = { x: 0, y: 0, w: 1 }, meta = { x: 0, y: 0, w: 1 };
-  function medirMarca() {
-    if (!logo || !hueco || !top) return;
-    base = { x: top.offsetLeft + logo.offsetLeft, y: top.offsetTop + logo.offsetTop, w: logo.offsetWidth || 1 };
-    const r = hueco.getBoundingClientRect();
-    meta = { x: r.left, y: r.top + scrollY, w: r.width };
-  }
-  function marca() {
-    if (!logo || !hueco) return;
-    const H = innerHeight;
-    const p = reducir ? 1 : clamp(scrollY / (H * 0.6));
-    if (hero) hero.style.setProperty('--hp', p.toFixed(3));
-    if (heroFoto && !reducir) heroFoto.style.transform = scrollY < H * 1.2 ? `translate3d(0, ${(scrollY * 0.35).toFixed(1)}px, 0) scale(${(1 + p * 0.06).toFixed(4)})` : '';
-    if (p >= 1) { logo.style.transform = ''; return; }
-    const e = 1 - Math.pow(1 - p, 3);
-    const x = lerp(meta.x, base.x, e), y = lerp(meta.y - scrollY, base.y, e), k = lerp(meta.w / base.w, 1, e);
-    logo.style.transform = `translate(${(x - base.x).toFixed(2)}px, ${(y - base.y).toFixed(2)}px) scale(${k.toFixed(4)})`;
-  }
-
-  const iluminas = [...document.querySelectorAll<HTMLElement>('[data-ilumina]')].map((s) => ({ s, piezas: [...s.querySelectorAll<HTMLElement>('.pal, .capsula')] }));
-  const abres = [...document.querySelectorAll<HTMLElement>('[data-abre]')];
-  const pasos = [...document.querySelectorAll<HTMLElement>('[data-pasos]')].map((s) => ({
-    s, items: [...s.querySelectorAll<HTMLElement>('li[data-i]')], fotos: [...s.querySelectorAll<HTMLElement>('.dist__foto')],
-    cuenta: s.querySelector<HTMLElement>('.dist__cuenta span'), barra: s.querySelector<HTMLElement>('.dist__barra'), ult: -2,
-  }));
-  const derivas = [...document.querySelectorAll<HTMLElement>('[data-deriva]')];
-  const giros = [...document.querySelectorAll<HTMLElement>('[data-girar]')];
-
-  function escenasC() {
-    const H = innerHeight;
-    for (const { s, piezas } of iluminas) {
-      const r = s.getBoundingClientRect();
-      if (r.bottom < -H || r.top > 2 * H) continue;
-      const p = reducir ? 1 : clamp((H * 0.82 - r.top) / Math.max(1, r.height * 0.62));
-      const total = piezas.filter((x) => x.classList.contains('pal')).length;
-      const n = Math.round(p * total);
-      let k = 0, ant = false;
-      for (const x of piezas) {
-        if (x.classList.contains('pal')) { ant = k++ < n; x.classList.toggle('on', ant); }
-        else x.classList.toggle('on', ant);
-      }
-    }
-    let claro = false;
-    for (const s of abres) {
-      const r = s.getBoundingClientRect();
-      if (r.bottom < -H || r.top > 2 * H) continue;
-      const p = reducir ? 1 : clamp(-r.top / Math.max(1, r.height - H) / 0.82);
-      const e = suave(p);
-      s.style.setProperty('--e', e.toFixed(4));
-      s.classList.toggle('clara', e > 0.4);
-      if (r.top <= 0 && r.bottom >= 80 && e > 0.6) claro = true;
-    }
-    if (top && !sobreFoto && !document.body.classList.contains('menu-abierto')) top.classList.toggle('claro', claro);
-    for (const t of pasos) {
-      const r = t.s.getBoundingClientRect();
-      if (r.bottom < -H || r.top > 2 * H) continue;
-      const p = clamp(-r.top / Math.max(1, r.height - H));
-      t.barra?.style.setProperty('--p', p.toFixed(3));
-      const n = reducir ? t.items.length - 1 : r.top > H * 0.45 ? -1 : Math.min(t.items.length - 1, Math.floor(p * t.items.length * 1.001));
-      if (n !== t.ult) {
-        t.ult = n;
-        t.items.forEach((it, i) => { it.classList.toggle('act', i === n || (reducir && true)); it.classList.toggle('pas', !reducir && i < n); });
-        t.fotos.forEach((f, i) => f.classList.toggle('act', i <= Math.max(0, n)));
-        if (t.cuenta) t.cuenta.textContent = String(Math.max(0, n) + 1);
-      }
-    }
-    if (!reducir) {
-      for (const d of derivas) {
-        const r = d.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > H) continue;
-        const o = (r.top + r.height / 2 - H / 2) / H;
-        d.style.setProperty('--x', `${(+d.dataset.deriva! * o * innerWidth * (innerWidth > 760 ? 0.12 : 0.06)).toFixed(1)}px`);
-      }
-      for (const g of giros) g.style.setProperty('--giro', `${(scrollY * 0.12).toFixed(1)}deg`);
-    }
-  }
-
-  function medirAbres() {
-    for (const s of abres) {
-      const fr = s.querySelector<HTMLElement>('.abre__frase'), a = s.querySelector<HTMLElement>('.abre__a'), b = s.querySelector<HTMLElement>('.abre__b');
-      if (!fr || !a || !b) continue;
-      const cs = getComputedStyle(fr);
-      const W = fr.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      const col = cs.flexDirection === 'column';
-      const gap = parseFloat(cs.fontSize) * 0.12;
-      const ja = col ? (W - a.offsetWidth) / 2 : (W - a.offsetWidth - b.offsetWidth) / 2 - gap;
-      const jb = col ? (W - b.offsetWidth) / 2 : ja;
-      s.style.setProperty('--ja', `${Math.max(0, ja).toFixed(1)}px`);
-      s.style.setProperty('--jb', `${Math.max(0, jb).toFixed(1)}px`);
-    }
-  }
-
   function medir() {
-    medirMarca();
-    medirAbres();
     for (const s of pistas) {
       const p = s.querySelector<HTMLElement>('.pista');
       const vale = ancho() || s.hasAttribute('data-movil');
@@ -242,8 +127,6 @@ export function iniciarMovimiento() {
     pendiente = false;
     const H = innerHeight;
     cabecera();
-    marca();
-    escenasC();
     for (const cartas of pilas) {
       for (let i = 0; i < cartas.length - 1; i++) {
         const a = cartas[i].getBoundingClientRect(), b = cartas[i + 1].getBoundingClientRect();
@@ -288,13 +171,12 @@ export function iniciarMovimiento() {
     }
     const mitad = H / 2;
     let t = '';
-    // El tono es el de la última sección cuyo borde superior ya pasó la mitad de la pantalla (sin saltos entre secciones).
     for (const d of tonos) {
       const r = d.getBoundingClientRect();
-      if (r.top <= mitad) t = r.bottom > mitad || d === tonos[tonos.length - 1] ? d.dataset.tono! : t;
+      if (r.top < mitad && r.bottom > mitad) t = d.dataset.tono!;
     }
-    if (t === 'losa') t = 'arena';
-    for (const k of ['arena', 'noche', 'selva', 'barro']) document.body.classList.toggle(`tono-${k}`, t === k);
+    document.body.classList.toggle('tono-losa', t === 'losa' || t === 'arena');
+    document.body.classList.toggle('tono-noche', t === 'noche');
   }
   const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(cuadro); } };
   addEventListener('scroll', pedir, { passive: true });

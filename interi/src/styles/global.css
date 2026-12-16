@@ -1,34 +1,30 @@
-/* INTERI · variante C "Casa"
-   Referencia de movimiento: casamomo.at. Pocas palabras, foto grande, color que cambia por capítulo.
-   Instrument Serif para títulos y la marca, Instrument Sans para todo lo demás. Primero celular.
-   Tonos del fondo por sección (data-tono): noche, hueso, arena, selva, barro.
+/* INTERI · variante B "Caliza"
+   Silencio, proporción y materia: fondo de piedra caliza, tinta casi negra, capítulos oscuros.
+   Instrument Serif para títulos (romana + cursiva), Instrument Sans para todo lo demás.
+   Pensado primero para celular. El verde Izra (#00463A) solo en micro detalles.
    Movimiento con CSS + un solo bucle rAF (src/lib/movimiento.ts). */
 
 :root {
-  --hueso: #f1ebe1;
-  --arena: #ded2bf;
+  --caliza: #efeae2;
   --losa: #e4ddd2;
-  --noche: #13110e;
-  --selva: #1d261d;
-  --barro: #8f5435;
-  --crema: #f3ead9;
-  --tinta: #171410;
+  --noche: #12100e;
+  --crema: #ece5da;
+  --tinta: #161412;
   --piedra: #6e675e;
   --bronce: #9c7a54;
   --izra: #00463a;
 
-  --bg: var(--hueso);
+  --bg: var(--caliza);
   --ink: var(--tinta);
   --mute: var(--piedra);
-  --line: rgb(23 20 16 / 0.16);
+  --line: rgb(22 20 18 / 0.14);
   --acc: var(--bronce);
-  --chip: rgb(23 20 16 / 0.07);
 
   --serif: 'Instrument Serif', 'Times New Roman', serif;
   --sans: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
-  --cab: 72px;
-  --m: clamp(18px, 4.2vw, 64px);
-  --bloque: clamp(96px, 13vw, 200px);
+  --cab: 64px;
+  --m: clamp(20px, 5vw, 72px);
+  --bloque: clamp(88px, 12vw, 180px);
   --ease: cubic-bezier(0.2, 0.75, 0.1, 1);
   --telon: cubic-bezier(0.76, 0, 0.18, 1);
 }
@@ -47,11 +43,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }
-body.tono-arena { --bg: var(--arena); --mute: #635b50; }
-body.tono-noche, body.tono-selva, body.tono-barro { --ink: var(--crema); --mute: rgb(243 234 217 / 0.62); --line: rgb(243 234 217 / 0.18); --acc: #d3ac7f; --chip: rgb(243 234 217 / 0.1); }
-body.tono-noche { --bg: var(--noche); }
-body.tono-selva { --bg: var(--selva); }
-body.tono-barro { --bg: var(--barro); --acc: var(--crema); }
+body.tono-losa { --bg: var(--losa); }
+body.tono-noche { --bg: var(--noche); --ink: var(--crema); --mute: #a1988c; --line: rgb(236 229 218 / 0.16); --acc: #c9a37a; }
 body.menu-abierto { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
@@ -138,35 +131,3 @@ section[id] { scroll-margin-top: var(--cab); }
 /* Cabecera de sección (fichas de proyecto) */
 .cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 40px; }
 .cuenta { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); }
-
-/* ——— Variante C ——— */
-
-/* Chip: número en cuadro + etiqueta en píldora (como casamomo) */
-.chip { display: inline-flex; align-items: stretch; gap: 3px; font-size: 13px; line-height: 1; }
-.chip > * { display: inline-flex; align-items: center; min-height: 30px; padding: 0 11px; background: var(--chip); }
-.chip b { font-weight: 400; min-width: 30px; justify-content: center; padding: 0 8px; border-radius: 2px; }
-.chip span { border-radius: 999px; }
-
-/* Letras que ruedan */
-.rodar { display: inline-block; white-space: nowrap; }
-.rodar__l { display: inline-flex; }
-.rodar__c { display: inline-block; height: 1.2em; line-height: 1.2em; overflow: hidden; vertical-align: top; }
-.rodar__c > span { display: block; transition: transform 0.55s var(--ease) calc(var(--i) * 16ms); }
-.rodar__e { display: inline-block; width: 0.28em; }
-a:hover .rodar__c > span, button:hover .rodar__c > span, a:focus-visible .rodar__c > span { transform: translateY(-100%); }
-
-/* Botón píldora */
-.pildora {
-  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 3px;
-  background: var(--ink); color: var(--bg); font-size: 15px; letter-spacing: 0.005em; white-space: nowrap;
-  transition: background-color 0.6s var(--ease), color 0.6s var(--ease);
-}
-.pildora svg { width: 11px; height: 11px; flex: none; transition: transform 0.5s var(--ease); }
-.pildora:hover svg { transform: translate(3px, -3px); }
-.pildora--crema { background: var(--crema); color: var(--tinta); }
-
-/* Título que sube detrás de una línea (máscara) */
-.mascara { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
-.mascara > span { display: block; transform: translateY(105%); transition: transform 1.3s var(--ease) calc(var(--d, 0) * 110ms); }
-.in .mascara > span, .mascara.in > span, .sin-js .mascara > span { transform: none; }
-@media (prefers-reduced-motion: reduce) { .mascara > span { transform: none; } }

@@ -56,13 +56,53 @@ export const sitio = {
 
   // Proyectos reales, solo con fotos reales. Si está vacío, la sección no aparece.
   proyectos: [] as Proyecto[],
-  // Obras seleccionadas de la portada: solo fotos reales. Sin ficha: el book completo se pide por WhatsApp.
+  // Obras seleccionadas de la portada. Fotos reales retocadas solo en luz, color y nivel (nada inventado).
+  // Cada obra: 2 fotos grandes + carrusel corto; el proyecto completo se pide por WhatsApp.
+  // enObra: true = proyecto en construcción; se muestra con su etiqueta y sus imágenes son renders.
+  // Orden de ciudades: siempre Playa del Carmen, Tulum, Cancún.
   obras: [
-    { foto: null, tipo: null, ciudad: null },
-    { foto: null, tipo: null, ciudad: null },
-    { foto: null, tipo: null, ciudad: null },
-    { foto: null, tipo: null, ciudad: null },
-  ] as { foto: string | null; tipo: Texto | null; ciudad: string | null }[],
+    {
+      nombre: 'Corasol', ciudad: 'Playa del Carmen',
+      fotos: [
+        { foto: 'obra-corasol-01-sala', forma: 4 / 5, alt: { es: 'Sala con muro de concreto, sofá modular y mesa de travertino', en: 'Living room with concrete wall, modular sofa and travertine table' } },
+        { foto: 'obra-corasol-03-recamara', forma: 4 / 5, alt: { es: 'Recámara con cabecera de madera y lámpara de fibra', en: 'Bedroom with wood headboard and woven pendant' } },
+        { foto: 'obra-corasol-02-sala-detalle', forma: 4 / 5, alt: { es: 'Detalle de la sala y mesa de centro acanalada', en: 'Living room detail and fluted coffee table' } },
+      ],
+    },
+    {
+      nombre: 'Ceiba at 25', ciudad: 'Playa del Carmen', enObra: true,
+      fotos: [
+        { foto: 'obra-ceiba-01-sala', forma: 3 / 2, alt: { es: 'Render de la sala', en: 'Living room render' } },
+        { foto: 'obra-ceiba-02-recamara', forma: 4 / 5, alt: { es: 'Render de la recámara', en: 'Bedroom render' } },
+        { foto: 'obra-ceiba-03-sala-terraza', forma: 3 / 2, alt: { es: 'Render de la sala con terraza', en: 'Living room and terrace render' } },
+        { foto: 'obra-ceiba-04-comedor', forma: 3 / 2, alt: { es: 'Render del comedor', en: 'Dining room render' } },
+      ],
+    },
+    {
+      nombre: 'Nequen', ciudad: 'Tulum',
+      fotos: [
+        { foto: 'obra-nequen-01-sala-cocina', forma: 4 / 5, alt: { es: 'Sala, comedor de parota y cocina con lámparas de palma', en: 'Living, parota dining table and kitchen with palm pendants' } },
+        { foto: 'obra-nequen-03-recamara', forma: 4 / 5, alt: { es: 'Recámara con macramé y lámparas de henequén', en: 'Bedroom with macramé and henequen pendants' } },
+        { foto: 'obra-nequen-02-comedor', forma: 4 / 5, alt: { es: 'Comedor y sala con espejo de fibra', en: 'Dining and living area with woven mirror' } },
+      ],
+    },
+    {
+      nombre: 'Humana', ciudad: 'Tulum',
+      fotos: [
+        { foto: 'obra-humana-01-amenidades', forma: 3 / 2, alt: { es: 'Vista de las amenidades y la alberca al atardecer', en: 'Amenities and pool at dusk' } },
+        { foto: 'obra-humana-03-recamara-madera', forma: 3 / 2, alt: { es: 'Recámara con muro de madera y lámparas de ratán', en: 'Bedroom with wood wall and rattan pendants' } },
+        { foto: 'obra-humana-02-sala', forma: 3 / 2, alt: { es: 'Sala con sofá verde olivo y mesas de madera', en: 'Living room with olive sofa and wood tables' } },
+        { foto: 'obra-humana-04-recamara-principal', forma: 3 / 2, alt: { es: 'Recámara principal con lámparas tejidas', en: 'Main bedroom with woven pendants' } },
+      ],
+    },
+    {
+      nombre: 'Aflora', ciudad: 'Tulum',
+      fotos: [
+        { foto: 'obra-aflora-01-sala-cocina', forma: 4 / 5, alt: { es: 'Sala y cocina con gabinetes de madera y sillones de cuerda', en: 'Living room and kitchen with wood cabinetry and rope armchairs' } },
+        { foto: 'obra-aflora-02-bano', forma: 4 / 5, alt: { es: 'Baño con espejo de arco iluminado', en: 'Bathroom with backlit arched mirror' } },
+      ],
+    },
+  ] as { nombre: string; ciudad: string; enObra?: boolean; fotos: { foto: string; forma: number; alt: Texto }[] }[],
   // Testimonios reales, con permiso del cliente. Se muestran solo si hay al menos uno.
   testimonios: [] as { texto: Texto; nombre: string; proyecto: Texto }[],
 };

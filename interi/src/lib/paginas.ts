@@ -385,6 +385,7 @@ export const paginas: Pagina[] = [
           { p: '¿Pueden visitar mi departamento?', r: 'Sí. Primero una llamada de 20 minutos para entender el proyecto y mandarte propuesta; con el anticipo vamos a medir en sitio.' },
           { p: '¿Trabajan con departamentos en renta vacacional?', r: 'Sí. Diseñamos pensando en las fotos, en el huésped, en la limpieza y en el mantenimiento.' },
           { p: '¿Hacen proyectos pequeños?', r: 'Sí, desde una pieza a medida hasta una casa completa. Cotizamos según el alcance.' },
+          { p: '¿Trabajan en Puerto Aventuras?', r: 'Sí. Desde Playa del Carmen atendemos también Puerto Aventuras y Puerto Morelos.' },
         ],
         mensaje: 'Hola, busco interiorista para un proyecto en Playa del Carmen.',
       },
@@ -407,6 +408,7 @@ export const paginas: Pagina[] = [
           { p: 'Can you visit my condo?', r: 'Yes. First a 20-minute call to understand the project and send a proposal; once the deposit is in, we measure on site.' },
           { p: 'Do you work on vacation rentals?', r: 'Yes. We design around the photos, the guest, cleaning and upkeep.' },
           { p: 'Do you take small projects?', r: 'Yes, from a single custom piece to a whole house. We quote by scope.' },
+          { p: 'Do you work in Puerto Aventuras?', r: 'Yes. From Playa del Carmen we also cover Puerto Aventuras and Puerto Morelos.' },
         ],
         mensaje: 'Hi, I’m looking for an interior designer for a project in Playa del Carmen.',
       },
@@ -491,7 +493,7 @@ export const paginas: Pagina[] = [
         incluyeTitulo: 'Qué hacemos en Cancún',
         incluye: ['Interiorismo residencial', 'Cocinas integrales y closets', 'Muebles a medida', 'Amueblado de departamentos', 'Áreas comunes de desarrollos', 'Instalación y entrega'],
         preguntas: [
-          { p: '¿Trabajan también en Puerto Morelos?', r: 'Sí. Cubrimos Cancún, Puerto Morelos, Playa del Carmen y Tulum.' },
+          { p: '¿Trabajan también en Puerto Morelos?', r: 'Sí. Cubrimos Playa del Carmen, Tulum y Cancún, y también Puerto Morelos y Puerto Aventuras.' },
           { p: '¿Pueden amueblar un departamento para renta en Cancún?', r: 'Sí, con los mismos paquetes por tipo de unidad que usamos en Playa del Carmen y Tulum.' },
           { p: '¿El diseño se puede hacer a distancia?', r: 'Sí. Propuesta por videollamada, fotos de avance cada semana y visitas en sitio para medir, supervisar e instalar.' },
         ],
@@ -513,7 +515,7 @@ export const paginas: Pagina[] = [
         incluyeTitulo: 'What we do in Cancun',
         incluye: ['Residential interiors', 'Kitchens and closets', 'Custom furniture', 'Condo furnishing', 'Development amenities', 'Installation and handover'],
         preguntas: [
-          { p: 'Do you also work in Puerto Morelos?', r: 'Yes. We cover Cancun, Puerto Morelos, Playa del Carmen and Tulum.' },
+          { p: 'Do you also work in Puerto Morelos?', r: 'Yes. We cover Playa del Carmen, Tulum and Cancun, plus Puerto Morelos and Puerto Aventuras.' },
           { p: 'Can you furnish a rental condo in Cancun?', r: 'Yes, with the same unit-type packages we use in Playa del Carmen and Tulum.' },
           { p: 'Can the design be done remotely?', r: 'Yes. Proposal over video call, weekly progress photos, and site visits to measure, supervise and install.' },
         ],

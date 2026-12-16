@@ -8,7 +8,7 @@ const es = {
   meta: {
     titulo: 'INTERI · Diseño de interiores y muebles a medida en Playa del Carmen y Tulum',
     descripcion:
-      'Estudio de diseño de interiores y muebles a medida en Playa del Carmen, Tulum y Cancún: mobiliario de diseño, amueblado de departamentos, rentas vacacionales y desarrollos.',
+      'Estudio de diseño de interiores y muebles a medida en Playa del Carmen, Tulum y Cancún, también en Puerto Morelos y Puerto Aventuras: mobiliario de diseño, amueblado de departamentos y desarrollos.',
   },
   nav: { proyectos: 'Proyectos', estudio: 'Estudio', servicios: 'Servicios', proceso: 'Proceso', zonas: 'Zonas', ediciones: 'Ediciones', contacto: 'Contacto', idioma: 'EN', idiomaLargo: 'English', saltar: 'Saltar al contenido', inicio: 'INTERI, inicio', menu: 'Menú', cerrar: 'Cerrar', cotizar: 'Cotizar', cotizarLargo: 'Cotizar por WhatsApp', escribenos: 'Escríbenos' },
   pendiente: 'Imagen pendiente',
@@ -38,6 +38,7 @@ const es = {
     lista: ['Tzalam', 'Parota', 'Travertino', 'Chukum', 'Lino', 'Henequén', 'Barro', 'Latón'],
   },
   ciudades: {
+    tambien: 'También en Puerto Morelos y Puerto Aventuras.',
     etiqueta: 'Zonas',
     titulo: 'Dónde',
     cursiva: 'diseñamos.',
@@ -53,6 +54,12 @@ const es = {
     titulo: 'Obras',
     cursiva: 'seleccionadas.',
     texto: 'Una muestra de nuestro trabajo reciente.',
+    alcance: 'Diseño, materiales, mobiliario e iluminación',
+    enObra: 'En construcción',
+    masFotos: 'Más fotos',
+    completo: '¿Quieres ver el proyecto completo?',
+    pide: 'Solicita información',
+    mensajeObra: 'Hola, me gustaría ver el proyecto completo de {obra} de INTERI.',
     privado: 'Hay más historias como estas.',
     invita: 'Te las mostramos en una videollamada, con planos, materiales y fotos de cada obra.',
     obra: 'Obra',
@@ -153,7 +160,7 @@ const en: Textos = {
   meta: {
     titulo: 'INTERI · Interior Design & Custom Furniture in Playa del Carmen and Tulum',
     descripcion:
-      'Interior design and custom furniture studio in Playa del Carmen, Tulum and Cancún: designer furniture, condo and vacation rental furnishing, and developments.',
+      'Interior design and custom furniture studio in Playa del Carmen, Tulum and Cancún, also serving Puerto Morelos and Puerto Aventuras: designer furniture, condo furnishing and developments.',
   },
   nav: { proyectos: 'Projects', estudio: 'Studio', servicios: 'Services', proceso: 'Process', zonas: 'Locations', ediciones: 'Editions', contacto: 'Contact', idioma: 'ES', idiomaLargo: 'Español', saltar: 'Skip to content', inicio: 'INTERI, home', menu: 'Menu', cerrar: 'Close', cotizar: 'Get a quote', cotizarLargo: 'Get a quote on WhatsApp', escribenos: 'Write to us' },
   pendiente: 'Image pending',
@@ -183,6 +190,7 @@ const en: Textos = {
     lista: ['Tzalam', 'Parota', 'Travertine', 'Chukum', 'Linen', 'Henequen', 'Clay', 'Brass'],
   },
   ciudades: {
+    tambien: 'Also in Puerto Morelos and Puerto Aventuras.',
     etiqueta: 'Locations',
     titulo: 'Where we',
     cursiva: 'design.',
@@ -198,6 +206,12 @@ const en: Textos = {
     titulo: 'Selected',
     cursiva: 'projects.',
     texto: 'A glimpse of our recent work.',
+    alcance: 'Design, materials, furniture and lighting',
+    enObra: 'Under construction',
+    masFotos: 'More photos',
+    completo: 'Want to see the full project?',
+    pide: 'Ask us for it',
+    mensajeObra: 'Hi, I’d love to see INTERI’s full {obra} project.',
     privado: 'There are more stories like these.',
     invita: 'We’ll walk you through them on a video call: plans, materials and photos of every project.',
     obra: 'Project',

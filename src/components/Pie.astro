@@ -12,20 +12,28 @@ const anio = new Date().getFullYear();
 ---
 
 <footer class="pie">
-  <div class="contenedor pie__salidas">
-    <a class="pie__salida pie__salida--izra" href={sitio.sitioPrincipal} target="_blank" rel="noopener">
-      <span class="pie__etiqueta">{tx.pieIzraEtiqueta}</span>
-      <span class="pie__titulo">{tx.pieIzraTitulo}</span>
-      <span class="pie__texto">{tx.pieIzraTexto}</span>
-      <span class="pie__ir">{tx.pieIzraEnlace} <span aria-hidden="true">→</span></span>
-    </a>
-    <a class="pie__salida pie__salida--interi" href={sitio.sitioInteri} target="_blank" rel="noopener">
-      <span class="pie__etiqueta">{tx.pieInteriEtiqueta}</span>
-      <span class="pie__titulo">{tx.pieInteriTitulo}</span>
-      <span class="pie__texto">{tx.pieInteriTexto}</span>
-      <span class="pie__ir">{tx.pieInteriEnlace} <span aria-hidden="true">→</span></span>
-    </a>
-  </div>
+  <section class="contenedor nosotros" aria-labelledby="t-nosotros">
+    <div class="nosotros__foto">
+      <img src="/pie/izra-900.webp" srcset="/pie/izra-480.webp 480w, /pie/izra-900.webp 900w" sizes="(min-width: 900px) 30vw, 70vw" width="900" height="1125" alt="Izra Lane" loading="lazy" decoding="async" />
+    </div>
+    <div class="nosotros__texto">
+      <p class="nosotros__etiqueta">{tx.pieIzraEtiqueta}</p>
+      <h2 id="t-nosotros" class="nosotros__titulo">{tx.pieIzraTitulo}</h2>
+      <p class="nosotros__parrafo">{tx.pieIzraTexto}</p>
+      <a class="nosotros__ir" href={sitio.sitioPrincipal} target="_blank" rel="noopener">{tx.pieIzraEnlace} <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <a class="disenio" href={sitio.sitioInteri} target="_blank" rel="noopener">
+    <img class="disenio__foto" src="/pie/interi-1600.webp" srcset="/pie/interi-960.webp 960w, /pie/interi-1600.webp 1600w, /pie/interi-2400.webp 2400w" sizes="100vw" alt="" loading="lazy" decoding="async" />
+    <span class="contenedor disenio__caja">
+      <span class="disenio__etiqueta">{tx.pieInteriEtiqueta}</span>
+      <span class="disenio__titulo">{tx.pieInteriTitulo}</span>
+      <span class="disenio__texto">{tx.pieInteriTexto}</span>
+      <span class="disenio__boton">{tx.pieInteriEnlace} <span aria-hidden="true">→</span></span>
+    </span>
+  </a>
+
   <div class="pie__banda">
     <div class="contenedor pie__rejilla">
       <div>
@@ -47,73 +55,165 @@ const anio = new Date().getFullYear();
   .pie {
     margin-top: clamp(4rem, 10vw, 8rem);
   }
-  /* Dos salidas que no se mezclan: quién está detrás (Izra Lane) y el estudio de diseño aliado (INTERI). */
-  .pie__salidas {
+  /* Nosotros, al estilo de las firmas boutique: foto, marca y una línea que lleva a izralane.com. */
+  .nosotros {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    gap: clamp(1rem, 2.5vw, 1.75rem);
-    margin-bottom: clamp(3rem, 7vw, 5rem);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+    padding-bottom: clamp(4rem, 9vw, 7rem);
   }
-  .pie__salida {
-    display: grid;
-    align-content: start;
-    gap: 0.7rem;
-    padding: clamp(1.75rem, 4vw, 2.75rem);
-    text-decoration: none;
-    color: var(--tinta);
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  .nosotros__foto {
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    max-width: 30rem;
+    background: #d9dcda;
   }
-  .pie__salida:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 14px 34px -22px rgb(0 0 0 / 0.35);
+  .nosotros__foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s ease;
   }
-  .pie__salida--izra {
-    background: var(--blanco);
-    border: 1px solid rgb(0 70 58 / 0.18);
-    border-top: 3px solid var(--verde);
+  .nosotros:hover .nosotros__foto img {
+    transform: scale(1.03);
   }
-  .pie__salida--interi {
-    background: #ece5da;
-    border-top: 3px solid #b9a98f;
-  }
-  .pie__etiqueta {
+  .nosotros__etiqueta,
+  .disenio__etiqueta {
     font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--verde);
+  }
+  .nosotros__titulo {
+    margin-top: 1rem;
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--verde);
+  }
+  .nosotros__parrafo {
+    margin-top: 1.5rem;
+    max-width: 46ch;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--gris);
+  }
+  .nosotros__ir {
+    display: inline-block;
+    margin-top: 2rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--verde);
+    font-size: 0.8125rem;
     font-weight: 500;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--verde);
+    text-decoration: none;
   }
-  .pie__salida--interi .pie__etiqueta {
-    color: #7a6a52;
-  }
-  .pie__titulo {
-    font-family: var(--serif);
-    font-size: clamp(1.5rem, 2.6vw, 1.9rem);
-    font-weight: 300;
-    line-height: 1.2;
-  }
-  .pie__texto {
-    max-width: 40ch;
-    line-height: 1.6;
-    color: var(--gris);
-  }
-  .pie__ir {
-    margin-top: 0.5rem;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--verde);
-  }
-  .pie__salida--interi .pie__ir {
-    color: var(--tinta);
-  }
-  .pie__ir span {
+  .nosotros__ir span,
+  .disenio__boton span {
     display: inline-block;
     transition: transform 0.3s ease;
   }
-  .pie__salida:hover .pie__ir span {
+  .nosotros__ir:hover span,
+  .disenio:hover .disenio__boton span {
     transform: translateX(0.35rem);
+  }
+  /* Diseño: banda de foto a todo lo ancho, con la paleta cálida de INTERI. */
+  .disenio {
+    position: relative;
+    display: grid;
+    min-height: clamp(26rem, 48vw, 36rem);
+    overflow: hidden;
+    color: #f6f1ea;
+    text-decoration: none;
+    isolation: isolate;
+  }
+  .disenio__foto {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.6s ease;
+  }
+  .disenio:hover .disenio__foto {
+    transform: scale(1.04);
+  }
+  .disenio::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgb(38 28 20 / 0.78) 0%, rgb(38 28 20 / 0.45) 45%, rgb(38 28 20 / 0) 75%);
+  }
+  .disenio__caja {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 1rem;
+    padding-block: clamp(3rem, 7vw, 5rem);
+  }
+  .disenio__etiqueta {
+    color: #e4cfae;
+  }
+  .disenio__titulo {
+    max-width: 16ch;
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4.4vw, 3.4rem);
+    font-weight: 300;
+    line-height: 1.1;
+  }
+  .disenio__texto {
+    max-width: 38ch;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: rgb(246 241 234 / 0.88);
+  }
+  .disenio__boton {
+    margin-top: 0.75rem;
+    padding: 0.9rem 1.5rem;
+    border: 1px solid rgb(246 241 234 / 0.7);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .disenio:hover .disenio__boton {
+    background: #f6f1ea;
+    color: #2e2219;
+  }
+  @media (max-width: 760px) {
+    .nosotros {
+      grid-template-columns: 1fr;
+    }
+    .nosotros__foto {
+      max-width: 17rem;
+    }
+    /* En celular: foto arriba y texto sobre el café de INTERI, sin texto encima de la imagen. */
+    .disenio {
+      min-height: 0;
+      background: #2e2219;
+    }
+    .disenio::before {
+      display: none;
+    }
+    .disenio__foto {
+      position: static;
+      z-index: auto;
+      aspect-ratio: 4 / 3;
+      height: auto;
+    }
+    .disenio__caja {
+      padding-block: 2.25rem 2.75rem;
+    }
   }
   .pie__banda {
     background: var(--verde);
@@ -164,10 +264,10 @@ const anio = new Date().getFullYear();
     outline-color: var(--blanco);
   }
   @media (prefers-reduced-motion: reduce) {
-    .pie__salida,
-    .pie__salida:hover {
+    .nosotros__foto img,
+    .disenio__foto {
       transition: none;
-      transform: none;
+      transform: none !important;
     }
   }
 </style>

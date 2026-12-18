@@ -16,7 +16,7 @@ const lang = Astro.params.lang as Idioma;
 const tx = textos[lang];
 const listado = `${sitio.listings}/${lang}/`;
 const lista = ciudades(lang);
-const seleccion = destacadas(lang, 3);
+const seleccion = destacadas(lang, 5);
 
 // Miniaturas de Instagram descargadas y optimizadas al construir.
 const listaReels = await Promise.all(
@@ -137,7 +137,7 @@ const perfiles = tx.contacto.perfiles;
 
   {
     seleccion.length > 0 && (
-      <section class="destacadas" data-mov="fijo" aria-labelledby="t-destacadas">
+      <section class="destacadas" data-mov="fijo" aria-labelledby="t-destacadas" style={`--n:${seleccion.length}`}>
         <div class="destacadas__fijo">
           <div class="contenedor cabeza-seccion">
             <div>
@@ -1333,10 +1333,12 @@ const perfiles = tx.contacto.perfiles;
     text-transform: uppercase;
     opacity: 0.85;
   }
+  /* El tamaño sigue al de la tarjeta (no al ancho de la pantalla): así el título cabe completo
+     también cuando la tarjeta todavía no se abre, aunque la ventana sea baja (tablet, Stage Manager). */
   .destacadas__fin-titulo {
     max-width: 12ch;
     font-family: var(--serif);
-    font-size: clamp(2.3rem, 4.4vw, 4.2rem);
+    font-size: clamp(1.75rem, calc(var(--tarjeta) * 0.125), 4.2rem);
     line-height: 1.02;
     letter-spacing: -0.01em;
   }
@@ -1414,7 +1416,7 @@ const perfiles = tx.contacto.perfiles;
     transform: translateX(calc(var(--p, 0) * -1 * min(2.5rem, var(--margen) * 0.6)));
   }
   :global(html.mov) .destacadas .tarjeta__marco img {
-    transform: translateX(calc((var(--p, 0) * 3 - var(--i, 0)) * -3%)) scale(1.16);
+    transform: translateX(calc((var(--p, 0) * var(--n, 3) - var(--i, 0)) * -3%)) scale(1.16);
     transition: none;
   }
   :global(html.mov) .destacadas {
@@ -1422,15 +1424,26 @@ const perfiles = tx.contacto.perfiles;
     --fin: clamp(0, (var(--p, 0) - 0.8) * 5, 1);
   }
   :global(html.mov) .destacadas__item {
-    opacity: calc(min(1, 0.45 + (var(--p, 0) * 4 - var(--i, 0) + 1.6) * 0.5) - var(--fin) * 0.3);
+    opacity: calc(min(1, 0.45 + (var(--p, 0) * (var(--n, 3) + 1) - var(--i, 0) + 1.6) * 0.5) - var(--fin) * 0.3);
   }
   /* Llega con el tamaño de una tarjeta y se abre hasta el doble: la foto se aleja y el texto sube */
   :global(html.mov) .destacadas__item--fin {
     opacity: 1;
   }
+  /* Tablet y pantallas táctiles: casi todas las tarjetas se ven a la vez, y una tarjeta deslavada
+     parece vendida o desactivada. Aquí solo se atenúan un poco cuando "Ver todas" se abre. */
+  @media (max-width: 1099px), (hover: none) {
+    :global(html.mov) .destacadas__item {
+      opacity: calc(1 - var(--fin) * 0.2);
+    }
+    :global(html.mov) .destacadas__item--fin {
+      opacity: 1;
+    }
+  }
   :global(html.mov) .destacadas__fin {
     --cierra: calc(1 - var(--fin));
-    clip-path: inset(calc(var(--cierra) * 6%) calc(var(--cierra) * var(--abre, 48%)) calc(var(--cierra) * 6%) 0);
+    /* Cerrada mide lo mismo que una tarjeta (mismo alto, alineada arriba); al final se abre hacia la derecha */
+    clip-path: inset(0 calc(var(--cierra) * var(--abre, 48%)) 0 0);
   }
   :global(html.mov) .destacadas__fin img {
     transform: scale(calc(1.28 - var(--fin) * 0.2));
@@ -1584,7 +1597,7 @@ const perfiles = tx.contacto.perfiles;
     from { translate: 0 0; rotate: calc(var(--f, 1) * -0.8deg); }
     to { translate: 0 -0.55rem; rotate: calc(var(--f, 1) * 0.8deg); }
   }
-  /* Móvil: una fila que se desliza con el dedo; la siguiente foto asoma para invitar a moverla */
+  /* Celular: una fila que se desliza con el dedo; la siguiente foto asoma para invitar a moverla */
   @media (max-width: 760px) {
     .polaroids {
       display: flex;
@@ -1634,6 +1647,15 @@ const perfiles = tx.contacto.perfiles;
     }
     .reels__centro a {
       pointer-events: auto;
+    }
+    /* El título cabe en el hueco central (entre la 2ª y la 5ª foto): se parte en dos líneas
+       en vez de pasar por debajo de las fotos. */
+    .reels__centro {
+      max-width: min(26rem, 28vw);
+    }
+    .reels__centro .titulo-seccion {
+      font-size: clamp(2rem, 3.4vw, 3.25rem);
+      text-wrap: balance;
     }
     .polaroids {
       position: absolute;
@@ -1703,6 +1725,33 @@ const perfiles = tx.contacto.perfiles;
       30% { translate: 0 -0.9rem; }
       65% { translate: calc(var(--mx, 1) * 1.6rem) -0.5rem; }
       100% { translate: calc(var(--mx, 1) * 1.1rem) 0; }
+    }
+  }
+  /* Tablet: las seis fotos siguen alrededor del título, más grandes y con el hueco central
+     un poco más ancho; el título va en dos líneas y nunca queda debajo de una foto. */
+  @media (min-width: 761px) and (max-width: 1099px) {
+    .polaroid {
+      width: min(var(--w), 22svh);
+    }
+    .polaroid:nth-child(1) { --x: 2%; --y: 3%; --w: 17vw; }
+    .polaroid:nth-child(2) { --x: 15.5%; --y: 33%; --w: 17vw; }
+    .polaroid:nth-child(3) { --x: 3%; --y: auto; --b: 3%; --w: 17vw; }
+    .polaroid:nth-child(4) { --x: 81%; --y: 2%; --w: 17vw; }
+    .polaroid:nth-child(5) { --x: 67.5%; --y: 28%; --w: 17vw; }
+    .polaroid:nth-child(6) { --x: 80%; --y: auto; --b: 3%; --w: 17vw; }
+    .reels__centro {
+      max-width: 30vw;
+    }
+    .reels__centro .titulo-seccion {
+      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+    }
+    .reels__centro .boton {
+      min-height: 2.9rem;
+      padding-inline: 1.1rem;
+      font-size: 0.9rem;
+    }
+    .polaroid__pie {
+      font-size: 0.85rem;
     }
   }
 

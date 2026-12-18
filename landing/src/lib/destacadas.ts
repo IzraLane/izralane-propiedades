@@ -21,14 +21,28 @@ export interface Destacada {
   ejemplo: boolean;
 }
 
-export function destacadas(lang: Idioma, max = 3): Destacada[] {
+export function destacadas(lang: Idioma, max = 5): Destacada[] {
   if (!existsSync(base)) return [];
   const peso: Record<string, number> = { disponible: 0, apartada: 1 };
   return readdirSync(base, { withFileTypes: true })
     .filter((d) => d.isDirectory() && existsSync(new URL(`${d.name}/propiedad.yaml`, base)))
     .map((d) => ({ id: d.name, ...parse(readFileSync(new URL(`${d.name}/propiedad.yaml`, base), 'utf8')) }))
     .filter((p) => p.estado in peso && (sitio.modoPrevio || !p.ejemplo) && p.fotos?.length)
-    .sort((a, b) => peso[a.estado] - peso[b.estado] || Number(!!b.destacada) - Number(!!a.destacada) || Number(!!a.ejemplo) - Number(!!b.ejemplo))
+    .sort(
+      (a, b) =>
+        peso[a.estado] - peso[b.estado] ||
+        Number(!!b.destacada) - Number(!!a.destacada) ||
+        Number(!!a.ejemplo) - Number(!!b.ejemplo) ||
+        (b.precio ?? 0) - (a.precio ?? 0),
+    )
+    // Variedad: primero una por zona (las marcadas como destacadas y las de mayor precio van antes);
+    // si faltan, se completa con las demás en el mismo orden.
+    .reduce((lista: any[], p, _i, todas) => {
+      if (lista.length) return lista;
+      const zonas = new Set<string>();
+      const unicas = todas.filter((x) => (zonas.has(x.zona) ? false : (zonas.add(x.zona), true)));
+      return [...unicas, ...todas.filter((x) => !unicas.includes(x))];
+    }, [])
     .slice(0, max)
     .map((p) => {
       const foto = p.fotos[0];

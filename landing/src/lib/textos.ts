@@ -48,9 +48,9 @@ const es = {
   // Detrás de Izra Lane: solo el asesor y los bienes raíces. El diseño va en su propia sección (interiores).
   sobre: {
     antetitulo: 'Detrás de Izra Lane',
-    titulo: 'Tu casa o tu inversión en el Caribe mexicano.',
+    titulo: 'Propiedades selectas en el Caribe mexicano.',
     texto:
-      'Soy asesor de bienes raíces con más de 10 años de experiencia. Combino criterio estético y análisis de plusvalía para elegir preventas, entregas inmediatas y propiedades de lujo que destacan por su arquitectura, su distribución y su solidez como inversión.',
+      'Soy asesor inmobiliario con más de 10 años en el sector. Desde departamentos para vivir o rentar hasta residencias de lujo, elijo cada propiedad por su arquitectura, su ubicación y su solidez como inversión.',
     verCiudad: 'Ver propiedades',
     consultarCiudad: 'Preguntar por WhatsApp',
     mensajeCiudad: (c: string) => `Hola, busco una propiedad en ${c}.`,
@@ -139,9 +139,9 @@ const en: Textos = {
   instagram: { titulo: 'Recent tours', ver: 'Watch video', cerrar: 'Close', pendiente: 'Reel', previo: 'Preview with listing photos until Instagram is connected.', seguir: 'Follow along on Instagram', arrastra: 'Drag the photos around, or tap one to watch.' },
   sobre: {
     antetitulo: 'Behind Izra Lane',
-    titulo: 'Your home or your next investment in the Mexican Caribbean.',
+    titulo: 'Select properties in the Mexican Caribbean.',
     texto:
-      'I’m a real estate advisor with more than 10 years of experience. I pair an eye for design with a close read on appreciation to choose pre-construction, move-in ready and luxury properties that stand out for their architecture, their layout and their strength as an investment.',
+      'I’m a real estate advisor with more than 10 years in the field. From condos to live in or rent out to luxury residences, I choose every property for its architecture, its location and its strength as an investment.',
     verCiudad: 'See properties',
     consultarCiudad: 'Ask on WhatsApp',
     mensajeCiudad: (c: string) => `Hi, I’m looking for a property in ${c}.`,
